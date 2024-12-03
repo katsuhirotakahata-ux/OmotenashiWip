@@ -95,6 +95,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Api\WebServiceCaller.cs" />
+    <Compile Include="Connected Services\SfApi\Reference.cs" />
+    <Compile Include="Connected Services\SfApi\Reference1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\BatchTargetTenpoModel.cs" />
     <Compile Include="Models\CautionListModel.cs" />
@@ -427,6 +433,125 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.changeOwnPasswordResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.ChangeOwnPasswordResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.convertLeadResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.createResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DebuggingInfo.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.deleteByExampleResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DeleteByExampleResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.deleteResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DeleteResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeAllTabsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeAppMenuItem.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeAppMenuResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeApprovalLayout.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeApprovalLayoutResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeAvailableQuickActionResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeAvailableQuickActionsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeCompactLayout.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeCompactLayoutsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeCompactLayoutsResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeDataCategoryGroupResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeDataCategoryGroupsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeDataCategoryGroupStructureResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeDataCategoryGroupStructuresResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeDataCategoryMappingResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeDataCategoryMappingsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeGlobalResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeGlobalResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeGlobalTheme.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeGlobalThemeResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeKnowledgeSettingsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeLayoutResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeLayoutResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeNounResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeNounsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribePathAssistant.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describePathAssistantsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describePrimaryCompactLayoutsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeQuickActionResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeQuickActionsForRecordTypeResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeQuickActionsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSearchableEntitiesResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSearchableEntityResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSearchLayoutResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSearchLayoutsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSearchScopeOrderResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSearchScopeOrderResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSObjectListViewsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSObjectResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSObjectResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSObjectsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSoftphoneLayoutResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSoftphoneLayoutResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeSoqlListView.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeSoqlListViewsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeTab.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeTabSetResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeTabsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeThemeItem.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeThemeResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.describeVisualForceResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.DescribeVisualForceResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.emptyRecycleBinResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.EmptyRecycleBinResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.executeListViewResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.ExecuteListViewResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.findDuplicatesByIdsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.findDuplicatesResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.FindDuplicatesResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.getDeletedResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.GetDeletedResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.getServerTimestampResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.GetServerTimestampResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.getUpdatedResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.GetUpdatedResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.getUserInfoResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.GetUserInfoResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.invalidateSessionsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.InvalidateSessionsResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.KnowledgeSettings.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.LeadConvertResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.LimitInfo.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.loginResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.LoginResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.logoutResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.mergeResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.MergeResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.PerformQuickActionResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.performQuickActionsResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.processResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.ProcessResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.queryAllResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.queryMoreResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.queryResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.QueryResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.QuickActionTemplateResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.renderEmailTemplateResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.RenderEmailTemplateResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.renderStoredEmailTemplateResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.RenderStoredEmailTemplateResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.resetPasswordResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.ResetPasswordResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.retrieveMassQuickActionTemplatesResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.retrieveQuickActionTemplatesResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.retrieveResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.SaveResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.searchResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.SearchResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.sendEmailMessageResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.sendEmailResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.SendEmailResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.setPasswordResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.SetPasswordResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.sObject.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.undeleteResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.UndeleteResult.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.updateResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.upsertResponse.datasource" />
+    <None Include="Connected Services\SfApi\Lexus.Omotenashi.L0Biz.SfApi.UpsertResult.datasource" />
+    <None Include="Connected Services\SfApi\partner.wsdl" />
     <None Include="packages.config" />
     <None Include="Properties\DataSources\Lexus.Omotenashi.L0Biz.Models.KeyTagLabelModel.datasource" />
     <None Include="Properties\Settings.settings">
@@ -478,6 +603,12 @@
     <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x86\SqlServerSpatial110.dll">
       <Link>SqlServerTypes\x86\SqlServerSpatial110.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Connected Services\SfApi\configuration.svcinfo" />
+    <Content Include="Connected Services\SfApi\configuration91.svcinfo" />
+    <Content Include="Connected Services\SfApi\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference1.cs</LastGenOutput>
     </Content>
     <Content Include="SqlServerTypes\readme.htm" />
   </ItemGroup>

@@ -298,6 +298,47 @@ SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd
 };
 
 /**
+ * 重要メモを読み込みます。
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} cstmrCd - 顧客ID
+ */
+SC9L00228.loadZyuyoMemo = function (kaisyaCd, tenpoCd, cstmrCd) {
+
+  var action = function () {
+    SC9L00228.showLoading();
+
+    SC9L00228.kaisyaCd = kaisyaCd;
+    SC9L00228.tenpoCd = tenpoCd;
+    SC9L00228.cstmrCd = cstmrCd;
+
+    // 一括で読み込み
+    SC9L00228.tryAjax({
+      type: 'POST',
+      url: SC9L00228.controllerPath + '/LoadZyuyoMemo',
+      data: {
+        'kaisyaCd': kaisyaCd,
+        'tenpoCd': tenpoCd,
+        'cstmrCd': cstmrCd,
+      },
+      success: function (data) {
+        // 全データの読み込みが完了
+        OC9L00230.setZyuyoMemoData(data);
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        // エラーが発生
+        console.error(XMLHttpRequest);
+        SC9L00228.confirmDialog('読込に失敗', 'データの読み込みに失敗しました。');
+      }
+    }, SC9L00228.hideLoading);
+  };
+
+  var error = SC9L00228.hideLoading;
+
+  SC9L00228.tryAction.call(this, action, error);
+};
+
+/**
  * データを一括で登録します。
  */
 SC9L00228.commitAll = function () {

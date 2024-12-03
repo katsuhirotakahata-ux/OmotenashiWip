@@ -653,6 +653,27 @@ namespace Lexus.Omotenashi.Common.Constant
                         }
                     }
                 }
+
+                /// <summary>
+                /// 次期J連携区分フラグ
+                /// </summary>
+                public static class JikiJRenkeiKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0051";
+
+                    /// <summary>
+                    /// オン
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// オフ
+                    /// </summary>
+                    public static readonly string Off = "0";
+                }
             }
 
             /// <summary>

@@ -129,5 +129,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public ZyuyoMemoListModel ZyuyoMemoModelList { get; set; }
 
+        /// <summary>
+        /// 次期J連携区分
+        /// </summary>
+        public string JikiJRenkeiKbn;
+
+        /// <summary>
+        /// 重要メモのレコードIDを含んだ次期J画面のURL
+        /// </summary>
+        public string ZyuyoMemoRecordJikiJUrl;
+
+        /// <summary>
+        /// 次期Jアクセス失敗時のメッセージ
+        /// </summary>
+        public string JikiJErrorMessage;
     }
 }

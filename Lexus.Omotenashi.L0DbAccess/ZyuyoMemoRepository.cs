@@ -64,14 +64,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             Log.Trace(string.Format("★3：GetCustomerInfo SQL success ****************"));
             return list[0];
         }
-        
+
         /// <summary>
         /// 重要メモ情報を取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdDcstmr">基幹顧客ID</param>
         /// <returns>顧客車両情報</returns>
-        public List<ZyuyoMemoDTO>GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
+        public List<ZyuyoMemoDTO> GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
         {
             Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
@@ -108,7 +108,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
         /// <returns>重要メモ情報</returns>
-        public List<ZyuyoMemoDTO>GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        public List<ZyuyoMemoDTO> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
             Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdDcstmr">顧客ID</param>
         /// <returns>一致したデータの数</returns>
-        public int CheckLTC(string cdKaisya, string cdDcstmr,string[]ltcValues)
+        public int CheckLTC(string cdKaisya, string cdDcstmr, string[] ltcValues)
         {
             int count = -1;
 
@@ -395,6 +395,51 @@ namespace Lexus.Omotenashi.L0DbAccess
                 count = Convert.ToInt32(this.ExecuteScalar(command));
             }
             return count;
+        }
+
+
+        /// <sammary>
+        /// 設定値マスタの情報を取得する
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGmblock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// </sammary>
+        public SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string cdGmblock, string cdSetting)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT                           ");
+            sb.AppendLine("    CD_SETTING                   ");
+            sb.AppendLine("    , MJ_SETTING                 ");
+            sb.AppendLine("    , MJ_SETVALUE                ");
+            sb.AppendLine("FROM                             ");
+            sb.AppendLine("    TVWL003M                     ");
+            sb.AppendLine("WHERE                            ");
+            sb.AppendLine("    CD_KAISYA      = :CD_KAISYA  ");
+            sb.AppendLine("    AND CD_TENPO   = :CD_TENPO   ");
+            sb.AppendLine("    AND CD_GMBLOCK = :CD_GMBLOCK ");
+            sb.AppendLine("    AND CD_SETTING = :CD_SETTING ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_GMBLOCK", cdGmblock);
+            command.Add(":CD_SETTING", cdSetting);
+
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            // 検索結果が0件の場合は、nullを返す
+            if (dt.Rows.Count == 0)
+            {
+                return null;
+            }
+            SettingMasterDTO settingmaster = new SettingMasterDTO();
+            CommonUtil.SetDTOValueFromDataTable(settingmaster, dt);
+
+            return settingmaster;
         }
 
     }

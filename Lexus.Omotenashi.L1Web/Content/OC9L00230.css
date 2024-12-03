@@ -27,7 +27,7 @@
 	width: 465px;
 	height: 177px;
 	background-image: url(../Image/pop_bg004.png);
-	background-repeat: no-repeat;
+	background-repeat: no-repeat;	
 	margin-bottom: 20px;
 }
 .detailsbox-acceptance02 .inner{
@@ -107,8 +107,8 @@
 }
 
 .countmemo3 {
-	width: 30%;
-	padding-left: 70px;
+	width: 64px;
+	margin-left: 70px;
 }
 .countmemofont {
 	height: 40px;
@@ -343,4 +343,21 @@
   margin-left: 20px;
   float: left;
   cursor: pointer;
+}
+
+/* 重要メモ編集ボタン */
+.OC9L00230-ZyuyoMemoEdit {
+	border: none;
+	background: none;
+	background-image: url(../Image/calendarButton4.png);
+	cursor: pointer;
+	width: 92px;
+	height: 41px;
+	float: right;
+	font-size: 20px;
+	font-weight: bold;
+	color: white;
+	margin-right: 9px;
+	margin-left: auto;
+	transform: scale(0.9);
 }

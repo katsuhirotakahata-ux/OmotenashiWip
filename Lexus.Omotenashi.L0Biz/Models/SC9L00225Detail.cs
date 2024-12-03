@@ -182,6 +182,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         [Column("CD_VCL")]
         public decimal? CdVcl { get; set; }
 
+        //担当SC
+        [Column("CD_STAFF")]
+        public string CdStaff { get; set; }
         /// <summary>
         /// 表示用のお客様名名称を取得
         /// </summary>

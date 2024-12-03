@@ -51,5 +51,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
 
+        /// <summary>
+        /// 重要メモのレコードIDを取得し、重要メモ編集画面（次期J画面）のURLを返却する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        string GetZyuyoMemoRecordJikiJUrl(string cdKaisya, decimal cdCstmr);
+
+        /// <summary>
+        /// 次期J連携区分を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd);
     }
 };
