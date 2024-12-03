@@ -1911,11 +1911,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             // 担当SCの絞込
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("       AND P008.CD_STAFF = :CD_STAFF ");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("       AND P008.CD_STAFF = :CD_STAFF ");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
 
             // お客様名-漢字の絞込
             if (!string.IsNullOrEmpty(KjOkyakum))
@@ -2021,7 +2021,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME  ");
             sql.AppendLine("        , NULL MJ_SIYOSYA "); // i-Crop-Jで使用者が取得されることはないので、NULLを返しておく
             sql.AppendLine("        , S243J.KJ_TENTANMS AS KJ_TENPOMEI  ");
-
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
             sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
@@ -2118,11 +2117,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T05.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu.Trim());
             }
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("          AND   T08.CD_JTSTAFF = :CD_STAFF ");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("          AND   T08.CD_JTSTAFF = :CD_STAFF ");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
             if (!"1".Equals(allStoreFlg))
             {
                 sql.AppendLine("          AND  T08.CD_JTTENPO = :CD_TENPO ");
@@ -2285,11 +2284,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             // 担当SCの絞込
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("       AND P008.CD_STAFF = :CD_STAFF ");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("       AND P008.CD_STAFF = :CD_STAFF ");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
 
             // お客様名-漢字の絞込
             if (!string.IsNullOrEmpty(KjOkyakum))
@@ -2424,11 +2423,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T05.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu.Trim());
             }
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("          AND   T08.CD_JTSTAFF = :CD_STAFF ");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("          AND   T08.CD_JTSTAFF = :CD_STAFF ");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
             if (!"1".Equals(allStoreFlg))
             {
                 sql.AppendLine("          AND  T08.CD_JTTENPO = :CD_TENPO ");
@@ -2526,11 +2525,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T11.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu.Trim());
             }
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
             if (!"1".Equals(allStoreFlg))
             {
                 sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
@@ -2772,11 +2771,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T11.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu.Trim());
             }
-            if (!string.IsNullOrEmpty(CdTantoSc))
-            {
-                sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
-                command.Add(":CD_STAFF", CdTantoSc);
-            }
+            //if (!string.IsNullOrEmpty(CdTantoSc))
+            //{
+            //    sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
+            //    command.Add(":CD_STAFF", CdTantoSc);
+            //}
             if (!"1".Equals(allStoreFlg))
             {
                 sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");

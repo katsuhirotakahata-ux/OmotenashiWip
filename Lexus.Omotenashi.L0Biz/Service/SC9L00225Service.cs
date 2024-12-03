@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
             List<SC9L00225Detail> resultList = new List<SC9L00225Detail>();
+            bool IsExistCdTanto = string.IsNullOrEmpty(CdTantoSc);
             int resultCount = 0;
             string rikushiCd = null;
             string henkanKnOkyakuse = KnOkyakuse;
@@ -167,7 +168,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (Array.Exists(customerType, value => value == "0"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                int count = 0;
+                if (IsExistCdTanto)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -185,14 +190,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ai21 = ai21
                     .OrderBy(ai => ai.CdDcstmr == null)
                     .ThenBy(ai => ai.CdDcstmr)
+                    .ThenBy(ai => ai.KbNosyasyu)
                     .ToList();
                 foreach (var item in ai21)
                 {
-                    if (!allInOne.Exists(
-                            t => (t.KjRikusim == item.KjRikusim
-                            && t.CdNogyotai == item.CdNogyotai
-                            && t.KbNosyasyu == item.KbNosyasyu
-                            && t.NoNoseiri == item.NoNoseiri)))
+                    if (
+                        (
+                                string.IsNullOrWhiteSpace(item.KjRikusim)
+                            || string.IsNullOrWhiteSpace(item.CdNogyotai)
+                            || string.IsNullOrWhiteSpace(item.KbNosyasyu)
+                        )
+                        ||
+                        !allInOne.Exists(
+                        t => t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai
+                        && t.KbNosyasyu == item.KbNosyasyu
+                        && t.NoNoseiri == item.NoNoseiri)
+                        )
                     {
                         allInOne.Add(item);
                     }
@@ -200,7 +214,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (Array.Exists(customerType, value => value == "1"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                int count = 0;
+                if (IsExistCdTanto)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -217,22 +235,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Icj = Icj
                    .OrderBy(icj => icj.CdDcstmr == null)
                    .ThenBy(icj => icj.CdDcstmr)
+                   .ThenBy(icj => icj.KbNosyasyu)
                    .ToList();
                 foreach (var item in Icj)
                 {
-                    if (!allInOne.Exists(
-                            t => (t.KjRikusim == item.KjRikusim
-                            && t.CdNogyotai == item.CdNogyotai
-                            && t.KbNosyasyu == item.KbNosyasyu
-                            && t.NoNoseiri == item.NoNoseiri)))
+                    if (
+                        (
+                           (   string.IsNullOrWhiteSpace(item.KjRikusim)
+                            || string.IsNullOrWhiteSpace(item.CdNogyotai)
+                            || string.IsNullOrWhiteSpace(item.KbNosyasyu))&& (!allInOne.Exists(
+                        t => t.CdDcstmr == item.CdDcstmr)
+                        )
+                        )
+                        ||
+                        !allInOne.Exists(
+                        t => t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai
+                        && t.KbNosyasyu == item.KbNosyasyu
+                        && t.NoNoseiri == item.NoNoseiri)
+                        )
                     {
                         allInOne.Add(item);
                     }
                 }
             }
-                if (Array.Exists(customerType, value => value == "2"))
+            if (Array.Exists(customerType, value => value == "2"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+                int count = 0;
+                if (IsExistCdTanto)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);  
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -248,7 +281,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
                 omtns = omtns
                     .OrderBy(omt => omt.CdCstmr == null)  
-                    .ThenBy(omt => omt.CdCstmr)           
+                    .ThenBy(omt => omt.CdCstmr)
+                    .ThenBy(omt => omt.KbNosyasyu)
                     .ToList();
                 foreach (var item in omtns)
                 {
@@ -272,6 +306,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
+
+
+            if (!IsExistCdTanto)
+            {
+                allInOne = allInOne.Where(item => item.CdStaff != null && item.CdStaff.Equals(CdTantoSc)).ToList();
+            }
+
+
             foreach (var item in allInOne)
             {
                 item.count = allInOne.Count;
@@ -314,6 +356,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
 
             }
+
+
 
             //検索結果のソート(当日予約があるお客様、お客様カナ姓、お客様カナ名)
             var sortList = allInOne.OrderBy(list =>
