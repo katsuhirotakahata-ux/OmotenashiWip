@@ -357,8 +357,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd)
+        public string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd, decimal cdCstmr)
         {
+            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+            if (customerCar == null || customerCar.CdDcstmr == null)
+            {
+                return "0";
+            }
+
             var settingMaster = this.DbContext.ZyuyoMemoRepository.GetSettingMaster(cdKaisya, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.JikiJRenkeiKbn.CdSetting);
 
             if (settingMaster.SettingValue == "")

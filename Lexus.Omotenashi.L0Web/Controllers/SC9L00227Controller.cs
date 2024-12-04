@@ -214,7 +214,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
 
             model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
-            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd);
+            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
             if (model.ZyuyoMemoRecordJikiJUrl == "")
@@ -308,7 +308,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.ZyuyoMemoModelList.EditMode = 0;
 
             model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
-            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd);
+            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
             if (model.ZyuyoMemoRecordJikiJUrl == "")
