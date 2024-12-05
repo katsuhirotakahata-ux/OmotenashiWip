@@ -1788,7 +1788,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE ");
             sql.AppendLine("       , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME ");
             sql.AppendLine("       , NULL  MJ_SIYOSYA  ");
-            sql.AppendLine("       , S243.KJ_TENTANMS KJ_TENPOMEI ");
+            sql.AppendLine("       , M201J.KJ_TENTANMS KJ_TENPOMEI ");
             sql.AppendLine("       , Trim(T075.MJ_SYATAISK) AS KJ_COLOR ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
@@ -1838,9 +1838,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */ ");
             sql.AppendLine("         ON P008.CD_KAISYA = M2141.CD_KAISYA ");
             sql.AppendLine("         AND P008.CD_STAFF = M2141.CD_SYAIN ");
-            sql.AppendLine("       LEFT JOIN TVWL243S S243 /* 共通店舗DB */ ");
-            sql.AppendLine("         ON P008.CD_KAISYA = S243.CD_KAISYA ");
-            sql.AppendLine("         AND P008.CD_STAFFTEN = S243.CD_TENPO ");
+            sql.AppendLine("       LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */  ");
+            sql.AppendLine("         ON P008.CD_KAISYA = M201J.CD_KAISYA ");
+            sql.AppendLine("         AND P008.CD_STAFFTEN = M201J.CD_TENPO ");
 
             sql.AppendLine("        /* カラー情報結合 */");
             sql.AppendLine("        LEFT JOIN TBBG075M@AI21J T075");
@@ -2020,7 +2020,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE  ");
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME  ");
             sql.AppendLine("        , NULL MJ_SIYOSYA "); // i-Crop-Jで使用者が取得されることはないので、NULLを返しておく
-            sql.AppendLine("        , S243J.KJ_TENTANMS AS KJ_TENPOMEI  ");
+            sql.AppendLine("        , M201J.KJ_TENTANMS AS KJ_TENPOMEI  ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
             sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
@@ -2038,9 +2038,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        LEFT JOIN TBV0214M@AI21J M2141J /* 社員DB */  ");
             sql.AppendLine("          ON T08.CD_KAISYA = M2141J.CD_KAISYA  ");
             sql.AppendLine("          AND T08.CD_JTSTAFF = M2141J.CD_SYAIN  ");
-            sql.AppendLine("        LEFT JOIN TVWL243S S243J /* 共通店舗DB */  ");
-            sql.AppendLine("          ON T08.CD_KAISYA = S243J.CD_KAISYA  ");
-            sql.AppendLine("          AND T08.CD_JTTENPO = S243J.CD_TENPO  ");
+            sql.AppendLine("        LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */ ");
+            sql.AppendLine("          ON T08.CD_KAISYA = M201J.CD_KAISYA  ");
+            sql.AppendLine("          AND T08.CD_JTTENPO = M201J.CD_TENPO  ");
             sql.AppendLine("        /* カラー情報結合 */");
             sql.AppendLine("        LEFT JOIN TBBG075M@AI21J T075");
             sql.AppendLine("              ON T075.CD_KAISYA = :CD_KAISYA");
