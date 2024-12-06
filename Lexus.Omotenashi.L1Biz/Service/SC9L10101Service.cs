@@ -519,7 +519,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             new CsvItem(){Column = "NoDnoseiri", Name="代車_整理番号"},
             new CsvItem(){Column = "DtSyukoyt", Name="出庫予定日時"},
             new CsvItem(){Column = "KbSensha", Name="洗車区分"},
-            new CsvItem(){Column = "CdTnttoji", Name="当日担当コード"},
             new CsvItem(){Column = "KbSex", Name="性別"},
             new CsvItem(){Column = "KbLtc", Name="LTCフラグ"},
             new CsvItem(){Column = "KbSyryskbt", Name="車両識別区分"},

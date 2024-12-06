@@ -499,12 +499,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KbSensha { get; set; }
 
         /// <summary>
-        /// 当日担当コード
-        /// </summary>
-        [Column("CD_TNTTOJI")]
-        public string CdTnttoji { get; set; }
-
-        /// <summary>
         /// 性別
         /// </summary>
         [Column("KB_SEX")]
