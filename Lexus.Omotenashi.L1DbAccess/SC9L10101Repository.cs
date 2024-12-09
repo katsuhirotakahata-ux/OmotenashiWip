@@ -288,7 +288,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101T.DT_SYUKOYT                            --出庫予定日時");
                 sql.AppendLine("      , TVWL101T.CD_DNOGYOTAI                           --代車業態コード");
                 sql.AppendLine("      , TVWL101T.KB_SENSHA                             --洗車区分");
-                sql.AppendLine("      , TVWL101T.CD_TNTTOJI                            --当日担当コード");
                 sql.AppendLine("      , MEIGI.KB_SEX                                   --性別");
                 sql.AppendLine("      , MEIGI.KB_LTC                                   --LTCフラグ");
                 sql.AppendLine("      , TVWL011T.KB_SYRYSKBT                           --車両識別区分");
