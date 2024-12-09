@@ -1751,6 +1751,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// ai21の顧客車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="rikushiCd">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>顧客車両情報</returns>
         public DataTable GetCarAndCostomerInfoListForAi21Search(string kaisyaCd, string tenpoCd, string rikusimKj,
            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
@@ -1788,7 +1806,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE ");
             sql.AppendLine("       , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME ");
             sql.AppendLine("       , NULL  MJ_SIYOSYA  ");
-            sql.AppendLine("       , S243.KJ_TENTANMS KJ_TENPOMEI ");
+            sql.AppendLine("       , M201J.KJ_TENTANMS KJ_TENPOMEI ");
             sql.AppendLine("       , Trim(T075.MJ_SYATAISK) AS KJ_COLOR ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
@@ -1838,9 +1856,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */ ");
             sql.AppendLine("         ON P008.CD_KAISYA = M2141.CD_KAISYA ");
             sql.AppendLine("         AND P008.CD_STAFF = M2141.CD_SYAIN ");
-            sql.AppendLine("       LEFT JOIN TVWL243S S243 /* 共通店舗DB */ ");
-            sql.AppendLine("         ON P008.CD_KAISYA = S243.CD_KAISYA ");
-            sql.AppendLine("         AND P008.CD_STAFFTEN = S243.CD_TENPO ");
+            sql.AppendLine("       LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */  ");
+            sql.AppendLine("         ON P008.CD_KAISYA = M201J.CD_KAISYA ");
+            sql.AppendLine("         AND P008.CD_STAFFTEN = M201J.CD_TENPO ");
 
             sql.AppendLine("        /* カラー情報結合 */");
             sql.AppendLine("        LEFT JOIN TBBG075M@AI21J T075");
@@ -1972,15 +1990,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 顧客車両情報を取得
+        /// i-CROP-Jの顧客車両情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="rikushiCd">登録NO陸支コード</param>
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>顧客車両情報</returns>
         public DataTable GetCarAndCostomerInfoListForICJSearch(string kaisyaCd, string tenpoCd, string rikusimKj,
            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
@@ -2020,7 +2046,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE  ");
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME  ");
             sql.AppendLine("        , NULL MJ_SIYOSYA "); // i-Crop-Jで使用者が取得されることはないので、NULLを返しておく
-            sql.AppendLine("        , S243J.KJ_TENTANMS AS KJ_TENPOMEI  ");
+            sql.AppendLine("        , M201J.KJ_TENTANMS AS KJ_TENPOMEI  ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
             sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
@@ -2038,9 +2064,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        LEFT JOIN TBV0214M@AI21J M2141J /* 社員DB */  ");
             sql.AppendLine("          ON T08.CD_KAISYA = M2141J.CD_KAISYA  ");
             sql.AppendLine("          AND T08.CD_JTSTAFF = M2141J.CD_SYAIN  ");
-            sql.AppendLine("        LEFT JOIN TVWL243S S243J /* 共通店舗DB */  ");
-            sql.AppendLine("          ON T08.CD_KAISYA = S243J.CD_KAISYA  ");
-            sql.AppendLine("          AND T08.CD_JTTENPO = S243J.CD_TENPO  ");
+            sql.AppendLine("        LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */ ");
+            sql.AppendLine("          ON T08.CD_KAISYA = M201J.CD_KAISYA  ");
+            sql.AppendLine("          AND T08.CD_JTTENPO = M201J.CD_TENPO  ");
             sql.AppendLine("        /* カラー情報結合 */");
             sql.AppendLine("        LEFT JOIN TBBG075M@AI21J T075");
             sql.AppendLine("              ON T075.CD_KAISYA = :CD_KAISYA");
@@ -2164,7 +2190,24 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
-
+        /// <summary>
+        /// ai21顧客の該当件数を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="rikushiCd">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>件数</returns>
         public int GetCarAndCostomerInfoListForAi21Count(string kaisyaCd, string tenpoCd, string rikusimKj,
    string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
    string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
@@ -2182,9 +2225,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       LEFT JOIN TBAZ017M@ai21j T05 /*車両基本ＤＢ*/ ");
             sql.AppendLine("         ON T04.CD_KAISYA = T05.CD_KAISYA ");
             sql.AppendLine("         AND T04.CD_OKYAKU = T05.CD_OKYAKU ");
-            sql.AppendLine("        LEFT JOIN TBV0213M@ai21j P044 /*陸支コードDB*/ ");
-            sql.AppendLine("         ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
-            sql.AppendLine("         AND P044.CD_KAISYA = T05.CD_KAISYA ");
             sql.AppendLine("       LEFT JOIN  ");
             sql.AppendLine("         (   ");
             sql.AppendLine("           SELECT T.CD_KAISYA    ");
@@ -2320,15 +2360,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 顧客車両情報を取得
+        /// i-CROP-J顧客の該当件数を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="rikushiCd">登録NO陸支コード</param>
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>件数</returns>
         public int GetCarAndCostomerInfoListForICJCount(string kaisyaCd, string tenpoCd, string rikusimKj,
            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
@@ -2346,9 +2394,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        LEFT JOIN TBTEC05G@AI21J T05 /*車両管理ＤＢ*/  ");
             sql.AppendLine("          ON T04.CD_KAISYA = T05.CD_KAISYA  ");
             sql.AppendLine("          AND T04.CD_OKYAKU = T05.CD_OKYAKU  ");
-            sql.AppendLine("        INNER JOIN TBV0213M@AI21J P044 /*陸支コードDB*/  ");
-            sql.AppendLine("          ON P044.CD_RIKUSI = T05.CD_NORIKUSI  ");
-            sql.AppendLine("          AND P044.CD_KAISYA = T05.CD_KAISYA  ");
             sql.AppendLine("        LEFT JOIN TBTEC08G@AI21J T08 /* Ｊ顧客付加ＤＢ */  ");
             sql.AppendLine("          ON T04.CD_OKYAKU = T08.CD_OKYAKU  ");
             sql.AppendLine("          AND T04.CD_KAISYA = T08.CD_KAISYA  ");
@@ -2440,6 +2485,24 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return count;
         }
+        /// <summary>
+        /// おもてなし顧客の該当件数を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="rikushiCd">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>件数</returns>
         public int GetCarAndCustomerInfoListForOmtnsCount(string kaisyaCd, string tenpoCd,
     string rikusimKj, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
     string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1")
