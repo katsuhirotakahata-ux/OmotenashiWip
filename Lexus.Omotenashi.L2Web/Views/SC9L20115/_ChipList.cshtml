@@ -724,7 +724,7 @@
 
   //来店チップdroppableイベント
   $(".visitChipDrop").droppable({
-    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
+    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip, div.visitChip",
     tolerance: "pointer",
     classes: {
       "ui-droppable-hover": "dropTargetVisitChip"
@@ -740,10 +740,13 @@
     greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
-      $("#VisitListArea").droppable("disable");
-      //$("#VisitNotifyAndonArea").droppable("disable");
-        if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-            DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+        $("#VisitListArea").droppable("disable");
+        //$("#VisitNotifyAndonArea").droppable("disable");
+
+          if (selectVisitChipCdRtt != null) {
+              dispOtsureCombine($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val(), $("#KokyakuId", this).val());
+          } else if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+              DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val(), null);
         };
       $("#VisitListArea").droppable("enable");
       //$("#VisitNotifyAndonArea").droppable("disable");
@@ -762,6 +765,32 @@
       if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
         DragVisitChipToAndonArea(isDropOperation);
       };
+    }
+  });
+
+  // 来店通知チップdraggableイベント
+  $(".visitChip").draggable({
+    containment: "document",
+    scroll: false,
+    helper: "clone",
+    axis: "y",
+    distance: 100,
+    start: function (event, ui) {
+      if (($("#MjSkaoimg", this).val() == null) || ($("#MjSkaoimg", this).val() == "")) {
+        return false;
+      }
+      selectVisitChipCdRtt = $("#RaitenTutiId", this).val();
+
+      // ﾄﾞﾗｯｸﾞ対象を半透明へ
+      $(this).css({ opacity: 0.3 });
+      $(this).parent().css('z-index', '5002');
+      $(ui.helper).css('z-index', '999999');
+     },
+    stop: function (event, ui) {
+      // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+      $(this).css({ opacity: 1 });
+      $(this).parent().css('z-index', '0');
+      $(ui.helper).css('z-index', '0');
     }
   });
 

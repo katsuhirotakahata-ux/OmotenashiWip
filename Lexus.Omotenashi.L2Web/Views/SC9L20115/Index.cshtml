@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202405312100">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202412151621">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -27,8 +27,8 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202311301730"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202412151621"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?202412151621"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108160900")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201705100001")"></script>
@@ -70,6 +70,7 @@
       SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
       SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
       SC9L20115.ACTIONS.DROP_VISIT_CHIP = '@Url.Action("DropVisitChip")';
+      SC9L20115.ACTIONS.COMBINE_DROP_VISIT_CHIP = '@Url.Action("CombineDropVisitChip")';
       SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST = '@Url.Action("GetVisitHistoryChipList")';
       SC9L20115.ACTIONS.GET_FACE_GROUP_LIST = '@Url.Action("GetFaceGroupList")';
       SC9L20115.ACTIONS.SET_FACE_DISP_PRIORITY = '@Url.Action("SetFaceGroupDispPriority")';
@@ -274,8 +275,16 @@
                       <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
                   }
 
-              </ul>
-          </div>
-          <!-- End MenuListPop -->
-      </div>
-      <!-- End MainArea -->
+        </ul>
+    </div>
+    <!-- End MenuListPop -->
+</div>
+<div id="combine-pop">
+    <div id="combine-close" class="combine-close"></div>
+    <div class="pop-message">来店チップを統合しますか？</div>
+    <div class="pop-button-frame">
+        <button id="combine-cancel" class="pop-button combine-close">キャンセル</button>
+        <button id="combine-ok" class="pop-button">OK</button>
+    </div>
+</div>
+<!-- End MainArea -->
