@@ -1722,5 +1722,51 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return null;
         }
+        /// <summary>
+        /// LTCフラグ取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>LTCフラグ</returns>
+        public List<TVWL010TDTO> GetLtcFlag(List<string> cdCstmr, string kaisyaCd)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" SELECT  CD_CSTMR ");
+                    sql.AppendLine(" , CD_DCSTMR");
+                    sql.AppendLine(" , KB_LTC");
+                    sql.AppendLine("      FROM  TVWL010T");
+                    sql.AppendLine("     WHERE CD_CSTMR IN (");
+                    for (int i = 0; i < cdCstmr.Count; i++)
+                    {
+                        sql.Append(cdCstmr[i].ToString());
+                        if (i < cdCstmr.Count - 1)
+                        {
+                            sql.Append(", ");
+                        }
+                    }
+                    sql.AppendLine("  )    AND CD_KAISYA   = :CD_KAISYA");
+                    command.CommandText = sql.ToString();
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", kaisyaCd);
+                    var dt = new DataTable();
+                    this.Fill(dt, command);
+
+                    var list = new List<TVWL010TDTO>();
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                    return list;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                Log.Error(ex.StackTrace);
+            }
+            return null;
+        }
     }
 }
