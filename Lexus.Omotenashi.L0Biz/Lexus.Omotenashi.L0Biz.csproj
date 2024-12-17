@@ -96,11 +96,6 @@
   <ItemGroup>
     <Compile Include="Api\WebServiceCaller.cs" />
     <Compile Include="Connected Services\SfApi\Reference.cs" />
-    <Compile Include="Connected Services\SfApi\Reference1.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\BatchTargetTenpoModel.cs" />
     <Compile Include="Models\CautionListModel.cs" />
