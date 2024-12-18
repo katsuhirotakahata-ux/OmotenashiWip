@@ -71,5 +71,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
         string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd, decimal cdCstmr);
+       
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>memo</returns>
+        string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
     }
 };

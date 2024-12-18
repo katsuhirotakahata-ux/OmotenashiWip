@@ -172,10 +172,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             if (cstmr.Count > 0) 
             {
                 ret = SetCstmrInfo(cp, cstmr[0]);
+                List<SC9L30337Model> list = new List<SC9L30337Model>();
+                list.Add(ret);
+                SetLtcFlgAndZyuyoMemo(list, ZyuyoFlg, cp.cdKaisya);
             }
-            List<SC9L30337Model> list = new List<SC9L30337Model>();
-            list.Add(ret);
-            SetLtcFlgAndZyuyoMemo(list, ZyuyoFlg, cp.cdKaisya);
             return ret;
         }
 
