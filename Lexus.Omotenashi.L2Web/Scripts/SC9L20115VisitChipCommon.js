@@ -43,6 +43,7 @@ if (isTouch) {
         
         var isLeftSwipeComp = false;
         var isRightSwipeComp = false;
+        var isRightHalfSwipeComp = false;
 
         $(this).parents("#VisitListArea").on("mouseleave", function () {
             init();
@@ -142,8 +143,15 @@ if (isTouch) {
                         return;
                     }
 
-                    isLeftSwipeComp = true;
-                    $(leftTarget).animate({ left: '0px' }, { queue: false, duration: 500 });
+                    var absMove = Math.abs(moveX) - $(leftTarget).width() - options.swipeIntervalX + 17;
+                    if (absMove < 0) {
+                        isLeftSwipeComp = false;
+                        $(leftTarget).css({ left: absMove + 'px' });
+                    }
+                    else {
+                        isLeftSwipeComp = true;
+                        $(leftTarget).css({ left: '0px' });
+                    }
                 }
                 else {
 
@@ -168,8 +176,41 @@ if (isTouch) {
                         isRightSwipeComp = true;
                         return;
                     }
-                    isRightSwipeComp = true;
-                    $(rightTarget).animate({ right: '0px' }, { queue: false, duration: 500 });
+
+                    var dispWidth = 0;
+                    if ($(rightTarget).hasClass("active")) {
+                        dispWidth = 110;
+                    }
+
+                    var absMove = Math.abs(moveX) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
+
+                    // UT-197：暫定対応
+                    if (absMove < 0) {
+                        isRightSwipeComp = false;
+                        $(rightTarget).css({ right: absMove + 'px' });
+                    }
+                    else {
+                        isRightSwipeComp = true;
+                        $(rightTarget).css({ right: '0px' });
+                    }
+
+                    // UT-197：暫定対応
+                    //if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
+                    //    isRightSwipeComp = true;
+                    //    isRightHalfSwipeComp = false;
+                    //    if (absMove >= 0) {
+                    //        absMove = 0;
+                    //    }
+                    //}
+                    //else if (absMove < 0 && absMove > -640) {
+                    //    isRightSwipeComp = false;
+                    //    isRightHalfSwipeComp = true;
+                    //}
+                    //else {
+                    //    isRightSwipeComp = false;
+                    //    isRightHalfSwipeComp = false;
+                    //}
+                    //$(rightTarget).css({ right: absMove + 'px' });
                 }
             }
         });
@@ -203,6 +244,15 @@ if (isTouch) {
                 $(this).parents("div.visitChipInner").find("." + options.LSwipeTargetClassName).addClass("active");
 
                 $(this).trigger('LeftSwipeComp');
+                return;
+            }
+
+            if (isRightHalfSwipeComp) {
+
+                init();
+
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-190px' }, { queue: false, duration: 500 });
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
                 return;
             }
 

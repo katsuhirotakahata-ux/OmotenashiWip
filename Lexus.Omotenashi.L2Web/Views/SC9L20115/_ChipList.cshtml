@@ -768,14 +768,22 @@
     }
   });
 
+  const longPressThreshold = 500; // 長押しの閾値（ms）
+  let longPressTimer; // 長押し判定タイマー
+  let isLongPressActive = false; // 長押し状態フラグ
+
   // 来店通知チップdraggableイベント
   $(".visitChip").draggable({
     containment: "document",
     scroll: false,
     helper: "clone",
     axis: "y",
-    distance: 100,
+    distance: 1,
     start: function (event, ui) {
+      if (!isLongPressActive) {
+        return false; // 長押しが有効でない場合はドラッグを開始しない
+      }
+
       if (($("#MjSkaoimg", this).val() == null) || ($("#MjSkaoimg", this).val() == "")) {
         return false;
       }
@@ -791,7 +799,28 @@
       $(this).css({ opacity: 1 });
       $(this).parent().css('z-index', '0');
       $(ui.helper).css('z-index', '0');
+
+      isLongPressActive = false; // 長押しフラグをリセット
     }
+  });
+
+  $(".visitChip").on("mousedown touchstart", function (event) {
+    const $chip = $(this);
+
+    // 長押し判定タイマーを開始
+    longPressTimer = setTimeout(function () {
+        isLongPressActive = true; // 長押しフラグをセット
+    }, longPressThreshold);
+  });
+
+  $(".visitChip").on("mouseup touchend", function () {
+    clearTimeout(longPressTimer); // 長押し判定タイマーをクリア
+    isLongPressActive = false; // 長押しフラグをリセット
+  });
+
+  // 長押し中に移動が発生した場合のキャンセル処理
+  $(".visitChip").on("mousemove touchmove", function () {
+    clearTimeout(longPressTimer); // 長押し判定をキャンセル
   });
 
   // アンドンエリアへのdroppableイベント
