@@ -65,9 +65,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string CdGmBlock = "L02";
 
             /// <summary>
-            /// 設定値コード
+            /// 設定値コード（予約あり車）
             /// </summary>
-            public static readonly string CdSetting = "0016";
+            public static readonly string CdReservationCarSetting = "0016";
+
+            /// <summary>
+            /// 設定値コード（予約あり徒歩）
+            /// </summary>
+            public static readonly string CdReservationTohoSetting = "0017";
+
+            /// <summary>
+            /// 設定値コード（予約なし車）
+            /// </summary>
+            public static readonly string CdNoReservationCarSetting = "0018";
+
+            /// <summary>
+            /// 設定値コード（予約なし徒歩）
+            /// </summary>
+            public static readonly string CdNoReservationTohoSetting = "0019";
 
             /// <summary>
             /// 顔認証有
@@ -88,7 +103,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns></returns>
-        public bool KaoHimodukeExclusiveCheck(decimal kaoTutiId)
+        public bool KaoHimodukeExclusiveCheck(decimal kaoTutiId, bool isDragRtt = false)
         {
             // 顔画像のステータスチェック(既に削除されているかチェックする)
             if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
@@ -97,6 +112,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 既に削除済み
                 return false;
+            }
+
+            if (isDragRtt)
+            {
+                return true;
             }
 
             // 顔画像の紐づけチェック
@@ -219,7 +239,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="data">来店通知に紐づく顔画像データ</param>
         /// <returns></returns>
-        public string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data)
+        public string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data, bool isDragRtt = false)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
@@ -256,14 +276,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // ご本人様が入れ替わったときように保持しておく
             decimal principalCdCstmr = 0;
 
-            // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する  // 2024/05/15 顔認証設定追加対応 ADD
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-            var setting = l0ServiceContext.SettingMaster.GetSettingMaster(notifyData.CdKaisya, notifyData.CdTenpo, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdSetting);
-            bool dtKaoRec = false;
-            if (setting != null && setting.SettingValue == FaceAuthenticatonKbn.ON)
-            {
-                dtKaoRec = true;
-            }
+            // 顔認証使用有無
+            bool dtKaoRec = IsFaceAuthenticationEnabled(notifyData);
 
             foreach (var item in data.FaceChipList)
             {
@@ -274,7 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (!isAvatar)
                 {
                     // 排他チェック
-                    if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                    if (!KaoHimodukeExclusiveCheck(item.CdKaotuti, isDragRtt))
                     {
                         Log.Info(string.Format("{0} End. This cdKaotuti {1} is an error in exclusion check. elapsed:{2:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, item.CdKaotuti, watch.Elapsed));
                         // おもてなし-1094 sh.ka 2019/08/22 START
@@ -309,8 +323,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     else
                     {
-                        // 続柄「ご本人」以外の場合、来店_客リストを作成する
-                        this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+                        // ご本人に変更が無い場合
+                        if (this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(data.CdRtt, item.CdKaotuti) && !isAvatar)
+                        {
+                            // 既に来店客リストが存在する場合は続柄区分のみ変更
+                            this.DbContext.FaceAuthenticationRepository.UpdateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+                        }
+                        else
+                        {
+                            // 来店_客リストを作成する
+                            this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+                        }
                     }
                 }
 
@@ -540,7 +563,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
                 };
                 faceListData.FaceChipList.Add(faceChip);
-                UpdateLinkedFaceInfo(faceListData);
+                UpdateLinkedFaceInfo(faceListData, false);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -695,6 +718,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return faceChipList;
         }
+
+        private bool IsFaceAuthenticationEnabled(NotifyVisitModel notifyData)
+        {
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+
+            var isYotei = notifyData.FgYotei ?? "1";    
+            var isToho = notifyData.FgToho ?? "1";
+
+            string settingKey;
+            if (isYotei == FaceAuthenticatonKbn.ON && isToho == FaceAuthenticatonKbn.OFF)
+            {
+                // 予約あり車
+                settingKey = FaceAuthenticatonKbn.CdReservationCarSetting;
+            }
+            else if (isYotei == FaceAuthenticatonKbn.ON && isToho == FaceAuthenticatonKbn.ON)
+            {
+                // 予約あり徒歩
+                settingKey = FaceAuthenticatonKbn.CdReservationTohoSetting;
+            }
+            else if (isYotei == FaceAuthenticatonKbn.OFF && isToho == FaceAuthenticatonKbn.OFF)
+            {
+                // 予約なし車
+                settingKey = FaceAuthenticatonKbn.CdNoReservationCarSetting;
+            }
+            else
+            {
+                // 予約なし徒歩
+                settingKey = FaceAuthenticatonKbn.CdNoReservationTohoSetting;
+            }
+            
+            var setting = l0ServiceContext.SettingMaster.GetSettingMaster(
+                notifyData.CdKaisya, notifyData.CdTenpo, 
+                FaceAuthenticatonKbn.CdGmBlock, settingKey);
+
+            return setting?.SettingValue == FaceAuthenticatonKbn.ON;
+        }
+
         #endregion
     }
 }

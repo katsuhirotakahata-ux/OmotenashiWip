@@ -388,7 +388,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     // 登録番号
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
-                    Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                    Parameter["SYABAN"] = string.IsNullOrWhiteSpace(Parameter["SYABAN"]) ? string.Empty : Parameter["SYABAN"].PadLeft(4, '0');
                     // 特記事項
                     Parameter["TOKKI"] = (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) ? notifyEntity.KjKyayobi2 :
                                             notifyEntity.KjKyayobi1 + (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2) ? string.Empty : "," + notifyEntity.KjKyayobi2));

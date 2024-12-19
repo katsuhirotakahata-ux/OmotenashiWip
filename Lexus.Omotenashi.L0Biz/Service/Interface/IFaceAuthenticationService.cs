@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>排他エラーの場合False</returns>
-        bool KaoHimodukeExclusiveCheck(decimal KaoTutiId);
+        bool KaoHimodukeExclusiveCheck(decimal KaoTutiId, bool isDragRtt = false);
 
         /// <summary>
         /// 顔画像の削除処理
@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="data">来店通知に紐づく顔画像データ</param>
         /// <returns></returns>
-        string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data);
+        string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data, bool isDragRtt = false);
 
         /// <summary>
         /// 来店通知に紐づく顔画像情報を取得する
