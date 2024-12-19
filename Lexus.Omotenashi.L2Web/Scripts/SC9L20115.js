@@ -273,7 +273,7 @@ $(function () {
             $('#VisitHistoryListArea').hide();
         }
 
-        // 来店通知チップお連れ様統合ポップアップ
+        // 来店通知チップ統合ポップアップ
         if ($('#combine-pop').is(':visible')) {
             $('#combine-pop').hide();
         }
@@ -980,7 +980,7 @@ function DropVisitChipToAndonArea(CdRtt, selectFaceChipList, selectVisitPurposeL
     }
 };
 
-// 来店通知チップへのドラッグ処理(顔写真・来店目的・ご本人登録のお連れ様来店チップ)
+// 来店通知チップへのドラッグ処理(顔写真・来店目的・顔画像の存在する来店チップ)
 function DragVisitChip(raitenTutiId, cameraCode, kokyakuId) {
     try {
         isVisitChipDropOperation = true;
