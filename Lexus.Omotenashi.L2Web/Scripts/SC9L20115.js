@@ -2089,7 +2089,7 @@ function CommonColsePopUp(iframe) {
 }
 
 // 来店通知チップ統合ポップアップ表示関数
-function dispOtsureCombine(cdRtt, cdCamera, kokyakuId) {
+function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId) {
     $('#SC9L20115-PopOverlay').show();
     $('#combine-pop').show();
     $('#combine-cancel').off('click').on('click', function () {
@@ -2097,12 +2097,14 @@ function dispOtsureCombine(cdRtt, cdCamera, kokyakuId) {
         $('#combine-pop').hide();
         isOperation = false;
         selectVisitChipCdRtt = null;
+        ReloadAll();
     });
     $('#combine-close').off('click').on('click', function () {
         $('#SC9L20115-PopOverlay').hide();
         $('#combine-pop').hide();
         isOperation = false;
         selectVisitChipCdRtt = null;
+        ReloadAll();
     });
     $('#combine-ok').off('click').on('click', function () {
         DragVisitChip(cdRtt, cdCamera, kokyakuId)
@@ -2110,6 +2112,7 @@ function dispOtsureCombine(cdRtt, cdCamera, kokyakuId) {
         $('#combine-pop').hide();
         isOperation = false;
         selectVisitChipCdRtt = null;
+        ReloadAll();
     });
 }
 
