@@ -12,6 +12,7 @@ using System.Net;
 using System.ServiceModel;
 using Lexus.Omotenashi.Common.Constant;
 using System.Configuration;
+using System.Runtime.Remoting.Contexts;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -290,7 +291,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
                 {
                     Log.Info(string.Format("GetReservationBatchEnd. No SFDC UserID Password"));
-                    Environment.Exit(0);
                     return null;
                 }
 
@@ -340,7 +340,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (recordId != "")
                 {
-                    url = ConfigurationManager.AppSettings["JikiJDomain"] + "/lightning/r/Contact/" + recordId + "/view";
+                    string JikiJDomain = ConfigurationManager.AppSettings["JikiJDomain"];
+                    if (String.IsNullOrEmpty(JikiJDomain)) {
+                        Log.Info(string.Format("GetReservationBatchEnd. No JikiJDomain"));
+                        return null;
+                    } else
+                    {
+                        url = JikiJDomain + "/lightning/r/Contact/" + recordId + "/view";
+                    }
                 }
 
                 return url;
@@ -359,20 +366,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         public string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd, decimal cdCstmr)
         {
-            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
-            if (customerCar == null || customerCar.CdDcstmr == null)
-            {
-                return "0";
-            }
+            var l0Context = new L0ServiceContext(this.ProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
 
-            var settingMaster = this.DbContext.ZyuyoMemoRepository.GetSettingMaster(cdKaisya, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.JikiJRenkeiKbn.CdSetting);
-
-            if (settingMaster.SettingValue == "")
+            var settingMaster = settingManager.GetSettingMaster(cdKaisya, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.JikiJRenkeiKbn.CdSetting);
+            if (String.IsNullOrEmpty(settingMaster.SettingValue) || settingMaster.SettingValue == "0")
             {
                 return "0";
             }
             else
             {
+                CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+                if (customerCar == null || customerCar.CdDcstmr == null)
+                {
+                    return "0";
+                }
                 return settingMaster.SettingValue;
             }
         }

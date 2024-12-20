@@ -467,49 +467,5 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return dto;
         }
-
-        /// <sammary>
-        /// 設定値マスタの情報を取得する
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdGmblock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// </sammary>
-        public SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string cdGmblock, string cdSetting)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("SELECT                           ");
-            sb.AppendLine("    CD_SETTING                   ");
-            sb.AppendLine("    , MJ_SETTING                 ");
-            sb.AppendLine("    , MJ_SETVALUE                ");
-            sb.AppendLine("FROM                             ");
-            sb.AppendLine("    TVWL003M                     ");
-            sb.AppendLine("WHERE                            ");
-            sb.AppendLine("    CD_KAISYA      = :CD_KAISYA  ");
-            sb.AppendLine("    AND CD_TENPO   = :CD_TENPO   ");
-            sb.AppendLine("    AND CD_GMBLOCK = :CD_GMBLOCK ");
-            sb.AppendLine("    AND CD_SETTING = :CD_SETTING ");
-
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sb.ToString();
-            command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_GMBLOCK", cdGmblock);
-            command.Add(":CD_SETTING", cdSetting);
-
-
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            // 検索結果が0件の場合は、nullを返す
-            if (dt.Rows.Count == 0)
-            {
-                return null;
-            }
-            SettingMasterDTO settingmaster = new SettingMasterDTO();
-            CommonUtil.SetDTOValueFromDataTable(settingmaster, dt);
-
-            return settingmaster;
-        }
     }
 }

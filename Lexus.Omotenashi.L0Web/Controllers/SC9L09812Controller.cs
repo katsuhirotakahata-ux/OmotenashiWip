@@ -104,19 +104,22 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
             model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
             model.ZyuyoMemoModelList.EditMode = 1;
-           //  留意事項リスト取得
-           model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
+            //  留意事項リスト取得
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
             // お好み取得
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
-
-            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
             model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
-            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            if (model.JikiJRenkeiKbn == "1")
             {
-                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+
+                if (String.IsNullOrEmpty(model.ZyuyoMemoRecordJikiJUrl))
+                {
+                    model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                }
             }
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
@@ -142,7 +145,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 var model = JsonConvert.DeserializeObject<SC9L09812Model>(jsonStr);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
-                                
+
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
                 {
                     return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
@@ -192,13 +195,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
             model.ZyuyoMemoModelList.EditMode = 1;
 
-            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
             model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
-            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            if (model.JikiJRenkeiKbn == "1")
             {
-                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+
+                if (String.IsNullOrEmpty(model.ZyuyoMemoRecordJikiJUrl))
+                {
+                    model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                }
             }
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
