@@ -324,7 +324,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else
                     {
                         // ご本人に変更が無い場合
-                        if (this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(data.CdRtt, item.CdKaotuti) && !isAvatar)
+                        if (!isAvatar && this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(data.CdRtt, item.CdKaotuti))
                         {
                             // 既に来店客リストが存在する場合は続柄区分のみ変更
                             this.DbContext.FaceAuthenticationRepository.UpdateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
