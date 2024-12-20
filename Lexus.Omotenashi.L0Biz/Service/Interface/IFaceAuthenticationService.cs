@@ -13,6 +13,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 顔画像情報紐づけ時の排他チェック
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="isDragRtt">来店通知チップドラッグフラグ</param>
         /// <returns>排他エラーの場合False</returns>
         bool KaoHimodukeExclusiveCheck(decimal KaoTutiId, bool isDragRtt = false);
 

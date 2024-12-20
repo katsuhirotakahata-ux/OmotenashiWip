@@ -102,6 +102,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 顔画像情報紐づけ時の排他チェック
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="isDragRtt">来店通知チップドラッグフラグ</param>
         /// <returns></returns>
         public bool KaoHimodukeExclusiveCheck(decimal kaoTutiId, bool isDragRtt = false)
         {
@@ -114,13 +115,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return false;
             }
 
-            if (isDragRtt)
-            {
-                return true;
-            }
-
             // 顔画像の紐づけチェック
-            if (this.DbContext.FaceAuthenticationRepository.KaoInfoAssignCheck(kaoTutiId))
+            if (this.DbContext.FaceAuthenticationRepository.KaoInfoAssignCheck(kaoTutiId, isDragRtt))
             {
                 Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Linked Other VisitChips", kaoTutiId));
 

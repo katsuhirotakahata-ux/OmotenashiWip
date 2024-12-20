@@ -64,12 +64,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 顔通知情報の紐づけチェック
         /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="isDragRtt">来店通知チップドラッグフラグ</param>
         /// <returns>
         /// 引数[KaoTutiId]に該当する顔通知履歴が
         /// 既に来店通知情報と紐づいている場合Ture
         /// 上記以外の場合 False
         /// </returns>
-        bool KaoInfoAssignCheck(decimal KaoTutiId);
+        bool KaoInfoAssignCheck(decimal KaoTutiId, bool isDragRtt);
 
         /// <summary>
         /// 来店客リストの存在チェック
