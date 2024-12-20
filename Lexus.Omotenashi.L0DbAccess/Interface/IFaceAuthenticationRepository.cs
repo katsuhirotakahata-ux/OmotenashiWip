@@ -127,6 +127,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int CreateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara);
 
         /// <summary>
+        /// 来店客リストを更新する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        int UpdateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara);
+
+        /// <summary>
         /// 来店通知に紐づく顔画像情報を取得する
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
