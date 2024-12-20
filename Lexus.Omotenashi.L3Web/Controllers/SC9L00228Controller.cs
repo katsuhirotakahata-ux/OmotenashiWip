@@ -184,14 +184,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             model.TestCarReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, yoyakuId, model.DtYoyaku, rttCd);
             model.DeliveryCarRoomReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, yoyakuId, model.DtYoyaku, rttCd);
             model.LoungeReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, yoyakuId, model.DtYoyaku, rttCd);
-            
-            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
             model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
-            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            if (model.JikiJRenkeiKbn == "1")
             {
-                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+
+                if (String.IsNullOrEmpty(model.ZyuyoMemoRecordJikiJUrl))
+                {
+                    model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                }
             }
 
             // お好み取得
@@ -733,13 +736,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
             model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
             model.ZyuyoMemoModelList.EditMode = 1;
-            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
             model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd, cstmrCd);
             model.JikiJErrorMessage = "";
 
-            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            if (model.JikiJRenkeiKbn == "1")
             {
-                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+
+                if (String.IsNullOrEmpty(model.ZyuyoMemoRecordJikiJUrl))
+                {
+                    model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+                }
             }
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
