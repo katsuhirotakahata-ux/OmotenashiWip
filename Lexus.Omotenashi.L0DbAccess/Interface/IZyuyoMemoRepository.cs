@@ -78,15 +78,5 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int SearchZyuyo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string searchText);
 
         int SearchZyuyo(string cdKaisya, string cdDcstmr, string searchText);
-
-        /// <summary>
-        /// 設定値マスタから次期J連携区分を取得する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdGmblock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// <returns>設定マスター情報</returns>
-        SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string cdGmblock, string cdSetting);
     }
 }
