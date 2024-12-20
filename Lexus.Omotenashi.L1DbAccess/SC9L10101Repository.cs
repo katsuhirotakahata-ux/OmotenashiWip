@@ -278,8 +278,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101T.KJ_SYARYOPOINT                        --車両位置");
                 sql.AppendLine("      , TVWL101T.KJ_BUNRUI                             --顧客分類");
                 sql.AppendLine("      , TVWL101T.NU_SOUKOUKM                           --走行キロ");
-                sql.AppendLine("      , TVWL101T.MJ_SNTAGYME                           --その他ご用命");
-                sql.AppendLine("      , TVWL101T.MJ_MEM                                --メモ");
                 sql.AppendLine("      , TVWL101T.DD_SGYOST                             --作業開始年月日");
                 sql.AppendLine("      , TVWL101T.TM_SGYOST                             --作業開始時間");
                 sql.AppendLine("      , TVWL101T.DD_SGYOED                             --作業終了年月日");

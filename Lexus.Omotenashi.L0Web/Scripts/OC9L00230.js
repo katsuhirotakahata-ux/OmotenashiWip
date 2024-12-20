@@ -446,12 +446,14 @@ OC9L00230.updateGoyomeiView = function (viewList, masterList, modelList) {
  * @param {Array} modelList - 申し送りリスト
  */
 OC9L00230.setTransferOfMaster = function (modelList) {
-    // 降順にソート
-    modelList.sort(function (a, b) {
-        var dateA = new Date(a.DtSakusei);
-        var dateB = new Date(b.DtSakusei);
-        return dateB - dateA;
-    })
+    if (modelList != null) {
+        // 降順にソート
+        modelList.sort(function (a, b) {
+            var dateA = new Date(a.DtSakusei);
+            var dateB = new Date(b.DtSakusei);
+            return dateB - dateA;
+        })
+    }
     $('.detailsbox-acceptance02 li').remove();
     $.each(modelList, function (index, model) {
         if (model.CdMsoklist == "0") {
@@ -475,12 +477,14 @@ OC9L00230.setTransferOfMaster = function (modelList) {
  * @param {Array} modelList - 申し送りリスト
  */
 OC9L00230.setTransferOf = function (modelList) {
-    // 降順にソート
-    modelList.sort(function (a, b) {
-        var dateA = new Date(a.DtKosin);
-        var dateB = new Date(b.DtKosin);
-        return dateB - dateA;
-    })
+    if (modelList != null) {
+        // 降順にソート
+        modelList.sort(function (a, b) {
+            var dateA = new Date(a.DtKosin);
+            var dateB = new Date(b.DtKosin);
+            return dateB - dateA;
+        })
+    }
     $.each(modelList, function (index, model) {
         if (model.KbDelete == '0' && model.MjValue) {
             $('.detailsbox-acceptance02 ul').append('<li>・' + escapeHTML(model.MjValue) + '</li>');

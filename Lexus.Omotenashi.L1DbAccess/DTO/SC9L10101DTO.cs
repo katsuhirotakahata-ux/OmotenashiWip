@@ -439,18 +439,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string NuSoukoukm { get; set; }
 
         /// <summary>
-        /// その他ご用命
-        /// </summary>
-        [Column("MJ_SNTAGYME")]
-        public string MjSntagyme { get; set; }
-
-        /// <summary>
-        /// メモ
-        /// </summary>
-        [Column("MJ_MEM")]
-        public string MjMem { get; set; }
-
-        /// <summary>
         /// 作業開始年月日
         /// </summary>
         [Column("DD_SGYOST")]
