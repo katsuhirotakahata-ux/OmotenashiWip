@@ -96,11 +96,6 @@
   <ItemGroup>
     <Compile Include="Api\WebServiceCaller.cs" />
     <Compile Include="Connected Services\SfApi\Reference.cs" />
-    <Compile Include="Connected Services\SfApi\Reference1.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\BatchTargetTenpoModel.cs" />
     <Compile Include="Models\CautionListModel.cs" />
@@ -603,10 +598,6 @@
     </Content>
     <Content Include="Connected Services\SfApi\configuration.svcinfo" />
     <Content Include="Connected Services\SfApi\configuration91.svcinfo" />
-    <Content Include="Connected Services\SfApi\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference1.cs</LastGenOutput>
-    </Content>
     <Content Include="SqlServerTypes\readme.htm" />
   </ItemGroup>
   <ItemGroup />
