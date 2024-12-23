@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 using System.Data;
 using System.Data.Common;
+using static Lexus.Omotenashi.Common.Constant.L2Constant;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {
@@ -125,6 +126,37 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 顔通知履歴の状態区分を更新する
+        /// </summary>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <param name="zyotaiKb">状態区分</param>
+        public void UpdateKaoTutiZyotai(decimal kaotutiCd, string zyotaiKb)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("UPDATE TVWL226T");
+            sql.AppendLine("   SET KB_ZYOUTAI = :KB_ZYOUTAI");
+            sql.AppendLine("     , DT_KOSIN = SYSDATE");
+            sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA");
+            sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
+            sql.AppendLine(" WHERE CD_KAOTUTI = :CD_KAOTUTI");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAOTUTI", kaotutiCd);
+            command.Add(":KB_ZYOUTAI", zyotaiKb);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+
+            this.ExecuteNonQuery(command);
+
+        }
+
+        /// <summary>
         /// 顔通知履歴の顔通知ID用にシーケンスを取得
         /// </summary>
         /// <returns>シーケンス</returns>
@@ -154,8 +186,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
         /// <returns>取得結果</returns>
-        public DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId)
+        public DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId, decimal? cstmrCd = null)
         {
             DataTable dt = new DataTable();
 
@@ -167,14 +200,30 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , KN_OKYAKUSE ");
                 sql.AppendLine("     , KN_OKYAKUME ");
                 sql.AppendLine("     , KJ_OKYAKUM ");
+                sql.AppendLine("     , DT_SAKUSEI ");
+                sql.AppendLine("     , DT_KOSIN ");
                 sql.AppendLine("  FROM TVWL010T ");
-                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND CD_KAOTOROKU = :CD_KAOTOROKU ");
+                if (cstmrCd.HasValue)
+                {
+                    sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
+                } else
+                {
+                    sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("   AND CD_KAOTOROKU = :CD_KAOTOROKU ");
+                }
+                
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_KAOTOROKU", kaoTourokuId);
+                if (cstmrCd.HasValue)
+                {
+                    command.Add(":CD_CSTMR", cstmrCd);
+                }
+                else
+                {
+                    command.Add(":CD_KAISYA", kaisyaCd);
+                    command.Add(":CD_KAOTOROKU", kaoTourokuId);
+                }
 
                 // 実行
                 this.Fill(dt, command);

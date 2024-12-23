@@ -34,6 +34,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId, decimal verifyScore);
 
         /// <summary>
+        /// 顔通知履歴の状態区分を更新する
+        /// </summary>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <param name="zyotaiKb">状態区分</param>
+        void UpdateKaoTutiZyotai(decimal kaotutiCd, string zyotaiKb);
+
+        /// <summary>
         /// 顔通知履歴の顔通知ID用にシーケンスを取得
         /// </summary>
         /// <returns>シーケンス</returns>
@@ -45,8 +52,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
         /// <returns>取得結果</returns>
-        DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId);
+        DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId, decimal? cstmrCd = null);
 
         // <summary>
         /// 顧客関連性を取得する
