@@ -301,20 +301,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                           && !string.IsNullOrEmpty(car.KbNoSyasyu)
                           && !string.IsNullOrEmpty(car.NoNoSeiri))
                           .ToList();
-            zyuyoMemoByNoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, customerCars);
-            if (zyuyoMemoByNoList.Count > 0)
+            if (customerCars.Count > 0)
             {
-                var carDictionary = customerCars.ToDictionary(dto => $"{dto.CdNoRikusi}|{dto.CdNoGyotai.Trim()}|{dto.KbNoSyasyu}|{dto.NoNoSeiri}", dto => dto);
-                foreach (var ZyuyoMemo in zyuyoMemoByNoList)
+                zyuyoMemoByNoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, customerCars);
+                if (zyuyoMemoByNoList.Count > 0)
                 {
-                    var key = $"{ZyuyoMemo.CdNoRikusi}|{ZyuyoMemo.CdNoGyotai.Trim()}|{ZyuyoMemo.KbNoSyasyu}|{ZyuyoMemo.NoNoSeiri}";
-                    if (carDictionary.TryGetValue(key, out var customerCar))
+                    var carDictionary = customerCars.ToDictionary(dto => $"{dto.CdNoRikusi}|{dto.CdNoGyotai.Trim()}|{dto.KbNoSyasyu}|{dto.NoNoSeiri}", dto => dto);
+                    foreach (var ZyuyoMemo in zyuyoMemoByNoList)
                     {
-                        ZyuyoMemoModel zyuyoMemoModel = new ZyuyoMemoModel();
-                        zyuyoMemoModel.CdCstmr = (decimal)customerCar.CdCstmr;
-                        zyuyoMemoModel.MjZyuyoMem = ZyuyoMemo.MjZyuyoMem;
-                        zyuyoMemoList.Add(zyuyoMemoModel);
+                        var key = $"{ZyuyoMemo.CdNoRikusi}|{ZyuyoMemo.CdNoGyotai.Trim()}|{ZyuyoMemo.KbNoSyasyu}|{ZyuyoMemo.NoNoSeiri}";
+                        if (carDictionary.TryGetValue(key, out var customerCar))
+                        {
+                            ZyuyoMemoModel zyuyoMemoModel = new ZyuyoMemoModel();
+                            zyuyoMemoModel.CdCstmr = (decimal)customerCar.CdCstmr;
+                            zyuyoMemoModel.MjZyuyoMem = ZyuyoMemo.MjZyuyoMem;
+                            zyuyoMemoList.Add(zyuyoMemoModel);
 
+                        }
                     }
                 }
             }
