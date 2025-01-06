@@ -42,6 +42,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , DD_TUTIED");
             sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , DT_SAKUSEI");
+            sql.AppendLine("     , DT_KOSIN");
             sql.AppendLine("     , CD_RTUKE");
             sql.AppendLine("     , CD_MOUSI");
             sql.AppendLine("  FROM TVWL022T");
@@ -104,7 +105,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdStatus">ステータス</param>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtt">来店通知ID</param>
-        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku, decimal cdRtt)
+        /// <param name="dtSakusei">作成日時</param>
+        /// <param name="dtKosin">更新日時</param>
+        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku, decimal cdRtt, string dtSakusei, string dtKosin)
         {
             string sql =
                 "INSERT INTO TVWL022T( "
@@ -139,8 +142,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :DD_TUTIED "
               + "     , :CD_STATUS "
               + "     , :CD_RTUKE "
-              + "     , SYSDATE "
-              + "     , SYSDATE "
+              + "     , :DT_SAKUSEI "
+              + "     , :DT_KOSIN "
               + "     , :CD_SKSISYA "
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
@@ -168,6 +171,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_TUTIED", ddTutied ?? string.Empty);
             command.Add(":CD_STATUS", cdStatus);
             command.Add(":CD_RTUKE", cdRtuke == 0 ? DBNull.Value : (object)cdRtuke);
+            command.Add(":DT_SAKUSEI", dtSakusei);
+            command.Add(":DT_KOSIN", dtKosin);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -189,22 +194,26 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="ddTutied">通知終了日</param>
         /// <param name="cdRtuke">完了来店受付ID</param>
         /// <param name="cdMsoklist">申し送りリストID</param>
-        public void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist)
+        /// <param name="mjValue">内容</param>
+        /// <param name="dtKosin">更新日時</param>
+        public void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist, string mjValue, string dtKosin)
         {
             string sql =
                 "UPDATE TVWL022T "
               + "   SET KB_TUTI = :KB_TUTI "
               + "     , DD_TUTIED = :DD_TUTIED "
               + "     , CD_RTUKE = :CD_RTUKE "
-              + "     , DT_KOSIN = SYSDATE "
+              + "     , DT_KOSIN = :DT_KOSIN "
               + "     , CD_KSNSYA = :CD_KSNSYA "
               + "     , CD_KSNKINO = :CD_KSNKINO "
+              + "     , MJ_VALUE = :MJ_VALUE "
               + " WHERE CD_MSOKLIST = :CD_MSOKLIST ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":KB_TUTI", kbTuti);
             command.Add(":DD_TUTIED", ddTutied ?? string.Empty);
+            command.Add(":MJ_VALUE", mjValue);
             if (cdRtuke == 0)
             {
                 command.Add(":CD_RTUKE", string.Empty);
@@ -213,6 +222,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 command.Add(":CD_RTUKE", cdRtuke);
             }
+            command.Add(":DT_KOSIN", dtKosin);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_MSOKLIST", cdMsoklist);

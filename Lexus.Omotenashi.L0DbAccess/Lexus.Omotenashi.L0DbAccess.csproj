@@ -80,6 +80,7 @@
     <Compile Include="DTO\TVWL021TDTO.cs" />
     <Compile Include="DTO\TVWL022TDTO.cs" />
     <Compile Include="DTO\TVWL042TDTO.cs" />
+    <Compile Include="DTO\TVWL046DTO.cs" />
     <Compile Include="DTO\TVWL099WDTO.cs" />
     <Compile Include="DTO\TVWL111TDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
@@ -152,6 +153,7 @@
     <Compile Include="Interface\ISC9L09807Repository.cs" />
     <Compile Include="Interface\ISC9L09803Repository.cs" />
     <Compile Include="Interface\ISC9L09813Repository.cs" />
+    <Compile Include="Interface\ISC9L09817Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
@@ -189,6 +191,7 @@
     <Compile Include="SC9L09807Repository.cs" />
     <Compile Include="SC9L09803Repository.cs" />
     <Compile Include="SC9L09813Repository.cs" />
+    <Compile Include="SC9L09817Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />

@@ -11,8 +11,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ITransferOfRepository
     {
         List<TransferOfDTO> GetTransferOfList(string ddTutied, decimal cdYoyaku, decimal cdRtt, decimal cdRtuke);
-        void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku, decimal cdRtt);
-        void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist);
+        void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku, decimal cdRtt, string dtSakusei, string dtKosin);
+        void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist, string mjValue, string dtKosin);
         void DeleteTransferOfList(decimal cdMsoklist);
         DateTime GetLeaveDate(decimal cdRtt);
         DataTable GetCdMSOKList(decimal cdYoyaku);

@@ -375,19 +375,19 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_GYME")]
         public string MjGyme { get; set; }
 
-		//来店予定リストCSV出力対応 Tsubaki 2018/11/22 START
-		/// <summary>
-		/// 申し送りフラグ
-		/// </summary>
-		[Column("MJ_TRANSFER")]
-		public string MjTransfer { get; set; }
-		
-		/// <summary>
-		/// 留意事項フラグ
-		/// </summary>
-		[Column("MJ_RYUI")]
-		public string MjRyui { get; set; }
-		//来店予定リストCSV出力対応 Tsubaki 2018/11/22 END
+        //来店予定リストCSV出力対応 Tsubaki 2018/11/22 START
+        /// <summary>
+        /// 申し送りフラグ
+        /// </summary>
+        [Column("MJ_TRANSFER")]
+        public string MjTransfer { get; set; }
+
+        /// <summary>
+        /// 留意事項フラグ
+        /// </summary>
+        [Column("MJ_RYUI")]
+        public string MjRyui { get; set; }
+        //来店予定リストCSV出力対応 Tsubaki 2018/11/22 END
 
         /// <summary>
         /// 予約優先順位
@@ -399,6 +399,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// LTCフラグ
         /// </summary>
+        [Column("KB_LTC")]
         public string KbLtc { get; set; }
 
 
@@ -406,5 +407,95 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 最新の重要メモ
         /// </summary>
         public string ZyuyoMemo { get; set; }
+
+        /// <summary>
+        /// 誕生日
+        /// </summary>
+        [Column("DD_SEINEN")]
+        public string DdSeinen { get; set; }
+
+        /// <summary>
+        /// 重要メモ
+        /// </summary>
+        [Column("MJ_ZYUYOMEM")]
+        public string MjZyuyomem { get; set; }
+
+        /// <summary>
+        /// 車両位置
+        /// </summary>
+        [Column("KJ_SYARYOPOINT")]
+        public string KjSyaryopoint { get; set; }
+
+        /// <summary>
+        /// 顧客分類
+        /// </summary>
+        [Column("KJ_BUNRUI")]
+        public string KjBunrui { get; set; }
+
+        /// <summary>
+        /// 走行キロ
+        /// </summary>
+        [Column("NU_SOUKOUKM")]
+        public string NuSoukoukm { get; set; }
+
+        /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSgyost { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSgyost { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
+        /// 代車_陸支コード
+        /// </summary>
+        [Column("CD_DNORIKUSI")]
+        public string CdDnorikusi { get; set; }
+
+        /// <summary>
+        /// 代車_業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAI")]
+        public string CdDnogyotai { get; set; }
+
+        /// <summary>
+        /// 出庫予定日時
+        /// </summary>
+        [Column("DT_SYUKOYT")]
+        public string DtSyukoyt { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+
+        /// <summary>
+        /// 性別
+        /// </summary>
+        [Column("KB_SEX")]
+        public string KbSex { get; set; }
+
+        /// <summary>
+        /// 車両識別区分
+        /// </summary>
+        [Column("KB_SYRYSKBT")]
+        public string KbSyryskbt { get; set; }
     }
 }

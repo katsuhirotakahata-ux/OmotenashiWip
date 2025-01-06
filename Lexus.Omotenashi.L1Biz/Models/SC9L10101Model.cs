@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -111,5 +112,20 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 重要メモ表示区分
         /// </summary>
         public string ZyuyoFlg { get; set; }
+
+        /// <summary>
+        /// CSV最大出力期間
+        /// </summary>
+        public int CsvMaxOutputDate { get; set; }
+
+        /// <summary>
+        /// 逆転メッセージ
+        /// </summary>
+        public string GyakutenMessage { get; set; }
+
+        /// <summary>
+        /// 最大出力期間メッセージ
+        /// </summary>
+        public string MaxDateOverMessage { get; set; }
     }
 }

@@ -55,6 +55,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime DtSakusei { get; set; }
 
         /// <summary>
+        /// データ更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
+
+        /// <summary>
         /// 申し送り事項コード
         /// </summary>
         [Column("CD_MOUSI")]

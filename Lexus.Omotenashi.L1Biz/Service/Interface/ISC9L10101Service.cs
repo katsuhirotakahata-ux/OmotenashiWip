@@ -48,5 +48,15 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="cdYoyaku">予約ID</param>
         /// <returns>登録元区分</returns>
         string GetKbTorokmot(string cdYoyaku);
+
+        /// <summary>
+        /// CSV出力ログを作成する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd);
     }
 }
