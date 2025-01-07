@@ -642,32 +642,32 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する 2024/05/15 顔認証設定追加対応 ADD
                     L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
                     var l2Settings = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock);
-                    var ReservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationTohoSetting);
-                    var ReservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationCarSetting);
-                    var NoReservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationTohoSetting);
-                    var NoReservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationCarSetting);
+                    var reservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationTohoSetting);
+                    var reservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationCarSetting);
+                    var noReservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationTohoSetting);
+                    var noReservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationCarSetting);
 
                     bool dtReservationTohoKaoRec = false;
                     bool dtReservationCarKaoRec = false;
                     bool dtNoReservationTohoKaoRec = false;
                     bool dtNoReservationCarKaoRec = false;
 
-                    if (ReservationTohoSetting != null && ReservationTohoSetting.SettingValue == FaceAuthenticatonKbn.ON)
+                    if (reservationTohoSetting != null && reservationTohoSetting.SettingValue == FaceAuthenticatonKbn.ON)
                     {
                         dtReservationTohoKaoRec = true;
                     }
 
-                    if (ReservationCarSetting != null && ReservationCarSetting.SettingValue == FaceAuthenticatonKbn.ON)
+                    if (reservationCarSetting != null && reservationCarSetting.SettingValue == FaceAuthenticatonKbn.ON)
                     {
                         dtReservationCarKaoRec = true;
                     }
 
-                    if (NoReservationTohoSetting != null && NoReservationTohoSetting.SettingValue == FaceAuthenticatonKbn.ON)
+                    if (noReservationTohoSetting != null && noReservationTohoSetting.SettingValue == FaceAuthenticatonKbn.ON)
                     {
                         dtNoReservationTohoKaoRec = true;
                     }
 
-                    if (NoReservationCarSetting != null && NoReservationCarSetting.SettingValue == FaceAuthenticatonKbn.ON)
+                    if (noReservationCarSetting != null && noReservationCarSetting.SettingValue == FaceAuthenticatonKbn.ON)
                     {
                         dtNoReservationCarKaoRec = true;
                     }
