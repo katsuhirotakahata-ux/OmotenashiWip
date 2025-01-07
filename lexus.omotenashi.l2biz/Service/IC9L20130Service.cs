@@ -641,10 +641,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                     // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する 2024/05/15 顔認証設定追加対応 ADD
                     L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-                    var ReservationTohoSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdReservationTohoSetting);
-                    var ReservationCarSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdReservationCarSetting);
-                    var NoReservationTohoSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdNoReservationTohoSetting);
-                    var NoReservationCarSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdNoReservationCarSetting);
+                    var l2Settings = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock);
+                    var ReservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationTohoSetting);
+                    var ReservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationCarSetting);
+                    var NoReservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationTohoSetting);
+                    var NoReservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdNoReservationCarSetting);
 
                     bool dtReservationTohoKaoRec = false;
                     bool dtReservationCarKaoRec = false;
