@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2DbAccess.Interface
 {
@@ -53,7 +54,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="CdYoyaku">予約コード</param>
         /// <returns></returns>
-        TVWL101TDTO CheckKbTempTVWL101T(decimal CdYoyaku);
+        L2DbAccess.DTO.TVWL101TDTO CheckKbTempTVWL101T(decimal CdYoyaku);
 
         /// <summary>
         /// 来店目的情報を取得
@@ -121,7 +122,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">設定情報</param>
         /// <param name="RaitenTutiId">出庫来店通知ID</param>
         /// <returns>作成件数</returns>
-        int InsertRaitenTuuti(TVWL225TDTO dto, decimal RaitenTutiId);
+        int InsertRaitenTuuti(L2DbAccess.DTO.TVWL225TDTO dto, decimal RaitenTutiId);
 
 
         /// <summary>
@@ -132,6 +133,63 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <returns>更新件数</returns>
         int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId);
 
+        /// <summary>
+        /// 顧客基本取得
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <returns>顧客基本</returns>
+        List<L0DbAccess.DTO.TVWL010TDTO> GetKokyakuKihon(decimal kokyakuId);
 
+        /// <summary>
+        /// 顧客関連顔情報取得
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <returns>顧客関連顔情報</returns>
+        DataTable GetKokyakuKanrenKao(decimal kokyakuId);
+
+        /// <summary>
+        /// 顧客関連性の追加
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <returns>顧客関連顔情報</returns>
+        int RegisterKokyakuKanrensei(decimal kokyakuId, decimal syaryoId);
+
+        /// <summary>
+        /// 車両基本のマージ追加
+        /// </summary>
+        /// <param name="newSyaryoId">車両ID</param>
+        /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
+        /// <param name="dropSyaryoId">ドロップ先車両ID</param>
+        int RegisterNewVcl(decimal newSyaryoId, decimal dragKokyakuId, decimal dropSyaryoId);
+
+        /// <summary>
+        /// 来店通知の車両情報マージ
+        /// </summary>
+        /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
+        /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
+        Task MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
+
+        /// <summary>
+        /// 来店客リストマージ
+        /// </summary>
+        /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
+        /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
+        /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
+        int MargeRaitenKyakuList(decimal dropRaitenTutiId, decimal dragRaitenTutiId, decimal dragKokyakuId);
+
+        /// <summary>
+        /// 来店予約ステータスの更新
+        /// </summary>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="aftStatusCd">変更後ステータス</param>
+        int UpdateYoyakuStatus(decimal yoyakuId, string aftStatusCd);
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        int DeleteRaitenkyakuList(decimal raitenTutiId, decimal kokyakuId);
     }
 }

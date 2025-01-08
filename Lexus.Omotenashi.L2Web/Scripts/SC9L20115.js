@@ -23,6 +23,12 @@ var selectVisitPurposeList = [];
 // ドラッグ中の来店チップの来店通知ID
 var selectVisitChipCdRtt = null;
 
+// ドラッグ中の来店チップの顧客ID
+var selectVisitChipCdCstmr = null;
+
+// ドラッグ中の来店チップの予約ID
+var selectVisitChipCdYoyaku = null;
+
 SC9L20115 = {
     CONST: {
         // Cookieのキー名称(表示対象ゲートカメラ)
@@ -981,7 +987,7 @@ function DropVisitChipToAndonArea(CdRtt, selectFaceChipList, selectVisitPurposeL
 };
 
 // 来店通知チップへのドラッグ処理(顔写真・来店目的・顔画像の存在する来店チップ)
-function DragVisitChip(raitenTutiId, cameraCode, kokyakuId) {
+function DragVisitChip(raitenTutiId, cameraCode, kokyakuId, yoyakuId, syaryoId) {
     try {
         isVisitChipDropOperation = true;
         $("#VisitListArea").droppable("disable");
@@ -1063,8 +1069,12 @@ function DragVisitChip(raitenTutiId, cameraCode, kokyakuId) {
             var postParam = {
                 cdRtt: raitenTutiId,
                 cdKokyaku: kokyakuId,
+                cdYoyaku: yoyakuId,
+                cdSyaryo: syaryoId,
                 cdCamera: cameraCode,
-                cdDragRtt: selectVisitChipCdRtt
+                cdDragRtt: selectVisitChipCdRtt,
+                cdDragKokyaku: selectVisitChipCdCstmr,
+                cdDragYoyaku: selectVisitChipCdYoyaku
             };
 
             L2Common.executePost(
@@ -1820,6 +1830,8 @@ function InitSelectChips() {
     selectFaceChipList = [];
     selectVisitPurposeList = [];
     selectVisitChipCdRtt = null;
+    selectVisitChipCdCstmr = null;
+    selectVisitChipCdYoyaku = null;
 
     $(".purposeChip").each(function (i, elem) {
         if ($(elem).hasClass("dragChipSelected")) {
@@ -1967,7 +1979,7 @@ function execSound(rtt) {
         count++;
 
         //通知音ファイル再生
-        sound.play();
+        sound.play().catch(_ => { });
 
         //50回(5秒)以上再生が完了しなかった場合は、再生を諦める
         if (count >= 50)
@@ -2089,7 +2101,7 @@ function CommonColsePopUp(iframe) {
 }
 
 // 来店通知チップ統合ポップアップ表示関数
-function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId) {
+function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId, yoyakuId, syaryoId) {
     $('#SC9L20115-PopOverlay').show();
     $('#combine-pop').show();
     $('#combine-cancel').off('click').on('click', function () {
@@ -2097,6 +2109,8 @@ function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId) {
         $('#combine-pop').hide();
         isOperation = false;
         selectVisitChipCdRtt = null;
+        selectVisitChipCdCstmr = null;
+        selectVisitChipCdYoyaku = null;
         ReloadAll();
     });
     $('#combine-close').off('click').on('click', function () {
@@ -2104,14 +2118,15 @@ function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId) {
         $('#combine-pop').hide();
         isOperation = false;
         selectVisitChipCdRtt = null;
+        selectVisitChipCdCstmr = null;
+        selectVisitChipCdYoyaku = null;
         ReloadAll();
     });
     $('#combine-ok').off('click').on('click', function () {
-        DragVisitChip(cdRtt, cdCamera, kokyakuId)
+        DragVisitChip(cdRtt, cdCamera, kokyakuId, yoyakuId, syaryoId)
         $('#SC9L20115-PopOverlay').hide();
         $('#combine-pop').hide();
         isOperation = false;
-        selectVisitChipCdRtt = null;
         ReloadAll();
     });
 }

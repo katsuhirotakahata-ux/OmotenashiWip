@@ -744,9 +744,21 @@
         //$("#VisitNotifyAndonArea").droppable("disable");
 
           if (selectVisitChipCdRtt != null) {
-              dispRttCombinePopup($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val(), $("#KokyakuId", this).val());
+              dispRttCombinePopup(
+                  $("#RaitenTutiId", this).val(),
+                  $("#GCameraCode", this).val(),
+                  $("#KokyakuId", this).val(),
+                  $("#YoyakuId", this).val(),
+                  $("#SyaryoId", this).val()
+              );
           } else if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-              DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val(), null);
+              DragVisitChip(
+                  $("#RaitenTutiId", this).val(),
+                  $("#GCameraCode", this).val(),
+                  null,
+                  null,
+                  null
+              );
         };
       $("#VisitListArea").droppable("enable");
       //$("#VisitNotifyAndonArea").droppable("disable");
@@ -787,7 +799,9 @@
       if (($("#MjSkaoimg", this).val() == null) || ($("#MjSkaoimg", this).val() == "")) {
         return false;
       }
-      selectVisitChipCdRtt = $("#RaitenTutiId", this).val();
+        selectVisitChipCdRtt = $("#RaitenTutiId", this).val();
+        selectVisitChipCdCstmr = $("#KokyakuId", this).val();
+        selectVisitChipCdYoyaku = $("#YoyakuId", this).val();
 
       // ﾄﾞﾗｯｸﾞ対象を半透明へ
       $(this).css({ opacity: 0.3 });
