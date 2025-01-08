@@ -795,55 +795,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店客リストを更新する
-        /// </summary>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <param name="cdKaoTuti">顔通知ID</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="kbZokugara">続柄区分</param>
-        /// <returns></returns>
-        public int UpdateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara)
-        {
-            int ret;
-            try
-            {
-                // 顧客IDが未指定の場合は新規採番
-                decimal cstId = cdCstmr == 0 ? GetCdCstmrFromSeq() : cdCstmr;
-
-                using (DbCommand command = this.Connection.CreateCommand())
-                {
-                    // SQL構築
-                    StringBuilder sql = new StringBuilder();
-                    sql.AppendLine(" UPDATE TVWL227T ");
-                    sql.AppendLine("    SET KB_ZOKUGARA = :KB_ZOKUGARA ");
-                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
-                    sql.AppendLine("    AND CD_KAOTUTI = :CD_KAOTUTI ");
-                    sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
-
-                    command.CommandText = sql.ToString();
-
-                    // パラメータ構築;
-                    command.Add(":CD_RTT", cdRtt);
-                    command.Add(":CD_KAOTUTI", cdKaoTuti);
-                    command.Add(":CD_CSTMR", cstId);
-                    command.Add(":KB_ZOKUGARA", kbZokugara);
-                    command.Add(":CD_KSNSYA", this.UserId);
-                    command.Add(":CD_KSNKINO", this.ProgramId);
-
-                    ret = this.ExecuteNonQuery(command);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("TVWL227T Update Error", ex);
-            }
-            return ret;
-        }
-
-        /// <summary>
         /// 来店通知に紐づく顔画像情報を取得する
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>

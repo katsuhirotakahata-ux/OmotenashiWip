@@ -319,17 +319,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     else
                     {
-                        // ご本人に変更が無い場合
-                        if (!isAvatar && this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(data.CdRtt, item.CdKaotuti))
-                        {
-                            // 既に来店客リストが存在する場合は続柄区分のみ変更
-                            this.DbContext.FaceAuthenticationRepository.UpdateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
-                        }
-                        else
-                        {
-                            // 来店_客リストを作成する
-                            this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
-                        }
+                        // 来店_客リストを作成する
+                        this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
                     }
                 }
 
