@@ -248,6 +248,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT T1.CD_RTT ");
+                sql.AppendLine("   , T1.FG_TOHO ");
+                sql.AppendLine("   , T1.FG_YOTEI ");
                 sql.AppendLine("  FROM TVWL225T T1, TVWL310T T2");
                 sql.AppendLine(" WHERE T1.CD_VCL = :CD_VCL ");
                 sql.AppendLine("   AND T1.CD_CSTMR = :CD_CSTMR ");
