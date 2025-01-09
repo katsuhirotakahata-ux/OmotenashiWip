@@ -65,6 +65,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetRaitenTuti(string kaisyaCd, string tenpoCd, decimal ownKokyakuId);
 
         /// <summary>
+        /// 来店通知を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="ownKokyakuId">顧客ID(使用者)</param>
+        /// <returns>取得結果</returns>
+        DataTable GetRaitenTuti(string kaisyaCd, string tenpoCd, decimal syaryoId, decimal ownKokyakuId);
+
+        /// <summary>
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>

@@ -253,7 +253,51 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
- 
+
+        /// <summary>
+        /// 来店通知を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="ownKokyakuId">顧客ID(使用者)</param>
+        /// <returns>取得結果</returns>
+        public DataTable GetRaitenTuti(string kaisyaCd, string tenpoCd, decimal syaryoId, decimal ownKokyakuId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT T1.CD_RTT ");
+                sql.AppendLine("  FROM TVWL225T T1, TVWL310T T2");
+                sql.AppendLine(" WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("   AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("   AND T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND TRIM(T1.CD_TENPO) = TRIM(:CD_TENPO) ");
+                sql.AppendLine("   AND T1.CD_UKEST IN ('00','10','20','30') ");
+                sql.AppendLine("   AND T1.DT_KENTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
+                sql.AppendLine("   AND T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("   AND T2.KB_RCHIP = '1' ");
+                sql.AppendLine("   AND T2.DD_TAITEN IS NULL ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", syaryoId);
+                command.Add(":CD_CSTMR", ownKokyakuId);
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_KAOTUTI1", DateTime.Today);
+                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         /// <summary>
         /// 来店_客リストを取得する
         /// </summary>

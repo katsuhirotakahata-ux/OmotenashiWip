@@ -908,7 +908,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                 }
 
                                                 //来店通知の取得
-                                                dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, KokyakuId);
+                                                dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
                                                 try
                                                 {
                                                     this.DbContext.Connection.Open();
@@ -1340,7 +1340,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                         }
 
                                                         //来店通知の取得
-                                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, KokyakuId);
+                                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
                                                         try
                                                         {
                                                             this.DbContext.Connection.Open();
