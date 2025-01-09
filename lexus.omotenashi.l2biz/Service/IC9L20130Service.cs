@@ -728,7 +728,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     //該当データの顧客IDを保持する
                                     decimal KokyakuId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_CSTMR"]);
                                     //来店通知の取得
-                                    DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+                                    DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd,KokyakuId);
 
                                     //来店通知に紐付くデータが存在する場合
                                     if (dtRaitenTuti.Rows.Count > 0)
@@ -908,7 +908,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                 }
 
                                                 //来店通知の取得
-                                                dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+                                                dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, KokyakuId);
                                                 try
                                                 {
                                                     this.DbContext.Connection.Open();
@@ -1097,7 +1097,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             //該当データの顧客IDを保持する
                                             decimal KokyakuId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_CSTMR"]);
                                             //来店通知の取得
-                                            DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+                                            DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, KokyakuId);
                                             //来店通知に紐付くデータが存在する場合
                                             if (dtRaitenTuti.Rows.Count > 0)
                                             {
@@ -1340,7 +1340,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                         }
 
                                                         //来店通知の取得
-                                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+                                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, KokyakuId);
                                                         try
                                                         {
                                                             this.DbContext.Connection.Open();
