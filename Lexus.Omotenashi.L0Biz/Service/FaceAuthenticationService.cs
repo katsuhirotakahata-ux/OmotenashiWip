@@ -174,23 +174,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-            // 顔検知画像取得時間を取得する
-            SettingMasterModel set = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0010");
-
-            int time;
-            if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
-            {
-                Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0010]", MethodBase.GetCurrentMethod().Name));
-                time = 60;
-            }
-            else
-            {
-                if (!int.TryParse(set.SettingValue.Trim(), out time))
-                {
-                    time = 60;
-                }
-            }
-
+            //顔検知画像取得時間
+            int time =90;
             DataTable dt = this.DbContext.FaceAuthenticationRepository.GetUnLinkedFaceInfoList(kaisyaCd, tenpoCd,
                 DateTime.Now.AddMinutes(time * -1), DateTime.Now, excludedCameraList);
 

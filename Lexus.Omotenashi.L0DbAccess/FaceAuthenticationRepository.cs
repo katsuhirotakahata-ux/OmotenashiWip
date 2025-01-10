@@ -665,7 +665,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(CreateConditionsFaceCamera(excludedCameraList, "T1"));
                 sql.AppendLine("  ORDER BY T1.DT_KAOTUTI DESC ");
                 sql.AppendLine("         , T1.CD_KAOTUTI DESC ");
-
+                sql.AppendLine("  FETCH FIRST 50 ROWS ONLY ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
