@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
@@ -123,11 +124,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId);
 
         /// <summary>
-        /// 顔登録有無取得
+        /// 顔登録ID取得
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
-        /// <returns>顔登録有無</returns>
-        bool CheckKaoToroku(decimal kokyakuId);
+        /// <returns>顔登録ID</returns>
+        decimal CheckKaoToroku(decimal kokyakuId);
 
         /// <summary>
         /// 顧客基本登録有無取得
@@ -143,23 +144,23 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="dropSyaryoId">ドロップ先車両ID</param>
         /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        Task CombineCarInfo(decimal dropRaitenTutiId, decimal dropSyaryoId, decimal dragKokyakuId, decimal dragRaitenTutiId);
+        void CombineCarInfo(decimal dropRaitenTutiId, decimal dropSyaryoId, decimal dragKokyakuId, decimal dragRaitenTutiId);
 
         /// <summary>
         /// 来店通知の車両情報マージ
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        Task CombineChipCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
+        void CombineChipCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
 
         /// <summary>
         /// 今回来店のみ顔紐づけ処理
         /// </summary>
-        /// <param name="dragKaoTutiId">ドラッグ元顔通知ID</param>
+        /// <param name="draggedFaceList">ドラッグ元顔リスト</param>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dropKokyakuId">ドロップ先顧客ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        void TempRegisterFaceLink(decimal dragKaoTutiId, decimal dropRaitenTutiId, decimal dropKokyakuId, decimal dragRaitenTutiId);
+        void TempRegisterFaceLink(List<FaceChipData> draggedFaceList, decimal dropRaitenTutiId, decimal dropKokyakuId, decimal dragRaitenTutiId);
 
         /// <summary>
         /// 予約削除済処理
@@ -171,7 +172,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// 来店客リスト削除
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
+        void DeleteRaitenkyaku(decimal raitenTutiId);
+
+        /// <summary>
+        /// 顧客基本の顔情報を更新
+        /// </summary>
+        /// <param name="kaotorokuId">顔登録ID</param>
         /// <param name="kokyakuId">顧客ID</param>
-        void DeleteRaitenkyaku(decimal raitenTutiId, decimal kokyakuId);
+        void UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId);
     }
 }

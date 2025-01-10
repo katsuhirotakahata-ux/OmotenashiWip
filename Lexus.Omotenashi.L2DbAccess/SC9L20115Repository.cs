@@ -1134,7 +1134,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        public async Task MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
+        public void MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
         {
             int ret = 0;
 
@@ -1198,8 +1198,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
-        public int MargeRaitenKyakuList(decimal dropRaitenTutiId, decimal dragRaitenTutiId, decimal dragKokyakuId)
+        /// <param name="kokyakuId">顧客ID</param>
+        public int MargeRaitenKyakuList(decimal dropRaitenTutiId, decimal dragRaitenTutiId, decimal kokyakuId)
         {
             try
             {
@@ -1211,18 +1211,16 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("INTO TVWL227T T227");
                     sb.AppendLine("    USING (");
                     sb.AppendLine("     SELECT ");
-                    sb.AppendLine("         T1.CD_KAOTUTI ");
-                    sb.AppendLine("       , T2.KN_OKYAKUSE ");
-                    sb.AppendLine("       , T2.KN_OKYAKUME ");
-                    sb.AppendLine("       , T2.KJ_OKYAKUM ");
+                    sb.AppendLine("         T1.* ");
                     sb.AppendLine("     FROM TVWL227T T1 ");
                     sb.AppendLine("     INNER JOIN TVWL225T T2 ");
                     sb.AppendLine("     ON T1.CD_RTT = T2.CD_RTT ");
                     sb.AppendLine("     WHERE T2.CD_RTT = :CD_DRAG_RTT ");
-                    sb.AppendLine("     AND T1.KB_ZOKUGARA = :KB_ZOKUGARA");
+                    sb.AppendLine("     AND   T2.CD_CSTMR = :CD_CSTMR ");
                     sb.AppendLine("    ) ORIG");
                     sb.AppendLine("        ON (");
                     sb.AppendLine("            T227.CD_RTT = :CD_DROP_RTT");
+                    sb.AppendLine("        AND T227.CD_CSTMR = :CD_CSTMR");
                     sb.AppendLine("        )");
                     sb.AppendLine("WHEN MATCHED THEN");
                     sb.AppendLine("UPDATE");
@@ -1250,11 +1248,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("VALUES (");
                     sb.AppendLine("        :CD_DROP_RTT ");
                     sb.AppendLine("      , ORIG.CD_KAOTUTI ");
-                    sb.AppendLine("      , :CD_DRAG_CSTMR ");
+                    sb.AppendLine("      , ORIG.CD_CSTMR ");
                     sb.AppendLine("      , ORIG.KN_OKYAKUSE ");
                     sb.AppendLine("      , ORIG.KN_OKYAKUME ");
                     sb.AppendLine("      , ORIG.KJ_OKYAKUM ");
-                    sb.AppendLine("      , :KB_ZOKUGARA ");
+                    sb.AppendLine("      , ORIG.KB_ZOKUGARA ");
                     sb.AppendLine("      , SYSDATE ");
                     sb.AppendLine("      , SYSDATE ");
                     sb.AppendLine("      , :CD_SKSISYA ");
@@ -1266,8 +1264,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     command.CommandText = sb.ToString();
                     command.Add(":CD_DROP_RTT", dropRaitenTutiId);
                     command.Add(":CD_DRAG_RTT", dragRaitenTutiId);
-                    command.Add(":CD_DRAG_CSTMR", dragKokyakuId);
-                    command.Add(":KB_ZOKUGARA", TVWL013TConst.KB_ZOKUGARA.Principal);
+                    command.Add(":CD_CSTMR", kokyakuId);
                     command.Add(":CD_SKSISYA", this.UserId);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -1321,8 +1318,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店客リスト削除
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
-        /// <param name="kokyakuId">顧客ID</param>
-        public int DeleteRaitenkyakuList(decimal raitenTutiId, decimal kokyakuId)
+        public int DeleteRaitenkyakuList(decimal raitenTutiId)
         {
             int ret = 0;
             using (DbCommand command = this.Connection.CreateCommand())
@@ -1331,12 +1327,43 @@ namespace Lexus.Omotenashi.L2DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("DELETE FROM TVWL227T");
                 sql.AppendLine("WHERE CD_RTT = :CD_RTT");
-                sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
+
+                // 実行
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 顧客基本の顔更新
+        /// </summary>
+        /// <param name="kaotorokuId">顔登録ID</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        public int UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL010T");
+                sql.AppendLine("   SET CD_KAOTOROKU = :CD_KAOTOROKU");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
+                sql.AppendLine("WHERE  CD_CSTMR = :CD_CSTMR");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAOTOROKU", kaotorokuId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_CSTMR", kokyakuId);
 
                 // 実行

@@ -19,6 +19,7 @@ using System.Reflection;
 using static Lexus.Omotenashi.Common.Constant.L0Constant.TVWL003MConst;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -406,11 +407,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 顔登録有無取得
+        /// 顔登録ID取得
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
-        /// <returns>顔登録有無</returns>
-        public bool CheckKaoToroku(decimal kokyakuId)
+        /// <returns>顔登録ID</returns>
+        public decimal CheckKaoToroku(decimal kokyakuId)
         {
             // 顧客基本の登録状況取得
             var kokyakuKihon = this.DbContext.SC9L20115Repository.GetKokyakuKihon(kokyakuId)[0];
@@ -418,22 +419,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (kokyakuKihonKaotorokuId != 0)
             {
-                return true;
+                return kokyakuKihonKaotorokuId;
             }
 
             // 顧客関連顔情報の登録状況取得
             var kokyakuKanrenKao = this.DbContext.SC9L20115Repository.GetKokyakuKanrenKao(kokyakuId);
 
-            var kokyakuKanrenKaoToroku = false;
+            decimal kokyakuKanrenKaoTorokuId = 0;
             foreach (DataRow kokyakuKanrenKaoRow in kokyakuKanrenKao.Rows)
             {
                 var zokugara = kokyakuKanrenKaoRow["KB_ZOKUGARA"].ToString();
                 if (zokugara == "0")
                 {
-                    kokyakuKanrenKaoToroku = true;
+                    kokyakuKanrenKaoTorokuId = Convert.ToDecimal(kokyakuKanrenKaoRow["CD_KAOTOROKU"]);
                 }
             }
-            return kokyakuKanrenKaoToroku;
+            return kokyakuKihonKaotorokuId;
         }
 
         /// <summary>
@@ -463,7 +464,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="dropSyaryoId">ドロップ先車両ID</param>
         /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        public async Task CombineCarInfo(decimal dropRaitenTutiId, decimal dropSyaryoId, decimal dragKokyakuId, decimal dragRaitenTutiId)
+        public void CombineCarInfo(decimal dropRaitenTutiId, decimal dropSyaryoId, decimal dragKokyakuId, decimal dragRaitenTutiId)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
             var newSyaryoId = l0DbCon.NotifyVisitRepository.GetVclCd();
@@ -471,11 +472,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // ドロップ先の車両基本をドラッグ元の車両基本としても追加
             this.DbContext.SC9L20115Repository.RegisterNewVcl(newSyaryoId, dragKokyakuId, dropSyaryoId);
 
-            // 顧客関連性の車両IDを変更
+            // 顧客関連性の車両IDを新規追加
             this.DbContext.SC9L20115Repository.RegisterKokyakuKanrensei(dragKokyakuId, newSyaryoId);
 
             // ドラッグ元来店通知の車両情報修正
-            await this.DbContext.SC9L20115Repository.MargeRaitenTutiCarInfo(dropRaitenTutiId, dragRaitenTutiId);
+            this.DbContext.SC9L20115Repository.MargeRaitenTutiCarInfo(dropRaitenTutiId, dragRaitenTutiId);
         }
 
         /// <summary>
@@ -483,28 +484,30 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        public async Task CombineChipCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
+        public void CombineChipCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
         {
             // ドロップ先来店通知の来店予定有りフラグと車両情報をドラッグ元来店通知にマージ
-            await this.DbContext.SC9L20115Repository.MargeRaitenTutiCarInfo(dropRaitenTutiId, dragRaitenTutiId);
+            this.DbContext.SC9L20115Repository.MargeRaitenTutiCarInfo(dropRaitenTutiId, dragRaitenTutiId);
         }
 
         /// <summary>
         /// 今回来店のみ顔紐づけ処理
         /// </summary>
-        /// <param name="dragKaoTutiId">ドラッグ元顔通知ID</param>
+        /// <param name="draggedFaceList">ドラッグ元顔リスト</param>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dropKokyakuId">ドロップ先顧客ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        public void TempRegisterFaceLink(decimal dragKaoTutiId, decimal dropRaitenTutiId, decimal dropKokyakuId, decimal dragRaitenTutiId)
+        public void TempRegisterFaceLink(List<FaceChipData> draggedFaceList, decimal dropRaitenTutiId, decimal dropKokyakuId, decimal dragRaitenTutiId)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            foreach (FaceChipData draggedFace in draggedFaceList)
+            {
+                // 顔通知履歴の状態区分を1（連携前）に修正
+                l0DbCon.FaceAuthenticationRepository.UpdateFaceNotificationHistory(draggedFace.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
 
-            // 顔通知履歴の状態区分を2（連携前）に修正
-            l0DbCon.FaceAuthenticationRepository.UpdateFaceNotificationHistory(dragKaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
-
-            // ドロップ先の来店客リストの顔通知IDをドラッグ元のにして来店客リストに追加
-            this.DbContext.SC9L20115Repository.MargeRaitenKyakuList(dropRaitenTutiId, dragRaitenTutiId, dropKokyakuId);
+                // ドロップ先の来店客リストの顔通知IDをドラッグ元のにして来店客リストに追加
+                this.DbContext.SC9L20115Repository.MargeRaitenKyakuList(dropRaitenTutiId, dragRaitenTutiId, draggedFace.CdCstmr);
+            }
         }
 
         /// <summary>
@@ -520,10 +523,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 来店客リスト削除
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
-        /// <param name="kokyakuId">顧客ID</param>
-        public void DeleteRaitenkyaku(decimal raitenTutiId, decimal kokyakuId)
+        public void DeleteRaitenkyaku(decimal raitenTutiId)
         {
-            this.DbContext.SC9L20115Repository.DeleteRaitenkyakuList(raitenTutiId, kokyakuId);
+            this.DbContext.SC9L20115Repository.DeleteRaitenkyakuList(raitenTutiId);
+        }
+
+        /// <summary>
+        /// 顧客基本の顔情報を更新
+        /// </summary>
+        /// <param name="kaotorokuId">顔登録ID</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        public void UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId)
+        {
+            this.DbContext.SC9L20115Repository.UpdateKokyakuKihonKao(kaotorokuId, kokyakuId);
         }
 
         #endregion

@@ -885,6 +885,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店_客リストを取得する
                     List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+                    var dropKokyaku = kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
+                    decimal? dropKaotorokuId = null;
+                    if (dropKokyaku != null)
+                    {
+                        dropKaotorokuId = this.Context.SC9L20115Service.CheckKaoToroku(dropKokyaku.CdCstmr);
+                    }
                     bool isPrincipal = (kaoList.Count > 0);
                     foreach (var id in cdKaoTutiList)
                     {
@@ -933,8 +939,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                         Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                         return Json(new { ResultCode = resultCode, Message = message });
-
                     }
+
+                    // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
+                    if (dropKaotorokuId != null)
+                    {
+                        if (dropKaotorokuId != kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdKaotoroku)
+                        {
+                            this.Context.SC9L20115Service.UpdateKokyakuKihonKao(Convert.ToDecimal(dropKaotorokuId), kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdCstmr);
+                        }
+                    }
+
                     // おもてなし-1094 sh.ka 2019/08/22 END
                     isSuccess = true;
                 }
@@ -1083,6 +1098,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 var isSuccess = false;
 
+                var isDeleteYoyaku = false;
+
                 var isDeleteDropChip = false;
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
@@ -1091,7 +1108,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var isKokyakuKihon = this.Context.SC9L20115Service.CheckKokyakuKihon(cdKokyaku);
 
                 // ドロップ先チップの顔登録有無を取得
-                var isKaoToroku = this.Context.SC9L20115Service.CheckKaoToroku(cdKokyaku);
+                var dropKaoTorokuId = this.Context.SC9L20115Service.CheckKaoToroku(cdKokyaku);
 
                 // ドロップ先の来店通知に紐づく顔情報を取得
                 var droppedLinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
@@ -1103,7 +1120,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // ドロップ先が顧客情報を登録していない（車両情報のみ登録）かつ、顔登録をしていない場合
                 // ドラッグ元チップ顧客にドロップ先チップの車両情報をマージ
-                if (!isKokyakuKihon && !isKaoToroku)
+                if (!isKokyakuKihon && dropKaoTorokuId == 0)
                 {
                     var wrappedSyaryoId = Convert.ToDecimal(cdSyaryo);
                     this.Context.SC9L20115Service.CombineCarInfo(cdRtt, wrappedSyaryoId, cdDragKokyaku, cdDragRtt);
@@ -1113,14 +1130,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else if (isKokyakuKihon && droppedLinkedFaceChipDataList.Count == 0)
                 {
                     // ドロップ先が顔登録している場合、今回来店のみとして顔紐づけ
-                    if (isKaoToroku)
+                    if (dropKaoTorokuId != 0)
                     {
-                        var kaotutiId = draggedLinkedFaceChipDataList
-                                .Where(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal)
-                                .Select(e => e.CdKaotuti)
-                                .FirstOrDefault();
-
-                        this.Context.SC9L20115Service.TempRegisterFaceLink(kaotutiId, cdRtt, cdKokyaku, cdDragRtt);
+                        this.Context.SC9L20115Service.TempRegisterFaceLink(draggedLinkedFaceChipDataList, cdRtt, cdKokyaku, cdDragRtt);
                     }
                     // ドロップ先が顔登録をしていない場合、ドラッグ元チップの顔写真を本人としてドロップ先チップに登録
                     else
@@ -1128,7 +1140,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 取得したドラッグ元顔リストの顧客IDをドロップ先チップの顧客IDに変更
                         foreach (FaceChipData draggedLinkedFaceChipData in draggedLinkedFaceChipDataList)
                         {
-                            draggedLinkedFaceChipData.CdCstmr = cdKokyaku;
+                            if (draggedLinkedFaceChipData.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal)
+                            {
+                                draggedLinkedFaceChipData.CdCstmr = cdKokyaku;
+                            }
+                            else
+                            {
+                                draggedLinkedFaceChipData.CdCstmr = 0;
+                            }
                         }
                         droppedLinkedFaceChipDataList.AddRange(draggedLinkedFaceChipDataList);
 
@@ -1152,7 +1171,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // ドラッグ元に予約がある場合
-                    
                     if (cdDragYoyaku != 0)
                     {
                         // ドロップ先に予約がない場合は、ドロップ先の来店通知の車両情報をドラッグ元の来店通知にマージ
@@ -1167,9 +1185,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             // ドラッグ元チップの予約を削除済にする
                             var wrappedDragYoyaku = Convert.ToDecimal(cdDragYoyaku);
                             this.Context.SC9L20115Service.UpdateDeleteYoyaku(wrappedDragYoyaku);
-
-                            // 予約画面にプッシュ
-                            l0SvcCon.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+                            isDeleteYoyaku = true;
                         }
                     }
                 }
@@ -1181,15 +1197,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         var wrappedDragYoyaku = Convert.ToDecimal(cdDragYoyaku);
                         this.Context.SC9L20115Service.UpdateDeleteYoyaku(wrappedDragYoyaku);
+                        isDeleteYoyaku = true;
                     }
-
-                    // 予約画面にプッシュ
-                    l0SvcCon.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                     // 取得したドラッグ元顔リストの続柄をすべてお連れ様に変更
                     foreach (FaceChipData draggedLinkedFaceChipData in draggedLinkedFaceChipDataList)
                     {
-                        draggedLinkedFaceChipData.CdCstmr = cdKokyaku;
+                        draggedLinkedFaceChipData.CdCstmr = 0;
                         draggedLinkedFaceChipData.KbZokugara = TVWL013TConst.KB_ZOKUGARA.Other;
                     }
                     droppedLinkedFaceChipDataList.AddRange(draggedLinkedFaceChipDataList);
@@ -1210,6 +1224,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                         Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                         return Json(new { ResultCode = resultCode, Message = message });
+                    }
+
+                    // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
+                    if (dropKaoTorokuId != droppedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdKaotoroku)
+                    {
+                        this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaoTorokuId, cdKokyaku);
                     }
                 }
 
@@ -1246,7 +1266,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, raitenTutiId, kokyakuId);
 
                     // 複数同じ顔通知IDが来店客リストに存在するとバグの温床になるので削除したチップの来店客リストを削除
-                    this.Context.SC9L20115Service.DeleteRaitenkyaku(raitenTutiId, kokyakuId);
+                    this.Context.SC9L20115Service.DeleteRaitenkyaku(raitenTutiId);
                 }
                
                 isSuccess = true;
@@ -1262,8 +1282,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
                     l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
 
-                    // Push処理
+                    // AppleWatchにPush
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, cdCamera.TrimEnd(), TutiId.RitenChipDelete);
+
+                    // 来店画面にPush
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.RitenChipUketukeComplete);
+
+                    // 予約画面にPush
+                    if (isDeleteYoyaku)
+                    {
+                        l0SvcCon.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+                    }
                 }
                 else
                 {

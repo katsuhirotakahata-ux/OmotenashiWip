@@ -168,15 +168,15 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        Task MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
+        void MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
 
         /// <summary>
         /// 来店客リストマージ
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        /// <param name="dragKokyakuId">ドラッグ元顧客ID</param>
-        int MargeRaitenKyakuList(decimal dropRaitenTutiId, decimal dragRaitenTutiId, decimal dragKokyakuId);
+        /// <param name="kokyakuId">顧客ID</param>
+        int MargeRaitenKyakuList(decimal dropRaitenTutiId, decimal dragRaitenTutiId, decimal kokyakuId);
 
         /// <summary>
         /// 来店予約ステータスの更新
@@ -189,7 +189,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店客リスト削除
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
+        int DeleteRaitenkyakuList(decimal raitenTutiId);
+
+        /// <summary>
+        /// 顧客基本の顔更新
+        /// </summary>
+        /// <param name="kaotorokuId">顔登録ID</param>
         /// <param name="kokyakuId">顧客ID</param>
-        int DeleteRaitenkyakuList(decimal raitenTutiId, decimal kokyakuId);
+        int UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId);
     }
 }
