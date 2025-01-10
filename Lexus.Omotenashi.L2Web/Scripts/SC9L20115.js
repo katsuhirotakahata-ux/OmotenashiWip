@@ -2128,6 +2128,7 @@ function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId, yoyakuId, syaryoId) {
         $('#combine-pop').hide();
         isOperation = false;
         ReloadAll();
+        $("#VisitListArea").droppable("enable");
     });
 }
 
