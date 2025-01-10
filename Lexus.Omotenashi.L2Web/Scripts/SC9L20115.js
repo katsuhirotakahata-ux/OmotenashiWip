@@ -1030,7 +1030,7 @@ function DragVisitChip(raitenTutiId, cameraCode, kokyakuId, yoyakuId, syaryoId) 
                     isDropOperation = false;
                 }
 
-                if (isRefresh) {
+                if (isRefresh && selectVisitChipCdRtt == null) {
                     $("#VisitNotifyAndonArea").droppable("enable");
                     // 顔エリア更新
                     ReloadFaceArea(false);
