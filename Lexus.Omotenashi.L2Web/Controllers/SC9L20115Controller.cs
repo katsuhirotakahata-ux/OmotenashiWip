@@ -1282,11 +1282,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
                     l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
 
-                    // AppleWatchにPush
+                    // 来店チップ削除Push
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, cdCamera.TrimEnd(), TutiId.RitenChipDelete);
-
-                    // 来店画面にPush
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.RitenChipUketukeComplete);
 
                     // 予約画面にPush
                     if (isDeleteYoyaku)
