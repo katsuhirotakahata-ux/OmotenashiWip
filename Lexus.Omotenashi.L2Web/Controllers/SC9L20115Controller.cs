@@ -885,12 +885,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店_客リストを取得する
                     List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-                    var dropKokyaku = kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
-                    decimal? dropKaotorokuId = null;
-                    if (dropKokyaku != null)
-                    {
-                        dropKaotorokuId = this.Context.SC9L20115Service.CheckKaoToroku(dropKokyaku.CdCstmr);
-                    }
+                   
                     bool isPrincipal = (kaoList.Count > 0);
                     foreach (var id in cdKaoTutiList)
                     {
@@ -942,11 +937,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
-                    if (dropKaotorokuId != null)
+                    var dropKokyaku = kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
+                    decimal dropKaotorokuId = 0;
+                    decimal dropBeforeKaotorokuId = 0;
+                    if (dropKokyaku != null)
                     {
-                        if (dropKaotorokuId != kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdKaotoroku)
+                        dropKaotorokuId = this.Context.SC9L20115Service.CheckKaoToroku(dropKokyaku.CdCstmr);
+                        dropBeforeKaotorokuId = dropKokyaku.CdKaotoroku;
+                        if (dropKaotorokuId != dropBeforeKaotorokuId)
                         {
-                            this.Context.SC9L20115Service.UpdateKokyakuKihonKao(Convert.ToDecimal(dropKaotorokuId), kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdCstmr);
+                            this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaotorokuId, dropKokyaku.CdCstmr);
                         }
                     }
 
@@ -1221,7 +1221,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
-                    if (dropKaoTorokuId != droppedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdKaotoroku)
+                    var droppedLinkedFaceChipData = droppedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
+                    decimal droppedBeforeKaotorokuId = 0;
+                    if (droppedLinkedFaceChipData != null)
+                    {
+                        droppedBeforeKaotorokuId = droppedLinkedFaceChipData.CdKaotoroku;
+                    }
+                    
+                    if (dropKaoTorokuId != droppedBeforeKaotorokuId)
                     {
                         this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaoTorokuId, cdKokyaku);
                     }
