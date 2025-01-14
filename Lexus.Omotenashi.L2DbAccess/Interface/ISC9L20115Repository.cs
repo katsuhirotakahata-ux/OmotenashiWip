@@ -168,7 +168,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        void MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
+        int MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId);
 
         /// <summary>
         /// 来店客リストマージ

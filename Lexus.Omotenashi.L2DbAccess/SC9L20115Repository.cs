@@ -1134,7 +1134,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="dropRaitenTutiId">ドロップ先来店通知ID</param>
         /// <param name="dragRaitenTutiId">ドラッグ元来店通知ID</param>
-        public void MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
+        public int MargeRaitenTutiCarInfo(decimal dropRaitenTutiId, decimal dragRaitenTutiId)
         {
             int ret = 0;
 
@@ -1190,7 +1190,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     throw new ApplicationException("TVWL225T Merge Error");
                 }
             }
-            return;
+            return ret;
         }
 
         /// <summary>
