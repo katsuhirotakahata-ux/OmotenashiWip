@@ -1111,12 +1111,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // ドラッグ元の来店通知に紐づく顔情報を取得
                 var draggedLinkedFaceChipDataList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdDragRtt);
 
-                var draggedChipKokyakuId = draggedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdCstmr;
-
                 // ドロップ先が顧客情報を登録していない（車両情報のみ登録）かつ、顔登録をしていない場合
                 // ドラッグ元チップ顧客にドロップ先チップの車両情報をマージ
                 if (!isKokyakuKihon && dropKaoTorokuId == 0)
                 {
+                    cdSyaryo = cdSyaryo ?? 0;
                     var wrappedSyaryoId = Convert.ToDecimal(cdSyaryo);
                     this.Context.SC9L20115Service.CombineCarInfo(cdRtt, wrappedSyaryoId, cdDragKokyaku, cdDragRtt);
                     isDeleteDropChip = true;
@@ -1241,6 +1240,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     raitenTutiId = cdRtt;
                     kokyakuId = cdKokyaku;
                 }
+
                 // 更新可能な場合、ドラッグ元の来店情報を画面から削除
                 if (!l0Context.ReceptionService.ReceptionStatusCheck(cdRtt, uketukeStaus))
                 {
@@ -1262,9 +1262,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 複数同じ顔通知IDが来店客リストに存在するとバグの温床になるので削除したチップの来店客リストを削除
                     this.Context.SC9L20115Service.DeleteRaitenkyaku(raitenTutiId);
+
+                    isSuccess = true;
                 }
-               
-                isSuccess = true;
 
                 if (isSuccess)
                 {
