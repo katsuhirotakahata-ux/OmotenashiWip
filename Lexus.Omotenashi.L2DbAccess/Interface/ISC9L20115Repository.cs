@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
         /// <returns>顧客基本</returns>
-        List<L0DbAccess.DTO.TVWL010TDTO> GetKokyakuKihon(decimal kokyakuId);
+        L0DbAccess.DTO.TVWL010TDTO GetKokyakuKihon(decimal kokyakuId);
 
         /// <summary>
         /// 顧客関連顔情報取得

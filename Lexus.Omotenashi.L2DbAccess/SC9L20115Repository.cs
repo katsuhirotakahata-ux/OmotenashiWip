@@ -913,7 +913,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
         /// <returns>顧客基本</returns>
-        public List<L0DbAccess.DTO.TVWL010TDTO> GetKokyakuKihon(decimal kokyakuId)
+        public L0DbAccess.DTO.TVWL010TDTO GetKokyakuKihon(decimal kokyakuId)
         {
             DataTable dt = new DataTable();
             using (DbCommand command = this.Connection.CreateCommand())
@@ -937,9 +937,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // 実行
                 this.Fill(dt, command);
             }
-            var list = new List<L0DbAccess.DTO.TVWL010TDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            return list;
+            var dto = new L0DbAccess.DTO.TVWL010TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
         }
 
         /// <summary>

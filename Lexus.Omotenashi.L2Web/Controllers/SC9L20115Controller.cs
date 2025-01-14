@@ -1093,16 +1093,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 来店通知の更新前ロック
                 l0Context.ReceptionService.LockNotifyVisitInfo(cdRtt);
-
                 l0Context.ReceptionService.LockNotifyVisitInfo(cdDragRtt);
 
                 var isSuccess = false;
-
                 var isDeleteYoyaku = false;
-
                 var isDeleteDropChip = false;
-
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
 
                 // ドロップ先チップの顧客基本登録有無を取得
                 var isKokyakuKihon = this.Context.SC9L20115Service.CheckKokyakuKihon(cdKokyaku);
@@ -1111,10 +1106,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var dropKaoTorokuId = this.Context.SC9L20115Service.CheckKaoToroku(cdKokyaku);
 
                 // ドロップ先の来店通知に紐づく顔情報を取得
-                var droppedLinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+                var droppedLinkedFaceChipDataList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
 
                 // ドラッグ元の来店通知に紐づく顔情報を取得
-                var draggedLinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdDragRtt);
+                var draggedLinkedFaceChipDataList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdDragRtt);
 
                 var draggedChipKokyakuId = draggedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal).CdCstmr;
 
@@ -1155,7 +1150,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
                         faceData.CdRtt = cdRtt;
                         faceData.FaceChipList = droppedLinkedFaceChipDataList;
-                        var ret = l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
+                        var ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
                         if (ret.Equals(ResultCode.ExclusiveError.ToString()))
                         {
                             // トランザクション終了[ロールバック]
@@ -1212,7 +1207,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
                     faceData.CdRtt = cdRtt;
                     faceData.FaceChipList = droppedLinkedFaceChipDataList;
-                    var ret = l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
+                    var ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
                     if (ret.Equals(ResultCode.ExclusiveError.ToString()))
                     {
                         // トランザクション終了[ロールバック]
@@ -1288,7 +1283,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 予約画面にPush
                     if (isDeleteYoyaku)
                     {
-                        l0SvcCon.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+                        l0Context.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
                     }
                 }
                 else

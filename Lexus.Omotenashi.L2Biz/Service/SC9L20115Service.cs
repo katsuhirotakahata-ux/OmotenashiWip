@@ -414,12 +414,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public decimal CheckKaoToroku(decimal kokyakuId)
         {
             // 顧客基本の登録状況取得
-            var kokyakuKihon = this.DbContext.SC9L20115Repository.GetKokyakuKihon(kokyakuId)[0];
-            var kokyakuKihonKaotorokuId = kokyakuKihon.CdKaotoroku ?? 0;
+            var kokyakuKihon = this.DbContext.SC9L20115Repository.GetKokyakuKihon(kokyakuId);
 
-            if (kokyakuKihonKaotorokuId != 0)
+            if (kokyakuKihon != null)
             {
-                return kokyakuKihonKaotorokuId;
+                var kokyakuKihonKaotorokuId = kokyakuKihon.CdKaotoroku ?? 0;
+
+                if (kokyakuKihonKaotorokuId != 0)
+                {
+                    return kokyakuKihonKaotorokuId;
+                }
             }
 
             // 顧客関連顔情報の登録状況取得
@@ -434,7 +438,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     kokyakuKanrenKaoTorokuId = Convert.ToDecimal(kokyakuKanrenKaoRow["CD_KAOTOROKU"]);
                 }
             }
-            return kokyakuKihonKaotorokuId;
+            return kokyakuKanrenKaoTorokuId;
         }
 
         /// <summary>
@@ -444,7 +448,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>顔登録有無</returns>
         public bool CheckKokyakuKihon(decimal kokyakuId)
         {
-            var kokyakuKihon = this.DbContext.SC9L20115Repository.GetKokyakuKihon(kokyakuId)[0];
+            var kokyakuKihon = this.DbContext.SC9L20115Repository.GetKokyakuKihon(kokyakuId);
+
+            if (kokyakuKihon == null)
+            {
+                return false;
+            }
+
             var sei = kokyakuKihon.KnOkyakuse ?? "";
             var mei = kokyakuKihon.KnOkyakume ?? "";
             if (sei == "" && mei == "")
