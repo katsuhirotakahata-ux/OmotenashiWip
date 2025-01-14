@@ -1283,7 +1283,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
 
                     // 来店チップ削除Push
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, cdCamera.TrimEnd(), TutiId.RitenChipDelete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, cdCamera.TrimEnd(), TutiId.RitenChipDelete, string.Empty, "1");
 
                     // 予約画面にPush
                     if (isDeleteYoyaku)

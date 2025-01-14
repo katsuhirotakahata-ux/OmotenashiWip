@@ -1030,7 +1030,18 @@ function DragVisitChip(raitenTutiId, cameraCode, kokyakuId, yoyakuId, syaryoId) 
                     isDropOperation = false;
                 }
 
-                if (isRefresh && selectVisitChipCdRtt == null) {
+                if (isRefresh && selectVisitChipCdRtt != null) {
+                    // アンドンエリアの更新
+                    ReloadAndonArea();
+
+                    // 店内エリアリロード処理
+                    ReloadInStoreArea();
+
+                    // チップの選択状態解除
+                    InitSelectChips();
+                }
+
+                if (isRefresh) {
                     $("#VisitNotifyAndonArea").droppable("enable");
                     // 顔エリア更新
                     ReloadFaceArea(false);
@@ -1063,7 +1074,7 @@ function DragVisitChip(raitenTutiId, cameraCode, kokyakuId, yoyakuId, syaryoId) 
             ).done(action)
                 .fail(hideLoading);
 
-        // 来店チップドロップをドロップした場合
+        // 来店チップをドロップした場合
         } else {
 
             var postParam = {
@@ -2127,7 +2138,6 @@ function dispRttCombinePopup(cdRtt, cdCamera, kokyakuId, yoyakuId, syaryoId) {
         $('#SC9L20115-PopOverlay').hide();
         $('#combine-pop').hide();
         isOperation = false;
-        ReloadAll();
         $("#VisitListArea").droppable("enable");
     });
 }
