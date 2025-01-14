@@ -1482,6 +1482,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                 {
                                                     if ((resInfoList.Count > 0 && dtReservationCarKaoRec) || (resInfoList.Count == 0 && dtNoReservationCarKaoRec))
                                                     {
+                                                        // 本人として登録
                                                         if (zokugaraKb == L2Constant.TVWL246TConst.KB_ZOKUGARA.Principal)
                                                         {
                                                             //顔通知履歴を作成する
@@ -1540,12 +1541,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                             }
 
                                                         }
+                                                        // 本人が未来店なので新規として登録
                                                         else
                                                         {
                                                             //顔通知履歴を作成する
                                                             try
                                                             {
-                                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId, VerifyScore);
+                                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
                                                             }
                                                             catch (Exception ex)
                                                             {
