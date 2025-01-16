@@ -515,6 +515,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 顔通知履歴の状態区分を1（連携前）に修正
                 l0DbCon.FaceAuthenticationRepository.UpdateFaceNotificationHistory(draggedFace.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
 
+                // お連れ様の場合、顧客IDを新規採番
+                if (draggedFace.KbZokugara != TVWL013TConst.KB_ZOKUGARA.Principal)
+                {
+                    draggedFace.CdCstmr = l0DbCon.NotifyVisitRepository.GetCstmrCd();
+                }
+
                 // ドロップ先の来店客リストの顔通知IDをドラッグ元のにして来店客リストに追加
                 this.DbContext.SC9L20115Repository.MargeRaitenKyakuList(dropRaitenTutiId, dragRaitenTutiId, draggedFace.CdCstmr);
             }
