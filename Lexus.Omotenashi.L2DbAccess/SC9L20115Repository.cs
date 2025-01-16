@@ -956,6 +956,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 StringBuilder sb = new StringBuilder();
                 sb.AppendLine("SELECT");
                 sb.AppendLine("  KB_ZOKUGARA");
+                sb.AppendLine(", CD_KAOTOROKU");
                 sb.AppendLine("FROM");
                 sb.AppendLine(" TVWL246T");
                 sb.AppendLine("WHERE");
