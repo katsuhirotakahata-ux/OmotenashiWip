@@ -606,7 +606,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="excludedCameraList">除外カメラコードリスト</param>
         /// <returns></returns>
         public DataTable GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate,
-            string[] excludedCameraList)
+            string[] excludedCameraList, int rows)
         {
             DataTable dt = new DataTable();
 
@@ -665,7 +665,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(CreateConditionsFaceCamera(excludedCameraList, "T1"));
                 sql.AppendLine("  ORDER BY T1.DT_KAOTUTI DESC ");
                 sql.AppendLine("         , T1.CD_KAOTUTI DESC ");
-                sql.AppendLine("  FETCH FIRST 50 ROWS ONLY ");
+                sql.AppendLine("  FETCH FIRST "+rows+" ROWS ONLY ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
@@ -682,7 +682,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
                 command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
- 
                 // 実行
                 this.Fill(dt, command);
             }

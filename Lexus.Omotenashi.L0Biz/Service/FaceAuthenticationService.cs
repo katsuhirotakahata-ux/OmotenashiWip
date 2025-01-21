@@ -173,11 +173,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 , kaisyaCd, tenpoCd, excludedCameraList == null ? "" : string.Join(",", excludedCameraList));
 
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            // 顔検知画像取得時間を取得する
+            SettingMasterModel set = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0010");
 
-            //顔検知画像取得時間
-            int time =90;
+            int time;
+            if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+            {
+                Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0010]", MethodBase.GetCurrentMethod().Name));
+                time = 90;
+            }
+            else
+            {
+                if (!int.TryParse(set.SettingValue.Trim(), out time))
+                {
+                    time = 90;
+                }
+            }
+            // 顔写真最大表示枚数を取得する
+            SettingMasterModel faceSet = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0020");
+
+            int faceChips;
+            if (faceSet == null || string.IsNullOrWhiteSpace(faceSet.SettingValue))
+            {
+                Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0020]", MethodBase.GetCurrentMethod().Name));
+                faceChips = 50;
+            }
+            else
+            {
+                if (!int.TryParse(faceSet.SettingValue.Trim(), out faceChips))
+                {
+                    faceChips = 50;
+                }
+            }
             DataTable dt = this.DbContext.FaceAuthenticationRepository.GetUnLinkedFaceInfoList(kaisyaCd, tenpoCd,
-                DateTime.Now.AddMinutes(time * -1), DateTime.Now, excludedCameraList);
+                DateTime.Now.AddMinutes(time * -1), DateTime.Now, excludedCameraList, faceChips);
 
             List<FaceChipData> faceChipList = new List<FaceChipData>();
             if (dt.Rows.Count > 0)
