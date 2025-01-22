@@ -39,8 +39,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
             string csvPath = ConfigurationManager.AppSettings["CsvPath"];
             string fileName = "来店予約来店通知_" + DateTime.Now.ToString("yyyyMMdd");
             string csvfile = Path.Combine(csvPath, fileName + ".csv");
-            string zipFile = Path.Combine(csvPath, fileName + ".zip");
-            string password = "omotenashiData" + DateTime.Now.ToString("yyyyMMdd"); 
             try
             {
                 BC9L09914ServiceContext context = new BC9L09914ServiceContext(FUNC_ID);
@@ -53,21 +51,12 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
                 }
                 //CSVファイル作成
                 File.WriteAllBytes(csvfile, data);
-                //CSVファイルを暗号化付きのZIPファイルに圧縮
-                using (ZipFile zip = new ZipFile())
-                {
-                    zip.AlternateEncoding = System.Text.Encoding.UTF8; 
-                    zip.AlternateEncodingUsage = ZipOption.Always; 
-                    zip.Password = password; 
-                    zip.AddFile(csvfile, ""); 
-                    zip.Save(zipFile); 
-                }
                 while (attempt < maxRetries)
                 {
                     try
                     {
                         attempt++;
-                        context.BC9L09914Service.Upload(fileName + ".zip", zipFile);
+                        context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
                        // 正常終了のコードを設定
                        code = Constant.EXIT_CODE.SUCCESS;
                         break;
@@ -97,10 +86,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
                 if (File.Exists(csvfile))
                 {
                     File.Delete(csvfile);
-                }
-                if (File.Exists(zipFile))
-                {
-                    File.Delete(zipFile);
                 }
                 //バッチ処理で発生したSQLログを同期書き込み
                 LogManager.GetInstance().LogsWriteSync();
