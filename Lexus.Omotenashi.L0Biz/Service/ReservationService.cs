@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 reservation.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
             {
                 //洗車Noの取得
-                noWash = DbContext.ReservationRepository.GetNoWash(yoyakuCd);
+                //noWash = DbContext.ReservationRepository.GetNoWash(yoyakuCd,reservation.CdKaisya,reservation.CdTenpo);
                 //残課題対応_21PRJ00165　配信後の不具合対応のため追加
                 noWash = null;
             }

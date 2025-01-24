@@ -879,35 +879,36 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND T2.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                rikusimKj = ChangeValue(rikusimKj, 8);
                 command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
-                sql.AppendLine("          AND TRIM(T2.KB_NOSYASYU) = :KB_NOSYASYU ");
+                sql.AppendLine("          AND T2.KB_NOSYASYU = :KB_NOSYASYU ");
                 // 登録NO車種区分(右半角スペース埋め)
                 string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
                 command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAI) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND T2.CD_NOGYOTAI = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
                             Microsoft.VisualBasic.VbStrConv.Narrow,
                             0x411);
-                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd.PadRight(3));
             }
             if (!string.IsNullOrEmpty(noSeiriNo))
             {
-                sql.AppendLine("          AND TRIM(T2.NO_NOSEIRI) = :NO_NOSEIRI");
+                sql.AppendLine("          AND T2.NO_NOSEIRI = :NO_NOSEIRI");
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
             sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             if (!string.IsNullOrEmpty(CdDcstmr))
             {
                 sql.AppendLine("          AND T1.CD_DCSTMR = :CD_DCSTMR");
@@ -1031,7 +1032,21 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
-
+        private string ChangeValue(string parameter, int length)
+        {
+            while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) < length)
+            {
+                parameter += " ";
+            }
+            if (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+            {
+                while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+                {
+                    parameter = parameter.Substring(0, parameter.Length - 1);
+                }
+            }
+            return parameter;
+        }
         #endregion
     }
 }

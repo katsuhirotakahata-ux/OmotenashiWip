@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 予約に紐づく洗車Noを取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        decimal? GetNoWash(decimal yoyakuCd);
+        decimal? GetNoWash(decimal yoyakuCd, string kaisyaCode, string tenpoCode);
 
         /// <summary>
         /// 予約候補取得

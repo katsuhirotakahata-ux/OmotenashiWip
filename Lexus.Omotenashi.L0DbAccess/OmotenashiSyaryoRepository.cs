@@ -307,21 +307,27 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  TVWL011T");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
-                sb.AppendLine("  AND RTRIM(KJ_RIKUSIM,' 　') = :KJ_RIKUSIM");
-                sb.AppendLine("  AND TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
-                sb.AppendLine("  AND TRIM(CD_NOGYOTAID) = :CD_NOGYOTAID");
-                sb.AppendLine("  AND TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
+                sb.AppendLine("  AND KJ_RIKUSIM  = :KJ_RIKUSIM ");
+                sb.AppendLine("  AND KB_NOSYASYU = :KB_NOSYASYU");
+                sb.AppendLine("  AND CD_NOGYOTAID = :CD_NOGYOTAID");
+                sb.AppendLine("  AND NO_NOSEIRI = :NO_NOSEIRI");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_VCL");
 
-                string keyKbNosyasyu = dto.KbNosyasyu ?? string.Empty;
+                
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_CSTMR", dto.CdCstmr);
-                command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
-                command.Add(":KB_NOSYASYU", keyKbNosyasyu.Trim());
-                command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
-                command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+                string keyRikusimKj = (dto.KjRikusim ?? string.Empty).Trim();
+                keyRikusimKj = ChangeValue(keyRikusimKj,8);
+                command.Add(":KJ_RIKUSIM", keyRikusimKj);
+                string keyNoSyasyuKb = (dto.KbNosyasyu ?? string.Empty).Trim().PadRight(3);
+                command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+                string cdNogyotaid = (dto.CdNogyotaid ?? string.Empty).Trim();
+                cdNogyotaid=ChangeValue(cdNogyotaid,3);
+                command.Add(":CD_NOGYOTAID", cdNogyotaid);
+                string keyNoSeiriNo = (dto.NoNoseiri ?? string.Empty).Trim().PadLeft(4, '0');
+                command.Add(":NO_NOSEIRI", keyNoSeiriNo);
 
                 // 実行
                 DataTable dt = new DataTable();
@@ -485,6 +491,21 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
 
+        }
+        private string ChangeValue(string parameter,int length)
+        {
+            while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) < length)
+            {
+                parameter += " ";
+            }
+            if (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+            {
+                while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+                {
+                    parameter = parameter.Substring(0, parameter.Length - 1);
+                }
+            }
+            return parameter;
         }
         #endregion
     }

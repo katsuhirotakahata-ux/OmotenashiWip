@@ -570,7 +570,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 firstRow.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
                             firstRow.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                             {
-                                notifyEntity.NoWash = l2ServiceContext.IC9L20101Service.GetNoWash(firstRow.CdYoyaku);
+                                //notifyEntity.NoWash = l2ServiceContext.IC9L20101Service.GetNoWash(firstRow.CdYoyaku, firstRow.CdKaisya, firstRow.CdTenpo);
                                 //残課題対応_21PRJ00165　配信後の不具合対応のため追加
                                 notifyEntity.NoWash = null;
                             }

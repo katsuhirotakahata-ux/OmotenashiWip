@@ -314,7 +314,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 予約に紐づく洗車Noを取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        public decimal? GetNoWash(decimal yoyakuCd)
+        public decimal? GetNoWash(decimal yoyakuCd ,string kaisyaCode, string tenpoCode)
         {
             decimal? Nowash = null;
             DataTable dt = new DataTable();
@@ -325,11 +325,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT NO_WASH ");
                 sql.AppendLine("   FROM TVWL315T ");
-                sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");   
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("  AND CD_YOYAKU = :CD_YOYAKU ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCode);
+                command.Add(":CD_TENPO", tenpoCode);
                 command.Add(":CD_YOYAKU", yoyakuCd);
 
                 // 実行
