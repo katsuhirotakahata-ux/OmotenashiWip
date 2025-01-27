@@ -15,7 +15,7 @@ using Lexus.Omotenashi.BC9L09914Biz.Service;
 using Lexus.Omotenashi.BC9L09914DBAccess;
 using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
-using Azure.Storage.Blobs;
+using Microsoft.WindowsAzure.Storage.Blob;
 
 namespace Lexus.Omotenashi.BC9L09914Biz
 {
@@ -88,21 +88,22 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
             // Blob の URI を構成
             string containerUrl = $"{blobServiceEndpoint}/{containerName}?{sasToken}";
 
-            BlobContainerClient containerClient = new BlobContainerClient(new Uri(containerUrl));
+            Uri containerUri = new Uri(containerUrl);
+            CloudBlobContainer container = new CloudBlobContainer(containerUri);
 
             try
             {
-                bool containerExists = containerClient.Exists();
+                bool containerExists = container.Exists();
 
                 if (!containerExists)
                 {
-                    containerClient.CreateIfNotExists();
+                    container.CreateIfNotExists();
                 }
-                BlobClient blobClient = containerClient.GetBlobClient(blobName);
+                CloudBlockBlob blockBlob = container.GetBlockBlobReference(blobName);
                 // ファイルをアップロード (上書き可能)
                 using (var fs = File.OpenRead(filePath))
                 {
-                    blobClient.Upload(fs, overwrite: true);  
+                    blockBlob.UploadFromStream(fs);
                 }
                 Console.WriteLine("ファイルが正常にアップロードされました。");
             }
