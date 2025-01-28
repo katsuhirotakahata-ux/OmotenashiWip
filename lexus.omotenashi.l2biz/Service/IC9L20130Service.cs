@@ -782,21 +782,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         isKokyakukanrenSeiFirstIteration = false;
                                     }
                                     dtKokyakuKnarensei.ImportRow(tempKokyakuKanrensei.Rows[ItemSelect.numLineIndex]);
-                                    DataRow tempDtKokyakuKanrenseiRow = tempKokyakuKanrensei.Rows[ItemSelect.numLineIndex];
 
-                                    // 車両Id取得
-                                    decimal tempSyaryoId = Convert.ToDecimal(tempDtKokyakuKanrenseiRow["CD_VCL"]);
-
-                                    // 既に車で来店しているか来店通知を取得
-                                    dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, tempSyaryoId, tempKokyakuId);
-
-                                    // 既に車で来店していた場合、その来店チップの顧客情報で以降を処理
-                                    if (dtRaitenTuti.Rows.Count > 0)
+                                    foreach (DataRow kokyakukanrensei in tempKokyakuKanrensei.Rows)
                                     {
-                                        isVehicle = true;
-                                        dtKokyakukihonRow = kokyakukihon;
-                                        break;
+                                        // 車両Id取得
+                                        decimal tempSyaryoId = Convert.ToDecimal(kokyakukanrensei["CD_VCL"]);
+
+                                        // 既に車で来店しているか来店通知を取得
+                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, tempSyaryoId, tempKokyakuId);
+
+                                        // 既に車で来店していた場合、その来店チップの顧客情報で以降を処理
+                                        if (dtRaitenTuti.Rows.Count > 0)
+                                        {
+                                            isVehicle = true;
+                                            dtKokyakukihonRow = kokyakukihon;
+                                            break;
+                                        }
                                     }
+                                    if (isVehicle) break;
                                 }
 
                                 // 顧客関連性ごとに当日の来店予定を取得
@@ -1223,21 +1226,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         }
                                         dtKokyakuKnarensei.ImportRow(tempDtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]);
 
-                                        DataRow tempDtKokyakuKnarenseiRow = tempDtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
-
-                                        // 車両Id取得
-                                        decimal tempSyaryoId = Convert.ToDecimal(tempDtKokyakuKnarenseiRow["CD_VCL"]);
-
-                                        // 既に車で来店しているか来店通知を取得
-                                        dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, tempSyaryoId, tempKokyakuId);
-
-                                        // 既に車で来店していた場合、その来店チップの顧客情報で以降を処理
-                                        if (dtRaitenTuti.Rows.Count > 0)
+                                        foreach(DataRow kokyakukanrensei in tempDtKokyakuKnarensei.Rows)
                                         {
-                                            isVehicle = true;
-                                            dtKokyakuKanrenKaoRow = kokyakuKanrenKao;
-                                            break;
+                                            // 車両Id取得
+                                            decimal tempSyaryoId = Convert.ToDecimal(kokyakukanrensei["CD_VCL"]);
+
+                                            // 既に車で来店しているか来店通知を取得
+                                            dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, tempSyaryoId, tempKokyakuId);
+
+                                            // 既に車で来店していた場合、その来店チップの顧客情報で以降を処理
+                                            if (dtRaitenTuti.Rows.Count > 0)
+                                            {
+                                                isVehicle = true;
+                                                dtKokyakuKanrenKaoRow = kokyakuKanrenKao;
+                                                break;
+                                            }
                                         }
+                                        if (isVehicle) break;
                                     }
 
                                     foreach (DataRow kokyakuKanrenKao in dtKokyakuKanrenKao.Rows)
