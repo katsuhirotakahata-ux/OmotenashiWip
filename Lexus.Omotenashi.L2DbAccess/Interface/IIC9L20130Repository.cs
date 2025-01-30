@@ -45,8 +45,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
         /// <returns>取得結果</returns>
-        DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId);
+        DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId, decimal? cstmrCd = null);
 
         // <summary>
         /// 顧客関連性を取得する

@@ -19,6 +19,8 @@ using System.Text.RegularExpressions;
 using System.Text;
 using Lexus.Omotenashi.L2Biz.Service;
 using Microsoft.VisualBasic;
+using static Lexus.Omotenashi.Common.Constant.L0Constant;
+using Lexus.Omotenashi.L0DbAccess;
 
 
 
@@ -841,7 +843,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 来店通知チップへのドロップ処理
+        /// 来店通知チップへの顔画像・来店目的ドロップ処理
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdKaoTutiList">顔通知IDリスト</param>
@@ -883,6 +885,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店_客リストを取得する
                     List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+                   
                     bool isPrincipal = (kaoList.Count > 0);
                     foreach (var id in cdKaoTutiList)
                     {
@@ -931,8 +934,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                         Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                         return Json(new { ResultCode = resultCode, Message = message });
-
                     }
+
+                    // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
+                    var dropKokyaku = kaoList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
+                    decimal dropKaotorokuId = 0;
+                    decimal dropBeforeKaotorokuId = 0;
+                    if (dropKokyaku != null)
+                    {
+                        dropKaotorokuId = this.Context.SC9L20115Service.CheckKaoToroku(dropKokyaku.CdCstmr);
+                        dropBeforeKaotorokuId = dropKokyaku.CdKaotoroku;
+                        if (dropKaotorokuId != dropBeforeKaotorokuId)
+                        {
+                            this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaotorokuId, dropKokyaku.CdCstmr);
+                        }
+                    }
+
                     // おもてなし-1094 sh.ka 2019/08/22 END
                     isSuccess = true;
                 }
@@ -1012,6 +1029,285 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115014];
                 //}
                 // おもてなし-1094 sh.ka 2019/08/22 END
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = Message[Msg.MSG20115014];
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
+
+        /// <summary>
+        /// 来店通知チップへの来店チップドロップ処理
+        /// </summary>
+        /// <param name="cdRtt">ドロップ先来店通知ID</param>
+        /// <param name="cdKokyaku">ドロップ先顧客ID</param>
+        /// <param name="cdYoyaku">ドロップ先予約ID</param>
+        /// <param name="cdSyaryo">ドロップ先車両ID</param>
+        /// <param name="cdCamera">カメラコード</param>
+        /// <param name="cdDragRtt">ドラッグ元来店通知ID</param>
+        /// <param name="cdDragKokyaku">ドラッグ元顧客ID</param>
+        /// <param name="cdDragYoyaku">ドラッグ元予約ID</param>
+        public ActionResult CombineDropVisitChip(decimal cdRtt, decimal cdKokyaku, decimal? cdYoyaku, decimal? cdSyaryo, string cdCamera, decimal cdDragRtt, decimal cdDragKokyaku, decimal? cdDragYoyaku)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                var param =
+                    string.Format("(param:cdRtt=[{0}], cdKokyaku=[{1}], cdYoyaku=[{2}], cdSyaryo=[{3}], cdCamera=[{4}], cdDragRtt=[{5}], cdDragKokyaku=[{6}], cdDragYoyaku[{7}])"
+                        , cdRtt
+                        , cdKokyaku
+                        , cdYoyaku
+                        , cdSyaryo
+                        , cdCamera
+                        , cdDragRtt
+                        , cdDragKokyaku
+                        , cdDragYoyaku);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                cdYoyaku = cdYoyaku ?? 0;
+                cdDragYoyaku = cdDragYoyaku ?? 0;
+
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                // 来店通知の更新前ロック
+                l0Context.ReceptionService.LockNotifyVisitInfo(cdRtt);
+                l0Context.ReceptionService.LockNotifyVisitInfo(cdDragRtt);
+
+                var isSuccess = false;
+                var isDeleteYoyaku = false;
+                var isDeleteDropChip = false;
+
+                // ドロップ先チップの顧客基本登録有無を取得
+                var isKokyakuKihon = this.Context.SC9L20115Service.CheckKokyakuKihon(cdKokyaku);
+
+                // ドロップ先チップの顔登録有無を取得
+                var dropKaoTorokuId = this.Context.SC9L20115Service.CheckKaoToroku(cdKokyaku);
+
+                // ドロップ先の来店通知に紐づく顔情報を取得
+                var droppedLinkedFaceChipDataList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+
+                // ドラッグ元の来店通知に紐づく顔情報を取得
+                var draggedLinkedFaceChipDataList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdDragRtt);
+
+                // ドロップ先が顧客情報を登録していない（車両情報のみ登録）かつ、顔登録をしていない場合
+                // ドラッグ元チップ顧客にドロップ先チップの車両情報をマージ
+                if (!isKokyakuKihon && dropKaoTorokuId == 0)
+                {
+                    cdSyaryo = cdSyaryo ?? 0;
+                    var wrappedSyaryoId = Convert.ToDecimal(cdSyaryo);
+                    this.Context.SC9L20115Service.CombineCarInfo(cdRtt, wrappedSyaryoId, cdDragKokyaku, cdDragRtt);
+                    isDeleteDropChip = true;
+                }
+                // ドロップ先が顧客情報を登録しているかつ、顔紐付けがない場合
+                else if (isKokyakuKihon && droppedLinkedFaceChipDataList.Count == 0)
+                {
+                    // ドロップ先が顔登録している場合、今回来店のみとして顔紐づけ
+                    if (dropKaoTorokuId != 0)
+                    {
+                        this.Context.SC9L20115Service.TempRegisterFaceLink(draggedLinkedFaceChipDataList, cdRtt, cdKokyaku, cdDragRtt);
+                    }
+                    // ドロップ先が顔登録をしていない場合、ドラッグ元チップの顔写真を本人としてドロップ先チップに登録
+                    else
+                    {
+                        // 取得したドラッグ元顔リストの顧客IDをドロップ先チップの顧客IDに変更
+                        foreach (FaceChipData draggedLinkedFaceChipData in draggedLinkedFaceChipDataList)
+                        {
+                            if (draggedLinkedFaceChipData.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal)
+                            {
+                                draggedLinkedFaceChipData.CdCstmr = cdKokyaku;
+                            }
+                            else
+                            {
+                                draggedLinkedFaceChipData.CdCstmr = 0;
+                            }
+                        }
+                        droppedLinkedFaceChipDataList.AddRange(draggedLinkedFaceChipDataList);
+
+                        // ドロップ先の顧客関連顔情報を更新
+                        VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                        faceData.CdRtt = cdRtt;
+                        faceData.FaceChipList = droppedLinkedFaceChipDataList;
+                        var ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
+                        if (ret.Equals(ResultCode.ExclusiveError.ToString()))
+                        {
+                            // トランザクション終了[ロールバック]
+                            this.Context.Abort();
+                            resultCode = ResultCode.ExclusiveError.ToString();
+
+                            // 排他エラー
+                            message = Message[Msg.MSG20115001];
+
+                            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                            return Json(new { ResultCode = resultCode, Message = message });
+                        }
+                    }
+
+                    // ドラッグ元に予約がある場合
+                    if (cdDragYoyaku != 0)
+                    {
+                        // ドロップ先に予約がない場合は、ドロップ先の来店通知の車両情報をドラッグ元の来店通知にマージ
+                        if (cdYoyaku == 0)
+                        {
+                            this.Context.SC9L20115Service.CombineChipCarInfo(cdRtt, cdDragRtt);
+                            isDeleteDropChip = true;
+                        } 
+                        // ドロップ先に予約がある場合は、ドラッグ元の予約を削除済にする
+                        else
+                        {
+                            // ドラッグ元チップの予約を削除済にする
+                            var wrappedDragYoyaku = Convert.ToDecimal(cdDragYoyaku);
+                            this.Context.SC9L20115Service.UpdateDeleteYoyaku(wrappedDragYoyaku);
+                            isDeleteYoyaku = true;
+                        }
+                    }
+                }
+                // ドロップ先が顔登録しているかつ、既に顔が紐づいている場合、お連れ様として登録
+                else
+                {
+                    // ドラッグ元チップの予約を削除済にする
+                    if (cdDragYoyaku != 0)
+                    {
+                        var wrappedDragYoyaku = Convert.ToDecimal(cdDragYoyaku);
+                        this.Context.SC9L20115Service.UpdateDeleteYoyaku(wrappedDragYoyaku);
+                        isDeleteYoyaku = true;
+                    }
+
+                    // 取得したドラッグ元顔リストの続柄をすべてお連れ様に変更
+                    foreach (FaceChipData draggedLinkedFaceChipData in draggedLinkedFaceChipDataList)
+                    {
+                        draggedLinkedFaceChipData.CdCstmr = 0;
+                        draggedLinkedFaceChipData.KbZokugara = TVWL013TConst.KB_ZOKUGARA.Other;
+                    }
+                    droppedLinkedFaceChipDataList.AddRange(draggedLinkedFaceChipDataList);
+
+                    // ドロップ先の顧客関連顔情報を更新
+                    VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                    faceData.CdRtt = cdRtt;
+                    faceData.FaceChipList = droppedLinkedFaceChipDataList;
+                    var ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData, true);
+                    if (ret.Equals(ResultCode.ExclusiveError.ToString()))
+                    {
+                        // トランザクション終了[ロールバック]
+                        this.Context.Abort();
+                        resultCode = ResultCode.ExclusiveError.ToString();
+
+                        // 排他エラー
+                        message = Message[Msg.MSG20115001];
+
+                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        return Json(new { ResultCode = resultCode, Message = message });
+                    }
+
+                    // 顔認証設定有効で今回来店のみ紐づけチップにお連れ様登録した場合、顧客基本の顔登録IDが上書きされてしまうので修正
+                    var droppedLinkedFaceChipData = droppedLinkedFaceChipDataList.FirstOrDefault(e => e.KbZokugara == TVWL013TConst.KB_ZOKUGARA.Principal);
+                    decimal droppedBeforeKaotorokuId = 0;
+                    if (droppedLinkedFaceChipData != null)
+                    {
+                        droppedBeforeKaotorokuId = droppedLinkedFaceChipData.CdKaotoroku;
+                    }
+                    
+                    if (dropKaoTorokuId != droppedBeforeKaotorokuId)
+                    {
+                        this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaoTorokuId, cdKokyaku);
+                    }
+                }
+
+                // ドラッグ元の受付ステータスが更新可能なステータスかどうかチェック
+                string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+                // ドロップ先チップ削除処理
+                var raitenTutiId = cdDragRtt;
+                var kokyakuId = cdDragKokyaku;
+                if (isDeleteDropChip)
+                {
+                    raitenTutiId = cdRtt;
+                    kokyakuId = cdKokyaku;
+                }
+
+                // 更新可能な場合、ドラッグ元の来店情報を画面から削除
+                if (!l0Context.ReceptionService.ReceptionStatusCheck(cdRtt, uketukeStaus))
+                {
+                    isSuccess = false;
+                }
+                else
+                {
+                    // 受付情報のクリア処理
+                    l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
+
+                    // 無料洗車予約の解除処理
+                    l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
+                    // 来店通知チップ削除処理
+                    this.Context.SC9L20115Service.DeleteVisitChip(raitenTutiId);
+
+                    // 統合管理・フロア管理のチップを削除
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, raitenTutiId, kokyakuId);
+
+                    // 複数同じ顔通知IDが来店客リストに存在するとバグの温床になるので削除したチップの来店客リストを削除
+                    this.Context.SC9L20115Service.DeleteRaitenkyaku(raitenTutiId);
+
+                    isSuccess = true;
+                }
+
+                if (isSuccess)
+                {
+                    // 更新処理成功時
+                    l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
+
+                    // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId);
+
+                    // 来店チップ削除Push
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiId, cdCamera.TrimEnd(), TutiId.RitenChipDelete, string.Empty, "1");
+
+                    // 予約画面にPush
+                    if (isDeleteYoyaku)
+                    {
+                        l0Context.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+                    }
+                }
+                else
+                {
+                    // 更新処理失敗時
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    message = Message[Msg.MSG20115013];
+                }
+            }
+            catch (ApplicationException aex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+                resultCode = "9999";
+                message = Message[Msg.MSG20115014];
+
             }
             catch (Exception e)
             {

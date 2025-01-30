@@ -724,7 +724,7 @@
 
   //来店チップdroppableイベント
   $(".visitChipDrop").droppable({
-    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
+    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip, div.visitChip",
     tolerance: "pointer",
     classes: {
       "ui-droppable-hover": "dropTargetVisitChip"
@@ -740,10 +740,25 @@
     greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
-      $("#VisitListArea").droppable("disable");
-      //$("#VisitNotifyAndonArea").droppable("disable");
-        if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-            DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+        $("#VisitListArea").droppable("disable");
+        //$("#VisitNotifyAndonArea").droppable("disable");
+
+          if (selectVisitChipCdRtt != null) {
+              dispRttCombinePopup(
+                  $("#RaitenTutiId", this).val(),
+                  $("#GCameraCode", this).val(),
+                  $("#KokyakuId", this).val(),
+                  $("#YoyakuId", this).val(),
+                  $("#SyaryoId", this).val()
+              );
+          } else if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+              DragVisitChip(
+                  $("#RaitenTutiId", this).val(),
+                  $("#GCameraCode", this).val(),
+                  null,
+                  null,
+                  null
+              );
         };
       $("#VisitListArea").droppable("enable");
       //$("#VisitNotifyAndonArea").droppable("disable");
@@ -763,6 +778,63 @@
         DragVisitChipToAndonArea(isDropOperation);
       };
     }
+  });
+
+  const longPressThreshold = 100; // 長押しの閾値（ms）
+  let longPressTimer; // 長押し判定タイマー
+  let isLongPressActive = false; // 長押し状態フラグ
+
+  // 来店通知チップdraggableイベント
+  $(".visitChip").draggable({
+    containment: "document",
+    scroll: true,
+    helper: "clone",
+    axis: "y",
+    distance: 1,
+    start: function (event, ui) {
+      if (!isLongPressActive) {
+        return false; // 長押しが有効でない場合はドラッグを開始しない
+      }
+
+      if (($("#MjSkaoimg", this).val() == null) || ($("#MjSkaoimg", this).val() == "")) {
+        return false;
+      }
+        selectVisitChipCdRtt = $("#RaitenTutiId", this).val();
+        selectVisitChipCdCstmr = $("#KokyakuId", this).val();
+        selectVisitChipCdYoyaku = $("#YoyakuId", this).val();
+
+      // ﾄﾞﾗｯｸﾞ対象を半透明へ
+      $(this).css({ opacity: 0.3 });
+      $(this).parent().css('z-index', '5002');
+      $(ui.helper).css('z-index', '999999');
+     },
+    stop: function (event, ui) {
+      // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+      $(this).css({ opacity: 1 });
+      $(this).parent().css('z-index', '0');
+      $(ui.helper).css('z-index', '0');
+
+      isLongPressActive = false; // 長押しフラグをリセット
+    }
+  });
+
+  $(".visitChip").on("mousedown touchstart", function (event) {
+    const $chip = $(this);
+
+    // 長押し判定タイマーを開始
+    longPressTimer = setTimeout(function () {
+        isLongPressActive = true; // 長押しフラグをセット
+    }, longPressThreshold);
+  });
+
+  $(".visitChip").on("mouseup touchend", function () {
+    clearTimeout(longPressTimer); // 長押し判定タイマーをクリア
+    isLongPressActive = false; // 長押しフラグをリセット
+  });
+
+  // 長押し中に移動が発生した場合のキャンセル処理
+  $(".visitChip").on("mousemove touchmove", function () {
+    clearTimeout(longPressTimer); // 長押し判定をキャンセル
   });
 
   // アンドンエリアへのdroppableイベント

@@ -453,12 +453,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 顔通知情報の紐づけチェック
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="isDragRtt">来店通知チップドラッグフラグ</param>
         /// <returns>
         /// 引数[KaoTutiId]に該当する顔通知履歴が
         /// 既に来店通知情報と紐づいている場合Ture
         /// 上記以外の場合 False
         /// </returns>
-        public bool KaoInfoAssignCheck(decimal KaoTutiId)
+        public bool KaoInfoAssignCheck(decimal KaoTutiId, bool isDragRtt)
         {
             bool ret = false;
 
@@ -485,7 +486,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 DataTable dt = new DataTable();
                 this.Fill(dt, command);
 
-                if (dt.Rows.Count > 0)
+                // 来店チップドラッグ時は必ず1つの来店チップに紐づいているので行数をフラグで判定
+                if (dt.Rows.Count > (isDragRtt ? 1 : 0))
                 {
                     ret = true;
                 }
