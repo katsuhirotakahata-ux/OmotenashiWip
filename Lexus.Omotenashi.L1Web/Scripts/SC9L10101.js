@@ -377,8 +377,8 @@ SC9L10101.setReservationList = function(data) {
         okyaku += '</div><div class="chip-okyakusama-numberPlate">';
         // 顧客情報予備区分or重要メモ
         if (SC9L10101.ZyuyoFlg == '1') {
-            if (item.ZyuyoMemo !== null) {
-                okyaku += '<div class="chip-car-zyuyo">' + item.ZyuyoMemo + '</div>';
+            if (item.MjZyuyomem !== null) {
+                okyaku += '<div class="chip-car-zyuyo">' + item.MjZyuyomem + '</div>';
             }
             else {
                 okyaku += '<div class="chip-car-zyuyo"></div>';

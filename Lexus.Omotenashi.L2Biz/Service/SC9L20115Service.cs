@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
     public class SC9L20115Service : BaseService<L2ServiceContext, L2DbAccessContext>, ISC9L20115Service
     {
         #region コンストラクタ
-        
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="type">取得区分(00:来店, 10:削除)</param>
         /// <param name="cameraCd">取得除外ゲートカメラコード</param>
         /// <returns>エリア情報</returns>
-        public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null) 
+        public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
             SC9L20115AreaData ret = new SC9L20115AreaData();
@@ -84,52 +84,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
             var tempVisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
             ret.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd, tenpoCd, "L00", "0050", "0");
-            List<string> cdCstmrList = new List<string>();
-            if (tempVisitChipList != null && tempVisitChipList.Any())
-            {
-                cdCstmrList = tempVisitChipList
-                                          .Where(chip => chip.CdCstmr!=0)
-                                          .Select(chip => chip.CdCstmr.ToString())
-                                          .Distinct()
-                                          .ToList();
-            }
-            List<L0DbAccess.DTO.TVWL010TDTO> cstmrList = new List<L0DbAccess.DTO.TVWL010TDTO>();
-            var cstmrDict = new Dictionary<decimal?, string>();
-            var zyuyoMemoDict = new Dictionary<decimal, string>();
-            if (cdCstmrList != null && cdCstmrList.Any())
-            {
-                cstmrList = l0DbCon.CustomerDetails.GetLtcFlag(cdCstmrList, kaisyaCd);
-                if (cstmrList != null && cstmrList.Any())
-                {
-                    cstmrDict = cstmrList.ToDictionary(dto => dto.CdCstmr, dto => dto.KbLtc);
-                }
-                if (ret.ZyuyoFlg.Equals("1") && cstmrList != null && cstmrList.Any())
-                {
-                    List<ZyuyoMemoModel> zyuyoMemoModels = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, cstmrList);
-                    if (zyuyoMemoModels != null && zyuyoMemoModels.Any())
-                    {
-                        zyuyoMemoDict = zyuyoMemoModels.ToDictionary(zyuyoMemoModel => zyuyoMemoModel.CdCstmr, zyuyoMemoModel => zyuyoMemoModel.MjZyuyoMem);
-                    }
-                }
-            }
             // 入出庫区分の編集
             foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
             {
-                if (cstmrDict != null && cstmrDict.Count > 0)
+                    //ltcフラグ確認
+                    visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
+
+                if (ret.ZyuyoFlg.Equals("1"))
                 {
-                    if (cstmrDict.TryGetValue(visitChip.CdCstmr, out var matchingKbLtc))
-                    {
-                        //ltcフラグ確認
-                        visitChip.KbLtc = matchingKbLtc;
-                    }
-                    if (ret.ZyuyoFlg.Equals("1") && zyuyoMemoDict != null && zyuyoMemoDict.Count > 0)
-                    {
-                        //重要メモ取得
-                        if (zyuyoMemoDict.TryGetValue(visitChip.CdCstmr, out var memo))
-                        {
-                            visitChip.ZyuyoMemo = memo;
-                        }
-                    }
+                    //重要メモ取得
+                    visitChip.ZyuyoMemo = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, visitChip.CdCstmr);
                 }
                 // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
                 // 入出庫区分と名称を空固定に変更する
@@ -140,7 +104,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     visitChip.MjKatudo = string.Empty;
                 }
                 //予約候補有無確認
-                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(visitChip.FgYotei) && !String.IsNullOrEmpty(visitChip.NoNoseiri)  && !String.IsNullOrEmpty(visitChip.CdGCamera))
+                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(visitChip.FgYotei) && !String.IsNullOrEmpty(visitChip.NoNoseiri) && !String.IsNullOrEmpty(visitChip.CdGCamera))
                 {
                     visitChip.KbYoyakukoho = CheckTempReservation(kaisyaCd, tenpoCd, DateTime.Now.Date.ToString("yyyyMMdd"), visitChip);
                 }
@@ -274,7 +238,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cameraList">選択中カメラリスト</param>
         /// <returns>ゲートカメラ情報</returns>
-        public List<SC9L20115GateCameraData> GetGateCameraList(string kaisyaCd, string tenpoCd, string[] cameraList) 
+        public List<SC9L20115GateCameraData> GetGateCameraList(string kaisyaCd, string tenpoCd, string[] cameraList)
         {
             List<SC9L20115GateCameraData> list = new List<SC9L20115GateCameraData>();
 
@@ -289,7 +253,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 if (cameraList == null || cameraList.Length == 0)
                 {
-                    item.IsSelect = true; 
+                    item.IsSelect = true;
                 }
                 else if (cameraList.Contains(item.CdGcamera))
                 {
@@ -297,7 +261,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
                 else
                 {
-                    item.IsSelect = true; 
+                    item.IsSelect = true;
                 }
             }
 
@@ -389,13 +353,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 来店通知IDをCdVcl,CdCstmrから取得
         /// </summary>
-        public decimal GetCdRttFromCdVclCdCstmr(string CdKaisya, string TempoCd,decimal? OutCdVcl, decimal? OutCdCstmr)
+        public decimal GetCdRttFromCdVclCdCstmr(string CdKaisya, string TempoCd, decimal? OutCdVcl, decimal? OutCdCstmr)
         {
             decimal cdRtt;
 
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
             //cdRtt = l0DbCon.NotifyVisitRepository.GetRttCd();
-            cdRtt = l0DbCon.NotifyVisitRepository.GetCdRttFromCdVclCdCstmr(CdKaisya,TempoCd,OutCdVcl,OutCdCstmr);
+            cdRtt = l0DbCon.NotifyVisitRepository.GetCdRttFromCdVclCdCstmr(CdKaisya, TempoCd, OutCdVcl, OutCdCstmr);
 
             return cdRtt;
         }
@@ -415,16 +379,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var date = System.DateTime.ParseExact(yoyaku.DtYoyaku + yoyaku.TmYotei, "yyyyMMddHHmm", null);
 
             var raitenTuuti = new TVWL225TDTO()
-                {
-                    CdRtt = id,
-                    DtKenti = date,
-                    DtUketsike = date,
-                    KbInout = L2Constant.TVWL225TConst.KB_INOUT.In,
-                    CdYoyaku = yoyaku.CdYoyaku,
-                    CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Leaving,
-                    CdUkesya = this.UserId.Split('@')[0],
-                    DtTaiten = date
-                };
+            {
+                CdRtt = id,
+                DtKenti = date,
+                DtUketsike = date,
+                KbInout = L2Constant.TVWL225TConst.KB_INOUT.In,
+                CdYoyaku = yoyaku.CdYoyaku,
+                CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Leaving,
+                CdUkesya = this.UserId.Split('@')[0],
+                DtTaiten = date
+            };
 
             return this.DbContext.SC9L20115Repository.InsertRaitenTuuti(raitenTuuti, RaitenTutiId);
 
@@ -498,17 +462,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="dtYoyaku"></param>
         /// <param name="visitchip"></param>
         /// <returns></returns>
-        private string CheckTempReservation(string cdKaisya,string cdTenpo,string dtYoyaku, SC9L20115VisitChipData visitchip)
+        private string CheckTempReservation(string cdKaisya, string cdTenpo, string dtYoyaku, SC9L20115VisitChipData visitchip)
         {
             string ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Nothing;
-            int cnt = this.DbContext.SC9L20115Repository.GetYoyakuKohoCount(cdKaisya,cdTenpo,dtYoyaku,visitchip.NoNoseiri);
-            
+            int cnt = this.DbContext.SC9L20115Repository.GetYoyakuKohoCount(cdKaisya, cdTenpo, dtYoyaku, visitchip.NoNoseiri);
+
             //候補が1件か複数かどうかの区分
-            if(cnt > 1)
+            if (cnt > 1)
             {
                 ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi;
             }
-            else if(cnt == 1)
+            else if (cnt == 1)
             {
                 ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
 
@@ -661,7 +625,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="cdSetting">設定値コード</param>
         /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
         /// <returns></returns>
-        private string GetSetteingMasterValue(string kaisyaCd,string tenpoCd,string cdGmBlock, string cdSetting, string defaultValue)
+        private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
         {
             var l0SvcCon = new L0ServiceContext(this.ProgramId);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
