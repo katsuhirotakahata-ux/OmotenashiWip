@@ -246,6 +246,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// 予約に紐づく洗車Noを取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        decimal? GetNoWash(string yoyakuCd);
+        decimal? GetNoWash(string yoyakuCd, string kaisyaCode, string tenpoCode);
     }
 }

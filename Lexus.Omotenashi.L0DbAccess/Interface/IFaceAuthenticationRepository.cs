@@ -108,7 +108,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="edDate">取得終了日時</param>
         /// <param name="excludedCameraList">除外カメラコードリスト</param>
         /// <returns></returns>
-        DataTable GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate, string[] excludedCameraList);
+        DataTable GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate, string[] excludedCameraList,int rows);
 
         /// <summary>
         /// 来店通知に紐づく来店_客リストを削除する

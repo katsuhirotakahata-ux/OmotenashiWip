@@ -692,10 +692,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
-        public decimal? GetNoWash(string yoyakuCd)
+        public decimal? GetNoWash(string yoyakuCd, string kaisyaCode, string tenpoCode)
         {
             L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
-            decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd));
+            decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd),kaisyaCode,tenpoCode);
             return noWash;
         }
 

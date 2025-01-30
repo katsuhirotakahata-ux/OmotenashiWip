@@ -14,7 +14,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_DCSTMR")]
         public string CdDcstmr { get; set; }
-
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal? CdCstmr { get; set; }
         /// <summary>
         /// 登録ＮＯ陸支コード
         /// </summary>

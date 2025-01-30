@@ -13,7 +13,7 @@ using System.ServiceModel;
 using Lexus.Omotenashi.Common.Constant;
 using System.Configuration;
 using System.Runtime.Remoting.Contexts;
-
+using System.Linq;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -173,39 +173,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri,ltcValues);
             return i;
         }
-
-
-
         /// <summary>
-        /// 基幹顧客IDで最新の重要メモ情報を取得
+        /// 最新の重要メモには文字列が含まれるかを判断
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdDcstmr">基幹顧客ID</param>
-        /// <returns>顧客車両情報</returns>
-        private ZyuyoMemoModel GetZyuyoMemoNewById(string cdKaisya, string cdDcstmr)
-        {
-            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNew(cdKaisya, cdDcstmr);
-            return new ZyuyoMemoModel(dto);
-        }
-
-        /// <summary>
-        /// 登録コードで最新の重要メモ情報を取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <returns>顧客車両情報</returns>
-        private ZyuyoMemoModel GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
-        {
-            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri);
-            return new ZyuyoMemoModel(dto);
-        }
-
-            /// <summary>
-            /// 最新の重要メモには文字列が含まれるかを判断
-            /// </summary>
-            /// <param name="cdKaisya">会社コード</param>
-            /// <param name="cdCstmr">おもてなし顧客ID</param>
-            /// <returns>ltc</returns>
-            public int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText)
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>ltc</returns>
+        public int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText)
         {
             var watch = Stopwatch.StartNew();
             int i = -1;
@@ -235,31 +209,118 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
         /// <returns>memo</returns>
-        public string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr)
+        public List<ZyuyoMemoModel> GetZyuyoMemoNew(string cdKaisya, List<TVWL010TDTO> cstmrList)
         {
 
-           var watch = Stopwatch.StartNew();
+            var watch = Stopwatch.StartNew();
             ZyuyoMemoModel model = new ZyuyoMemoModel();
-            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
-            if(customerCar == null)
+            var ZyuyoMemoIdList = new List<TVWL010TDTO>();
+            var ZyuyoMemoNoList = new List<TVWL010TDTO>();
+            foreach (var cstmr in cstmrList)
             {
-                return null;
-            }
-            if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
-            {
-                model = GetZyuyoMemoNewById(cdKaisya, customerCar.CdDcstmr);
-            }
-            else
-            {
-                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri != null)
+                if (string.IsNullOrEmpty(cstmr.CdDcstmr))
                 {
-                    model = GetZyuyoMemoNewByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                    ZyuyoMemoNoList.Add(cstmr);  //基幹顧客コードなし
+                }
+                else
+                {
+                    ZyuyoMemoIdList.Add(cstmr);  //基幹顧客コードあり
                 }
             }
+            List<ZyuyoMemoModel> zyuyoMemoByIdList = new List<ZyuyoMemoModel>();
+            if (ZyuyoMemoIdList.Count > 0)
+            {
+                zyuyoMemoByIdList = GetZyuyoMemoNewsById(cdKaisya, ZyuyoMemoIdList);
+            }
+            List<ZyuyoMemoModel> zyuyoMemoByNoList = new List<ZyuyoMemoModel>();
+            if (ZyuyoMemoNoList.Count > 0)
+            {
+                zyuyoMemoByNoList=GetZyuyoMemoNewsByNo(cdKaisya,ZyuyoMemoNoList);
+            }
+            List<ZyuyoMemoModel> zyuyoMemoList = new List<ZyuyoMemoModel>();
+            if (zyuyoMemoByIdList != null && zyuyoMemoByIdList.Any())
+            {
+                zyuyoMemoList.AddRange(zyuyoMemoByIdList);
+            }
+
+            if (zyuyoMemoByNoList != null && zyuyoMemoByNoList.Any())
+            {
+                zyuyoMemoList.AddRange(zyuyoMemoByNoList);
+            }
             Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return model.MjZyuyoMem;
+            return zyuyoMemoList;
         }
 
+        /// <summary>
+        /// 顧客IDで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="ZyuyoMemoIdList">基幹顧客コード</param>
+        /// <returns>memo</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoNewsById(string cdKaisya, List<TVWL010TDTO> ZyuyoMemoIdList)
+        {
+            List<ZyuyoMemoDTO> zyuyoMemoByIdList = new List<ZyuyoMemoDTO>();
+            zyuyoMemoByIdList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNew(cdKaisya, ZyuyoMemoIdList.Select(dto => dto.CdDcstmr).ToList());
+            List<ZyuyoMemoModel> zyuyoMemoList = new List<ZyuyoMemoModel>();
+            if (zyuyoMemoByIdList.Count > 0)
+            {
+                Dictionary<string, TVWL010TDTO> ZyuyoMemoIdDictionary = ZyuyoMemoIdList.ToDictionary(dto => dto.CdDcstmr);
+                foreach (var dto in zyuyoMemoByIdList)
+                {
+                    if (ZyuyoMemoIdDictionary.TryGetValue(dto.CdDcstmr, out var tVWL010TDTO))
+                    {
+                        ZyuyoMemoModel zyuyoMemoModel = new ZyuyoMemoModel();
+                        zyuyoMemoModel.CdCstmr = (decimal)tVWL010TDTO.CdCstmr;
+                        zyuyoMemoModel.MjZyuyoMem = dto.MjZyuyoMem;
+                        zyuyoMemoList.Add(zyuyoMemoModel);
+                    }
+
+                }
+
+
+            }
+            return zyuyoMemoList;
+        }
+
+        /// <summary>
+        /// 登録ナンバーで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="ZyuyoMemoNoList">登録ナンバー</param>
+        /// <returns>memo</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoNewsByNo(string cdKaisya, List<TVWL010TDTO> ZyuyoMemoNoList)
+        {
+            List<CustomerCarDTO> customerCars = new List<CustomerCarDTO>();
+            List<ZyuyoMemoDTO> zyuyoMemoByNoList = new List<ZyuyoMemoDTO>();
+            List<ZyuyoMemoModel> zyuyoMemoList = new List<ZyuyoMemoModel>();
+            customerCars = this.DbContext.ZyuyoMemoRepository.GetCustomerInfo(cdKaisya, ZyuyoMemoNoList.Select(dto => dto.CdCstmr).ToList());
+            customerCars = customerCars.Where(car => !string.IsNullOrEmpty(car.CdNoRikusi)
+                          && !string.IsNullOrEmpty(car.CdNoGyotai)
+                          && !string.IsNullOrEmpty(car.KbNoSyasyu)
+                          && !string.IsNullOrEmpty(car.NoNoSeiri))
+                          .ToList();
+            if (customerCars.Count > 0)
+            {
+                zyuyoMemoByNoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, customerCars);
+                if (zyuyoMemoByNoList.Count > 0)
+                {
+                    var carDictionary = customerCars.ToDictionary(dto => $"{dto.CdNoRikusi}|{dto.CdNoGyotai.Trim()}|{dto.KbNoSyasyu}|{dto.NoNoSeiri}", dto => dto);
+                    foreach (var ZyuyoMemo in zyuyoMemoByNoList)
+                    {
+                        var key = $"{ZyuyoMemo.CdNoRikusi}|{ZyuyoMemo.CdNoGyotai.Trim()}|{ZyuyoMemo.KbNoSyasyu}|{ZyuyoMemo.NoNoSeiri}";
+                        if (carDictionary.TryGetValue(key, out var customerCar))
+                        {
+                            ZyuyoMemoModel zyuyoMemoModel = new ZyuyoMemoModel();
+                            zyuyoMemoModel.CdCstmr = (decimal)customerCar.CdCstmr;
+                            zyuyoMemoModel.MjZyuyoMem = ZyuyoMemo.MjZyuyoMem;
+                            zyuyoMemoList.Add(zyuyoMemoModel);
+
+                        }
+                    }
+                }
+            }
+            return zyuyoMemoList;
+        }
         /// <summary>
         /// 重要メモのレコードIDを取得し、重要メモ編集画面（次期J画面）のURLを返却する
         /// </summary>
@@ -383,6 +444,59 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 return settingMaster.SettingValue;
             }
+        }
+        /// <summary>
+        /// 基幹顧客IDで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        private ZyuyoMemoModel GetZyuyoMemoNewById(string cdKaisya, string cdDcstmr)
+        {
+            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNew(cdKaisya, cdDcstmr);
+            return new ZyuyoMemoModel(dto);
+        }
+
+        /// <summary>
+        /// 登録コードで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <returns>顧客車両情報</returns>
+        private ZyuyoMemoModel GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        {
+            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri);
+            return new ZyuyoMemoModel(dto);
+        }
+
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>memo</returns>
+        public string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr)
+        {
+
+            var watch = Stopwatch.StartNew();
+            ZyuyoMemoModel model = new ZyuyoMemoModel();
+            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+            if (customerCar == null)
+            {
+                return null;
+            }
+            if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
+            {
+                model = GetZyuyoMemoNewById(cdKaisya, customerCar.CdDcstmr);
+            }
+            else
+            {
+                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri != null)
+                {
+                    model = GetZyuyoMemoNewByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                }
+            }
+            Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return model.MjZyuyoMem;
         }
     }
 }

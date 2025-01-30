@@ -13,11 +13,10 @@ using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Configuration;
 using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using System.Security.Policy;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -149,16 +148,48 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 model.noShowInterval = int.Parse(noShowSetting.SettingValue);
             }
-
+            List<string> cdCstmrList=new List<string>();
+            if (model.reservationList != null && model.reservationList.Any())
+            {
+                cdCstmrList = model.reservationList
+                                          .Where(dto => !string.IsNullOrWhiteSpace(dto.CdCstmr))
+                                          .Select(dto => dto.CdCstmr)
+                                          .Distinct()
+                                          .ToList();
+            }
+            List<TVWL010TDTO> cstmrList = new List<TVWL010TDTO>();
+            var cstmrDict = new Dictionary<decimal?, string>();
+            var zyuyoMemoDict = new Dictionary<decimal, string>();
+            if (cdCstmrList != null && cdCstmrList.Any())
+            {
+                cstmrList = l0db.CustomerDetails.GetLtcFlag(cdCstmrList, kaisyaCd);
+                if (cstmrList != null && cstmrList.Any())
+                {
+                    cstmrDict = cstmrList.ToDictionary(dto => dto.CdCstmr, dto => dto.KbLtc);
+                }
+                if (model.ZyuyoFlg.Equals("1") && cstmrList != null && cstmrList.Any())
+                {
+                    List<ZyuyoMemoModel> zyuyoMemoModels = l0ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, cstmrList);
+                    if (zyuyoMemoModels != null && zyuyoMemoModels.Any())
+                    {
+                        zyuyoMemoDict = zyuyoMemoModels.ToDictionary(zyuyoMemoModel => zyuyoMemoModel.CdCstmr, zyuyoMemoModel => zyuyoMemoModel.MjZyuyoMem);
+                    }    
+                }
+            }
             foreach (SC9L10101DTO dto in model.reservationList)
             {
-                if (!String.IsNullOrEmpty(dto.CdCstmr))
+                if (!String.IsNullOrEmpty(dto.CdCstmr)&& cstmrDict!=null && cstmrDict.Count>0)
                 {
-                    dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr), kaisyaCd);
-                    if (model.ZyuyoFlg.Equals("1"))
+                    if (cstmrDict.TryGetValue(Convert.ToDecimal(dto.CdCstmr), out var matchingKbLtc))
                     {
-                        string memo = l0ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, Convert.ToDecimal(dto.CdCstmr));
-                        dto.ZyuyoMemo = memo;
+                        dto.KbLtc = matchingKbLtc;
+                    }
+                    if (model.ZyuyoFlg.Equals("1")&& zyuyoMemoDict!=null&&zyuyoMemoDict.Count > 0)
+                    {
+                        if (zyuyoMemoDict.TryGetValue(Convert.ToDecimal(dto.CdCstmr), out var memo))
+                        {
+                            dto.ZyuyoMemo = memo;
+                        }
                     }
                 }
                 // ステータスがnullの場合、未来店のステータスコードをセットする

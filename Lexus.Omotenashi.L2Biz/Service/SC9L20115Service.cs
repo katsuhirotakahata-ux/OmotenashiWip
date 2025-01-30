@@ -86,13 +86,53 @@ namespace Lexus.Omotenashi.L2Biz.Service
             L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
             var tempVisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
             ret.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd, tenpoCd, "L00", "0050", "0");
+            List<string> cdCstmrList = new List<string>();
+            if (tempVisitChipList != null && tempVisitChipList.Any())
+            {
+                cdCstmrList = tempVisitChipList
+                                          .Where(chip => chip.CdCstmr!=0)
+                                          .Select(chip => chip.CdCstmr.ToString())
+                                          .Distinct()
+                                          .ToList();
+            }
+            List<L0DbAccess.DTO.TVWL010TDTO> cstmrList = new List<L0DbAccess.DTO.TVWL010TDTO>();
+            var cstmrDict = new Dictionary<decimal?, string>();
+            var zyuyoMemoDict = new Dictionary<decimal, string>();
+            if (cdCstmrList != null && cdCstmrList.Any())
+            {
+                cstmrList = l0DbCon.CustomerDetails.GetLtcFlag(cdCstmrList, kaisyaCd);
+                if (cstmrList != null && cstmrList.Any())
+                {
+                    cstmrDict = cstmrList.ToDictionary(dto => dto.CdCstmr, dto => dto.KbLtc);
+                }
+                if (ret.ZyuyoFlg.Equals("1") && cstmrList != null && cstmrList.Any())
+                {
+                    List<ZyuyoMemoModel> zyuyoMemoModels = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, cstmrList);
+                    if (zyuyoMemoModels != null && zyuyoMemoModels.Any())
+                    {
+                        zyuyoMemoDict = zyuyoMemoModels.ToDictionary(zyuyoMemoModel => zyuyoMemoModel.CdCstmr, zyuyoMemoModel => zyuyoMemoModel.MjZyuyoMem);
+                    }
+                }
+            }
             // 入出庫区分の編集
             foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
             {
-                //ltcフラグ確認
-                visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
-                //重要メモ取得
-                visitChip.ZyuyoMemo=l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, visitChip.CdCstmr);
+                if (cstmrDict != null && cstmrDict.Count > 0)
+                {
+                    if (cstmrDict.TryGetValue(visitChip.CdCstmr, out var matchingKbLtc))
+                    {
+                        //ltcフラグ確認
+                        visitChip.KbLtc = matchingKbLtc;
+                    }
+                    if (ret.ZyuyoFlg.Equals("1") && zyuyoMemoDict != null && zyuyoMemoDict.Count > 0)
+                    {
+                        //重要メモ取得
+                        if (zyuyoMemoDict.TryGetValue(visitChip.CdCstmr, out var memo))
+                        {
+                            visitChip.ZyuyoMemo = memo;
+                        }
+                    }
+                }
                 // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
                 // 入出庫区分と名称を空固定に変更する
                 if (visitChip.KbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ

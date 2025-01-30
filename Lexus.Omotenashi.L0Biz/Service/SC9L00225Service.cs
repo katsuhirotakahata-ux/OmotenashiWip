@@ -1455,7 +1455,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
                 reservationEntityList[0].KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                 {
-                    notifyEntity.NoWash = DbContext.ReservationRepository.GetNoWash(reservationEntityList[0].CdYoyaku);
+                    //notifyEntity.NoWash = DbContext.ReservationRepository.GetNoWash(reservationEntityList[0].CdYoyaku, reservationEntityList[0].CdKaisya, reservationEntityList[0].CdTenpo);
                     //残課題対応_21PRJ00165　配信後の不具合対応のため追加
                     notifyEntity.NoWash = null;
                 }

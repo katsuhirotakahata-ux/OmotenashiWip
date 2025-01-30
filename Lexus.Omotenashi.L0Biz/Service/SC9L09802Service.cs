@@ -96,6 +96,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (settingListInfo.Rows.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(list, settingListInfo);
+                //顔写真の保存期間が変更できなくなる
+                list = list.Where(item => !(item.CdGmblock.Equals("L02") && item.CdSetting.Equals("0010"))).ToList();
             }
 
             // 変換後設定値

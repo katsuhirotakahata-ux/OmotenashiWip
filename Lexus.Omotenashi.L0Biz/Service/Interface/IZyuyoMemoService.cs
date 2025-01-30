@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -49,8 +50,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>ltc</returns>
         int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText);
 
-        string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
-
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>memo</returns>
+         List<ZyuyoMemoModel> GetZyuyoMemoNew(string cdKaisya, List<TVWL010TDTO> cstmrList);
         /// <summary>
         /// 重要メモのレコードIDを取得し、重要メモ編集画面（次期J画面）のURLを返却する
         /// </summary>
@@ -65,5 +71,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
         string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd, decimal cdCstmr);
+       
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>memo</returns>
+        string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
     }
 };

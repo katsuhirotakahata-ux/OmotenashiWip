@@ -34,6 +34,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         [JsonProperty(PropertyName = "CdZyuyoMemt")]
         public decimal CdZyuyoMemt { get; set; }
 
+        public decimal CdCstmr { get; set; }
         /// <summary>
         /// 重要メモ内容
         /// </summary>

@@ -63,8 +63,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="kaisyaCd">会社コード</param>
-        /// <returns>更新件数</returns>
         string GetLtcFlag(decimal cdCstmr, string kaisyaCd);
+        /// <summary>
+        /// LTCフラグ取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>LTCフラグ</returns>
+       List<TVWL010TDTO> GetLtcFlag(List<string> cdCstmr, string kaisyaCd);
 
     }
 }
