@@ -2960,11 +2960,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
 
             sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
 
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND T2.KJ_RIKUSIM= :KJ_RIKUSIM ");
+                rikusimKj = ChangeValue(rikusimKj, 8);
                 command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
@@ -2976,17 +2977,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAI) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND T2.CD_NOGYOTAI = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
                             Microsoft.VisualBasic.VbStrConv.Narrow,
                             0x411);
-                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd.PadRight(3));
             }
             if (!string.IsNullOrEmpty(noSeiriNo))
             {
-                sql.AppendLine("          AND TRIM(T2.NO_NOSEIRI) = :NO_NOSEIRI");
+                sql.AppendLine("          AND T2.NO_NOSEIRI = :NO_NOSEIRI");
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
@@ -3234,7 +3235,21 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return dt.Rows[0]["CD_RIKUSI"].ToString();
             }
         }
-
+        private string ChangeValue(string parameter, int length)
+        {
+            while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) < length)
+            {
+                parameter += " ";
+            }
+            if (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+            {
+                while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+                {
+                    parameter = parameter.Substring(0, parameter.Length - 1);
+                }
+            }
+            return parameter;
+        }
         #endregion
     }
 }

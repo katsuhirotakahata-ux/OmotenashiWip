@@ -165,6 +165,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L306T.CD_PAREA    AS CD_PAREA                        -- 駐車エリアコード
                            , L319M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
                            , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
+                           , L240V.MJ_MOUSI    AS MJ_BIKO                         -- メモ
                            , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
                            , L315T.DT_DISABLED AS DT_DISABLED                     -- 削除指定日
                         FROM TVWL310T L310T
@@ -216,7 +217,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			        , NVL(NVL(T101P.TM_HKYOTEI,V107.TM_HKYOTEI),T25.TM_SGYOED)    TM_HKYOTEI --引渡し予定時　予定無ければ作業完了日時				
 			        , T01.CD_NYUSYUKKO  --入出庫区分				
 			        , NVL(T101P.MJ_MOKUP,V107.MJ_MOKUP)     MJ_MOKUP        --PC用目的名称　★複数来店対応				
-			        , NVL(T101P.MJ_MOKUP,V107.MJ_MOKUP) MJ_RTMOKUTEKI				
+			        , NVL(T101P.MJ_MOKUP,V107.MJ_MOKUP) MJ_RTMOKUTEKI
+                    , T22.MJ_MOUSI --申し送り事項（カンマ区切り
 			        , T25.FG_TANJYOBI				
 			        , T25.FG_EKEA				
 			        , T25.CD_UKEST				
@@ -561,7 +563,46 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    AND T25.CD_VCL      = V107.CD_VCL				
 			    AND T25.CD_CSTMR    = V107.CD_CSTMR				
 			    AND T25.DT_KENTI    BETWEEN TO_DATE(V107.DT_RAITEN,'YYYYMMDD') AND TO_DATE(V107.DT_RAITEN || '235959','YYYYMMDDHH24MISS') 											
-			)L240V				
+			    /**** 申し送り ******/			
+             LEFT JOIN			
+         (			
+            SELECT  CASE WHEN COUNT(T22.CD_MSOKLIST) > 0 THEN 1 ELSE 0 END CNT --申し送り有無（※旧TODOリストID）			
+                ,   LISTAGG( REPLACE(T22.MJ_VALUE,',','&#44;') , ',' ) WITHIN GROUP( ORDER BY T22.CD_MOUSI , T22.CD_MSOKLIST )  MJ_MOUSI --申し送り事項（カンマ区切り）			
+                , NVL(MAX(CASE WHEN T22.CD_MOUSI = '90' THEN 1 ELSE 0 END), 0) AS -- 通知禁止フラグ 			
+            ,     T25.CD_RTT			
+            FROM    TVWL022T T22			
+            INNER JOIN 			
+                    TVWL225T T25			
+            ON      T22.CD_RTT = T25.CD_RTT 			
+            AND     T25.DT_KENTI >=  TRUNC(SYSDATE-90)			
+            AND     (			
+                        (   			
+                            T25.CD_UKEST IN ('00','10','20')    --来店通知?受付完了していない場合			
+                        AND T22.CD_STATUS = '00'    --有効※期間指定の場合は、通知期間内			
+                        AND (			
+                                T22.KB_TUTI <> '20' 			
+                            OR (T22.KB_TUTI = '20'  AND TO_CHAR(T25.DT_KENTI ,'YYYYMMDD') BETWEEN TO_CHAR(T22.DT_SAKUSEI,'YYYYMMDD') AND T22.DD_TUTIED)			
+                            )			
+                        )			
+                        OR (			
+                            T25.CD_UKEST = '30'         --受付完了の場合			
+                        AND T25.CD_RTT = T22.CD_RTUKE   --退店時の来店通知ID			
+                        AND T22.CD_STATUS = '00'    --有効※店内管理で剥がしたものは対象外			
+                            )			
+                        OR (			
+                            T25.CD_UKEST = '60'         --退店している場合			
+                        AND T25.CD_RTT = T22.CD_RTUKE   --退店時の来店通知ID			
+                        AND T22.CD_STATUS IN ('00', '90')    --有効、完了※店内管理で剥がしたものは対象外			
+                            )			
+                        )			
+            GROUP BY			
+                    T25.CD_RTT			
+         ) T22			
+            ON      T22.CD_RTT    = T25.CD_RTT 			
+			
+			
+            )L240V			
+				
                              ON  L310T.CD_RTT   =  L240V.CD_RTT
                              AND L310T.CD_KAISYA = L240V.CD_KAISYA
                              AND L310T.CD_TENPO =  L240V.CD_TENPO
