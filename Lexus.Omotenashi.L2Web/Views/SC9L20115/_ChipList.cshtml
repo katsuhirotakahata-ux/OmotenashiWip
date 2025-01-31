@@ -796,6 +796,7 @@
         return false; // 長押しが有効でない場合はドラッグを開始しない
       }
 
+      isOperation = true;
       if (($("#MjSkaoimg", this).val() == null) || ($("#MjSkaoimg", this).val() == "")) {
         return false;
       }
@@ -814,6 +815,7 @@
       $(this).parent().css('z-index', '0');
       $(ui.helper).css('z-index', '0');
 
+      isOperation = false;
       isLongPressActive = false; // 長押しフラグをリセット
     }
   });
