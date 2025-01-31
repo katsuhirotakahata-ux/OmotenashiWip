@@ -14,7 +14,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0Biz.Service;
 using System.Reflection;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -58,12 +57,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
-
             for (int i = 0; i < cstmr.Count; i++)
-            {   
+            {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
-            SetLtcFlgAndZyuyoMemo(ret, ZyuyoFlg,cp.cdKaisya);
+
             return ret;
         }
 
@@ -83,9 +82,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
-            SetLtcFlgAndZyuyoMemo(ret, ZyuyoFlg, cp.cdKaisya);
+
             return ret;
         }
 
@@ -105,9 +105,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
-            SetLtcFlgAndZyuyoMemo(ret, ZyuyoFlg, cp.cdKaisya);
+
             return ret;
         }
 
@@ -127,9 +128,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
-            SetLtcFlgAndZyuyoMemo(ret, ZyuyoFlg, cp.cdKaisya);
+
             return ret;
         }
 
@@ -149,9 +151,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
-            SetLtcFlgAndZyuyoMemo(ret, ZyuyoFlg, cp.cdKaisya);
+
             return ret;
         }
 
@@ -169,13 +172,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             SC9L30337Model ret = new SC9L30337Model();
-            if (cstmr.Count > 0) 
+            if (cstmr.Count > 0)
             {
+                cstmr[0].ZyuyoFlg = ZyuyoFlg;
                 ret = SetCstmrInfo(cp, cstmr[0]);
-                List<SC9L30337Model> list = new List<SC9L30337Model>();
-                list.Add(ret);
-                SetLtcFlgAndZyuyoMemo(list, ZyuyoFlg, cp.cdKaisya);
             }
+
             return ret;
         }
 
@@ -194,7 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
-            for (int i = 0; i < cmpn.Count; i++) 
+            for (int i = 0; i < cmpn.Count; i++)
             {
                 // 同伴者リスト
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
@@ -212,11 +214,25 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cstmr"></param>
         /// <param name="companion"></param>
         /// <returns></returns>
-        private SC9L30337Model SetCstmrInfo(CommonParameter cp, CSTMR_DTO cstmr) 
+        private SC9L30337Model SetCstmrInfo(CommonParameter cp, CSTMR_DTO cstmr)
         {
             SC9L30337Model ret = new SC9L30337Model();
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
             L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
+            string ltcFlg = "";
+            if (cstmr.cdMCstmr != 0)
+            {
+                ltcFlg = l0DbCon.CustomerDetails.GetLtcFlag(cstmr.cdMCstmr, cp.cdKaisya);
+            }
+            if (!String.IsNullOrEmpty(cstmr.ZyuyoFlg) && cstmr.cdCCstmr != 0)
+            {
+                if (cstmr.ZyuyoFlg.Equals("1")){
+                    cstmr.ZyuyoMemo = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(cp.cdKaisya, cstmr.cdCCstmr);
+                    ret.ZyuyoMemo = cstmr.ZyuyoMemo;
+                }
+                ret.ZyuyoFlg = cstmr.ZyuyoFlg;
+            }
+            ret.KbLtc = ltcFlg;
             // パラメータ取得
             double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
             double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
@@ -230,11 +246,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.Id = cstmr.rttId;                                                 // 来店通知ID
             ret.ChipType = cstmr.kbChip;                                          // チップ区分
             ret.ChipNo = cstmr.noChip;                                            // チップNo
-                                                                                
+
             ret.CustomerNo = cstmr.cdCCstmr;                                      // チップの顧客ID
             ret.MCustomerNo = cstmr.cdMCstmr;                                     // 名義人の顧客ID
             ret.VehicleId = cstmr.cdVcl;                                          // 車両ID
-                                                                                
+
             ret.FloorCode = cstmr.cdTFloor;                                       // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                         // エリアコード
             ret.AreaKb = cstmr.kbTArea;                                           // エリア区分
@@ -278,7 +294,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ret.WorkComp = ConvUtil.IsWorkComplete(cstmr.cdUMokuteki,             // 各ステータスを判断して完了か確認
                                                    cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus,
-                                                   (cstmr.dtWashCancel == null ? true : false), washManage ); 
+                                                   (cstmr.dtWashCancel == null ? true : false), washManage);
 
             ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);    // お客様文字色
@@ -317,9 +333,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 来店目的警告表示フラグ
-            ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING || 
-                                    cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
-                                 ? true 
+            ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
+                                    cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
+                                 ? true
                                  : false;
 
             // 同伴者リストを作成
@@ -386,71 +402,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
             {
-                    return defaultValue;
+                return defaultValue;
             }
             return settingData.SettingValue.Trim();
-        }
-
-        /// <summary>
-        /// チップのモデルにLTCフラグと最新の重要メモを追加
-        /// </summary>
-        /// <param name="ret">チープモデル</param>
-        /// <param name="ZyuyoFlg">重要メモ表示区分</param>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <returns></returns>
-        private void SetLtcFlgAndZyuyoMemo(List<SC9L30337Model> ret,string ZyuyoFlg,string cdKaisya)
-        {
-            List<string> cdCstmrList = new List<string>();
-            
-            if (ret != null && ret.Any())
-            {
-                cdCstmrList = ret
-                                          .Where(chip => chip.CustomerNo != 0)
-                                          .Select(chip => chip.CustomerNo.ToString())
-                                          .Distinct()
-                                          .ToList();
-            }
-            List<TVWL010TDTO> cstmrList = new List<TVWL010TDTO>();
-            var cstmrDict = new Dictionary<decimal?, string>();
-            var zyuyoMemoDict = new Dictionary<decimal, string>();
-            if (cdCstmrList != null && cdCstmrList.Any())
-            {
-                var l0SvcCon = new L0ServiceContext(this.ProgramId);
-                L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
-                cstmrList = l0DbCon.CustomerDetails.GetLtcFlag(cdCstmrList, cdKaisya);
-                if (cstmrList != null && cstmrList.Any())
-                {
-                    cstmrDict = cstmrList.ToDictionary(dto => dto.CdCstmr, dto => dto.KbLtc);
-                }
-                if (ZyuyoFlg.Equals("1") && cstmrList != null && cstmrList.Any())
-                {
-                    List<ZyuyoMemoModel> zyuyoMemoModels = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(cdKaisya, cstmrList);
-                    if (zyuyoMemoModels != null && zyuyoMemoModels.Any())
-                    {
-                        zyuyoMemoDict = zyuyoMemoModels.ToDictionary(zyuyoMemoModel => zyuyoMemoModel.CdCstmr, zyuyoMemoModel => zyuyoMemoModel.MjZyuyoMem);
-                    }
-                }
-            }
-            for (int i = 0; i < ret.Count; i++)
-            {
-                ret[i].ZyuyoFlg = ZyuyoFlg;
-                if (cstmrDict != null && cstmrDict.Count > 0)
-                {
-                    if (cstmrDict.TryGetValue(ret[i].CustomerNo, out var matchingKbLtc))
-                    {
-                        //ltcフラグ確認
-                        ret[i].KbLtc = matchingKbLtc;
-                    }
-                    if (ZyuyoFlg.Equals("1") && zyuyoMemoDict != null && zyuyoMemoDict.Count > 0)
-                    {
-                        //重要メモ取得
-                        if (zyuyoMemoDict.TryGetValue(ret[i].CustomerNo, out var memo))
-                        {
-                            ret[i].ZyuyoMemo = memo;
-                        }
-                    }
-                }
-            }
         }
 
         #endregion

@@ -406,7 +406,8 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 最新の重要メモ
         /// </summary>
-        public string ZyuyoMemo { get; set; }
+        [Column("MJ_ZYUYOMEM")]
+        public string MjZyuyomem { get; set; }
 
         /// <summary>
         /// 誕生日
@@ -414,11 +415,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("DD_SEINEN")]
         public string DdSeinen { get; set; }
 
-        /// <summary>
-        /// 重要メモ
-        /// </summary>
-        [Column("MJ_ZYUYOMEM")]
-        public string MjZyuyomem { get; set; }
 
         /// <summary>
         /// 車両位置
