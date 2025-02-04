@@ -690,6 +690,7 @@
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\channel_e-crb_logo.png" />
+    <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\potal_icon.png" />
     <Content Include="Image\Common\select_arrow.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />

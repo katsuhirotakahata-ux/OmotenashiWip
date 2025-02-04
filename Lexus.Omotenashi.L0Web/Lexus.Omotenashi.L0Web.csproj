@@ -370,6 +370,7 @@
     <Content Include="Image\Common\button_blue.png" />
     <Content Include="Image\Common\button_gray.png" />
     <Content Include="Image\Common\button_yellow.png" />
+    <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\chipComstoreButton1.png" />
     <Content Include="Image\Common\chipComstoreButton2.png" />
     <Content Include="Image\Common\chipComstoreButton3.png" />
