@@ -165,6 +165,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// LTCフラグ
         /// </summary>
         public string KbLtc { get; set; }
+
+        /// <summary>
+        /// 車両画像ファイル名
+        /// </summary>
+        //[Column("MJ_VCLPICNM")]
+        public string MjVclpicnm { get; set; }
     }
 
 }

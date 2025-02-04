@@ -8,6 +8,8 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -90,6 +92,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 来店通知
                 // 来店通知情報取得
                 dto = this.DbContext.DetailCommonHeader.GetRaitenInfo(rttCd.Value);
+
+                if (!string.IsNullOrWhiteSpace(dto.MjVclpicnm))
+                {
+                    headerInfo.MjVclpicnm = Path.Combine(ConfigurationManager.AppSettings["CarPicturePath"], dto.MjVclpicnm);
+                }
+                else
+                {
+                    headerInfo.MjVclpicnm = string.Empty;
+                }
             }
             else if (CheckId(yoyakuCd))
             {

@@ -162,12 +162,12 @@
 
 .reservation-information-carinfo-name {
 	float: left;
-	min-width: 596px;
 	height: 154px;
-	padding: 32px 0 0 30px;
+	padding: 22px 0 0 10px;
 }
-.reservation-information-carinfo-name.width530 {
-	min-width: 530px;
+.reservation-information-carinfo-name.width50 {
+	display: flex;
+    justify-content: space-between;
 }
 .reservation-information-carinfo-number-box {
 	height: 52px;
@@ -186,6 +186,15 @@
 	font-size: 44px;
 	text-align: right;
 	letter-spacing: 5px;
+}
+.reservation-information-carinfo-number03 {
+	width: 205px;
+	height: 115px;
+}
+.gkCarPic {
+	height: 115px;
+	object-fit: contain;
+	width: 100%;
 }
 .reservation-information-carinfo-model-box {
 	height: 52px;
@@ -216,7 +225,7 @@
 	float: left;
 	width: 94px;
 	height: 154px;
-	padding: 22px 20px 0 0;
+	padding: 22px 10px 0 0;
 }
 .reservation-information-carinfo-inspectiondate {
 	height: 68px;
@@ -269,9 +278,9 @@
 }
 .reservation-information-carinfo-shopdetails {
 	float: left;
-	width: 320px;
+	width: 311px;
 	height: 154px;
-	padding: 13px 0 0 0;
+	padding: 13px 0 0 10px;
 }
 .reservation-information-carinfo-shopdetails ul {}
 .reservation-information-carinfo-shopdetails li {
