@@ -15,7 +15,8 @@ using Lexus.Omotenashi.BC9L09914Biz.Service;
 using Lexus.Omotenashi.BC9L09914DBAccess;
 using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
-using Microsoft.WindowsAzure.Storage.Blob;
+
+using Azure.Storage.Blobs;
 
 namespace Lexus.Omotenashi.BC9L09914Biz
 {
@@ -79,37 +80,29 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         /// <param name="filePath">ファイルパス</param>
         public void Upload(string blobName,string filePath)
         {
-            string blobServiceEndpoint = ConfigurationManager.AppSettings["BlobServiceEndpoint"]; // ストレージアカウントの URI
-            string sasToken = ConfigurationManager.AppSettings["SASToken"]; // SAS トークン
-
+            System.Net.ServicePointManager.SecurityProtocol =
+    System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
+            string sasToken = ConfigurationManager.AppSettings["SASToken"];
+            string accountName = ConfigurationManager.AppSettings["AccountName"];
+            string storageAccountUrl = $"https://{accountName}.blob.core.windows.net/{sasToken}";
+            BlobServiceClient blobServiceClient = new BlobServiceClient(new Uri(storageAccountUrl));
             // コンテナ名
-            string containerName = "omotenashiData"; // コンテナ名
-
-            // Blob の URI を構成
-            string containerUrl = $"{blobServiceEndpoint}/{containerName}?{sasToken}";
-
-            Uri containerUri = new Uri(containerUrl);
-            CloudBlobContainer container = new CloudBlobContainer(containerUri);
-
+            string containerName = "omotenashidata"; // コンテナ名
             try
             {
-                bool containerExists = container.Exists();
-
-                if (!containerExists)
-                {
-                    container.CreateIfNotExists();
-                }
-                CloudBlockBlob blockBlob = container.GetBlockBlobReference(blobName);
+                BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
+                containerClient.CreateIfNotExists();
+                BlobClient blobClient = containerClient.GetBlobClient(blobName);
                 // ファイルをアップロード (上書き可能)
                 using (var fs = File.OpenRead(filePath))
                 {
-                    blockBlob.UploadFromStream(fs);
+                    blobClient.Upload(fs, overwrite: true);
                 }
                 Console.WriteLine("ファイルが正常にアップロードされました。");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"エラーが発生しました: {ex.Message}");
+                Log.Error($"エラーが発生しました: {ex.Message}");
                 throw;
             }
         }

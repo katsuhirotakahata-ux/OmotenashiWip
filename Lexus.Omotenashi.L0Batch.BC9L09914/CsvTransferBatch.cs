@@ -13,7 +13,6 @@ using System.Text;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using System.Collections.Generic;
-using Ionic.Zip;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09914
 {
