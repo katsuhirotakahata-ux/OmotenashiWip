@@ -413,6 +413,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //もしかしてフラグ
                     Parameter["FGMOSI"] = string.Empty;
 
+                    //車両画像
+                    Parameter["VCLIMAGE"] = notifyEntity.MjVclpicnm;
+
                     //予約情報有りの場合
                     if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
                     {

@@ -75,6 +75,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string KaoImag { get; set; }
 
         /// <summary>
+        /// 車両画像
+        /// </summary>
+        [Column("MJ_VCLPICNM")]
+        public string Vclpicnm { get; set; }
+
+        /// <summary>
         /// 特記事項
         /// </summary>
         [Column("TOKKIJIKO")]

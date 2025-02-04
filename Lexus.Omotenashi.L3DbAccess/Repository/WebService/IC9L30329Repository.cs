@@ -61,6 +61,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.CD_STAFF CD_STAFF,");             // 担当SCコード
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    L241V.MJ_SSKAOIMG MJ_SKAOIMG,");        // 顔画像
+                sql.AppendLine("    L225T.MJ_VCLPICNM,");                   // 車両画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)");
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
@@ -115,6 +116,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
                 sql.AppendLine("INNER JOIN TVWL240V L240V -- 来店通知");
                 sql.AppendLine("        ON L240V.CD_RTT     = L310T.CD_RTT");
+                sql.AppendLine("INNER JOIN TVWL225T L225T -- 来店通知");
+                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("INNER JOIN TVWL241V L241V  -- 来店_客リスト");
                 sql.AppendLine("        ON L240V.CD_RTT     = L241V.CD_RTT");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L241V.CD_CSTMR");
@@ -191,6 +194,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.CD_STAFF CD_STAFF,");             // 担当SCコード
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    NULL MJ_SKAOIMG,");                     // 顔画像
+                sql.AppendLine("    L225T.MJ_VCLPICNM,");                   // 車両画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)");
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
@@ -243,6 +247,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
                 sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
                 sql.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT");
+                sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
+                sql.AppendLine("       ON L310T.CD_RTT = L225T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");

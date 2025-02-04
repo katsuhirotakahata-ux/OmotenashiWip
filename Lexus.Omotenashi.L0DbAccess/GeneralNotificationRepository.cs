@@ -159,6 +159,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
                 sql.AppendLine("    L101T.CD_NYUSYUKKO, ");                 // 入出庫区分
                 sql.AppendLine("    L101T.CD_SMBYOYAKU, ");                 // SMB予約ID
+                sql.AppendLine("    L225T.MJ_VCLPICNM,");                   // 車両画像
                 // ----------------  BusinessInfo ----------------
                 sql.AppendLine("    L240V.MJ_SNTAGYME, ");                  // その他ご用命
                 // ----------------       END       ----------------
@@ -174,6 +175,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("INNER JOIN TVWL241V L241V  -- 来店_客リスト");
                 sql.AppendLine("        ON L240V.CD_RTT     = L241V.CD_RTT");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L241V.CD_CSTMR");
+                sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
+                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
@@ -286,6 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
                 sql.AppendLine("    L101T.CD_NYUSYUKKO, ");                 // 入出庫区分
                 sql.AppendLine("    L101T.CD_SMBYOYAKU, ");                 // SMB予約ID
+                sql.AppendLine("    L225T.MJ_VCLPICNM,");                   // 車両画像
                 // ----------------  BusinessInfo ----------------
                 sql.AppendLine("    L240V.MJ_SNTAGYME, ");                  // その他ご用命
                 // ----------------       END       ----------------
@@ -298,6 +302,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
                 sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
                 sql.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT");
+                sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
+                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");

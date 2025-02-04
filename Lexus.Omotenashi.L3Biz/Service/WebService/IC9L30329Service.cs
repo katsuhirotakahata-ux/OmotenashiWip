@@ -239,6 +239,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //AppleWatch用にPathを取得
             string strFacePath = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW];
 
+            //AppleWatch用に車両画像Pathを取得
+            string strVclPath = ConfigurationManager.AppSettings[PgConst.AppSettings.GATE_CAMERA_IMAGE_PATH_BASE_AW];
+
             // Common値の設定
             createRespDetail.Common = new IC9L30329ResponseXmlData.DetailCommon()
             {
@@ -359,6 +362,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                  ,
                     CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "-",
                     SelfCarWashFlg = customerInfo.SelfCarWashFlg != null ? customerInfo.SelfCarWashFlg : "",
+                    VclImage = customerInfo.Vclpicnm != null ? System.IO.Path.Combine(strVclPath, customerInfo.Vclpicnm.Replace(@"\", "/")) : "",
                 };
 
                 // BussinessInfo値の設定

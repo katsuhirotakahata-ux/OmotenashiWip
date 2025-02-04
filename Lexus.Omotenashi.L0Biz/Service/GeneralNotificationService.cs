@@ -838,6 +838,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {"NYUKO", CnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku)}, // WarehousingTime
                         {"KANRYO", CnvNullToString(customerInfo.DdSgyoend + customerInfo.TmSgyoend)}, // WorkCompletionTime
                         {"HIKYOTEI", ConvertHikyotei(customerInfo)}, // DeliveryTime
+                        {"LASTSEAR", originalParameters["LASTSEAR"]},
 
                         //IC9L30329Serviceでは詰めていないため、IC9L40000向けと判断
                         {"RAITENJIKOKU", ""}, // RaitenJikoku
@@ -1106,7 +1107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sb.AppendFormat("\"{0}\":\"{1}\",", SecurityElement.Escape(key), JsonValueEscape(parameters[key]));
             }
 
-            sb.Append("\"DISPLAYFLG\":\"33554431\"");
+            sb.Append("\"DISPLAYFLG\":\"134217727\"");
             sb.Append("}}");
 
             return sb.ToString();
