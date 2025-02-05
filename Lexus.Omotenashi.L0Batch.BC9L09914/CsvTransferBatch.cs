@@ -13,6 +13,7 @@ using System.Text;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09914
 {
@@ -24,7 +25,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
         /// メイン処理
         /// </summary>
         /// <param name="args"></param>
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             // ログ出力
             Log.Info(string.Format("Start."));
@@ -55,7 +56,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
                     try
                     {
                         attempt++;
-                        context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
+                   await context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
                        // 正常終了のコードを設定
                        code = Constant.EXIT_CODE.SUCCESS;
                         break;

@@ -17,6 +17,7 @@ using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
 
 using Azure.Storage.Blobs;
+using Azure.Storage.Blobs.Models;
 
 namespace Lexus.Omotenashi.BC9L09914Biz
 {
@@ -78,20 +79,21 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         /// </summary>
         /// <param name="blobName">ファイル名</param>
         /// <param name="filePath">ファイルパス</param>
-        public void Upload(string blobName,string filePath)
+        public async Task Upload(string blobName,string filePath)
         {
             System.Net.ServicePointManager.SecurityProtocol =
     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
-            string accountName = ConfigurationManager.AppSettings["AccountName"];
-            string storageAccountUrl = $"https://{accountName}.blob.core.windows.net/{sasToken}";
-            BlobServiceClient blobServiceClient = new BlobServiceClient(new Uri(storageAccountUrl));
+            string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
+            BlobServiceClient blobServiceClient = new BlobServiceClient(new Uri($"{blobServiceUri}?{sasToken}"));
+
+
             // コンテナ名
             string containerName = "omotenashidata"; // コンテナ名
             try
             {
                 BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
-                containerClient.CreateIfNotExists();
+                await containerClient.CreateIfNotExistsAsync();
                 BlobClient blobClient = containerClient.GetBlobClient(blobName);
                 // ファイルをアップロード (上書き可能)
                 using (var fs = File.OpenRead(filePath))
