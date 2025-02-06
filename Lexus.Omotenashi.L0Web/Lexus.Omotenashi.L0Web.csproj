@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -13,7 +13,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Lexus.Omotenashi.L0Web</RootNamespace>
     <AssemblyName>Lexus.Omotenashi.L0Web</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
@@ -24,6 +24,7 @@
     <RestorePackages>true</RestorePackages>
     <Use64BitIISExpress />
     <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -195,6 +196,7 @@
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00251Controller.cs" />
+    <Compile Include="Controllers\SC9L00254Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
@@ -257,6 +259,7 @@
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
     <Content Include="Content\SC9L00253_ipad.css" />
+    <Content Include="Content\SC9L00254.css" />
     <Content Include="Content\SC9L09801.css" />
     <Content Include="Content\SC9L09802.css" />
     <Content Include="Content\SC9L09804.css" />
@@ -541,6 +544,8 @@
     <Content Include="Scripts\SC9L00243.js" />
     <Content Include="Scripts\SC9L00251.js" />
     <Content Include="Scripts\SC9L00253.js" />
+    <Content Include="Scripts\SC9L00254.js" />
+    <Content Include="Scripts\SC9L00254PopUp.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\L0.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
@@ -673,6 +678,7 @@
     <Content Include="Views\SC9L09816\Index.cshtml" />
     <Content Include="Views\SC9L09912\Index.cshtml" />
     <Content Include="Views\SC9L09817\Index.cshtml" />
+    <Content Include="Views\SC9L00254\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

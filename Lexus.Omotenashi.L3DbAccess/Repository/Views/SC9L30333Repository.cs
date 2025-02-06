@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -138,6 +139,220 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
                 return dto;
+            }
+        }
+
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <exception cref="ApplicationException"></exception>
+        public void CreateMoveHistory(string cdKaisya, string cdTenpo, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT INTO TVWL321T ( ");
+                sql.AppendLine("   CD_LOG ");
+                sql.AppendLine("   , CD_KAISYA ");
+                sql.AppendLine("   , CD_TENPO ");
+                sql.AppendLine("   , CD_RTT ");
+                sql.AppendLine("   , KB_TFLOOR ");
+                sql.AppendLine("   , CD_TFLOOR ");
+                sql.AppendLine("   , CD_TAREA ");
+                sql.AppendLine("   , CD_TABLENO ");
+                sql.AppendLine("   , DT_MOVE ");
+                sql.AppendLine("   , KB_RCHIP ");
+                sql.AppendLine("   , DT_SAKUSEI ");
+                sql.AppendLine("   , DT_KOSIN ");
+                sql.AppendLine("   , CD_SKSISYA ");
+                sql.AppendLine("   , CD_KSNSYA ");
+                sql.AppendLine("   , CD_SKSIKINO ");
+                sql.AppendLine("   , CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" VALUES ( ");
+                sql.AppendLine("   TVWL321S.NEXTVAL ");
+                sql.AppendLine("   , :CD_KAISYA ");
+                sql.AppendLine("   , :CD_TENPO ");
+                sql.AppendLine("   , :CD_RTT ");
+                sql.AppendLine("   , :KB_TFLOOR ");
+                sql.AppendLine("   , :CD_TFLOOR ");
+                sql.AppendLine("   , :CD_TAREA ");
+                sql.AppendLine("   , :CD_TABLENO ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :KB_RCHIP ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :CD_SKSISYA ");
+                sql.AppendLine("   , :CD_KSNSYA ");
+                sql.AppendLine("   , :CD_SKSIKINO ");
+                sql.AppendLine("   , :CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_RTT", cdRtt);
+                command.Add(":CD_TAREA", cdTarea);
+                command.Add(":CD_TABLENO", cdTableNo);
+                command.Add(":CD_TFLOOR", cdTfloor);
+                command.Add(":KB_TFLOOR", kbTfloor);
+
+                if (chipNo == L3Constant.DB.KB_RCHIP.PARENT)
+                {
+                    command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                }
+                else
+                {
+                    command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
+                }
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                command.CommandText = sql.ToString();
+
+                this.ExecuteNonQuery(command);
+            }
+        }
+
+        /// <summary>
+        /// 移動回数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfoor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>使用回数</returns>
+        public int GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, string cdTarea, string cdTableNo)
+        {
+            // 件数
+            int count = 0;
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT COUNT(*) ");
+                sql.AppendLine(" FROM TVWL321T ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("   CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("   AND KB_TFLOOR = :KB_TFLOOR ");
+                sql.AppendLine("   AND CD_TFLOOR = :CD_TFLOOR ");
+                sql.AppendLine("   AND CD_TAREA = :CD_TAREA ");
+                sql.AppendLine("   AND TRUNC(DT_MOVE) = TRUNC(SYSDATE) ");
+
+                // テーブル管理をしているエリアの場合
+                if (cdTableNo != null)
+                {
+                    sql.AppendLine("   AND CD_TABLENO = :CD_TABLENO ");
+                }
+
+                cmd.CommandText = sql.ToString();
+
+                // パラメータ構築
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":KB_TFLOOR", kbTfloor);
+                cmd.Add(":CD_TFLOOR", cdTfoor);
+                cmd.Add(":CD_TAREA", cdTarea);
+
+                // テーブル管理をしているエリアの場合
+                if (cdTableNo != null)
+                {
+                    cmd.Add(":CD_TABLENO", cdTableNo);
+                }
+
+                count = Convert.ToInt32(this.ExecuteScalar(cmd));
+
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// 座席またはエリア使用情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>座席使用情報</returns>
+        public List<SC9L30333SeatList_DTO> GetSeatList(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfloor, string cdTarea, string cdTableNo)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("  T321.DT_MOVE ");            // 移動時間
+                sql.AppendLine("  , T321.KB_RCHIP ");         // チップ区分
+                sql.AppendLine("  , T225.KJ_OKYAKUM ");       // お客さま名漢字
+                sql.AppendLine("  , T225.KJ_TANSCMEI ");      // 担当SC名
+                sql.AppendLine("  , T225.MJ_SYASYU ");　　　　// 車名
+                sql.AppendLine("  , T225.KJ_RIKUSIM  ");      // 登録NO陸士名称
+                sql.AppendLine("  , T225.KB_NOSYASYU ");      // 登録NO車種区分
+                sql.AppendLine("  , T225.CD_NOGYOTAI ");      // 登録NO業態コード(表示)
+                sql.AppendLine("  , T225.NO_NOSEIRI ");       // 登録NO整理番号
+                sql.AppendLine("  , T225.MJ_RTMOKUTEKI ");    // 来店通知来店目的名称
+                sql.AppendLine("  , T225.CD_UKEST ");         // 受付ステータス
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("  TVWL321T T321 ");
+                sql.AppendLine("  INNER JOIN TVWL225T T225 ");
+                sql.AppendLine("   ON T321.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("   AND T321.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("   AND T321.CD_RTT = T225.CD_RTT ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  AND T321.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("  AND T321.KB_TFLOOR = :KB_TFLOOR ");
+                sql.AppendLine("  AND T321.CD_TFLOOR = :CD_TFLOOR ");
+                sql.AppendLine("  AND T321.CD_TAREA = :CD_TAREA ");
+
+                // テーブル管理をしているエリアの場合
+                if (cdTableNo != null)
+                {
+                    sql.AppendLine(" AND T321.CD_TABLENO = :CD_TABLENO ");
+                }
+                sql.AppendLine("  AND TRUNC(T321.DT_MOVE) = TRUNC(SYSDATE) ");
+                sql.AppendLine(" ORDER BY ");
+                sql.AppendLine("  T321.DT_MOVE DESC, T321.CD_LOG DESC ");
+
+                // パラメータ構築
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":KB_TFLOOR", kbTfloor);
+                cmd.Add(":CD_TFLOOR", cdTfloor);
+                cmd.Add(":CD_TAREA", cdTarea);
+
+                // テーブル管理をしているエリアの場合
+                if (cdTableNo != null)
+                {
+                    cmd.Add(":CD_TABLENO", cdTableNo);
+                }
+
+                cmd.CommandText = sql.ToString();
+
+                Fill(dt, cmd);
+
+                var list = new List<SC9L30333SeatList_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<SC9L30333SeatList_DTO>(list, dt);
+
+                return list;
             }
         }
     }

@@ -1,0 +1,185 @@
+﻿/*LoadingIcon */
+#SC9L00254-Loading {
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    position: absolute;
+}
+
+#SC9L00254_LoadingIcon {
+    animation: LoadingAnimation 2s linear infinite;
+    left: 43%;
+    top: 43%;
+    width: 75px;
+    height: 75px;
+    position: absolute;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seat-list-popup-content {
+    padding: 32px;
+    background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
+    background-repeat: no-repeat;
+}
+
+.seat-list-table {
+    height: 377px;
+}
+
+    .seat-list-table thead {
+        display: block;
+    }
+
+    .seat-list-table tbody {
+        display: block;
+        height: 312px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .seat-list-table th {
+        padding: 12px 12px;
+        font-weight: normal;
+        background: #333333;
+        vertical-align: middle;
+        color: white
+    }
+
+    .seat-list-table td {
+        padding: 12px 12px;
+        background: #ebebeb;
+        color: #000;
+        border-bottom: 0.5px solid gray;
+        height: 38px;
+        vertical-align: middle;
+    }
+
+.sit-time {
+    text-align: left;
+    width: 150px;
+    min-width: 150px;
+    border-right: 1px solid gray;
+}
+
+.floor-name {
+    text-align: left;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    border-right: 1px solid gray;
+}
+
+.area-name {
+    text-align: left;
+    width: 524px;
+    min-width: 524px;
+    max-width: 524px;
+    border-right: 1px solid gray;
+}
+
+.table-name {
+    text-align: left;
+    width: 273px;
+    min-width: 273px;
+    max-width: 273px;
+    border-right: 1px solid gray;
+}
+
+.okyaku-name {
+    text-align: left;
+    width: 265px;
+    min-width: 265px;
+    max-width: 265px;
+}
+
+.seat-list-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.seat-list-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ポップアップ背景 */
+.seat-list-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 899;
+}
+
+.zasekiDlg.ui-dialog .ui-dialog-titlebar {
+    padding: 0px;
+    text-align: center;
+    border: none;
+}
+
+.zasekiDlg.ui-dialog .ui-dialog-title {
+    width: 100%;
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    background-image: -webkit-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    background-image: -ms-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    margin: 0px;
+    display: block;
+    font-weight: normal;
+}
+
+.zasekiDlg.ui-dialog {
+    padding: 0px;
+    border: none;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    background: white;
+}
+
+.ui-widget-overlay {
+    z-index: 899;
+    background-color: rgba(0,0,0,0.7);
+    opacity: 1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+td.no-list {
+    text-align: center;
+    color: white;
+    padding-top: 20px;
+    background: none;
+    width: 1412px;
+    border-bottom: none;
+}

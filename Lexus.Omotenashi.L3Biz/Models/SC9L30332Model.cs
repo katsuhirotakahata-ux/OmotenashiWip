@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// フロア情報
         /// </summary>
         public List<TFLOOR> tFloor { get; set; }
-                       
+
         /// <summary>
         /// エリア情報
         /// </summary>
@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public SC9L30332Model() 
+        public SC9L30332Model()
         {
             Layout = new List<LAYOUT>();
             tFloor = new List<TFLOOR>();
@@ -79,9 +79,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// レイアウト設定を登録する
         /// </summary>
-        public void setLayoutInfo(LAYOUT_DTO aData) 
+        public void setLayoutInfo(LAYOUT_DTO aData)
         {
-            Layout.Add(new LAYOUT(aData));   
+            Layout.Add(new LAYOUT(aData));
         }
 
         /// <summary>
@@ -167,13 +167,13 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 移動先店内エリアコード
         /// </summary>
         public string cdTArea { get; set; }
-        
+
         /// <summary>
         /// パラメータ設定
         /// </summary>
         /// <param name="setNo"></param>
         /// <param name="cdTFloor"></param>
-        public TFLOOR(TFLOOR_DTO aData) 
+        public TFLOOR(TFLOOR_DTO aData)
         {
             this.cdTFloor = aData.cdTFloor;
             this.mjTFloor = aData.mjTFloor;
@@ -306,13 +306,13 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
     /// <summary>
     /// お客様移動モデル
     /// </summary>
-    public class SC9L30332MoveVisitor 
-    { 
+    public class SC9L30332MoveVisitor
+    {
         /// <summary>
         /// 来店通知ID
         /// </summary>
         public string rttid { get; set; }
-        
+
         /// <summary>
         /// チップ番号
         /// </summary>
@@ -367,16 +367,47 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 外出フラグ
         /// </summary>
         public string flgGaisyutu { get; set; }
-        
+
         /// <summary>
         /// 戻り日時
         /// </summary>
         public string dtOutTime { get; set; }
-        
+
         /// <summary>
         /// 戻り時間
         /// </summary>
         public string tmOutTime { get; set; }
-        
+
+    }
+
+    /// <summary>
+    /// 来店者チップの最終移動情報取得
+    /// </summary>
+    public class SC9L30332LastMove
+    {
+        /// <summary>
+        /// フロア区分
+        /// </summary>
+        public string KbTfloor { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string CdTfloor { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 最終座席情報の有無
+        /// </summary>
+        public Boolean IsMoveInfo { get; set; }
     }
 }

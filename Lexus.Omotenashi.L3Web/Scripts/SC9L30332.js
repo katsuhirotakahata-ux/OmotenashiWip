@@ -1300,7 +1300,7 @@ var L30332Const;
                             },
                             'はい': function () {
                                 // チップを統合する
-                                L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
+                                L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode, L30337Model.draggingData.tableNo)
                                 $(this).dialog('close');
                             }
                         }
@@ -1335,6 +1335,7 @@ var L30332Const;
             L30337Model.draggingData.RFIDlink = L30332.GetChipParameter(target,  'data-rfid-liked-datetime');
             L30337Model.draggingData.PurposeCode = L30332.GetChipParameter(target,  'data-purposecode');
             L30337Model.draggingData.workcomp = L30332.GetChipParameter(target,  'data-workcomp');
+            L30337Model.draggingData.tableNo = L30332.GetChipParameter(target, 'data-table-no');
 
             // コピーチップ表示を消す
             L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
@@ -1790,8 +1791,12 @@ var L30332Const;
 
             L3Common.post(url, param,
                 function (data, textStatus, xhr) {
+                    if (data == -2) {
+                        // エラーダイアログとログ出力
+                        L30332Biz.aJaxReturnCodeErr(L30332Model.ErrMsg[28], L30332Model.ErrMsg[28], data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR);
+                    }
                     // 共通エラー処理の呼び出し
-                    if (data != "0") {
+                    if (data == -1) {
                         L30332Biz.aJaxReturnCodeErr(msg, msg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR);
                     }
                 },
@@ -2016,18 +2021,24 @@ var L30332Const;
         },
 
         /* チップを統合する */
-        SetMergeChip: function (rttId, chipNo, cstmrId, atFloor, areaCd) {
+        SetMergeChip: function (rttId, chipNo, cstmrId, atFloor, areaCd, tableNo) {
 
-            L3Common.post(L30332Model.Setting.Action.SetMergeChip,
-                          {
-                              rttId: rttId,
-                              chipNo: chipNo,
-                              cstmrId: cstmrId,
-                              tFloor: atFloor,
-                              areaCd: areaCd
-                          },
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+                cstmrId: cstmrId,
+                tFloor: atFloor,
+                areaCd: areaCd,
+                tableNo: tableNo
+            }
+
+            L3Common.post(L30332Model.Setting.Action.SetMergeChip, param,
                           function (data, textStatus, xhr) {
-                              if (data == -1) {
+                              if (data == -2) {
+                                  // エラーダイアログとログ出力
+                                  L30332Biz.aJaxReturnCodeErr(L30332Model.ErrMsg[28], L30332Model.ErrMsg[28], data, xhr, textStatus, L30332Model.Setting.Action.SetMergeChip, param, L3Const2.MESSAGE.ERR);
+                              }
+                              else if (data == -1) {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[8]);
                               }
                           },

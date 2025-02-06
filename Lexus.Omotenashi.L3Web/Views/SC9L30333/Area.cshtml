@@ -10,13 +10,13 @@
         cellWidth = 100.0 / Model.DispArea.Width;
         cellHeight = 100.0 / Model.DispArea.Height;
     }
-    
+
     // 来店入店エリアと高さが2マス分以上のエリアはスクロールボタンを大きくする
-    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN; 
-                    
+    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN;
+
 }
 
-<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode" data-area-category ="@Model.Category" data-area-teaaleart ="@Model.KbTeicyaAlert" data-area-teicyaarea ="@Model.KbTeicyaArea">
+<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode" data-area-category="@Model.Category" data-area-teaaleart="@Model.KbTeicyaAlert" data-area-teicyaarea="@Model.KbTeicyaArea">
     @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN || Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE)
     {
         <div class="area-title-in ellipsis">@Model.Name</div>
@@ -30,6 +30,10 @@
         @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
         {
             <div class="area-chips chip-scrollable">
+                @if (Model.Category == L3Constant.DB.KB_TAREA.TENPO_AREA)
+                {
+                    <a class="table-count" href="#" id="sitCount"></a>
+                }
                 @foreach (var chip in Model.Tables.SelectMany(row => row.Chips))
                 {
                     @Html.Partial("_SC9L30337", chip)
@@ -57,19 +61,43 @@
                     var table = Model.Tables.DefaultIfEmpty(null).FirstOrDefault(t => t.DispOrder == idx);
                     if (table != null)
                     {
-                    <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
-                        @Html.Partial("Table", table)
-                    </div>
+                        <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
+                            @Html.Partial("Table", table)
+                        </div>
                     }
                     else
                     {
                         // 対象データが存在しない場合はダミー要素を表示する
-                    <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
-                        <div style="border-width: 1px; border-style: solid; border-color: gray; height: 100%;"></div>
-                    </div>
+                        <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
+                            <div style="border-width: 1px; border-style: solid; border-color: gray; height: 100%;"></div>
+                        </div>
                     }
                 }
             </div>
         }
+    </div>
+    <div class="seat-list-popup-overlay"></div>
+    <div class="seat-list-popup">
+        <div class="seat-list-popup-header">座席使用リスト</div>
+        <div class="seat-list-popup-content">
+            <table border="1" class="seat-list-table" cellspacing="0" cellpadding="0">
+                <thead>
+                    <tr>
+                        <th class="sit-time">移動時間</th>
+                        <th class="name">お名前</th>
+                        <th class="responsibleperson">担当SC</th>
+                        <th class="model">車種</th>
+                        <th class="number">登録NO</th>
+                        <th class="purpose">来店目的</th>
+                        <th class="status">ステータス</th>
+                    </tr>
+                </thead>
+            </table>
+            <div class="seat-list-popup-btn-container">
+                <div class="seat-list-popup-btn">
+                    <p>閉じる</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <returns></returns>
         public List<SC9L30334_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order)
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -83,13 +83,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         {
             return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo ,isKanji);
         }
-        
+
         /// <summary>
         /// 検索退店客リスト情報の取得実行
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -111,6 +111,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         break;
                     case "leave":
                         orderStr = "ORDER BY L310T.DD_TAITEN " + order + ", L240V.DT_UKETSIKE " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "name":
+                        orderStr = "ORDER BY L240V.KJ_OKYAKUM " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "responsible":
+                        orderStr = "ORDER BY L240V.MJ_WTANTO " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "model":
+                        orderStr = "ORDER BY L240V.MJ_SYASYU " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "registrationNumber":
+                        orderStr = "ORDER BY L240V.KJ_RIKUSIM " + order + ", L240V.KB_NOSYASYU " + order + ", L240V.CD_NOGYOTAI " + order + ", L240V.NO_NOSEIRI " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "visitPurpose":
+                        orderStr = "ORDER BY L240V.MJ_UMOKUTEKI " + order + ", L310T.CD_RTT " + order;
                         break;
                     default:
                         break;
@@ -154,7 +169,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     //チップ番号が指定されている場合
                     condition += " AND L310T.NO_RCHIP = :NO_RCHIP ";
                 }
-                
+
 
                 cmd.CommandText =
                   @"-- 退店客リスト画面(SC9L30334)

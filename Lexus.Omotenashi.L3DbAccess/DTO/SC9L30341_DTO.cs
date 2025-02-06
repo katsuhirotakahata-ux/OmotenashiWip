@@ -196,6 +196,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("MJ_SKAOIMG")]
         public string MjSkaoImg { get; set; }
+
+        /// <summary>
+        /// データ更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
     }
 
 

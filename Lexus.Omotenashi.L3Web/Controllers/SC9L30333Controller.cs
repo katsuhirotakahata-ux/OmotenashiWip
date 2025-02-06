@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -565,6 +566,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea, fromAreaKb);
 
+                // エリア区分が店内エリアの場合
+                if (toAreaKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+                {
+                    try
+                    {
+                        Context.SC9L30333.CreateMoveHistory(cp, rttId, toArea, string.Empty, FloorCd, chipNo.ToString(), L3Constant.DB.KB_FLOOR.NORMAL);
+                    }
+                    catch (Exception ex)
+                    {
+                        Context.Abort();
+
+                        Log.Error(cp.TraceProgress(ex.ToString()));
+                        return Json(-2);
+                    }
+                }
+
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
@@ -630,6 +647,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                                       fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb,
                                                       toArea, toAreaKb, toTable, toTeicyaAlertKb, toTeicyaAreaKb);
 
+                try
+                {
+                    Context.SC9L30333.CreateMoveHistory(cp, rttId, toArea, toTable, FloorCd, chipNo.ToString(), L3Constant.DB.KB_FLOOR.NORMAL);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                    Context.Abort();
+                    return Json(-2);
+                }
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
@@ -741,7 +768,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             // おもてなし-1278 add end 戻り時間変更判定
                         }
                     }
+                    try
+                    {
+                        Context.SC9L30333.CreateMoveHistory(cp, rttId, toArea, string.Empty, toFloor, chipNo.ToString(), L3Constant.DB.KB_FLOOR.OUTSIDE);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        Context.Abort();
+                        return Json(-2);
+                    }
 
+                }
+                else
+                {
+                    try
+                    {
+                        Context.SC9L30333.CreateMoveHistory(cp, rttId, toArea, string.Empty, toFloor, chipNo.ToString(), L3Constant.DB.KB_FLOOR.RECEPTION);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        Context.Abort();
+                        return Json(-2);
+                    }
                 }
 
                 Context.Success();
@@ -844,9 +894,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
+        /// <param name="areaKb">エリア区分</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo, string areaKb)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -855,7 +906,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
                 var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, FloorCd, areaCd, tableNo);
+                // エリア区分が店内エリアの場合
+                if (areaKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+                {
+                    try
+                    {
+                        Context.SC9L30333.CreateMoveHistory(cp, rttId, areaCd, tableNo, FloorCd, L3Constant.DB.KB_RCHIP.CHILD, L3Constant.DB.KB_FLOOR.NORMAL);
+                    }
+                    catch (Exception ex)
+                    {
+                        Context.Abort();
 
+                        Log.Error(cp.TraceProgress(ex.ToString()));
+                        return Json(-2);
+                    }
+                }
                 Context.Success();
 
                 if (ret > 0)
@@ -890,9 +955,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
+        /// <param name="tableNo"></param>
+        /// <param name="fromArea">移動前エリアコード</param>
+        /// <param name="fromTable">移動前テーブルコード</param> 
+        /// <param name="areaKb">エリア区分</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MergeChip(decimal rttId, int chipNo, string areaCd)
+        public ActionResult MergeChip(decimal rttId, int chipNo, string areaCd, string tableNo, string fromArea, string fromTable, string areaKb)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -900,9 +969,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 var floor = FloorCd;
+                var createMove = false;
 
                 Context.Start();
                 var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, floor, areaCd);
+
+                // エリア区分が店内エリアの場合
+                if (areaKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+                {
+                    // 移動前のエリアまたはテーブルが移動後と同様の場合座席履歴を登録しない
+                    if (fromArea != areaCd || fromTable != tableNo)
+                    {
+                        try
+                        {
+                            Context.SC9L30333.CreateMoveHistory(cp, rttId, areaCd, tableNo, FloorCd, L3Constant.DB.KB_RCHIP.CHILD, L3Constant.DB.KB_FLOOR.NORMAL);
+                            createMove = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            Context.Abort();
+                            Log.Error(cp.TraceProgress(ex.ToString()));
+                            return Json(new {returnCode = -2, isCreateMove = false});
+                        }
+                    }
+                }
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
@@ -915,14 +1005,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
-                return Json(ret);
+                return Json(new { returnCode = ret, isCreateMove = createMove });
             }
             catch (Exception ex)
             {
                 Context.Abort();
 
                 Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(new { returnCode = -1, isCreateMove = false});
             }
             finally
             {
@@ -1116,6 +1206,38 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             finally
             {
                 Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 座席使用情報取得
+        /// </summary>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSeatList(string cdTfloor, string cdTarea, string cdTableNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                    var ret = Context.SC9L30333.GetSeatList(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, cdTarea, cdTableNo);
+                Context.Success();
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(RET_ERROR);
+            }
+            finally
+            {
+                Log.Trace(CommonParam.TraceEnd());
             }
         }
 
@@ -1509,6 +1631,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var msg = WebUtil.GetErrorMessage(division, param, info);
             return Json(msg);
+        }
+
+        /// <summary>
+        /// 移動回数を取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetMoveCount()
+        {
+            var cp = CommonParam;
+            // エリア取得
+            var areas = Context.SC9L30333.GetAreaData(cp, FloorCd).ToList();
+            // テーブル取得
+            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+            foreach (var group in tables.GroupBy(t => t.Area))
+            {
+                var model = areas.SingleOrDefault(row => row.Id == group.Key);
+                if (null != model)
+                {
+                    // 各テーブルに移動した回数を設定
+                    foreach (var i in group)
+                    {
+                        i.SitCount = this.Context.SC9L30333.GetSeatCount(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, i.Area, i.Id).ToString();
+                    }
+
+                    model.Tables = group.ToList();
+                }
+            }
+
+            // エリアの移動回数取得
+            foreach (var area in areas)
+            {
+                if (area.Category == L3Constant.DB.KB_TAREA.TENPO_AREA && area.Tables.Count == 0)
+                {
+                    area.MoveCount = this.Context.SC9L30333.GetSeatCount(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, area.Id, null).ToString();
+                }
+                else
+                {
+                    area.MoveCount = "0";
+                }
+            }
+            return Json(areas);
         }
     }
 }

@@ -271,6 +271,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             /// LTCフラグ
             /// </summary>
             public string KbLtc { get; set; }
+
+            /// <summary>
+            /// データ更新日時
+            /// </summary>
+            public string DtKosin { get; set; }
         }
 
         /// <summary>
@@ -348,6 +353,8 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
                     data.MjPArea    = visitor.MjPArea;
                     data.MjBiko     = visitor.MjBiko;
                     data.CdVcl      = visitor.CdVcl;
+                    data.DtKosin    = (visitor.DtKosin.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKosin.ToString("H:mm")
+                                      : visitor.DtKosin.ToString("M/dd");
                     if (visitor.CdCstmr != 0)
                     {
                         L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");

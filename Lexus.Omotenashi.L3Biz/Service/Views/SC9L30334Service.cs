@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="sortTarget">並び替え対象(visit: 来店時間, leave: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <returns></returns>
         public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order)
@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="searchTarget">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="searchTarget">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>

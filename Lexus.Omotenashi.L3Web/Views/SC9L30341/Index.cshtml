@@ -11,11 +11,12 @@
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
-    
+
     @Styles.Render("~/Content/themes/base/css")
     @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00406.css")
     @Html.Css("~/Content/SC9L30341.css")
     @Html.Css("~/Content/SC9L00248.css")
+    @Html.Css("~/Content/SC9L00254.css")
 
     @Html.Css("~/Content/SC9L30336.css")
     @Html.Css("~/Content/SC9L30339.css")
@@ -27,6 +28,8 @@
     @Html.Js("~/Scripts/SC9L00243PopUp.js")
     @Html.Js("~/Scripts/SC9L00248.js")
     @Html.Js("~/Scripts/SC9L00248PopUp.js")
+    @Html.Js("~/Scripts/SC9L00254.js")
+    @Html.Js("~/Scripts/SC9L00254PopUp.js")
 
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
@@ -39,6 +42,7 @@
 
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")');
+        SC9L00254.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00254")');
 
         // 変数
         L30341Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
@@ -80,15 +84,15 @@
 <div id="L30305-main-area" class="L3-Display">
     <div id="chip-customer-info-board">
         <div id="chip-customer-info-board-box02">
-		    <div id="chip-customer-info-board-listbox">
-                    @Html.Partial("_TenpoOutList", Model)
+            <div id="chip-customer-info-board-listbox">
+                @Html.Partial("_TenpoOutList", Model)
             </div>
             <div>
-		        <div id="detailsbox-btn">
-			        <div class="btn-box-left" id="kyuukei" >休　憩</div>
-			        <div class="btn-box-center" id="taiten" >退　店</div>
-			        <div class="btn-box-right" id="shosai" >詳　細</div>
-		        </div>
+                <div id="detailsbox-btn">
+                    <div class="btn-box-left" id="kyuukei">帰　店</div>
+                    <div class="btn-box-center" id="taiten">退　店</div>
+                    <div class="btn-box-right" id="shosai">詳　細</div>
+                </div>
             </div>
         </div>
     </div>

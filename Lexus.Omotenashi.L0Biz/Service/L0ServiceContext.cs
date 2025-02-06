@@ -70,6 +70,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVehicleWashMasterService _VehicleWashMaster;
         private ISendNotifyUpdateReservationInfoService _SendNotifyUpdateReservationInfo;
         private ISC9L00252Service _SC9L00252Service = null;
+        private ISC9L00254Service _SC9L00254Service;
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
         private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
@@ -559,6 +560,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L00252Service SC9L00252Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L00254Service SC9L00254Service
+        {
+            get { return _SC9L00254Service ?? (_SC9L00254Service = BizProxy<ISC9L00254Service>.Create(new SC9L00254Service((L0ServiceContext)this))); }
         }
 
         public ISC9L09801Service SC9L09801

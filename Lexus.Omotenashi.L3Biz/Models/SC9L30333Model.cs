@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public int TeaWarning { get; set; }
         public int DelayWarning { get; set; }
         public int CompleteWarning { get; set; }
-        
+
         /// <summary>
         /// 洗車管理機能有無区分
         /// </summary>
@@ -115,6 +115,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public IList<SC9L30337Model> Chips { get; set; }
 
             /// <summary>
+            /// テーブル使用回数
+            /// </summary>
+            public string SitCount { get; set; }
+
+            /// <summary>
             /// コンストラクタ
             /// </summary>
             public Table()
@@ -149,6 +154,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string DispCapaMode { get; set; }
 
             public IList<Table> Tables { get; set; }
+
+            /// <summary>
+            /// 移動回数
+            /// </summary>
+            public string MoveCount { get; set; }
 
             public Area()
             {
@@ -265,6 +275,44 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 CdVLayout = layoutId;
                 CdTArea = areaCd;
             }
+        }
+
+        public class SeatList
+        {
+            /// <summary>
+            /// 移動時間
+            /// </summary>
+            public string DtMove { get; set; }
+
+            /// <summary>
+            /// お客様名漢字
+            /// </summary>
+            public string KjOkyakum { get; set; }
+
+            /// <summary>
+            /// 担当SC社員名
+            /// </summary>
+            public string KjTanscmei { get; set; }
+
+            /// <summary>
+            /// 車種
+            /// </summary>
+            public string MjSyasyu { get; set; }
+
+            /// <summary>
+            /// 登録番号
+            /// </summary>
+            public string MjNoToroku { get; set; }
+
+            /// <summary>
+            /// 来店目的
+            /// </summary>
+            public string MjRtmokuteki { get; set; }
+
+            /// <summary>
+            /// 受付ステータス
+            /// </summary>
+            public string CdUkest { get; set; }
         }
 
         #region 個室予約情報

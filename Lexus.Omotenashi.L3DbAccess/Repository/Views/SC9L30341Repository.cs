@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- ご本人顔画像（S）
                            , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
                            , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
-                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)  
+                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)
                            , L240V.MJ_WTANTO   AS MJ_WTANTO                       -- 担当SC名    
                            , L240V.KJ_MEKA     AS KJ_MEKA                         -- 担当TS名
                            , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     
@@ -168,6 +168,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L240V.MJ_MOUSI    AS MJ_BIKO                         -- メモ
                            , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
                            , L315T.DT_DISABLED AS DT_DISABLED                     -- 削除指定日
+                           , L310T.DT_KOSIN AS DT_KOSIN                           -- データ更新日時
                         FROM TVWL310T L310T
                        INNER JOIN TVWL240V L240V
                              ON  L310T.CD_RTT   =  L240V.CD_RTT
@@ -249,7 +250,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public SC9L30341_TENPO_OUT_DTO GetOutTenpo(string kaisyaCd, string tenpoCd) 
+        public SC9L30341_TENPO_OUT_DTO GetOutTenpo(string kaisyaCd, string tenpoCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 外出エリアコード(AC9L30312) ");

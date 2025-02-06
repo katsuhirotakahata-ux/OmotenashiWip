@@ -472,6 +472,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             // おもてなし-1278 add end 戻り時間変更判定
                         }
                     }
+                    try
+                    {
+                        Context.SC9L30332.CreateMoveHistory(cp, rtt, data.dstTArea, null, data.dstTFloor, data.chipNo, L3Constant.DB.KB_FLOOR.OUTSIDE);
+                    } 
+                    catch (Exception ex)
+                    {
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        this.Context.Abort();
+                        return Json(-2);
+                    }
+
+                }
+
+                try
+                {
+                    // 受付カウンターの場合
+                    if (data.dstTAreaKb == L3Constant.DB.KB_TAREA.RECEPTION_COUNTER)
+                    {
+                        Context.SC9L30332.CreateMoveHistory(cp, rtt, data.dstTArea, null, data.dstTFloor, data.chipNo, L3Constant.DB.KB_FLOOR.RECEPTION);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                    this.Context.Abort();
+                    return Json(-2);
                 }
 
                 // お客様移動登録
@@ -672,9 +698,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
+        /// <param name="tableNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetMergeChip(decimal rttId, int chipNo, string tFloor, string areaCd)
+        public ActionResult SetMergeChip(decimal rttId, int chipNo, string tFloor, string areaCd, string tableNo)
         {
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
@@ -684,6 +711,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 var ret = Context.SC9L30332.SetMergeChip(cp, rttId, chipNo, tFloor, areaCd);
+
+                // 来店者チップの最終移動情報取得
+                SC9L30332LastMove lastMoveInfo = Context.SC9L30332.GetLastMove(cp.cdKaisya, cp.cdTenpo, rttId);
+
+                try
+                {
+                    if (lastMoveInfo.IsMoveInfo && !(lastMoveInfo.CdTarea == areaCd && lastMoveInfo.CdTableNo == tableNo))
+                    {
+                        Context.SC9L30332.CreateMoveHistory(cp, rttId, lastMoveInfo.CdTarea, lastMoveInfo.CdTableNo, lastMoveInfo.CdTfloor, chipNo.ToString(), lastMoveInfo.KbTfloor);
+                    }
+                }
+                catch(Exception ex)
+                {
+                    this.Context.Abort();
+
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                    return Json(-2);
+                }
 
                 this.Context.Success();
 

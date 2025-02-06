@@ -170,6 +170,31 @@ var app = {
              */
             visit: "DESC",
             /**
+             * お名前の並び順
+             * @type {string}
+             */
+            name: "DESC",
+            /**
+             * 担当SCの並び順
+             * @type {string}
+             */
+            responsible: "DESC",
+            /**
+            * 車種の並び順
+            * @type {string}
+            */
+            model: "DESC",
+            /**
+            * 登録NOの並び順
+            * @type {string}
+            */
+            registrationNumber: "DESC",
+            /**
+             * 来店目的の並び順
+             * @type {string}
+             */
+            visitPurpose: "DESC",
+            /**
              * 退店時間の並び順
              * @type {string}
              */
@@ -236,6 +261,12 @@ var app = {
 
                 //並び替え押下時
                 $(".sortBtn").on("click", L30334Biz.onclickSort);
+
+                // 履歴ボタン押下時
+                $(".tableHitoryLink").on("click", function (e) {
+                    e.stopPropagation();
+                    L30334Biz.ClickHistory(this);
+                });
 
                 //並び替え状況をDOMへ格納
                 L30334Biz.setSortStatus();
@@ -711,7 +742,32 @@ var app = {
                 /**
                  * 来店時間の並び順
                  */
-                    visit: "DESC",
+                visit: "DESC",
+                /**
+                 * お名前の並び順
+                 * @type {string}
+                 */
+                name: "DESC",
+                /**
+                 * 担当SCの並び順
+                 * @type {string}
+                 */
+                responsible: "DESC",
+                /**
+                * 車種の並び順
+                * @type {string}
+                */
+                model: "DESC",
+                /**
+                * 登録NOの並び順
+                * @type {string}
+                */
+                registrationNumber: "DESC",
+                /**
+                 * 来店目的の並び順
+                 * @type {string}
+                 */
+                visitPurpose: "DESC",
                 /**
                  * 退店時間の並び順
                  */
@@ -894,7 +950,26 @@ var app = {
                     break;
 
             }
-        }
+        },
+
+        /**
+         * 履歴リンク 押下時処理
+         */
+        ClickHistory: function (self) {
+
+            // ロードパネルを出す
+            L3Common.Loading();
+
+            // 来店通知IDを取得
+            var rttId = $(self).parents().eq(1).attr("rttid");
+            // 来店日を取得
+            var dtMove = $(self).parents().eq(2).find("td.visitingtime").attr("data-dt");
+            // yyyyMMdd形式に変換
+            var formatDate = dtMove.split(' ')[0].replace(/\//g, '');
+
+            // 座席使用リストを表示する
+            SC9L00254PopUp.Show(rttId, formatDate, L30334Biz.detailLoadComp);
+        },
 
     }
 })();

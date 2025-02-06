@@ -154,9 +154,10 @@ tbody.scrollBody {
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 265px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 205px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 235px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 395px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 280px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .leavingtime{ width: 194px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .history {width: 115px;}
 
 .select {
     background: #e49e61 !important;

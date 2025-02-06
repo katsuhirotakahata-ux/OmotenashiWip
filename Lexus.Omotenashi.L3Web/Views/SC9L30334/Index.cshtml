@@ -11,7 +11,9 @@
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
+    @Styles.Render("~/Content/themes/base/css")
     @Html.Css("~/Content/SC9L30334.css")
+    @Html.Css("~/Content/SC9L00254.css")
 }
 
 @section scripts {
@@ -22,10 +24,14 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js("~/Scripts/SC9L00254.js")
+    @Html.Js("~/Scripts/SC9L00254PopUp.js")
 
     <script type="text/javascript">
 
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+        SC9L00254.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00254")');
+
         // 変数
         L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
         L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
@@ -47,14 +53,14 @@
 <div id="L30305-main-area" class="L3-Display">
     <div id="chip-customer-info-board">
         <div id="chip-customer-info-board-box02">
-		    <div id="chip-customer-info-board-listbox">
-                    @Html.Partial("_CustomerList", Model)
+            <div id="chip-customer-info-board-listbox">
+                @Html.Partial("_CustomerList", Model)
             </div>
             <div>
-		        <div id="detailsbox-btn">
-			        <div class="btn-box-left" id="hukki" >復　元</div>
-			        <div class="btn-box-right" id="shosai" >詳　細</div>
-		        </div>
+                <div id="detailsbox-btn">
+                    <div class="btn-box-left" id="hukki" >復　元</div>
+                    <div class="btn-box-right" id="shosai" >詳　細</div>
+                </div>
             </div>
         </div>
     </div>

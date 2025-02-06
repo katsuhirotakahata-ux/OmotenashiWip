@@ -33,5 +33,42 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="includeOut"></param>
         /// <returns></returns>
         SC9L30333_DTO GetAreaCode(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo);
+
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        void CreateMoveHistory(string cdKaisya, string cdTenpo, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor);
+
+        /// <summary>
+        /// 移動回数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfoor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>使用回数</returns>
+        int GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, string cdTarea, string cdTableNo);
+
+        /// <summary>
+        /// 座席またはエリア使用情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>座席使用情報</returns>
+        List<SC9L30333SeatList_DTO> GetSeatList(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfloor, string cdTarea, string cdTableNo);
     }
 }
