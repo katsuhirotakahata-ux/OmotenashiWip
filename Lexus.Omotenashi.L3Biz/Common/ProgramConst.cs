@@ -36,6 +36,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 顔画像パス基準位置設定(Apple Watch向け)
             /// </summary>
             public const string FACE_CAMERA_IMAGE_PATH_BASE_AW = "FacePicturePathAppleWatch";
+
+            /// <summary>
+            /// 車両画像パス基準位置設定(Apple Watch向け)
+            /// </summary>
+            public const string GATE_CAMERA_IMAGE_PATH_BASE_AW = "VclPicturePathAppleWatch";
         }
         #endregion
 

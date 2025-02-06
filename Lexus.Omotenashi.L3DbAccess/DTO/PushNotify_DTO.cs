@@ -95,6 +95,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 担当SC
         /// </summary>
         public string MjWTanto { get; set; }
+        /// <summary>
+        /// 車両URL
+        /// </summary>
+        public string VclImageUrl { get; set; }
+        /// <summary>
+        /// 最終座席
+        /// </summary>
+        public string LastSeat { get; set; }
     }
 
     /// <summary>

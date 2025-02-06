@@ -563,6 +563,7 @@
     <Content Include="Image\chipList_active.jpg" />
     <Content Include="Image\Common\button_black1.png" />
     <Content Include="Image\Common\button_blue.png" />
+    <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\close1.png" />
     <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\Common\dropdown2.png" />

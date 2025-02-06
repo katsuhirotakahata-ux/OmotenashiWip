@@ -138,6 +138,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V225.MJ_KYAKUZOKUSEI,");   // 属性名
             sb.AppendLine("  V225.NO_DNOSEIRI MJ_DAISYAME,"); // 代車名(代車整理番号)
             sb.AppendLine("  V225.CD_SKSIKINO,");       // データ作成アプリID
+            sb.AppendLine("  V225.MJ_VCLPICNM,");       // 車両画像ファイル名
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
             sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
             sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）

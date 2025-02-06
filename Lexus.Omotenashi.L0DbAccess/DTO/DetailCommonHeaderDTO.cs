@@ -215,5 +215,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_SKSIKINO")]
         public string CdSksikino { get; set; }
+
+        /// <summary>
+        /// 車両画像ファイル名
+        /// </summary>
+        [Column("MJ_VCLPICNM")]
+        public string MjVclpicnm { get; set; }
     }
 }
