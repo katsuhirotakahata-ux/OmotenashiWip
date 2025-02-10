@@ -168,6 +168,10 @@
 .reservation-information-carinfo-name.width50 {
 	display: flex;
     justify-content: space-between;
+	width:215px;
+}
+.reservation-information-carinfo-name.width530 {
+	width:352px;
 }
 .reservation-information-carinfo-number-box {
 	height: 52px;
@@ -223,7 +227,7 @@
 }
 .reservation-information-carinfo-iconbox02 {
 	float: left;
-	width: 94px;
+	width: 84px;
 	height: 154px;
 	padding: 22px 10px 0 0;
 }
@@ -278,7 +282,7 @@
 }
 .reservation-information-carinfo-shopdetails {
 	float: left;
-	width: 311px;
+	width: 294px;
 	height: 154px;
 	padding: 13px 0 0 10px;
 }
