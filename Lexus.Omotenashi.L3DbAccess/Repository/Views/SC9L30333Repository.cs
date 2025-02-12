@@ -232,53 +232,89 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="kbTfloor">フロア区分</param>
         /// <param name="cdTfoor">フロアコード</param>
-        /// <param name="cdTarea">店内エリアコード</param>
-        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTarea">エリアコード</param>
         /// <returns>使用回数</returns>
-        public int GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, string cdTarea, string cdTableNo)
+        public List<CountList_DTO> GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, List<string> cdTarea)
         {
-            // 件数
-            int count = 0;
 
             using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" SELECT COUNT(*) ");
-                sql.AppendLine(" FROM TVWL321T ");
-                sql.AppendLine(" WHERE ");
-                sql.AppendLine("   CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("   AND KB_TFLOOR = :KB_TFLOOR ");
-                sql.AppendLine("   AND CD_TFLOOR = :CD_TFLOOR ");
-                sql.AppendLine("   AND CD_TAREA = :CD_TAREA ");
-                sql.AppendLine("   AND TRUNC(DT_MOVE) = TRUNC(SYSDATE) ");
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("    CD_TAREA");
+                sql.AppendLine("    , CD_TABLENO");
+                sql.AppendLine("    , COUNT");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("    (");
+                sql.AppendLine("        SELECT ");
+                sql.AppendLine("            T321.CD_TAREA ");
+                sql.AppendLine("            , T321.CD_TABLENO ");
+                sql.AppendLine("            , COUNT(T321.CD_LOG) AS COUNT ");
+                sql.AppendLine("        FROM ");
+                sql.AppendLine("            TVWL321T T321 ");
+                sql.AppendLine("            INNER JOIN TVWL302M M302 ");
+                sql.AppendLine("                ON T321.CD_KAISYA = M302.CD_KAISYA ");
+                sql.AppendLine("                AND T321.CD_TENPO = M302.CD_TENPO ");
+                sql.AppendLine("                AND T321.CD_TAREA = M302.CD_TAREA ");
+                sql.AppendLine("                AND T321.CD_TABLENO = M302.CD_TABLENO ");
+                sql.AppendLine("            INNER JOIN TVWL301M M301 ");
+                sql.AppendLine("                ON M301.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("                AND M301.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("                AND M302.CD_KAISYA = M301.CD_KAISYA ");
+                sql.AppendLine("                AND M302.CD_TENPO = M301.CD_TENPO ");
+                sql.AppendLine("                AND M302.CD_TAREA = M301.CD_TAREA ");
+                sql.AppendLine("            WHERE ");
+                sql.AppendLine("                T321.KB_TFLOOR = :KB_TFLOOR  ");
+                sql.AppendLine("                AND T321.CD_TFLOOR = :CD_TFLOOR ");
+                sql.AppendLine("                AND T321.CD_TAREA IN (" + string.Join(",", cdTarea) + ")");
+                sql.AppendLine("                AND TRUNC(T321.DT_MOVE) = TRUNC(SYSDATE) ");
+                sql.AppendLine("            GROUP BY ");
+                sql.AppendLine("                T321.CD_TAREA ");
+                sql.AppendLine("                , T321.CD_TABLENO   "); 
+                sql.AppendLine("            UNION  ");
+                sql.AppendLine("         SELECT  ");
+                sql.AppendLine("            T321.CD_TAREA  ");
+                sql.AppendLine("            , T321.CD_TABLENO  ");
+                sql.AppendLine("            , COUNT(T321.CD_LOG) AS COUNT ");
+                sql.AppendLine("         FROM  ");
+                sql.AppendLine("            TVWL321T T321 ");
+                sql.AppendLine("            INNER JOIN TVWL301M M301 ");
+                sql.AppendLine("                ON M301.CD_KAISYA = T321.CD_KAISYA ");
+                sql.AppendLine("                AND M301.CD_TENPO = T321.CD_TENPO ");
+                sql.AppendLine("                AND M301.CD_TAREA = T321.CD_TAREA ");
+                sql.AppendLine("        WHERE ");
+                sql.AppendLine("            T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("            AND T321.CD_TENPO = :CD_TENPO  ");
+                sql.AppendLine("            AND T321.KB_TFLOOR = :KB_TFLOOR ");
+                sql.AppendLine("            AND T321.CD_TFLOOR = :CD_TFLOOR ");
+                sql.AppendLine("            AND T321.CD_TAREA IN (" + string.Join(",", cdTarea) + ")");
+                sql.AppendLine("            AND T321.CD_TABLENO IS NULL ");
+                sql.AppendLine("            AND TRUNC(T321.DT_MOVE) = TRUNC(SYSDATE)  ");
+                sql.AppendLine("        GROUP BY ");
+                sql.AppendLine("             T321.CD_TAREA "); 
+                sql.AppendLine("            , T321.CD_TABLENO ");
+                sql.AppendLine("    )");
+                sql.AppendLine(" ORDER BY");
+                sql.AppendLine("    CD_TAREA");
+                sql.AppendLine("    , CD_TABLENO");
 
-                // テーブル管理をしているエリアの場合
-                if (cdTableNo != null)
-                {
-                    sql.AppendLine("   AND CD_TABLENO = :CD_TABLENO ");
-                }
 
-                cmd.CommandText = sql.ToString();
-
-                // パラメータ構築
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":KB_TFLOOR", kbTfloor);
                 cmd.Add(":CD_TFLOOR", cdTfoor);
-                cmd.Add(":CD_TAREA", cdTarea);
 
-                // テーブル管理をしているエリアの場合
-                if (cdTableNo != null)
-                {
-                    cmd.Add(":CD_TABLENO", cdTableNo);
-                }
+                cmd.CommandText = sql.ToString();
 
-                count = Convert.ToInt32(this.ExecuteScalar(cmd));
+                Fill(dt, cmd);
 
+                var list = new List<CountList_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<CountList_DTO>(list, dt);
+
+                return list;
             }
-            return count;
         }
 
         /// <summary>

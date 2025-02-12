@@ -1636,43 +1636,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 移動回数を取得
         /// </summary>
+        /// <param name="cdTarea">エリアコード</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetMoveCount()
+        public ActionResult GetMoveCount(List<string> cdTarea)
         {
             var cp = CommonParam;
-            // エリア取得
-            var areas = Context.SC9L30333.GetAreaData(cp, FloorCd).ToList();
-            // テーブル取得
-            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
-            foreach (var group in tables.GroupBy(t => t.Area))
-            {
-                var model = areas.SingleOrDefault(row => row.Id == group.Key);
-                if (null != model)
-                {
-                    // 各テーブルに移動した回数を設定
-                    foreach (var i in group)
-                    {
-                        i.SitCount = this.Context.SC9L30333.GetSeatCount(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, i.Area, i.Id).ToString();
-                    }
 
-                    model.Tables = group.ToList();
-                }
-            }
+            List<CountList> countList = new List<CountList>();
 
-            // エリアの移動回数取得
-            foreach (var area in areas)
-            {
-                if (area.Category == L3Constant.DB.KB_TAREA.TENPO_AREA && area.Tables.Count == 0)
-                {
-                    area.MoveCount = this.Context.SC9L30333.GetSeatCount(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, area.Id, null).ToString();
-                }
-                else
-                {
-                    area.MoveCount = "0";
-                }
-            }
-            return Json(areas);
+            countList = this.Context.SC9L30333.GetSeatCount(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.KB_FLOOR.NORMAL, FloorCd, cdTarea);
+            return Json(countList);
         }
     }
 }

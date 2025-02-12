@@ -3186,36 +3186,29 @@ var L30333Const
 
         /**
          * 移動回数取得
+         * @param {string} areaCds
          */
-        serarchMoveCount: function () {
+        serarchMoveCount: function (areaCds) {
             // URL設定
             var url = L30333Model.Setting.Action.GET_MOVE_COUNT;
 
-            var p = L3Common.post(url);
+            var param = areaCds
+
+            var p = L3Common.post(url, param);
             p.done(function (data) {
                 $('.area').each(function () {
-                    const areaId = $(this).data('area-id');
                     $.each(data, function (index, value) {
-                        // エリアコードが同じ場合
-                        if (areaId == value.Id) {
-                            // テーブルが0件ではない場合
-                            if (value.Tables.length != 0) {
-                                $.each(value.Tables, function (index, table) {
-                                    // 移動回数が0回ではない場合
-                                    if (table.SitCount != 0) {
-                                        var element = $('[data-area-id="' + areaId + '"]').find('[data-table-id="' + table.Id + '"]');
-                                        element.find('a').text(table.SitCount);
-                                    }
-                                });
+                            // テーブルのデータがある場合
+                            if (value.TableId != null) {
+                                var element = $('[data-area-id="' + value.AreaCd + '"]').find('[data-table-id="' + value.TableId + '"]');
+                                element.find('a').text(value.Count);
                             }
                             else {
-                                var element = $('[data-area-id="' + areaId + '"]');
-                                if (value.MoveCount != 0) {
-                                    element.find('a').text(value.MoveCount);
+                                var element = $('[data-area-id="' + value.AreaCd + '"]');
+                                if (value.Count != 0) {
+                                    element.find('a').text(value.Count);
                                 }
                             }
-                            return false;
-                        }
                     })
                 });
 
@@ -3952,6 +3945,14 @@ $(function () {
     L30336.setSearchCallBack(L30333.onclickSearch);
     L30336.setSearchClearCallBack(L30333.onclickSearchClear);
 
+    var areaData = [];
+
+    // エリアコード取得
+    $('.area').each(function () {
+        var areaId = $(this).data('area-id');
+        areaData.push(areaId)
+    })
+
     // 移動回数表示処理
-    L30333Biz.serarchMoveCount();
+    L30333Biz.serarchMoveCount(areaData);
 })

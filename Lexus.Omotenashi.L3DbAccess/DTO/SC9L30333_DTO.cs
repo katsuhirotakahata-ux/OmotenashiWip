@@ -464,4 +464,25 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("CD_UKEST")]
         public string CdUkest { get; set; }
     }
+
+    public class CountList_DTO
+    {
+        /// <summary>
+        /// エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 移動回数
+        /// </summary>
+        [Column("COUNT")]
+        public string Count { get; set; }
+    }
 }

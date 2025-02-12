@@ -466,19 +466,33 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="kbTfloor">フロア区分</param>
         /// <param name="cdTfoor">フロアコード</param>
-        /// <param name="cdTarea">店内エリアコード</param>
-        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTarea">エリアコード</param>
         /// <returns>回数</returns>
-        public int GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, string cdTarea, string cdTableNo)
+        public List<CountList> GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, List<string> cdTarea)
         {
             try
             {
-                return this.DbContext.SC9L30333.GetSeatCount(cdKaisya, cdTenpo, kbTfloor, cdTfoor, cdTarea, cdTableNo);
+                List<CountList> countList = new List<CountList>();
+                var dto = this.DbContext.SC9L30333.GetSeatCount(cdKaisya, cdTenpo, kbTfloor, cdTfoor, cdTarea);
+
+                foreach (var item in dto)
+                {
+                    CountList data = new CountList
+                    {
+                        AreaCd = item.CdTarea,
+                        TableId = item.CdTableNo,
+                        Count = item.Count,
+                    };
+
+                    countList.Add(data);
+                }
+                return countList;
             }
             catch (Exception ex)
             {
                 Log.Error(ex);
-                return 0;
+                List<CountList> countList = new List<CountList>();
+                return countList;
             }
         }
 

@@ -315,6 +315,24 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string CdUkest { get; set; }
         }
 
+        public class CountList
+        {
+            /// <summary>
+            /// エリアコード
+            /// </summary>
+            public string AreaCd { get; set; }
+
+            /// <summary>
+            /// テーブルID
+            /// </summary>
+            public string TableId { get; set; }
+
+            /// <summary>
+            /// 移動回数
+            /// </summary>
+            public string Count { get; set; }
+        }
+
         #region 個室予約情報
         /// <summary>
         /// 個室予約情報

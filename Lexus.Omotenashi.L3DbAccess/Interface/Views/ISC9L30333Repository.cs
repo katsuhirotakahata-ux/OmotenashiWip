@@ -55,9 +55,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kbTfloor">フロア区分</param>
         /// <param name="cdTfoor">フロアコード</param>
         /// <param name="cdTarea">店内エリアコード</param>
-        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTarea">エリアコード</param>
         /// <returns>使用回数</returns>
-        int GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, string cdTarea, string cdTableNo);
+        List<CountList_DTO> GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, List<string> cdTarea);
 
         /// <summary>
         /// 座席またはエリア使用情報取得
