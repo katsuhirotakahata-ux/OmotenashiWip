@@ -305,8 +305,43 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // 実行失敗の場合
                 throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
             }
+            // SOAPクライアント.queryを呼び出す、納期CS来店の予約抽出
+            result = new QueryResult();
+            sc.query(sh, null, null, null, null, soql2, out result);
+            // 実施結果を判断
+            if (result.done)
+            {
+                // 実行成功の場合
+                if (result.size > 0)
+                {
+                    // 納期CS引取車抽出用の結果セットを用意
+                    QueryResult resultTradeInVehicle = null;
 
+                    foreach (var item in result.records)
+                    {
+                        // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
+                        GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
 
+                        // 納期CS引取車の取得(お客様コードを取得できた場合のみ)
+                        if (!string.IsNullOrEmpty(dto.OkyakusamaCode))
+                        {
+                            resultTradeInVehicle = new QueryResult();
+                            sc.query(sh, null, null, null, null
+                                , soql3.Replace(":OkyakusamaCode", dto.OkyakusamaCode), out resultTradeInVehicle);
+
+                            // 納期CS引取車の適用
+                            ReplaceTradeInVehicle(dto.KaishaCode, resultTradeInVehicle, ref dto);
+                        }
+
+                        dtoList.Add(dto);
+                    }
+                }
+            }
+            else
+            {
+                // 実行失敗の場合
+                throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
+            }
             //項目変換
             FillReservationList(listJikiIcropj, dtoList);
 

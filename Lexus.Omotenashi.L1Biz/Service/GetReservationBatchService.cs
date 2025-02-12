@@ -280,7 +280,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else if (NEXT_ICJ_CODE.Equals(param.kbCaller))
             {
-                searchCondition = param.listKaisyaAndTenpo.Select(x => x.strSearchCondition).ToList();
                 // 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
                 Getlist = this.DbContext.GetReservationBatch.GetJikiICJReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest, param.serverUrl, param.sessionId);
 
