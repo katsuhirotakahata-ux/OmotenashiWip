@@ -2445,7 +2445,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                     sql.AppendLine("   FROM TVWL115T T1 ");
                     sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                     sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-            sql.AppendLine("    AND TRIM(T1.CD_CSTMOBJID) = :CD_CSTMOBJID ");
+            sql.AppendLine("    AND T1.CD_CSTMOBJID = :CD_CSTMOBJID ");
 
                     command.CommandText = sql.ToString();
 
