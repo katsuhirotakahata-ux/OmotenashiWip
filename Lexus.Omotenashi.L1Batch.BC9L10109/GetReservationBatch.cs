@@ -39,6 +39,11 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
         /// </summary>
         private const string AVOID_CERTIFICATES = "1";
 
+        /// <summary>
+        /// 共通設定：会社コード、店舗コード：*
+        /// </summary>
+        private const string COMMON_CD_KAISYA_TENPO = "*";
+
         #endregion
 
         #region 公開関数
@@ -101,6 +106,15 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     return;
                 }
 
+                string CdKaisya = string.Join(",", batchTargetList.Select(s => s.CdKaisya));
+                string CdTenpoList = string.Join(",", batchTargetList.Select(s => s.CdTenpo));
+                List<KaisyaAndTenpo> ListKaisyaAndTenpo = batchTargetList.Select(s => new KaisyaAndTenpo()
+                {
+                    strKaisya = s.CdKaisya,
+                    strTenpo = s.CdTenpo,
+                    strSearchCondition = "('" + s.CdKaisya + "','" + string.Join("'),('" + s.CdKaisya + "','", s.CdTenpo.Split(',')) + "')"
+                }).ToList();
+
                 // 次期i-CROP-J来店予定取得バッチ処理結果ファイルの保存先を取得
                 string filePath = ConfigurationManager.AppSettings["ResultFilePath"];
                 if (string.IsNullOrEmpty(filePath))
@@ -126,23 +140,19 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                         Directory.CreateDirectory(filePath);
                     }
                 }
-
-                Parallel.ForEach(batchTargetList, item =>
-                {
                     try
                     {
                         L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
-                        Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
-                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
-
+                         Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
                         GetReservationBatchParamModel param = new GetReservationBatchParamModel();
-                        param.strKaisya = item.CdKaisya;
-                        param.strTenpo = item.CdTenpo;
                         param.kbCaller = GetReservationBatchService.NEXT_ICJ_CODE;
-                        param.serverUrl = lr.serverUrl;
+                   　　 param.strKaisya = COMMON_CD_KAISYA_TENPO.PadRight(2);
+                   　　 param.strTenpo = COMMON_CD_KAISYA_TENPO.PadRight(3);
+                    　　param.listKaisyaAndTenpo = ListKaisyaAndTenpo;
+                   　　 param.serverUrl = lr.serverUrl;
                         param.sessionId = lr.sessionId;
                         param.strCurrentDate = strCurrentDate;
-
                         cont.GetReservationBatch.GetReservationBatch(param);
 
                         try
@@ -151,7 +161,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
                                 // 正常終了の処理結果を記載する
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_SUCCESS));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", CdKaisya, CdTenpoList, RESULT_SUCCESS));
                             }
                         }
                         catch (Exception ex)
@@ -162,9 +172,9 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     }
                     catch (Exception e)
                     {
-                        // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
-                        Log.Error(string.Format("GetReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
-                        Log.Error(e.ToString());
+                    // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
+                    Log.Error(string.Format("GetReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", CdKaisya, CdTenpoList, strCurrentDate));
+                    Log.Error(e.ToString());
 
                         try
                         {
@@ -172,7 +182,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
                                 // 異常終了の処理結果を記載する
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_ERROR));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", CdKaisya, CdTenpoList, RESULT_ERROR));
                             }
                         }
                         catch (Exception ex)
@@ -180,7 +190,6 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                             Log.Error(string.Format("GetReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
                         }
                     }
-                });
 
                 // 次期J予約削除
                 L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID);
