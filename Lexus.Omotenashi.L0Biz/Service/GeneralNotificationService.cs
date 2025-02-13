@@ -431,15 +431,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>Pushサービスで通知した件数</returns>
         public int Notify(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
-            
-            //*後で消す* 2025-02-10
-            Console.WriteLine("【NotifyのDictionary に含まれるキー】:");
-            foreach (var key in parameters.Keys)
-            {
-                Console.WriteLine($" - {key}");
-            }
-            //*後で消す*
-
             if (string.IsNullOrEmpty(_pushUrl))
             {
                 throw new InvalidOperationException("PushUrl is not set.");
@@ -607,15 +598,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="parameters">パラメータ</param>
         private void NotifyAPNs(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters)
         {
-
-            //*後で消す* 2025-02-10
-            Console.WriteLine("【NotifyAPNsSTEP2向けのDictionary に含まれるキー】:");
-            foreach (var key in parameters.Keys)
-            {
-                Console.WriteLine($" - {key}");
-            }
-            //*後で消す*
-
             if (parameters == null)
             {
                 return;
@@ -811,14 +793,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             Dictionary<string, string> parameters;
             DateTime transDate = DateTime.Now;
-
-            //*後で消す* 2025-02-10
-            Console.WriteLine("【CreateAPNsPushParametersのDictionary に含まれるキー】:");
-            foreach (var key in originalParameters.Keys)
-            {
-                Console.WriteLine($" - {key}");
-            }
-            //*後で消す*
 
             switch (notificationType)
             {

@@ -172,6 +172,7 @@
 }
 .reservation-information-carinfo-name.width530 {
 	width:352px;
+	padding: 12px 0 0 10px;
 }
 .reservation-information-carinfo-number-box {
 	height: 52px;
@@ -203,14 +204,20 @@
 .reservation-information-carinfo-model-box {
 	height: 52px;
 	line-height: 1;
+	width: 342px;
 }
 .reservation-information-carinfo-model {
 	float: left;
-	min-width: 160px;
 	font-size: 44px;
 	letter-spacing: 4px;
-    max-width: 310px;
-/*    max-width: 360px; */
+	width: 342px;
+}
+.reservation-information-carinfo-model-color {
+	float: left;
+	font-size: 24px;
+	padding-top: 14px;
+	letter-spacing: 2px;
+	width: 342px;
 }
 .reservation-information-carinfo-color {
 	float: left;
