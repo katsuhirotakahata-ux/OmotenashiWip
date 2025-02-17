@@ -849,9 +849,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 }
 
                                 // 該当顧客以外の顧客関連性を除外
-                                dtKokyakuKnarensei = dtKokyakuKnarensei.AsEnumerable()
-                                    .Where(row => row["CD_CSTMR"].Equals(dtKokyakukihonRow["CD_CSTMR"]))
-                                    .CopyToDataTable();
+                                var dtKokyakuKnarenseifiltered = dtKokyakuKnarensei.AsEnumerable()
+                                    .Where(row => row["CD_CSTMR"].Equals(dtKokyakukihonRow["CD_CSTMR"]));
+
+                                if (dtKokyakuKnarenseifiltered.Any()) 
+                                {
+                                    dtKokyakuKnarensei = dtKokyakuKnarenseifiltered.CopyToDataTable();
+                                }
+                                else
+                                {
+                                    // 空のテーブルにする
+                                    dtKokyakuKnarensei.Clear(); 
+                                }
 
                                 // 該当顧客以外の予約リストを除外
                                 resInfoList = resInfoList
@@ -1219,6 +1228,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                                         // 顧客関連性を取得
                                         DataTable tempDtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(tempKokyakuId);
+                                        if (tempDtKokyakuKnarensei.Rows.Count == 0)
+                                        {
+                                            continue;
+                                        }
+
                                         if (isKokyakukanrenSeiFirstIteration)
                                         {
                                             dtKokyakuKnarensei = tempDtKokyakuKnarensei.Clone();
@@ -1319,9 +1333,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     }
 
                                     // 該当顧客以外の顧客関連性を除外
-                                    dtKokyakuKnarensei = dtKokyakuKnarensei.AsEnumerable()
-                                        .Where(row => row["CD_CSTMR"].Equals(dtKokyakuKanrenKaoRow["CD_CSTMR"]))
-                                        .CopyToDataTable();
+                                    var dtKokyakuKnarenseifiltered = dtKokyakuKnarensei.AsEnumerable()
+                                        .Where(row => row["CD_CSTMR"].Equals(dtKokyakuKanrenKaoRow["CD_CSTMR"]));
+
+                                    if (dtKokyakuKnarenseifiltered.Any()) 
+                                    {
+                                        dtKokyakuKnarensei = dtKokyakuKnarenseifiltered.CopyToDataTable();
+                                    }
+                                    else
+                                    {
+                                        // 空のテーブルにする
+                                        dtKokyakuKnarensei.Clear(); 
+                                    }
                                     
                                     // 該当顧客以外の予約リストを除外
                                     resInfoList = resInfoList
