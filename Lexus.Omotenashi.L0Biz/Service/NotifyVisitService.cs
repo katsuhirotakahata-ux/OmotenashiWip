@@ -414,7 +414,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["FGMOSI"] = string.Empty;
 
                     //車両画像
-                    Parameter["VCLIMAGE"] = string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm) ? string.Empty : Path.Combine(ConfigurationManager.AppSettings["CarPicturePath"], notifyEntity.MjVclpicnm);
+                    Parameter["VCLIMAGE"] = string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm) ? string.Empty : Path.Combine(ConfigurationManager.AppSettings["CarPicturePathAppleWatch"], notifyEntity.MjVclpicnm);
 
                     //予約情報有りの場合
                     if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
