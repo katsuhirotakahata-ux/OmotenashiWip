@@ -18,6 +18,8 @@ using static Lexus.Omotenashi.Common.Constant.L0Constant;
 
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
+using System.Net.Http;
+using System.Net;
 
 namespace Lexus.Omotenashi.BC9L09914Biz
 {
@@ -85,11 +87,30 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
             string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
+            string proxyFlg = ConfigurationManager.AppSettings["ProxyFlg"];
             BlobServiceClient blobServiceClient = new BlobServiceClient(new Uri($"{blobServiceUri}?{sasToken}"));
+            if (!String.IsNullOrEmpty(proxyFlg)&&proxyFlg.Equals("1")){
+                string proxyUrl = "http://proxy03.tns.ne.jp:8080";
+                Environment.SetEnvironmentVariable("HTTPS_PROXY", proxyUrl);
+                Environment.SetEnvironmentVariable("HTTPS_PROXY_ENABLED", "true");
+                var proxy = new WebProxy(proxyUrl)
+                {
+                    BypassProxyOnLocal = false
+                };
 
-
-            // コンテナ名
-            string containerName = "omotenashidata"; // コンテナ名
+                var httpClientHandler = new HttpClientHandler
+                {
+                    Proxy = proxy,
+                    UseProxy = true
+                };
+                var httpClient = new HttpClient(httpClientHandler);
+                var blobClientOptions = new BlobClientOptions
+                {
+                    Transport = new Azure.Core.Pipeline.HttpClientTransport(httpClient)
+                };
+                blobServiceClient = new BlobServiceClient(new Uri($"{blobServiceUri}?{sasToken}"), blobClientOptions);
+            }
+            string containerName = "omotenashi"; // コンテナ名
             try
             {
                 BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
