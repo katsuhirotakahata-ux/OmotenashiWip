@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
             Int32 code = Constant.EXIT_CODE.SYSTEM_ERR;
             string errMessage = string.Empty;
             BC9L09914Model model = new BC9L09914Model();
-            int maxRetries = 2;
+            int maxRetries = 3;
             int attempt = 0;
             string csvPath = ConfigurationManager.AppSettings["CsvPath"];
             string fileName = "来店予約来店通知_" + DateTime.Now.ToString("yyyyMMdd");
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
                     try
                     {
                         attempt++;
-                   await context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
+                 await   context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
                        // 正常終了のコードを設定
                        code = Constant.EXIT_CODE.SUCCESS;
                         break;
