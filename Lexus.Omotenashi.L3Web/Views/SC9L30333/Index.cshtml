@@ -96,7 +96,7 @@
 
 
 
-    <script>
+<script>
         /* 詳細ポップアップ */
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         /* メモ入力 */
@@ -135,6 +135,8 @@
         L30333Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
         L30333Model.Setting.Action.UPDATE_RFID = '@Url.Action("UpdateRFID")';
         L30333Model.Setting.Action.DELETE_RFID = '@Url.Action("DeleteRFID")';
+        L30333Model.Setting.Action.GET_SEAT_LIST = '@Url.Action("GetSeatList")';
+        L30333Model.Setting.Action.GET_MOVE_COUNT = '@Url.Action("GetMoveCount")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
@@ -175,10 +177,12 @@
         L30333Model.ErrMsg['MSG30333028'] = "RFIDタグ削除に失敗しました。";
         L30333Model.ErrMsg['MSG30333029'] = "同伴者の画像を取得に失敗しました。";
         L30333Model.ErrMsg['MSG30333030'] = "個室予約変更分情報の取得に失敗しました";
+        L30333Model.ErrMsg['MSG30333031'] = "移動履歴の登録に失敗しました";
+        L30333Model.ErrMsg['MSG30333032'] = "座席使用リスト取得に失敗しました";
 
         /* SCエリア表示区分 */
         L30333Model.Setting.KbShowSC = '@Model.KbShowSC';
-    </script>
+</script>
 }
 
 
