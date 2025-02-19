@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.CommandText =
                     "-- 呈茶マスタのドリンクIDの最大値を取得(" + funcId + @")
                 SELECT
-                  NVL(MAX(CD_DRINK), '00')
+                  NVL(MAX(CD_DRINK), '0')
                 FROM
                   TVWL303M L303M
                 WHERE

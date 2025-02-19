@@ -78,7 +78,7 @@ var L30313Const;
         /* 入力エラーコード */
         INPUT_ERR: {
             SUCCESS: 0,                    // エラー無し
-            ADD_MAX: 1,                    // 100件を超えては登録できない
+            ADD_MAX: 1,                    // 10000000000件を超えては登録できない
             INPUT: 2,                      // 入力エラー
             LOGIC: 3,                      // ロジックエラー
             DUPLICATE_NAME: 4,             // ドリンク名称重複エラー
@@ -161,7 +161,7 @@ var L30313Const;
             var para = [];
 
             // 呈茶不要を追加
-            var TopObj = L30313Model._createRegistPara("00", "呈茶不要", "呈茶不要", 0, "on");
+            var TopObj = L30313Model._createRegistPara("0", "呈茶不要", "呈茶不要", 0, "on");
 
             // パラメータとして追加する
             para.push(TopObj)
@@ -271,7 +271,7 @@ var L30313Const;
             var obj = $("[id*=L30313_trdispNo_]");
             $(obj).each(function () {
                 cnt++;
-                if (cnt >= 99) {
+                if (cnt >= 9999999999) {
                     err = L30313Const.INPUT_ERR.ADD_MAX;
                 }
             })
@@ -395,7 +395,7 @@ var L30313Const;
         /* 新規のドリンクIdを割り振る */
         _createDRId: function () {
             L30313.NewRecodeCnt++;
-            var str = "NR" + L3Common.formatNumber(L30313.NewRecodeCnt, 2);
+            var str = "NR" + L30313.NewRecodeCnt;
             return str;
         },
 

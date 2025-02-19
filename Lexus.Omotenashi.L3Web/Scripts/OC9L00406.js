@@ -261,7 +261,88 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
             resultCalc(tD);
         });
     });
-      
+
+    /**
+     * スクロール対応
+     */
+      $('#' + id + ' ul.hour').on("wheel", function (e) {
+          let hour = $('#' + id + ' ul.hour');
+          e.preventDefault(); // デフォルトのスクロール動作を防止
+          sT = hour.position().top;
+
+          //時間のループ
+          if (hour.hasClass('hour')) {
+              if (sT > dr_cen - (dr_ans_h * 24)) {
+                  sT = sT - (dr_ans_h * 24);
+                  hour.css({ 'top': sT + 'px' });
+              }
+              if (dr_cen - (dr_ans_h * 48) > sT) {
+                  sT = sT + (dr_ans_h * 24);
+                  hour.css({ 'top': sT + 'px' });
+              }
+          }
+
+          const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+          const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+          const moveAmount = delta * speedFactor; // 移動量を計算
+          const currentTop = parseInt(hour.css("top"), 10) || 0; // 現在の位置
+
+          // 項目の高さ65pxの倍数に調整
+          const itemHeight = 65;
+          const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+          const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+          hour.css({ top: newTop + "px" }); // 新しい位置を適用
+
+          resultCalc($('#' + id + ' ul').closest('.drumroll'))
+      });
+
+      $('#' + id + ' ul.day').on("wheel", function (e) {
+          let day = $('#' + id + ' ul.day');
+          e.preventDefault(); // デフォルトのスクロール動作を防止
+
+          const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+          const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+          const moveAmount = delta * speedFactor; // 移動量を計算
+          const currentTop = Math.ceil(parseFloat(day.css("top"))); // 現在の位置
+
+          // 項目の高さ65pxの倍数に調整
+          const itemHeight = 65;
+          const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+          const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+
+          // 一番上と一番下の場合は移動しないようにする
+          const maxTop = Math.ceil(dr_cen);
+          const minTop = Math.ceil(dr_cen - (day.find('li').length - 1) * itemHeight);
+
+          if (newTop <= maxTop && newTop >= minTop) {
+              day.css({ top: newTop + "px" }); // 新しい位置を適用
+              resultCalc($('#' + id + ' ul').closest('.drumroll'));
+          }
+      });
+
+      $('#' + id + ' ul.min').on("wheel", function (e) {
+          let min = $('#' + id + ' ul.min');
+          e.preventDefault(); // デフォルトのスクロール動作を防止
+
+          const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+          const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+          const moveAmount = delta * speedFactor; // 移動量を計算
+          const currentTop = Math.ceil(parseFloat(min.css("top"))); // 現在の位置
+
+          // 項目の高さ65pxの倍数に調整
+          const itemHeight = 65;
+          const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+          const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+
+          // 一番上と一番下の場合は移動しないようにする
+          const maxTop = Math.ceil(dr_cen);
+          const minTop = Math.ceil(dr_cen - (min.find('li').length - 1) * itemHeight);
+
+          if (newTop <= maxTop && newTop >= minTop) {
+              min.css({ top: newTop + "px" }); // 新しい位置を適用
+              resultCalc($('#' + id + ' ul').closest('.drumroll'));
+          }
+      });
   }
 
   //結果計算
@@ -723,6 +804,123 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                 }
             });
         });
+
+        /**
+         * スクロール対応
+         */
+        $('#' + id + ' ul.hour').on("wheel", function (e) {
+            let hour = $('#' + id + ' ul.hour');
+            e.preventDefault(); // デフォルトのスクロール動作を防止
+            sT = hour.position().top;
+
+            //時間のループ
+            if (hour.hasClass('hour')) {
+                if (sT > dr_cen - (dr_ans_h * 25)) {
+                    sT = sT - (dr_ans_h * 25);
+                    hour.css({ 'top': sT + 'px' });
+                }
+                if (dr_cen - (dr_ans_h * 49) > sT) {
+                    sT = sT + (dr_ans_h * 25);
+                    hour.css({ 'top': sT + 'px' });
+                }
+            }
+
+            const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+            const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+            const moveAmount = delta * speedFactor; // 移動量を計算
+            const currentTop = parseInt(hour.css("top"), 10) || 0; // 現在の位置
+
+            // 項目の高さ65pxの倍数に調整
+            const itemHeight = 65;
+            const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+            const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+            hour.css({ top: newTop + "px" }); // 新しい位置を適用
+
+            tD = $('#' + id + ' ul').closest('.drumroll');
+
+            var isHour = true;
+            var isMinute = false;
+            var isTime = isHour || isMinute;
+
+            // イベントの発生元に対して、指定なしか判定
+            if (isUnspecified(tD, isHour, isMinute)) {
+                // 指定なしになった要素の反対(時の場合は分、分の場合は時)を指定なしに設定
+                setTimeValue(tD, Constants.UNSPECIFIED, !isHour, !isMinute, resultCalcWheel);
+                // イベントの発生元が時刻指定 かつ
+                // 反対の要素(時の場合は分、分の場合は時)が指定なしの場合
+            } else if (isTime && isUnspecified(tD, !isHour, !isMinute)) {
+                // 指定なしを、00にする
+                setTimeValue(tD, 0, !isHour, !isMinute, resultCalcWheel);
+            } else {
+                resultCalcWheel(tD);
+            }
+        });
+
+        $('#' + id + ' ul.day').on("wheel", function (e) {
+            let day = $('#' + id + ' ul.day');
+            e.preventDefault(); // デフォルトのスクロール動作を防止
+
+            const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+            const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+            const moveAmount = delta * speedFactor; // 移動量を計算
+            const currentTop = Math.ceil(parseFloat(day.css("top"))); // 現在の位置
+
+            // 項目の高さ65pxの倍数に調整
+            const itemHeight = 65;
+            const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+            const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+
+            // 一番上と一番下の場合は移動しないようにする
+            const maxTop = dr_cen + 1;
+            const minTop = Number.parseFloat(dr_cen - (day.find('li').length - 1) * itemHeight).toFixed(0);
+
+            if (newTop <= maxTop && newTop >= minTop) {
+                day.css({ top: newTop + "px" }); // 新しい位置を適用
+                resultCalcWheel($('#' + id + ' ul').closest('.drumroll'));
+            }
+        });
+
+        $('#' + id + ' ul.min').on("wheel", function (e) {
+            let min = $('#' + id + ' ul.min');
+            e.preventDefault(); // デフォルトのスクロール動作を防止
+
+            const delta = e.originalEvent.deltaY; // ホイールの垂直スクロール量
+            const speedFactor = 0.5; // スクロールの速度を調整する係数 (調整可能)
+            const moveAmount = delta * speedFactor; // 移動量を計算
+            const currentTop = Math.ceil(parseFloat(min.css("top"))); // 現在の位置
+
+            // 項目の高さ65pxの倍数に調整
+            const itemHeight = 65;
+            const adjustedMoveAmount = Math.round(moveAmount / itemHeight) * itemHeight;
+            const newTop = currentTop - adjustedMoveAmount; // 新しい位置を計算
+
+            // 一番上と一番下の場合は移動しないようにする
+            const maxTop = dr_cen + 1;
+            const minTop = Number.parseFloat(dr_cen - (min.find('li').length - 1) * itemHeight).toFixed(0);
+
+            if (newTop <= maxTop && newTop >= minTop) {
+                min.css({ top: newTop + "px" }); // 新しい位置を適用
+
+                tD = $('#' + id + ' ul').closest('.drumroll');
+
+                var isHour = false;
+                var isMinute = true;
+                var isTime = isHour || isMinute;
+
+                // イベントの発生元に対して、指定なしか判定
+                if (isUnspecified(tD, isHour, isMinute)) {
+                    // 指定なしになった要素の反対(時の場合は分、分の場合は時)を指定なしに設定
+                    setTimeValue(tD, Constants.UNSPECIFIED, !isHour, !isMinute, resultCalcWheel);
+                    // イベントの発生元が時刻指定 かつ
+                    // 反対の要素(時の場合は分、分の場合は時)が指定なしの場合
+                } else if (isTime && isUnspecified(tD, !isHour, !isMinute)) {
+                    // 指定なしを、00にする
+                    setTimeValue(tD, 0, !isHour, !isMinute, resultCalcWheel);
+                } else {
+                    resultCalcWheel(tD);
+                }
+            }
+        });
     } else {
         $('#' + id + ' ul').off(touchStBindTargetEvent);
     }
@@ -908,6 +1106,36 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         var sFormat = sTemp.substr(0, 4) + '/' + sTemp.substr(4, 2) + '/' + sTemp.substr(6, 2)
           + ' ' + rHourR + ':' + rMinR;
         tD.find('input[type="hidden"]').val(sFormat).change();
+    }
+    var resultCalcWheel = function (tD) {
+        var rDay = tD.find('ul.day').css('top').replace('px', '');
+        var rDayN = Math.round((rDay - dr_cen) / dr_ans_h) * -1;
+        var rDayR = tD.find('ul.day li').eq(rDayN).attr('day');
+        var rHour = tD.find('ul.hour').css('top').replace('px', '');
+        var rHourN = Math.round((rHour - dr_cen) / dr_ans_h) * -1;
+        var rHourR = tD.find('ul.hour li').eq(rHourN).html();
+        var rMin = tD.find('ul.min').css('top').replace('px', '');
+        var rMinN = Math.round((rMin - dr_cen) / dr_ans_h) * -1;
+        var rMinR = tD.find('ul.min li').eq(rMinN).html();
+
+        // 本来ありえない位置にドラムがある場合への対応
+        if (!rHourR) {
+            rHourR = '00';
+        }
+        if (!rMinR) {
+            rMinR = '00';
+        }
+        // 書式設定
+        var sTemp = '' + rDayR;
+        if (rHourR === '--' || rMinR === '--') {
+            var sFormat = sTemp.substr(0, 4) + '/' + sTemp.substr(4, 2) + '/' + sTemp.substr(6, 2)
+                + ' ' + '--:--';
+            tD.find('input[type="hidden"]').val(sFormat).change();
+        } else {
+            var sFormat = sTemp.substr(0, 4) + '/' + sTemp.substr(4, 2) + '/' + sTemp.substr(6, 2)
+                + ' ' + rHourR + ':' + rMinR;
+            tD.find('input[type="hidden"]').val(sFormat).change();
+        }
     }
 
     resultCalc($('#' + id));

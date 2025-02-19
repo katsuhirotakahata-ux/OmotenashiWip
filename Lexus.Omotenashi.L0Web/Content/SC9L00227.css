@@ -248,22 +248,24 @@ body {
 	height: 45px;
 }
 .detailsbox-tea .textBox .okonomi {
-	float: left;
-	width: 780px;
-	height: 45px;
-	font-size: 21px;
-	color: #000;
-	text-shadow: none;
-	background-repeat: no-repeat;
-	margin-left: 10px;
+    float: left;
+    width: 679px;
+    height: 45px;
+    font-size: 21px;
+    color: #000;
+    text-shadow: none;
+    background-repeat: no-repeat;
+    margin: 0 10px;
 }
 .detailsbox-tea .textBox .okonomi.view {
-	padding-left: 30px;
+    font-family: "BIZ UDゴシック","メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    padding: 0 10px;
     line-height: 45px;
-	background-image: url(../Image/textbox_tea_active.png);
-    background-size:780px 45px;
-	overflow-y: auto;
-	overflow-x: hidden;
+    background-image: url(../Image/textbox_tea_active.png);
+    background-size: 679px 45px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .detailsbox-tea .textBox .okonomi span {
 	color: #b5b5b5;
@@ -283,7 +285,22 @@ body {
 	margin: 2px 0;
 	cursor: pointer;
 }
-    
+.editBtnDisp {
+    float: left;
+    width: 92px;
+    height: 41px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 41px;
+    color: #fff;
+    text-align: center;
+    background-image: url(../Image/calendarButton4.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    margin: 2px 0;
+    cursor: pointer;
+}
+
 .OpportunityCar td {
     font-size: 30px!important;
 }
@@ -389,3 +406,74 @@ body {
     color: #fff;
     background-color: #66f;
   }
+
+/* お好み「全表示」ポップアップのスタイル */
+.okonomi-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.okonomi-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    background-color: white;
+    z-index: 100;
+}
+
+.okonomi-popup-header {
+    padding: 0 20px;
+    color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    max-height: 48px;
+    border-radius: 0;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.okonomi-popup-content {
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 12px;
+    color: black;
+}
+
+.okonomi-popup-content-container {
+    border-radius: 4px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #9C9B9B;
+    background-color: #DDCA3C;
+    width: 100%;
+    height: 124px;
+    overflow-y: scroll;
+}
+
+.okonomi-popup-text {
+    font-family: "BIZ UDゴシック","メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    margin: 12px;
+    text-shadow: none;
+    word-break: break-all;
+}
+
+#okonomi-popup-close {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    border-radius: 999px;
+}

@@ -635,7 +635,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string kbTHuyo = "";
             string flNothing =  (jisseki.CdDrink == null ? "1" : "0");
             int ret = 0;
-            if (jisseki.CdDrink != null && jisseki.CdDrink == "00")
+            if (jisseki.CdDrink != null && jisseki.CdDrink == "0")
             {
                 kbTHuyo = L3Constant.DB.KB_THUYO.UN_NECESSARY;
             }

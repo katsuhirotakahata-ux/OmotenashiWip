@@ -290,13 +290,14 @@ SC9L09812.hideLoading = function() {
  * データを設定します。
  * @param {Object} data - データ
  */
-SC9L09812.setData = function(data) {
+SC9L09812.setData = function (data) {
   SC9L09812.yoyakuId = data.CdYoyaku;
   SC9L09812.clearData();
 
-    // お好み表示
+  // お好み表示
   $('#okonomiView').text(data.Okonomi);
   $('#okonomiEdit').val(data.Okonomi);
+  SC9L09812.OkonomiShowAllDisplay(data.Okonomi);
 };
 
 /**
@@ -363,26 +364,49 @@ $(function() {
 
   // キャンセル
   $('.SC9L09812-cancel').click(function() {
-      SC9L09812.closeCancel();
+    SC9L09812.closeCancel();
   });
 
-    // お好みボタン押下
+  // お好みボタン押下
   $('#btnFavorite').click(function () {
-      if ($('#okonomiView').css('display') == 'none') {
-          $('#okonomiView').text($('#okonomiEdit').val());
-          $('#okonomiView').css('display', '');
-          $('#okonomiEdit').css('display', 'none');
-      } else {
-          $('#okonomiView').css('display', 'none');
-          $('#okonomiEdit').css('display', '');
-          $('#okonomiEdit').focus();
-          document.getElementById("okonomiEdit").value += '';
-      }
+    if ($('#okonomiView').css('display') == 'none') {
+      $('#okonomiView').text($('#okonomiEdit').val());
+      $('#okonomiView').css('display', '');
+      $('#okonomiEdit').css('display', 'none');
+      SC9L09812.OkonomiShowAllDisplay($('#okonomiEdit').val());
+    } else {
+      $('#okonomiView').css('display', 'none');
+      $('#okonomiEdit').css('display', '');
+      $('#okonomiEdit').focus();
+      document.getElementById("okonomiEdit").value += '';
+    }
+  });
+
+  // 全表示ボタン押下
+  $(document).on("click", "#btnOkonomiShowAll", function () {
+    $('.okonomi-popup-overlay').show();
+    $('.okonomi-popup').show();
+    $('.okonomi-popup-text').text($('#okonomiEdit').val());
+  });
+
+  // お好み全表示ポップアップを閉じる
+  $(document).ready(function () {
+    const $closeButton = $('#okonomi-popup-close');
+    const $overlay = $('.okonomi-popup-overlay');
+    const $popup = $('.okonomi-popup');
+
+    function closePopup() {
+      $overlay.hide();
+      $popup.hide();
+    }
+
+    $closeButton.on('click', closePopup);
+    $overlay.on('click', closePopup);
   });
 
   // 修正完了
   $('.SC9L09812-commit').click(function () {
-      SC9L09812.commitAll();
+    SC9L09812.commitAll();
   });
 });
 
@@ -530,3 +554,26 @@ SC9L09812.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown
     return XMLHttpRequest.statusText;
   }
 };
+
+/**
+ * 全表示ボタンの表示処理
+ */
+SC9L09812.OkonomiShowAllDisplay = function (okonomiText) {
+  let len = 0;
+  for (let i = 0; i < okonomiText.length; i++) {
+    (okonomiText[i].match(/[ -~]/)) ? len += 1 : len += 2;
+  }
+
+  // 72バイト以上の場合は全表示ボタンを表示
+  if (len > 71) {
+    $("#okonomiView").css("background-size", "679px 45px");
+    $("#okonomiView").css("width", "679px");
+    $("#okonomiEdit").css("width", "679px");
+    $('#btnOkonomiShowAll').css('display', '');
+  } else {
+    $("#okonomiView").css("background-size", "771px 45px");
+    $("#okonomiView").css("width", "771px");
+    $("#okonomiEdit").css("width", "771px");
+    $('#btnOkonomiShowAll').css('display', 'none');
+  }
+}

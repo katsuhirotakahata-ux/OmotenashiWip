@@ -301,8 +301,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // 更新内容
                 cmd.Add(":KB_THUYO", thuyoKb);
-                cmd.Add(":CD_DRINK", drinkCd);
-                cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
+                cmd.Add(":CD_DRINK", decimal.Parse(drinkCd));
+
+                // CD_DRINK2はVARCHAR判定されるため、明示的にDbType.Decimal型のパラメータを作成
+                var param = cmd.CreateParameter();
+                param.ParameterName = ":CD_DRINK2";
+                param.DbType = DbType.Decimal;
+                param.Value = string.IsNullOrEmpty(drinkCd2) ? (object)DBNull.Value : decimal.Parse(drinkCd2);
+                cmd.Parameters.Add(param);
+
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -312,7 +319,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_CSTMR", cstmrCd);
                 cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-                cmd.Add(":DRINK_NONE", "00"); // 呈茶不要のドリンクCD
+                cmd.Add(":DRINK_NONE", 0); // 呈茶不要のドリンクCD
 
                 // コマンド実行
                 int count = this.ExecuteNonQuery(cmd);

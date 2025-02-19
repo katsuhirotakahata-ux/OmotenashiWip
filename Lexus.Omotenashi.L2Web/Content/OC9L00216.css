@@ -1,7 +1,7 @@
 ﻿/**
  * @fileOverview 呈茶実績登録(OC9L00216).
  */
-body {
+ body {
     background-color: transparent;
     height: 790px;
     width: 1000px;
@@ -285,4 +285,112 @@ body {
 @keyframes LoadingAnimation {
 	0%{	transform:rotate(0deg);}
 	100%{transform:rotate(360deg);}
+}
+
+/* 以下、ドラムロールのスタイル */
+.selectContainer {
+    position: relative;
+    width: 334.99px;
+}
+
+.selectBox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    width: 100%;
+    padding: 0 10px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 2px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.drumDisabled {
+    cursor: auto !important;
+    opacity: 0.25;
+}
+
+.selectedLabel {
+    margin: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+.drumContainer {
+    position: absolute;
+    top: 110%;
+    bottom: unset;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    text-align: left;
+    background: white;
+    z-index: 100;
+    display: none;
+}
+
+.drumRoll {
+    position: relative;
+    height: 100%;
+    user-select: none;
+    cursor: grab;
+}
+
+.drumCenterBackground {
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.drumRoll ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.drumRoll li {
+    padding: 0 10px;
+    height: 40px;
+    line-height: 40px;
+    user-select: none;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+    .drumRoll li:hover {
+        background-color: rgba(0, 0, 0, 0.01);
+    }
+
+.selected {
+    color: #007bff;
+    font-weight: 600;
+}
+
+#drumOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.25);
+    z-index: 99;
+    display: none;
 }

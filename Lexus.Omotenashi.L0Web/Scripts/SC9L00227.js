@@ -634,6 +634,7 @@ SC9L00227.setData = function(data) {
 
     // お好み表示
   $('#okonomiView').text(data.Okonomi);
+  SC9L00227.OkonomiShowAllDisplay(data.Okonomi);
 };
 
 /**
@@ -1165,6 +1166,27 @@ SC9L00227.confirmDialog = function(title, message, okResponse, cancelResponse) {
 };
 
 /**
+ * 全表示ボタンの表示処理
+ */
+SC9L00227.OkonomiShowAllDisplay = function (okonomiText) {
+  let len = 0;
+  for (let i = 0; i < okonomiText.length; i++) {
+    (okonomiText[i].match(/[ -~]/)) ? len += 1 : len += 2;
+  }
+
+  // 72バイト以上の場合は全表示ボタンを表示
+  if (len > 71) {
+    $("#okonomiView").css("background-size", "679px 45px");
+    $("#okonomiView").css("width", "679px");
+    $('#btnOkonomiShowAll').css('display', '');
+  } else {
+    $("#okonomiView").css("background-size", "771px 45px");
+    $("#okonomiView").css("width", "771px");
+    $('#btnOkonomiShowAll').css('display', 'none');
+  }
+}
+
+/**
   * Ajax の通信で発生したエラーメッセージを取得します。
   * @param {Object} XMLHttpRequest - Httpリクエスト
   * @param {string} textStatus - エラーステータス
@@ -1185,3 +1207,25 @@ setYoteiTimeForSC9L00228 = function(yoyakuDt, yoteiTm) {
   SC9L00227.yoyakuDt = yoyakuDt;
   SC9L00227.yoteiTm = yoteiTm;
 };
+
+// 全表示ボタン押下
+$(document).on("click", "#btnOkonomiShowAll", function () {
+  $('.okonomi-popup-overlay').show();
+  $('.okonomi-popup').show();
+  $('.okonomi-popup-text').text($('#okonomiView').text());
+});
+
+// お好み全表示ポップアップを閉じる
+$(document).ready(function () {
+  const $closeButton = $('#okonomi-popup-close');
+  const $overlay = $('.okonomi-popup-overlay');
+  const $popup = $('.okonomi-popup');
+
+  function closePopup() {
+    $overlay.hide();
+    $popup.hide();
+  }
+
+  $closeButton.on('click', closePopup);
+  $overlay.on('click', closePopup);
+});
