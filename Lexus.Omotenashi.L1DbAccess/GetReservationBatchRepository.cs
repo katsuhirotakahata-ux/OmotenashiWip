@@ -116,14 +116,13 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="lstUpdateLatest">最新更新日リスト</param>
         /// <returns>現行i-CROP-Jから取得した予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetGenkouICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest)
+        public List<GetReservationBatchDTO> GetGenkouICJReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
             var listGenkouIcropj = new List<GetReservationBatchDTO>();
-
             //ICJ来店予定DBから取得
-            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE).First();
-            listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
+            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE && a.CdKaisya == COMMON_CD_KAISYA_TENPO.PadRight(2) && a.CdTenpo == COMMON_CD_KAISYA_TENPO.PadRight(3)).First();
+            listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(listGenkouIcropj);
@@ -143,12 +142,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="serverUrl">サーバURL</param>
         /// <param name="sessionId">セッションId</param>
         /// <returns>次期i-CROP-J予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId)
+        public List<GetReservationBatchDTO> GetJikiICJReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
             var listJikiIcropj = new List<GetReservationBatchDTO>();
             
-            LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
+           // LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
             //予約最新更新日自
             DateTime now = DateTime.Now;         
             //予約最新更新日至
@@ -164,6 +163,23 @@ namespace Lexus.Omotenashi.L1DbAccess
                 DateTime.TryParseExact(DD_CurrentDate, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out formatTime);
                 DD_CurrentDate = formatTime.ToString("yyyy-MM-dd");
             }
+            string soqlCondition = " AND(  ";
+            if (CD_Kaisya_Tenpo!=null&& CD_Kaisya_Tenpo.Count>0)
+            {
+                for (int i = 0; i < CD_Kaisya_Tenpo.Count; i++)
+                {
+                    string sqol = CD_Kaisya_Tenpo[i].Replace("(", "").Replace(")", "").Replace("'", "").Trim();
+                    string[] kaisha_tenpo = sqol.Split(',');
+                    string kaishaCode = kaisha_tenpo[0].Trim();
+                    string tenpoCode = kaisha_tenpo[1].Trim();
+                    soqlCondition += $"(tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '{kaishaCode}' AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '{tenpoCode}')";
+                    if (i < CD_Kaisya_Tenpo.Count - 1)
+                    {
+                        soqlCondition += " OR ";
+                    }
+                }
+            }
+            soqlCondition += " )";
             //納期CS以外来店情報抽出SQL
             string soql1 = @"SELECT 
                             Id
@@ -199,10 +215,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__HyojiTaishoFlg__c = True
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')
                                AND tcrm__YoyakuID__c = null
-                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
-                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
                                AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate + @"
                                AND tcrm__KatsudoKaishiBi__c <= " + dtLastUpdateto;
+            soql1= soql1  + soqlCondition;
 
             //納期CS来店情報抽出SQL
             string soql2 = @"SELECT 
@@ -242,10 +257,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')
                                AND tcrm__YoyakuID__c = null
                                AND tcrm__NokiCs__c <> null
-                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
-                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
-                            AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate + @"
+                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate + @"
                                AND tcrm__KatsudoKaishiBi__c <= " + dtLastUpdateto;
+           
+            soql2 = soql2 +soqlCondition;
 
             // 納期CS引取車抽出SQL
             string soql3 = @"SELECT 
@@ -290,7 +305,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // 実行失敗の場合
                 throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
             }
-
             // SOAPクライアント.queryを呼び出す、納期CS来店の予約抽出
             result = new QueryResult();
             sc.query(sh, null, null, null, null, soql2, out result);
@@ -316,7 +330,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                                 , soql3.Replace(":OkyakusamaCode", dto.OkyakusamaCode), out resultTradeInVehicle);
 
                             // 納期CS引取車の適用
-                            ReplaceTradeInVehicle(CD_Kaisya, resultTradeInVehicle, ref dto);
+                            ReplaceTradeInVehicle(dto.KaishaCode, resultTradeInVehicle, ref dto);
                         }
 
                         dtoList.Add(dto);
@@ -328,7 +342,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // 実行失敗の場合
                 throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
             }
-
             //項目変換
             FillReservationList(listJikiIcropj, dtoList);
 
@@ -1141,7 +1154,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns>検索したICJデータのリスト</returns>
-        private List<GetReservationBatchDTO> GetReservationBatchFromICj(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        private List<GetReservationBatchDTO> GetReservationBatchFromICj(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT");
@@ -1196,8 +1209,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("                        AND (T101.NO_NOSEIRI=S.NO_NOSEIRI OR (T101.NO_NOSEIRI IS NULL AND TRIM(S.NO_NOSEIRI) IS NULL))");
             sb.AppendLine("                        AND T101.KB_TOROKMOT=:KB_TOROKMOT");
 
-            sb.AppendLine(" WHERE ");
-            sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND S.DD_YOTEI >= :DD_CurrentDate ");
             sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
@@ -1206,8 +1218,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-            command.Add(":CD_Kaisya", CD_Kaisya);
-            command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);

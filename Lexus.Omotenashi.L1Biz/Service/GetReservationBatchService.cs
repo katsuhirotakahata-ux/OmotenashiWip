@@ -226,17 +226,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == 1 && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First().DtLastUpdatefrom;
                 strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1 && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First().DtLastUpdateto;                
             }
-            else
+            else 
             {
-                //SMB以外の場合、会社、店舗コードを格納
-                param.listKaisyaAndTenpo = new List<KaisyaAndTenpo>();
-                param.listKaisyaAndTenpo.Add(new KaisyaAndTenpo()
-                {
-                    strKaisya = param.strKaisya,
-                    strTenpo = param.strTenpo
-                }); 
+                searchCondition = param.listKaisyaAndTenpo.Select(x => x.strSearchCondition).ToList();
                 // 最新更新日を取得
-                lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(param.strKaisya, param.strTenpo);
+                lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(searchCondition);
             }
 
             // 設定ファイルに処理日指定が無い場合、処理当日を設定
@@ -275,7 +269,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             else if (ICJ_CODE.Equals(param.kbCaller))
             {
                 // 現行i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、現行i-CROP-jの更新日が最新更新日自以降（最新更新日至まで）で検索）
-                Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest);
+                Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
 
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count);
@@ -287,7 +281,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             else if (NEXT_ICJ_CODE.Equals(param.kbCaller))
             {
                 // 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
-                Getlist = this.DbContext.GetReservationBatch.GetJikiICJReservationBatch(param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest, param.serverUrl, param.sessionId);
+                Getlist = this.DbContext.GetReservationBatch.GetJikiICJReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest, param.serverUrl, param.sessionId);
 
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from 次期ICJ count:{0} ", Getlist.Count);

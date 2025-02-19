@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="lstUpdateLatest">最新更新日リスト</param>
         /// <returns>現行i-CROP-Jから取得した予約データのリスト</returns>
-        List<GetReservationBatchDTO> GetGenkouICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest);
+        List<GetReservationBatchDTO> GetGenkouICJReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest);
 
         /// <summary>
         /// 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="serverUrl">サーバURL</param>
         /// <param name="sessionId">セッションId</param>
         /// <returns>次期i-CROP-J予約データのリスト</returns>
-        List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId);
+        List<GetReservationBatchDTO> GetJikiICJReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId);
 
         List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
 
