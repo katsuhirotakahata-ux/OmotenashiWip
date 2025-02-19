@@ -182,6 +182,20 @@ body {
     cursor: default;
 }
 
+.table-count {
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    top: 35px;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    z-index: 10;
+    cursor: pointer;
+    font-size: 23px;
+    color: lightskyblue;
+}
+
 #out-btn-wrap {
     display: flex;
     align-content: center;
@@ -744,4 +758,158 @@ td[rowspan="1"] .table .L30337-chip-wrap {
     position: absolute;
     top: 40px;
     left: 48.5%;
+}
+
+/* ポップアップ */
+.seat-list-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 100;
+}
+
+.seat-list-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    background-image: -webkit-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    background-image: -ms-linear-gradient(-90deg, rgb(95, 95, 95) 0%, rgb(63, 63, 63) 12%, rgb(30, 30, 30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seat-list-popup-content {
+    padding: 32px;
+    background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
+    background-repeat: no-repeat;
+}
+
+.seat-list-table {
+    height: 373.6px;
+}
+
+.seat-list-table thead {
+    display: block;
+}
+
+.seat-list-table tbody {
+    display: block;
+    height: 312px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.seat-list-table th {
+    padding: 12px 12px;
+    font-weight: normal;
+    background: #333333;
+    vertical-align: middle;
+}
+
+.seat-list-table td {
+    padding: 12px 12px;
+    background: #ebebeb;
+    color: #000;
+    border-bottom: 0.5px solid gray;
+    height: 38px;
+    vertical-align: middle;
+}
+
+.sit-time {
+    text-align: left;
+    width: 150px;
+    min-width: 150px;
+    border-right: 1px solid gray;
+}
+
+.name {
+    text-align: left;
+    width: 265px;
+    min-width: 265px;
+    max-width: 265px;
+    border-right: 1px solid gray;
+}
+
+.responsibleperson {
+    text-align: left;
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+    border-right: 1px solid gray;
+}
+
+.model {
+    text-align: left;
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+    border-right: 1px solid gray;
+}
+
+.number {
+    text-align: left;
+    width: 265px;
+    min-width: 265px;
+    max-width: 265px;
+    border-right: 1px solid gray;
+}
+
+.purpose {
+    text-align: left;
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+    border-right: 1px solid gray;
+}
+
+.status {
+    text-align: left;
+    width: 150px;
+    min-width: 150px;
+}
+
+.seat-list-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.seat-list-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ポップアップ背景 */
+.seat-list-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 100;
 }
