@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Interface
         /// </summary>
         /// <param name="blobName">ファイル名</param>
         /// <param name="filePath">ファイルパス</param>
-        Task Upload(string blobName, string filePath);
+        void Upload(string blobName, string filePath);
 
 
     }
