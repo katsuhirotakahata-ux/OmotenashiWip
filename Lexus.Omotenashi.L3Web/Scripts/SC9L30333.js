@@ -54,8 +54,7 @@ var L30333Const
 
         SC_AREA_STATUS: {
             CLOSE: 0,
-            MIN: 1,
-            FULL: 2,
+            FULL: 1,
         },
 
         // ajax通信時のtextStatusの値でエラー判別する際に使用
@@ -354,7 +353,7 @@ var L30333Const
                 var bKentiTime = b.getAttribute('data-kenti-time')
                 if (aKentiTime != bKentiTime) {
                     return (new Date(aKentiTime)).getTime() -
-                           (new Date(bKentiTime)).getTime()
+                        (new Date(bKentiTime)).getTime()
                 }
 
                 // チップ区分を比較
@@ -769,8 +768,7 @@ var L30333Const
                     gPushQueue.StopMonitor()
 
                     //RFIDを持っている場合はアイコンをゴミ箱にする
-                    if (model.RFID)
-                    {
+                    if (model.RFID) {
                         L30336.toDustBoxRFID()
                     }
                 },
@@ -814,8 +812,7 @@ var L30333Const
 
                 //対象のお客様チップがRFID割り当て済みであれば何もしない
                 //洗車目的ではない場合は何もしない
-                if (attr.RFID || (attr.const_PurposeCode_Wash != attr.PurposeCode))
-                {
+                if (attr.RFID || (attr.const_PurposeCode_Wash != attr.PurposeCode)){
                     return;
                 }
 
@@ -832,8 +829,7 @@ var L30333Const
                         L30333Biz.transitionToLogin();
                         return;
                     }
-                    if (data == 1)
-                    {
+                    if (data == 1) {
                         //割り当て可能タグなし
                         L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333017']);
                         return;
@@ -854,10 +850,10 @@ var L30333Const
                         function (mjTagInfo) {
                             //RFID登録処理
                             var ret = L3Common.post(L30333Model.Setting.Action.UPDATE_RFID,
-                            {
-                                cdRtt: attr.id,
-                                mjTagInfo: mjTagInfo
-                            });
+                                {
+                                    cdRtt: attr.id,
+                                    mjTagInfo: mjTagInfo
+                                });
                             ret.done(function (data) {
                                 if (data == -1) {
                                     //エラー
@@ -912,7 +908,8 @@ var L30333Const
                 L3Common.openDialog('Confirm',
                     'コピーチップを統合しますか？',
                     function () {
-                        L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                        var target = $(event.target)
+                        L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode, attr.tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.tableNo, L30333.getAreaKb(target.parents('.area')))
                     },
                     function () {
                         var target = $(event.target)
@@ -1005,14 +1002,14 @@ var L30333Const
                     if (areaCd != L30337Model.draggingData.areaCode ||
                         areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
                         L30333Biz.moveTable(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, tableNo, teicyaAlertKb, teicyaAreaKb,
-                              L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo, L30337Model.draggingData.teicyaAlertKb, L30337Model.draggingData.teicyaAreaKb)
+                            L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo, L30337Model.draggingData.teicyaAlertKb, L30337Model.draggingData.teicyaAreaKb)
                 }
             }
             else {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo, areaKb)
                 }
             }
 
@@ -1045,14 +1042,14 @@ var L30333Const
                     // チップなら移動
                     if (areaCd != L30337Model.draggingData.areaCode)
                         L30333Biz.moveArea(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, teicyaAlertKb, teicyaAreaKb,
-                                                                        L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo, fromTeicyaAlertKb, fromTeicyaAreaKb)
+                            L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo, fromTeicyaAlertKb, fromTeicyaAreaKb)
                 }
             }
             else {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null, areaKb)
                 }
             }
 
@@ -1068,8 +1065,7 @@ var L30333Const
             //チップにRFIDが付与されていない場合は処理を行わない
             var attr = L30337.getCustomAttributes(L30337Model.draggingData.id, L30337Model.draggingData.chipNo)
 
-            if (!attr.RFID)
-            {
+            if (!attr.RFID) {
                 return;
             }
 
@@ -1255,7 +1251,7 @@ var L30333Const
 
             L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
         },
-        
+
         /**
          * aJaxエラー時の処理(個室予約情報登録失敗時)
          */
@@ -1690,14 +1686,14 @@ var L30333Const
             if (L30333.getChipElement(sCstInfo.rttId, sCstInfo.chipNo).length) {
 
                 if (!L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) &&
-                        L30336Model.SearchCustomerInfo.rttId === sCstInfo.rttId &&
-                        L30336Model.SearchCustomerInfo.chipNo === sCstInfo.chipNo) {
+                    L30336Model.SearchCustomerInfo.rttId === sCstInfo.rttId &&
+                    L30336Model.SearchCustomerInfo.chipNo === sCstInfo.chipNo) {
 
                     L30337.setSearch(sCstInfo.rttId, sCstInfo.chipNo, true);
 
                     // チップ位置までスクロール
                     L30333.scrollChipPosition($(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId,
-                                                                      L30333Model.SearchCustomerInfo.chipNo)));
+                        L30333Model.SearchCustomerInfo.chipNo)));
 
                     //スクロールボタン表示確認
                     L30333.checkAllScrollButton();
@@ -1733,8 +1729,8 @@ var L30333Const
 
             //スクロール位置分岐 パターン( 表示部より上 : 上に見切れ : 表示中 : 表示部より下、下に見切れ )
             var scrollParam = (aS > (position + cH)) ? position
-                                : (aS > position) ? position
-                                : ((aS + aH) > (position + cH)) ? aS : position;
+                : (aS > position) ? position
+                    : ((aS + aH) > (position + cH)) ? aS : position;
             //スクロール実行
             $area.scrollTop(scrollParam);
         },
@@ -1768,7 +1764,7 @@ var L30333Const
         scSelectRestore: function () {
 
             // ターゲットから外す
-            for (var i = 0; i < L30333Model.SCTarget.length ; i++) {
+            for (var i = 0; i < L30333Model.SCTarget.length; i++) {
                 var tChildObj = $("#staff_" + L30333Model.SCTarget[i]).children('.divScChip');
                 tChildObj.addClass('ScSelect');
             }
@@ -1794,7 +1790,7 @@ var L30333Const
                     var thisId = $(this).parents('.ScStaffChip').attr("id").replace("staff_", "");
 
                     // 選択分を追加
-                    for (var i = 0; i < L30333Model.SCTarget.length ; i++) {
+                    for (var i = 0; i < L30333Model.SCTarget.length; i++) {
                         html.append($("#staff_" + L30333Model.SCTarget[i]).clone());
                         if (thisId == L30333Model.SCTarget[i]) {
                             IsthisId = true;
@@ -1849,7 +1845,7 @@ var L30333Const
             if (obj.hasClass('ScSelect')) {
 
                 // ターゲットから外す
-                for (var i = 0; i < L30333Model.SCTarget.length ; i++) {
+                for (var i = 0; i < L30333Model.SCTarget.length; i++) {
                     if (L30333Model.SCTarget[i] == id) {
                         L30333Model.SCTarget.splice(i, 1);
                     }
@@ -1898,31 +1894,31 @@ var L30333Const
             var time = "";      // 戻り時間
             if ($.inArray(actionKb, timekb) >= 0) {
                 modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori')
-                            ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
-                            : "0";
+                    ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
+                    : "0";
                 time = scChip.find('[id^=ScOutTime] option:selected').val();
             }
 
             L3Common.post(L30333Model.Setting.Action.SET_SC_STATUS,
-                          {
-                              syainCd: syainCd,
-                              actionKb: actionKb,
-                              ScModoriKb: modori,
-                              retTIme: time
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333012']);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              // 不具合174_フォーム認証切れ検知除外対応
-                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
-                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
-                                  return;
-                              }
-                              L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333012'], XMLHttpRequest, textStatus, errorThrown);
-                          });
+                {
+                    syainCd: syainCd,
+                    actionKb: actionKb,
+                    ScModoriKb: modori,
+                    retTIme: time
+                },
+                function (data, textStatus, xhr) {
+                    if (data != "0") {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333012']);
+                    }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333012'], XMLHttpRequest, textStatus, errorThrown);
+                });
         },
 
         /**
@@ -1937,20 +1933,8 @@ var L30333Const
                     // SCスタッフエリアが閉じている場合
 
                     // ミニマム表示に設定
-                    $scArea.find('.ScScrollUp').width('74px');
-                    $scArea.find('.ScScrollDown').width('74px');
-                    $scArea.animate({ right: '-180px' }, 150, function () {
-                        // スタッフリストCSS再設定
-                        $('.SCAreaBody').css("display", "flex");
-                    });
-                    L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.MIN;
-                    break;
-                case L30333Const.SC_AREA_STATUS.MIN:
-                    // SCスタッフエリアが閉じている場合
-
-                    // ミニマム表示に設定
-                    $scArea.find('.ScScrollUp').animate({ width: '260px' }, 300);
-                    $scArea.find('.ScScrollDown').animate({ width: '260px' }, 300);
+                    $scArea.find('.ScScrollUp').animate({ width: '172px' }, 300);
+                    $scArea.find('.ScScrollDown').animate({ width: '172px' }, 300);
                     $scArea.animate({ right: '0' }, 300, function () {
                         // スタッフリストCSS再設定
                         $('.SCAreaBody').css("display", "table");
@@ -1961,7 +1945,7 @@ var L30333Const
                     // SCスタッフエリアが閉じている場合
 
                     // ミニマム表示に設定
-                    $scArea.animate({ right: '-260px' }, 200);
+                    $scArea.animate({ right: '-172px' }, 200);
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.CLOSE;
                     break;
             }
@@ -1973,7 +1957,7 @@ var L30333Const
         scSelectClear: function () {
 
             // ターゲットから外す
-            for (var i = 0; i < L30333Model.SCTarget.length ; i++) {
+            for (var i = 0; i < L30333Model.SCTarget.length; i++) {
                 var tChildObj = $("#staff_" + L30333Model.SCTarget[i]).children('.divScChip');
                 tChildObj.removeClass('ScSelect');
             }
@@ -2002,7 +1986,7 @@ var L30333Const
                         }
 
                         if (!this.options.disabled && this.visible &&
-                                $.ui.intersect(draggable, this, this.options.tolerance, event)) {    // ドラッグ位置に掛かっているドロップ範囲のもののみ
+                            $.ui.intersect(draggable, this, this.options.tolerance, event)) {    // ドラッグ位置に掛かっているドロップ範囲のもののみ
 
                             // get z-index
                             trgt = this.element;
@@ -2016,7 +2000,7 @@ var L30333Const
                         }
 
                         if (!this.options.disabled && this.visible && this.accept.call(this.element[0],
-                                (draggable.currentItem || draggable.element))) {
+                            (draggable.currentItem || draggable.element))) {
                             this.isout = true;
                             this.isover = false;
                             this._deactivate.call(this, event);
@@ -2039,7 +2023,7 @@ var L30333Const
                     var dropped = false
                         , max_z = -1
                         , _that, z, trgt, pos, _c
-                    ;
+                        ;
 
                     // Run through all droppables and check their positions based on specific tolerance options
                     $.each($.ui.ddmanager.droppables[draggable.options.scope] || [], function () {
@@ -2318,7 +2302,11 @@ var L30333Const
 
             var p = L3Common.post(url, param);
             p.done(function (data, textStatus, xhr) {
-                if (data != "0") {
+                if (data == -2) {
+                    // エラーダイアログとログ出力
+                    L30333.aJaxReturnCodeErr(L30333Model.ErrMsg['MSG30333031'], data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, L30333Model.ErrMsg['MSG30333031']);
+                }
+                if (data == -1) {
                     // エラーダイアログとログ出力
                     L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, logMsg);
                 }
@@ -2374,9 +2362,16 @@ var L30333Const
 
             var p = L3Common.post(url, param);
             p.done(function (data, textStatus, xhr) {
-                if (data != 0) {
+                if (data == -2) {
+                    // エラーダイアログとログ出力
+                    L30333.aJaxReturnCodeErr(L30333Model.ErrMsg['MSG30333031'], data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, L30333Model.ErrMsg['MSG30333031']);
+                }
+                else if (data == -1) {
                     // エラーダイアログとログ出力
                     L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, logMsg);
+                }
+                else {
+                    L30333Biz.setMoveCountIncrement(areaCd);
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2408,8 +2403,8 @@ var L30333Const
          * @param {string} fromTeicyaAreaKb  - 移動前呈茶同一エリア区分
          */
         moveTable: function (rttId, chipNo, tsijiKb, warningtype, fteicyaflg,
-                                                      areaCd, areaKb, tableNo, teicyaalertKb, teicyaareaKb,
-                                                      fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb) {
+            areaCd, areaKb, tableNo, teicyaalertKb, teicyaareaKb,
+            fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb) {
 
             var logMsg = L30333Model.ErrMsg['MSG30333003'];
 
@@ -2435,9 +2430,15 @@ var L30333Const
 
             var p = L3Common.post(url, param);
             p.done(function (data, textStatus, xhr) {
-                if (data != 0) {
+                if (data == -2) {
+                    // エラーダイアログとログ出力
+                    L30333.aJaxReturnCodeErr(L30333Model.ErrMsg['MSG30333031'], data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, L30333Model.ErrMsg['MSG30333031']);
+                }
+                else if (data == -1) {
                     // エラーダイアログとログ出力
                     L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, logMsg);
+                } else {
+                    L30333Biz.setSeatCountIncrement(tableNo, areaCd);
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2456,19 +2457,32 @@ var L30333Const
          * @param {number} chipNo - チップNo
          * @param {string} areaCd - エリアコード
          * @param {string} tableNo - テーブルNo
+         * @param {string} areaKb - エリア区分
          */
-        copyChip: function (rttId, chipNo, cstmrId, areaCd, tableNo) {
-            var p = L3Common.post(L30333Model.Setting.Action.COPY,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo,
-                    cstmrId: cstmrId,
-                    areaCd: areaCd,
-                    tableNo: tableNo
-                })
-            p.done(function (data) {
-                if (data == -1) {
+        copyChip: function (rttId, chipNo, cstmrId, areaCd, tableNo, areaKb) {
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+                cstmrId: cstmrId,
+                areaCd: areaCd,
+                tableNo: tableNo,
+                areaKb: areaKb
+            }
+            var p = L3Common.post(L30333Model.Setting.Action.COPY, param)
+            p.done(function (data, textStatus, xhr) {
+                if (data == -2) {
+                    L30333.aJaxReturnCodeErr(L30333Model.ErrMsg['MSG30333031'], data, xhr, textStatus, L30333Model.Setting.Action.COPY, param, L3Const2.MESSAGE.ERR, L30333Model.ErrMsg['MSG30333031']);
+                }
+                else if (data == -1) {
                     L30333.aJaxErrData(L30333Model.ErrMsg['MSG30333006']);
+                }
+                else {
+                    // テーブル管理をしているエリアの場合
+                    if (tableNo != null) {
+                        L30333Biz.setSeatCountIncrement(tableNo, areaCd);
+                    } else {
+                        L30333Biz.setMoveCountIncrement(areaCd);
+                    }
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2488,18 +2502,38 @@ var L30333Const
          * @param {number} chipNo - チップNo
          * @param {number} cstmrId - 顧客ID
          * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
+         * @param {string} fromArea - 移動前エリアコード
+         * @param {string} fromTable - 移動前テーブルコード
+         * @param {string} areaKb - エリア区分
          */
-        mergeChip: function (rttId, chipNo, cstmrId, areaCd) {
-            var p = L3Common.post(L30333Model.Setting.Action.MERGE,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo,
-                    cstmrId: cstmrId,
-                    areaCd: areaCd
-                })
-            p.done(function (data) {
-                if (data == -1) {
+        mergeChip: function (rttId, chipNo, cstmrId, areaCd, tableNo, fromArea, fromTable, areaKb) {
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+                cstmrId: cstmrId,
+                areaCd: areaCd,
+                tableNo: tableNo,
+                fromArea: fromArea,
+                fromTable: fromTable,
+                areaKb: areaKb
+            }
+            var p = L3Common.post(L30333Model.Setting.Action.MERGE, param)
+            p.done(function (data, textStatus, xhr) {
+                if (data.returnCode == -2) {
+                    L30333.aJaxReturnCodeErr(L30333Model.ErrMsg['MSG30333031'], data, xhr, textStatus, L30333Model.Setting.Action.MERGE, param, L3Const2.MESSAGE.ERR, L30333Model.ErrMsg['MSG30333031']);
+                } else if (data.returnCode == -1) {
                     L30333.aJaxErrData(L30333Model.ErrMsg['MSG30333007']);
+                }
+                else {
+                    if (data.isCreateMove) {
+                        // テーブル管理をしているエリアの場合
+                        if (tableNo !== "") {
+                            L30333Biz.setSeatCountIncrement(tableNo, areaCd);
+                        } else {
+                            L30333Biz.setMoveCountIncrement(areaCd);
+                        }
+                    }
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2666,66 +2700,66 @@ var L30333Const
             var url = L30333Model.Setting.Action.GET_SC;
 
             return L3Common.getPartialView(url, {},
-                          function (data, textStatus, xhr) {
-                              // ajaxレスポンスがログイン画面の場合は
-                              // ダイアログ表示してログイン画面へ遷移させる
-                              if (L30333Biz.isLoginHTML(data)) {
-                                  alert(L30333Model.ErrMsg['MSG30333023']);
-                                  L30333Biz.transitionToLogin();
-                                  return;
-                              }
-                              L30333.SCRefresh(data);
-                              L30333.setScChipDraggable($(L30333Const.SC_CHIP));
-                              L30333.setScChipStatusEvent($(L30333Const.SC_STATUS));
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30333.aJaxErrScInfoFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333002'], url, {});
-                          });
+                function (data, textStatus, xhr) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
+                    L30333.SCRefresh(data);
+                    L30333.setScChipDraggable($(L30333Const.SC_CHIP));
+                    L30333.setScChipStatusEvent($(L30333Const.SC_STATUS));
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30333.aJaxErrScInfoFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333002'], url, {});
+                });
         },
 
         /* SCをお客様に紐づける */
         SetStaffBind: function (arttId, aScId) {
 
             L3Common.post(L30333Model.Setting.Action.SET_SC_STAFF_BIND,
-                          {
-                              rttId: arttId,
-                              scId: aScId
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333013']);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              // 不具合174_フォーム認証切れ検知除外対応
-                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
-                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
-                                  return;
-                              }
-                              L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333013'], XMLHttpRequest, textStatus, errorThrown);
-                          });
+                {
+                    rttId: arttId,
+                    scId: aScId
+                },
+                function (data, textStatus, xhr) {
+                    if (data != "0") {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333013']);
+                    }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333013'], XMLHttpRequest, textStatus, errorThrown);
+                });
         },
 
         /* SCをお客様に紐づけを解除する */
         SetStaffUnbind: function (arttId) {
 
             L3Common.post(L30333Model.Setting.Action.SET_SC_STAFF_UNBIND,
-                          {
-                              rttId: arttId
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333014']);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              // 不具合174_フォーム認証切れ検知除外対応
-                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
-                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
-                                  return;
-                              }
-                              L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333014'], XMLHttpRequest, textStatus, errorThrown);
-                          });
+                {
+                    rttId: arttId
+                },
+                function (data, textStatus, xhr) {
+                    if (data != "0") {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333014']);
+                    }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333014'], XMLHttpRequest, textStatus, errorThrown);
+                });
         },
 
         /**
@@ -2788,6 +2822,69 @@ var L30333Const
                 setTimeout(clearReserv, 60 * 1000);
             };
             clearReserv();
+        },
+
+        /**
+         * 座席使用情報取得
+         * @param {string} cdTfloor
+         * @param {string} areaCd
+         * @param {string} tableNo
+         */
+        serarchSeatList: function (areaCd, tableNo) {
+            // URL設定
+            var url = L30333Model.Setting.Action.GET_SEAT_LIST;
+
+            // 受け渡しデータ設定
+            var param = {
+                cdTarea: areaCd,
+                cdTableNo: tableNo
+            }
+
+            var p = L3Common.post(url, param);
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.aJaxErrData(L30333Model.ErrMsg['MSG30333032']);
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete();
+
+                    // ポップアップを非表示
+                    $('.seat-list-popup-overlay').hide();
+                    $('.seat-list-popup').hide();
+                }
+                else {
+                    // 一覧を削除後に作成
+                    $(".seat-list-table").children("tbody").remove();
+
+                    // 画面にデータを表示
+                    $.each(data, function (index, value) {
+                        var html = "";
+
+                        html += '<tr>';
+                        html +=
+                            `<td class="sit-time">${value.DtMove}</td>`
+                        html +=
+                            `<td class="name ellipsis">${value.KjOkyakum}</td>`
+                        html +=
+                            `<td class="responsibleperson ellipsis">${value.KjTanscmei}</td>`
+                        html +=
+                            `<td class="model ellipsis">${value.MjSyasyu}</td>`
+                        html +=
+                            `<td class="number ellipsis">${value.MjNoToroku}</td>`
+                        html +=
+                            `<td class="purpose ellipsis">${value.MjRtmokuteki}</td>`
+                        html +=
+                            `<td class="status">${value.CdUkest}</td>`
+                        html += "</tr>";
+
+                        $(".seat-list-table").append(html);
+                    })
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete();
+                }
+            });
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333032'], XMLHttpRequest, textStatus, errorThrown);
+            });
         },
 
         /**
@@ -2892,9 +2989,9 @@ var L30333Const
                 L30333Biz.SetSessionSearch(sessionObj);
 
                 L30333Biz.SetSearchCustomerInfo(sessionObj.rttId,
-                                                sessionObj.chipNo,
-                                                sessionObj.Floor,
-                                                location.pathname + "?Tab=" + sessionObj.Tab + "&Floor=" + sessionObj.Floor);
+                    sessionObj.chipNo,
+                    sessionObj.Floor,
+                    location.pathname + "?Tab=" + sessionObj.Tab + "&Floor=" + sessionObj.Floor);
 
                 // 検索結果をタブに保存
                 L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
@@ -3049,6 +3146,64 @@ var L30333Const
             });
 
         },
+
+        /**
+         * 座席の使用回数をインクリメント
+         * @param {string} tableNo
+         * @param {string} areaCd
+         */
+        setSeatCountIncrement: function (tableNo, areaCd) {
+            var parent = $('[data-area-id="' + areaCd + '"]');
+            var child = parent.find('[data-table-id="' + tableNo + '"]');
+            var tableCount = child.children('.table-count');
+            var count = Number(tableCount.text());
+            tableCount.text(++count).toString();
+        },
+
+        /**
+         * テーブル管理をしない場所の移動回数をインクリメント
+         * @param {string} areaCd
+         */
+        setMoveCountIncrement: function (areaCd) {
+            var parent = $('[data-area-id="' + areaCd + '"]');
+            var tableCount = parent.find('.table-count');
+            var count = Number(tableCount.text());
+            tableCount.text(++count).toString();
+        },
+
+        /**
+         * 移動回数取得
+         * @param {string} areaCds
+         */
+        serarchMoveCount: function (areaCds) {
+            // URL設定
+            var url = L30333Model.Setting.Action.GET_MOVE_COUNT;
+
+            var param = areaCds
+
+            var p = L3Common.post(url, param);
+            p.done(function (data) {
+                $('.area').each(function () {
+                    $.each(data, function (index, value) {
+                            // テーブルのデータがある場合
+                            if (value.TableId != null) {
+                                var element = $('[data-area-id="' + value.AreaCd + '"]').find('[data-table-id="' + value.TableId + '"]');
+                                element.find('a').text(value.Count);
+                            }
+                            else {
+                                var element = $('[data-area-id="' + value.AreaCd + '"]');
+                                if (value.Count != 0) {
+                                    element.find('a').text(value.Count);
+                                }
+                            }
+                    })
+                });
+
+            });
+            p.fail(function () {
+                console.log("移動回数取得エラー");
+            });
+        }
     }
 })()
 
@@ -3282,7 +3437,7 @@ $(function () {
                         }
 
                         $.when(updateTable(1),
-                               updateTable(elm.para.ChipNo))
+                            updateTable(elm.para.ChipNo))
                             .done(function () {
                                 L30333.displayPrivateRoomReserv();
                             })
@@ -3605,7 +3760,7 @@ $(function () {
                         L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
                     }
                     else if (washNo == -1 || L30333Model.Setting.WashManage == "0"
-                            || (L30333Model.Setting.WashManage == "2" && cloneDraggingData.PurposeCode == "20")) {
+                        || (L30333Model.Setting.WashManage == "2" && cloneDraggingData.PurposeCode == "20")) {
                         // 洗車無し
                         // 洗車管理有無区分が0: なしの時
                         // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車の時
@@ -3741,9 +3896,50 @@ $(function () {
         e.stopPropagation()
     });
 
+    // 座席の使用回数リンク 押下時処理
+    $(".table-count").on("click", function (event) {
+        // 遷移機能停止
+        event.preventDefault();
+        var target = $(event.target);
+        var areaCd = L30333.getAreaCd(target.parents('.area'));
+        var tableNo = target.parents().attr('data-table-id');
+
+        /* 処理中パネル非表示 */
+        L3Common.Loading()
+
+        // ポップアップを表示
+        $('.seat-list-popup-overlay').show();
+        $('.seat-list-popup').show();
+
+        L30333Biz.serarchSeatList(areaCd, tableNo);
+    });
+
+    // 閉じるボタン 押下時処理
+    $(".seat-list-popup-btn").on("click", function () {
+        // ポップアップを非表示
+        $('.seat-list-popup-overlay').hide();
+        $('.seat-list-popup').hide();
+    })
+
+    // 背景 押下時処理
+    $(".seat-list-popup-overlay").on("click", function () {
+        // ポップアップを非表示
+        $('.seat-list-popup-overlay').hide();
+        $('.seat-list-popup').hide();
+    })
+
     // 検索コールバック関数登録
     L30336.setSearchCallBack(L30333.onclickSearch);
     L30336.setSearchClearCallBack(L30333.onclickSearchClear);
 
+    var areaData = [];
 
+    // エリアコード取得
+    $('.area').each(function () {
+        var areaId = $(this).data('area-id');
+        areaData.push(areaId)
+    })
+
+    // 移動回数表示処理
+    L30333Biz.serarchMoveCount(areaData);
 })

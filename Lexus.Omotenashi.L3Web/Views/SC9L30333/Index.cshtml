@@ -21,7 +21,7 @@
         // 入店エリアまたは来店エリアがあるかチェックする
         entry = Model.Areas.SingleOrDefault(a => a.Category != null &&
             (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area;
-        
+
         /*-------------------------------------------*/
         // フロアコードが不正な値が指定された場合
         //（フロアが正しく設定されていれば、少なくとも入店エリア、来店エリアが存在する）
@@ -36,14 +36,14 @@
         else if (entry == null)
         {
             entry = new Area();
-            
+
             StringBuilder errStr = new StringBuilder();
             errStr.Append("入店・来店エリアが設定されていません。店内エリア情報: ");
             foreach (var area in Model.Areas)
             {
                 errStr.AppendFormat("[店内エリアID: {0}, 店内エリア名: {1}, 店内エリア区分: {2}],", area.Id, area.Name, area.Category);
             }
-            
+
             Log.Error(errStr.ToString());
         }
     }
@@ -59,7 +59,7 @@
         return a.Category == L3Constant.DB.KB_TAREA.TENPO_AREA ||
                a.Category == L3Constant.DB.KB_TAREA.NEGOTIATION;
     });
-    
+
     // SCスタッフ表示有無 - クラス名振り分け
     string mainClass = (Model.KbShowSC == L3Constant.DB.KB_SC_STAFF_SHOW.ON) ? "main_sc_disped" : "main";
 }
@@ -93,10 +93,10 @@
     @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
     @Html.Js("~/Scripts/SC9L30339.js")
     @Html.Js("~/Scripts/SC9L30342.js")
-    
-    
 
-    <script>
+
+
+<script>
         /* 詳細ポップアップ */
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         /* メモ入力 */
@@ -135,6 +135,8 @@
         L30333Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
         L30333Model.Setting.Action.UPDATE_RFID = '@Url.Action("UpdateRFID")';
         L30333Model.Setting.Action.DELETE_RFID = '@Url.Action("DeleteRFID")';
+        L30333Model.Setting.Action.GET_SEAT_LIST = '@Url.Action("GetSeatList")';
+        L30333Model.Setting.Action.GET_MOVE_COUNT = '@Url.Action("GetMoveCount")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
@@ -175,36 +177,38 @@
         L30333Model.ErrMsg['MSG30333028'] = "RFIDタグ削除に失敗しました。";
         L30333Model.ErrMsg['MSG30333029'] = "同伴者の画像を取得に失敗しました。";
         L30333Model.ErrMsg['MSG30333030'] = "個室予約変更分情報の取得に失敗しました";
+        L30333Model.ErrMsg['MSG30333031'] = "移動履歴の登録に失敗しました";
+        L30333Model.ErrMsg['MSG30333032'] = "座席使用リスト取得に失敗しました";
 
         /* SCエリア表示区分 */
         L30333Model.Setting.KbShowSC = '@Model.KbShowSC';
-    </script>
+</script>
 }
 
-  
-    @if (Model.KbShowSC == L3Constant.DB.KB_SC_STAFF_SHOW.ON)
-    {
-        <div class="SCArea" style="right: -260px">
-            <div class="SCAreaButton">
-                <div class="L30333-menu-icon">
-                    <div class="L30333-menu-line"></div>
-                    <div class="L30333-menu-line"></div>
-                    <div class="L30333-menu-line"></div>
-                </div>
-            </div>
-            <div class="SCAreaBody">
-                <div id="ScAreaList" class="SCChipArea"></div>
-                <div class="ScScrollUp" style="display: none;">
-                    <img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
-                </div>
-                <div class="ScScrollDown" style="display: none;">
-                    <img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
-                </div>
+
+@if (Model.KbShowSC == L3Constant.DB.KB_SC_STAFF_SHOW.ON)
+{
+    <div class="SCArea" style="right: -172px">
+        <div class="SCAreaButton">
+            <div class="L30333-menu-icon">
+                <div class="L30333-menu-line"></div>
+                <div class="L30333-menu-line"></div>
+                <div class="L30333-menu-line"></div>
             </div>
         </div>
-    }
+        <div class="SCAreaBody">
+            <div id="ScAreaList" class="SCChipArea"></div>
+            <div class="ScScrollUp" style="display: none;">
+                <img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
+            </div>
+            <div class="ScScrollDown" style="display: none;">
+                <img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
+            </div>
+        </div>
+    </div>
+}
 
-    <div class="@mainClass">
+<div class="@mainClass">
 
     <div class="left">
 
@@ -248,16 +252,16 @@
                                     Model.ShowOutButton)
                             {
                                 // 退店ボタン表示フラグが有効なら最終位置に退店ボタンを表示
-                            <td rowspan="1" colspan="1">
-                                <div id="out-btn-wrap">
-                                    <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
-                                        <div>
-                                            <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                <td rowspan="1" colspan="1">
+                                    <div id="out-btn-wrap">
+                                        <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
+                                            <div>
+                                                <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                            </div>
+                                            <div>退店</div>
                                         </div>
-                                        <div>退店</div>
                                     </div>
-                                </div>
-                            </td>
+                                </td>
                             }
                             else if (l != null)
                             {
@@ -266,33 +270,33 @@
                                 var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
                                 if (area != null)
                                 {
-                            <td colspan="@colSpan" rowspan="@rowSpan">
-                                @Html.Partial("Area", area)
-                            </td>
+                                    <td colspan="@colSpan" rowspan="@rowSpan">
+                                        @Html.Partial("Area", area)
+                                    </td>
                                 }
 
                                 if (rows == Model.Layout.Height - 1 &&
                                     cols == Model.Layout.Width - 1 &&
                                     Model.ShowOutButton)
                                 {
-                            <td rowspan="1" colspan="1">
-                                <div id="out-btn-wrap">
-                                    <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
-                                        <div>
-                                            <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                    <td rowspan="1" colspan="1">
+                                        <div id="out-btn-wrap">
+                                            <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
+                                                <div>
+                                                    <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                                </div>
+                                                <div>退店</div>
+                                            </div>
                                         </div>
-                                        <div>退店</div>
-                                    </div>
-                                </div>
-                            </td>
+                                    </td>
                                 }
                             }
                             else if (!usedCells.Contains(Tuple.Create(cols, rows)))
                             {
                                 // 未使用セルに空要素を設定
-                            <td rowspan="1" colspan="1">
-                                <div></div>
-                            </td>
+                                <td rowspan="1" colspan="1">
+                                    <div></div>
+                                </td>
                             }
 
                         }
@@ -301,5 +305,6 @@
             </tbody>
         </table>
     </div>
+
+</div>
     
-    </div>

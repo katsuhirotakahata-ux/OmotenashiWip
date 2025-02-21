@@ -426,6 +426,13 @@ var app = {
 
                 });
 
+                // 履歴ボタン押下時
+                $(".tableHitoryLink").on("click", function (e) {
+                    e.stopPropagation();
+
+                    L30341Biz.ClickHistory(this);
+                });
+
                 //備考を入力後
                 $(".noteInput").blur(L30341Biz.InputNote);
 
@@ -703,7 +710,7 @@ var app = {
             for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
                 L30341Biz.tr_click($("tr[rttid='" + L30341Model.SelectVisitors[i].cdRtt + "']"));
             }
-
+            
             //ボタン活性・非活性切り替え
             L30341Biz.changeButtons();
         },
@@ -1178,7 +1185,9 @@ var app = {
             var rttid = $(self).closest("tr").attr("rttid");
             if (!L30341Biz.isSelectVisitor(rttid)) {
                 L30341Biz.addSelectVisitor($parentRow);
-                L30341Biz.tr_click($parentRow);
+                for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
+                    L30341Biz.tr_click($("tr[rttid='" + L30341Model.SelectVisitors[i].cdRtt + "']"));
+                }
                 L30341Biz.changeButtons();
             }
         },
@@ -1820,6 +1829,26 @@ var app = {
                     Common.errorLog(detailLog);
                     break;
             }
+        },
+
+        /**
+         * 履歴リンク 押下時処理
+         */
+        ClickHistory: function (self) {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            // 来店通知IDを取得
+            var rttId = $(self).parents().eq(2).attr("rttid");
+
+            // 来店日を取得
+            var dtMove = $(self).parents().eq(2).find("span.kentitime").attr("data-dt");
+            // yyyyMMdd形式に変換
+            var formatDate = dtMove.split(' ')[0].replace(/\//g, '');
+
+            // 座席使用リストを表示する
+            SC9L00254PopUp.Show(rttId, formatDate, L30341Biz.detailLoadComp);
         },
     }
 })();

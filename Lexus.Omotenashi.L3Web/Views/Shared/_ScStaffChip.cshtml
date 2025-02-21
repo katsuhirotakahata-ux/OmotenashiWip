@@ -56,72 +56,76 @@
                 <div class="divScName">
                     <p>@Model.staff[i].KjSyainMeiYaku</p>
                 </div>
-                <!-- SCステータス -->
-                <div class="divScStatus">
-                    <select id="ScStatusList-@i" style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">
-                        @foreach (var action in Model.actionList)
-                        {
-                            if (Model.staff[i].KbAction == @action.KbAction)
+                <div class="divScChipBottom">
+                    <!-- SCステータス -->
+                    <div class="divScStatus">
+                        <select id="ScStatusList-@i" style="@((actName.Length >= 4) ? "font-size:88%;" : "font-size:100%;")">
+                            @foreach (var action in Model.actionList)
                             {
-                                <option value="@action.KbAction" selected>@action.MjAction</option>
+                                if (Model.staff[i].KbAction == @action.KbAction)
+                                {
+                                    <option value="@action.KbAction" selected>@action.MjAction</option>
+                                }
+                                else
+                                {
+                                    <option value="@action.KbAction">@action.MjAction</option>
+                                }
+
                             }
-                            else
+                        </select>
+                    </div>
+                    <!-- SC戻り時間 -->
+                    @{ string arrow = (Model.staff[i].kbDetail2 == "1") ? "divScRetTime divScRetTimeDisp" : "divScRetTime";}
+                    <div class="@arrow">
+                        @{ string disp = (Model.staff[i].kbDetail2 == "1") ? "" : "none";}
+                        @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
+                        @{ bool isPastToday = false;
+                            try
                             {
-                                <option value="@action.KbAction">@action.MjAction</option>
+                                isPastToday = Model.staff[i].KbScModori == "0" && Model.staff[i].dtScModori != null && string.Compare(Model.staff[i].dtScModori.Value.ToString("HHmm"), DateTime.Now.ToString("HHmm")) == -1 ? true : false;
+                            }
+                            catch (Exception e)
+                            {
+                                Log.Error("戻り時間表示失敗" + e.Message);
+                            }}
+                        <select id="ScOutTime-@i" style="display:@disp; font-size: 14.6px">
+                            <option value=""></option>
+                            <!-- 時間リスト -->
+                            @if (isPastToday == true)
+                            {
+                                <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
+                            }
+                            @foreach (var outTime in Model.outTimeList.OutTimeModelHour)
+                            {
+                                if (Model.staff[i].mjScModori == outTime.ModoriTime)
+                                {
+                                    <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
+                                }
+                                else
+                                {
+                                    <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
+                                }
+                            }
+                            @if (isExist == true)
+                            {
+                                <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
+                            }
+                            <!-- 日付リスト -->
+                            @foreach (var outTime in Model.outTimeList.OutTimeModelDate)
+                            {
+                                if (Model.staff[i].mjScModori == outTime.ModoriTime)
+                                {
+                                    <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
+                                }
+                                else
+                                {
+                                    <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
+                                }
+
                             }
 
-                        }
-                    </select>
-                </div>
-                <!-- SC戻り時間 -->
-                @{ string arrow = (Model.staff[i].kbDetail2 == "1") ? "divScRetTime divScRetTimeDisp" : "divScRetTime";}
-                <div class="@arrow"> 
-                    @{ string disp = (Model.staff[i].kbDetail2 == "1") ? "" : "none";}
-                    @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
-                    @{ bool isPastToday = false;
-                       try
-                       {
-                       isPastToday = Model.staff[i].KbScModori == "0" && Model.staff[i].dtScModori != null && string.Compare(Model.staff[i].dtScModori.Value.ToString("HHmm"), DateTime.Now.ToString("HHmm")) == -1 ? true : false;
-                       }catch (Exception e){
-                           Log.Error("戻り時間表示失敗" + e.Message);
-                       }}
-                    <select id="ScOutTime-@i" style="display:@disp">
-                        <option value=""></option>
-                        <!-- 時間リスト -->
-                        @if (isPastToday == true)
-                        { 
-                            <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
-                        }
-                        @foreach (var outTime in Model.outTimeList.OutTimeModelHour)
-                        {
-                            if (Model.staff[i].mjScModori == outTime.ModoriTime)
-                            {
-                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
-                            }
-                            else
-                            {
-                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
-                            }
-                        }
-                        @if (isExist == true)
-                        {
-                            <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
-                        }
-                        <!-- 日付リスト -->
-                        @foreach (var outTime in Model.outTimeList.OutTimeModelDate)
-                        {
-                            if (Model.staff[i].mjScModori == outTime.ModoriTime)
-                            {
-                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
-                            }
-                            else
-                            {
-                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
-                            }
-
-                        }
-
-                    </select>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>

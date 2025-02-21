@@ -185,17 +185,26 @@ namespace Lexus.Omotenashi.L3Biz.Service
             DbContext.SC9L30313.DeleteTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd);
 
             // 使用済みドリンクID
-            var ids = infoc.Where(f => f.drinkCode.Length == 2).Select(e => e.drinkCode).ToList();
+            var ids = infoc.Select(e => e.drinkCode).ToList();
+            HashSet<string> idsSet = new HashSet<string>(ids);
 
             // ドリンク情報の登録
             foreach (var i in infoc)
             {
+                // 欠番になっているIDを判別し、新規ドリンクIDとして登録する
                 if (i.drinkCode.StartsWith("NR"))
                 {
-                    // 追加行にドリンクIDを割り振り
-                    var diff = Enumerable.Except(Enumerable.Range(0, 100).Select(d => d.ToString("00")), ids);
-                    i.drinkCode = diff.Min();
-                    ids.Add(i.drinkCode);   // 新たに割り振ったIDをリストに追加
+                    // 10桁の範囲を対象とする
+                    for (long newId = 0; newId < 9999999999; newId++)
+                    {
+                       string newIdStr = newId.ToString();
+                        if (!idsSet.Contains(newIdStr))
+                        {
+                            i.drinkCode = newIdStr;
+                            idsSet.Add(newIdStr); // 新しいIDを追加
+                            break;
+                        }
+                    }
                 }
                 InsertTeicyaMaster(cmnkey, i, i.drinkCode, now);
             }

@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
     /// <summary>
     /// レイアウトDTO
     /// </summary>
-    public class LAYOUT_DTO 
+    public class LAYOUT_DTO
     {
         /// <summary>
         /// 設定No
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("CD_TAREA")]
         public string cdTArea { get; set; }
-        
+
     }
 
     /// <summary>
@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("CD_TAREA")]
         public string cdTArea { get; set; }
-        
+
         /// <summary>
         /// エリア区分
         /// </summary>
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("KJ_SYAINMEI")]
         public string KjSyainMei { get; set; }
-        
+
         /// <summary>
         /// 社員グループ
         /// </summary>
@@ -174,6 +174,38 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("MJ_SCHEDULE")]
         public string MjSchedule { get; set; }
+    }
+    #endregion
+
+    #region 最終移動情報
+    /// <summary>
+    /// 最終移動情報DTO
+    /// </summary>
+    public class LAST_MOVE_DTO
+    {
+        /// <summary>
+        /// フロア区分
+        /// </summary>
+        [Column("KB_TFLOOR")]
+        public string KbTfloor { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string CdTfloor { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
     }
     #endregion
 

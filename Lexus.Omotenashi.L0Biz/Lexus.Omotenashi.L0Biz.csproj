@@ -110,6 +110,7 @@
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
     <Compile Include="Models\FacilityModel.cs" />
     <Compile Include="Models\FacilityReservationModel.cs" />
+    <Compile Include="Models\SC9L00254Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />
     <Compile Include="Models\ZyuyoMemoListModel.cs" />
     <Compile Include="Models\GoyomeiListModel.cs" />
@@ -242,7 +243,9 @@
     <Compile Include="Service\GetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
+    <Compile Include="Service\Interface\ISC9L00254Service.cs" />
     <Compile Include="Service\Interface\ISC9L09817Service.cs" />
+    <Compile Include="Service\SC9L00254Service.cs" />
     <Compile Include="Service\SC9L09817Service.cs" />
     <Compile Include="Service\ZyuyoMemoService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />

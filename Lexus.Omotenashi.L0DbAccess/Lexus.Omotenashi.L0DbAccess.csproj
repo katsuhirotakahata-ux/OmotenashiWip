@@ -68,6 +68,7 @@
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\SC9L00254DTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\SC9L09813DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
@@ -144,6 +145,7 @@
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
     <Compile Include="Interface\IRFtagInfoRepository.cs" />
+    <Compile Include="Interface\ISC9L00254Repository.cs" />
     <Compile Include="Interface\ISC9L00401Repository.cs" />
     <Compile Include="Interface\ISC9L09801Repository.cs" />
     <Compile Include="Interface\ISC9L09802Repository.cs" />
@@ -182,6 +184,7 @@
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="RFtagInfoRepository.cs" />
+    <Compile Include="SC9L00254Repository.cs" />
     <Compile Include="SC9L00401Repository.cs" />
     <Compile Include="SC9L09801Repository.cs" />
     <Compile Include="SC9L09802Repository.cs" />

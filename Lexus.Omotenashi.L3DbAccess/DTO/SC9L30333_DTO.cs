@@ -395,4 +395,94 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("NO_WASH")]
         public decimal NoWash { get; set; }
     }
+
+    public class SC9L30333SeatList_DTO
+    {
+        /// <summary>
+        /// 移動時間
+        /// </summary>
+        [Column("DT_MOVE")]
+        public DateTime DtMove { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字
+        /// </summary>
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public string KbRchip { get; set; }
+
+        /// <summary>
+        /// 担当SC名
+        /// </summary>
+        [Column("KJ_TANSCMEI")]
+        public string KjTanscmei { get; set; }
+
+        /// <summary>
+        /// 車種
+        /// </summary>
+        [Column("MJ_SYASYU")]
+        public string MjSyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string KjRikusim { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ車種区分
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string KbNosyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード(表示)
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string CdNogyotai { get; set; }
+
+        /// <summary>
+        /// 整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string NoNoseiri { get; set; }
+
+        /// <summary>
+        /// 来店目的
+        /// </summary>
+        [Column("MJ_RTMOKUTEKI")]
+        public string MjRtmokuteki { get; set; }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("CD_UKEST")]
+        public string CdUkest { get; set; }
+    }
+
+    public class CountList_DTO
+    {
+        /// <summary>
+        /// エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 移動回数
+        /// </summary>
+        [Column("COUNT")]
+        public string Count { get; set; }
+    }
 }

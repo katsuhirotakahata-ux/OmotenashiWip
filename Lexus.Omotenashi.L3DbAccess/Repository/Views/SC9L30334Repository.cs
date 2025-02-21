@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <returns></returns>
         public List<SC9L30334_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order)
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -83,13 +83,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         {
             return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo ,isKanji);
         }
-        
+
         /// <summary>
         /// 検索退店客リスト情報の取得実行
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
@@ -107,10 +107,25 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 switch (sortTarget)
                 {
                     case "visit":
-                        orderStr = "ORDER BY L240V.DT_KENTI " + order + ", L310T.DD_TAITEN " + order + ", L310T.CD_RTT " + order;
+                        orderStr = "ORDER BY L225T.DT_KENTI " + order + ", L310T.DD_TAITEN " + order + ", L310T.CD_RTT " + order;
                         break;
                     case "leave":
-                        orderStr = "ORDER BY L310T.DD_TAITEN " + order + ", L240V.DT_UKETSIKE " + order + ", L310T.CD_RTT " + order;
+                        orderStr = "ORDER BY L310T.DD_TAITEN " + order + ", L225T.DT_UKETSIKE " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "name":
+                        orderStr = "ORDER BY L225T.KJ_OKYAKUM " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "responsible":
+                        orderStr = "ORDER BY MJ_WTANTO " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "model":
+                        orderStr = "ORDER BY L225T.MJ_SYASYU " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "registrationNumber":
+                        orderStr = "ORDER BY L225T.KJ_RIKUSIM " + order + ", L225T.KB_NOSYASYU " + order + ", L225T.CD_NOGYOTAI " + order + ", L225T.NO_NOSEIRI " + order + ", L310T.CD_RTT " + order;
+                        break;
+                    case "visitPurpose":
+                        orderStr = "ORDER BY MJ_UMOKUTEKI " + order + ", L310T.CD_RTT " + order;
                         break;
                     default:
                         break;
@@ -127,17 +142,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                             if (isKanji == true)
                             {
                                 //漢字の場合
-                                condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
+                                condition += "   AND L225T.KJ_OKYAKUM   LIKE :WORD   ";
                             }
                             else
                             {
-                                condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
-                                condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
+                                condition += "   AND (L225T.KN_OKYAKUSE   LIKE :WORD ";
+                                condition += "   OR L225T.KN_OKYAKUME   LIKE :WORD ) ";
                             }
                             break;
                         case (int)sMode.noSeiri:
                             //車番検索の場合
-                            condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
+                            condition += "   AND L225T.NO_NOSEIRI    LIKE :WORD                         ";
                             break;
                         default:
                             break;
@@ -147,14 +162,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 if (rttId != null)
                 {
                     //来店通知IDが指定されている場合
-                    condition += " AND L240V.CD_RTT = :CD_RTT ";
+                    condition += " AND L225T.CD_RTT = :CD_RTT ";
                 }
                 if (chipNo != null)
                 {
                     //チップ番号が指定されている場合
                     condition += " AND L310T.NO_RCHIP = :NO_RCHIP ";
                 }
-                
+
 
                 cmd.CommandText =
                   @"-- 退店客リスト画面(SC9L30334)
@@ -162,24 +177,263 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     L310T.CD_RTT,                       -- 来店通知ID
                     L310T.NO_RCHIP,                     -- チップNO
                     L310T.CD_CSTMR,                     -- 顧客ID
-                    L240V.DT_KENTI,                     -- 来店時間（検知日時）
-                    L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
-                    L240V.MJ_WTANTO,                    -- 担当SC名
-                    L240V.MJ_SYASYU MJ_SYASYU,          -- 車種
-                    L240V.MJ_COLOR,                     -- カラー名称
-                    L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
-                    L240V.KB_NOSYASYU,                  -- 登録NO（車種区分）
-                    L240V.CD_NOGYOTAI,                  -- 登録NO（業態コード）
-                    L240V.NO_NOSEIRI,                   -- 登録NO（整理番号）
-                    L240V.MJ_UMOKUTEKI,                 -- 受付時来店目的名称
-                    L240V.CD_UMOKUTEKI,                 -- 来店目的コード            
+                    L225T.DT_KENTI,                     -- 来店時間（検知日時）
+                    CASE 
+                        WHEN L225T.FG_NEW = '1' 
+                            THEN CASE 
+                            WHEN L225T.CD_YOYAKU = 0 
+                                THEN '新規お客様' 
+                            ELSE '予約お客様' 
+                            END 
+                        ELSE L225T.KJ_OKYAKUM
+                        END KJ_OKYAKUM,                   -- お名前（お客様名漢字)
+                    REPLACE ( 
+                        CASE L010T.KB_KYAKUZOKUSEI 
+                            WHEN '14' THEN '他社ｵｰﾅｰ' 
+                            WHEN '17' THEN '' 
+                            ELSE CASE 
+                                WHEN L010T.CD_STAFFTEN = L225T.CD_TENPO 
+                                    THEN ( 
+                                    SELECT
+                                        CASE M003.MJ_SETVALUE 
+                                            WHEN '1' THEN REGEXP_REPLACE(M222.KJ_SYAINMEI, '[ 　].*$', '') || NVL(M231.MJ_YAKUSYOKU, '') 
+                                            WHEN '0' THEN REGEXP_REPLACE(M222.KJ_SYAINMEI, '　', '') 
+                                            ELSE REGEXP_REPLACE(M222.KJ_SYAINMEI, '[ 　].*$', '') || NVL(M231.MJ_YAKUSYOKU, '') 
+                                            END SYAINSEIYAKU 
+                                    FROM
+                                        TVWL222M M222 
+                                        LEFT JOIN TVWL223M M223 
+                                            ON M222.CD_KAISYA = M223.CD_KAISYA 
+                                            AND M222.CD_SYAIN = M223.CD_SYAIN 
+                                        LEFT JOIN TVWL003M M003 
+                                            ON M223.CD_KAISYA = M003.CD_KAISYA 
+                                            AND M223.CD_TENPO = M003.CD_TENPO 
+                                        LEFT JOIN TVWL231M M231 
+                                            ON M223.CD_KAISYA = M231.CD_KAISYA 
+                                            AND M223.CD_TENPO = M231.CD_TENPO 
+                                            AND M223.CD_YAKUSYOKU = M231.CD_YAKUSYOKU 
+                                    WHERE
+                                        M003.CD_SETTING = '0049' 
+                                        AND M222.CD_KAISYA = :CD_KAISYA
+                                        AND M222.CD_TENPO = :CD_TENPO
+                                        AND M222.CD_SYAIN = L010T.CD_STAFF
+                                    UNION ALL 
+                                    SELECT
+                                        CASE M003.MJ_SETVALUE 
+                                            WHEN '1' THEN REGEXP_REPLACE(AJ214.KJ_SYAINMEI, '[ 　].*$', '') || NVL(M231.MJ_YAKUSYOKU, '') 
+                                            WHEN '0' THEN REGEXP_REPLACE(AJ214.KJ_SYAINMEI, '　', '') 
+                                            ELSE REGEXP_REPLACE(AJ214.KJ_SYAINMEI, '[ 　].*$', '') || NVL(M231.MJ_YAKUSYOKU, '') 
+                                            END SYAINSEIYAKU 
+                                    FROM
+                                        TVWL244S AJ214 
+                                        LEFT JOIN TVWL223M M223 
+                                            ON AJ214.CD_KAISYA = M223.CD_KAISYA 
+                                            AND AJ214.CD_SYAIN = M223.CD_SYAIN 
+                                        LEFT JOIN TVWL231M M231 
+                                            ON M223.CD_KAISYA = M231.CD_KAISYA 
+                                            AND M223.CD_TENPO = M231.CD_TENPO 
+                                            AND M223.CD_YAKUSYOKU = M231.CD_YAKUSYOKU 
+                                        LEFT JOIN TVWL003M M003 
+                                            ON M231.CD_KAISYA = M003.CD_KAISYA 
+                                            AND M231.CD_TENPO = M003.CD_TENPO 
+                                    WHERE
+                                        M003.CD_SETTING = '0049'
+                                        AND AJ214.CD_KAISYA = :CD_KAISYA
+                                        AND AJ214.CD_SYOZOTEN = :CD_TENPO
+                                        AND AJ214.CD_SYAIN = L010T.CD_STAFF
+                                ) 
+                                ELSE NVL(M0201.KJ_TENTANMS, '') 
+                                END 
+                            END
+                        , '　'
+                        , ''
+                    ) AS MJ_WTANTO,                     -- 担当SC名
+                    L225T.MJ_SYASYU MJ_SYASYU,          -- 車種
+                    L225T.MJ_COLOR,                     -- カラー名称
+                    L225T.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
+                    L225T.KB_NOSYASYU,                  -- 登録NO（車種区分）
+                    L225T.CD_NOGYOTAI,                  -- 登録NO（業態コード）
+                    L225T.NO_NOSEIRI,                   -- 登録NO（整理番号）
+                    NVL( 
+                        NVL(T101P.MJ_MOKUP, L101T.MJ_MOKUP)
+                        , L225T.MJ_UMOKUTEKI
+                    ) MJ_UMOKUTEKI,                     -- 受付時来店目的名称
+                        NVL( 
+                    NVL(T101P.CD_MOKUTEKI, L101T.CD_MOKUTEKI)
+                        , L225T.CD_UMOKUTEKI
+                    ) CD_UMOKUTEKI,                     -- 来店目的コード            
                     L310T.DD_TAITEN                     -- 退店時間
-                  FROM
-                    TVWL310T L310T
-                  INNER JOIN TVWL240V L240V
-                         ON L310T.CD_KAISYA = L240V.CD_KAISYA
-                        AND L310T.CD_TENPO  = L240V.CD_TENPO
-                        AND L310T.CD_RTT    = L240V.CD_RTT
+                    FROM
+                        TVWL310T L310T 
+                        INNER JOIN TVWL225T L225T                   -- 来店通知
+                            ON L310T.CD_KAISYA = L225T.CD_KAISYA 
+                            AND L310T.CD_TENPO = L225T.CD_TENPO 
+                            AND L310T.CD_RTT = L225T.CD_RTT 
+                        LEFT JOIN                                   --顧客基本
+                        TVWL010T L010T 
+                            ON L225T.CD_CSTMR = L010T.CD_CSTMR 
+                        LEFT JOIN TVWL243S M0201 
+                            ON M0201.CD_KAISYA = L010T.CD_KAISYA 
+                            AND M0201.CD_TENPO = L010T.CD_STAFFTEN 
+                            AND L010T.CD_STAFFTEN IS NOT NULL       --※NULL値の結合があると速度がでないので重要
+                        LEFT JOIN                                   --受付後の来店目的
+                        ( 
+                            SELECT
+                                T101.CD_RTT                         --最優先目的の決定
+                                , MIN(T101.CD_MOKUTEKI) KEEP( 
+                                    DENSE_RANK FIRST 
+                                    ORDER BY
+                                        M.KB_MOKUTEKI
+                                        , T101.CD_MOKUTEKI
+                                        , T101.CD_YOYAKU
+                                ) CD_MOKUTEKI                       --目的名称の結合
+                                , LISTAGG(T101.MJ_MOKUP, '/') WITHIN GROUP ( 
+                                    ORDER BY
+                                        M.KB_MOKUTEKI
+                                        , T101.CD_MOKUTEKI
+                                        , T101.CD_YOYAKU
+                                ) MJ_MOKUP 
+                            FROM
+                                TVWL101T T101 
+                                LEFT JOIN TVWL221M M 
+                                    ON T101.CD_KAISYA = M.CD_KAISYA 
+                                    AND T101.CD_TENPO = M.CD_TENPO 
+                                    AND T101.CD_MOKUTEKI = M.CD_MOKUTEKI 
+                            WHERE
+                                T101.CD_STATUS <> '01'              --来店済み・退店
+                                AND T101.KB_DELETE <> '1'           --削除されていない
+                                AND T101.CD_RTT > 0 
+                                AND T101.CD_KAISYA = :CD_KAISYA
+                                AND T101.CD_TENPO = :CD_TENPO
+                            GROUP BY
+                                T101.CD_RTT
+                        ) T101P 
+                            ON L225T.CD_RTT = T101P.CD_RTT 
+                        LEFT JOIN ( 
+                            SELECT
+                                L101T.CD_KAISYA
+                                , L101T.CD_TENPO
+                                , L101T.CD_VCL
+                                , L101T.CD_CSTMR
+                                , L101T.DT_RAITEN                   --最優先目的の決定
+                                , MIN(L101T.CD_MOKUTEKI) KEEP( 
+                                    DENSE_RANK FIRST 
+                                    ORDER BY
+                                        M.KB_MOKUTEKI
+                                        , L101T.CD_MOKUTEKI
+                                        , L101T.CD_YOYAKU
+                                ) CD_MOKUTEKI                       --目的名称の結合
+                                , LISTAGG(L101T.MJ_MOKUP, '/') WITHIN GROUP ( 
+                                    ORDER BY
+                                        M.KB_MOKUTEKI
+                                        , L101T.CD_MOKUTEKI
+                                        , L101T.CD_YOYAKU
+                                ) AS MJ_MOKUP 
+                            FROM
+                                ( 
+                                    SELECT
+                                        T101.CD_KAISYA
+                                        , T101.CD_TENPO
+                                        , T101.CD_VCL
+                                        , T101.CD_CSTMR
+                                        , T101.DT_YOYAKU DT_RAITEN
+                                        , T101.MJ_MOKUP
+                                        , T101.CD_MOKUTEKI
+                                        , T101.CD_YOYAKU 
+                                    FROM
+                                        TVWL101T T101 
+                                        INNER JOIN ( 
+                                            SELECT
+                                                T101.CD_KAISYA
+                                                , T101.CD_TENPO
+                                                , T101.CD_VCL
+                                                , T101.CD_CSTMR
+                                                , T101.DT_YOYAKU DT_RAITEN
+                                                , MIN(T101.TM_YOTEI) TM_RAITEN
+                                                , MIN(T101.DT_SAKUSEI) DT_SAKUSEI 
+                                            FROM
+                                                TVWL101T T101 
+                                            WHERE
+                                                T101.CD_KAISYA = :CD_KAISYA
+                                                AND T101.CD_TENPO = :CD_TENPO
+                                                AND T101.DT_YOYAKU = TO_CHAR(SYSDATE, 'YYYYMMDD') 
+                                                AND T101.CD_STATUS = '01' 
+                                                AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL) 
+                                            GROUP BY
+                                                T101.CD_KAISYA
+                                                , T101.CD_TENPO
+                                                , T101.CD_VCL
+                                                , T101.CD_CSTMR
+                                                , T101.DT_YOYAKU
+                                        ) TGT 
+                                            ON T101.CD_KAISYA = TGT.CD_KAISYA 
+                                            AND T101.CD_TENPO = TGT.CD_TENPO 
+                                            AND T101.CD_VCL = TGT.CD_VCL 
+                                            AND T101.CD_CSTMR = TGT.CD_CSTMR 
+                                            AND T101.DT_YOYAKU = TGT.DT_RAITEN 
+                                            AND T101.TM_YOTEI = TGT.TM_RAITEN 
+                                    WHERE
+                                        NOT EXISTS ( 
+                                            SELECT
+                                                1 
+                                            FROM
+                                                TVWL106T TW 
+                                            WHERE
+                                                TW.CD_KAISYA = T101.CD_KAISYA
+                                                AND TW.CD_TENPO = T101.CD_TENPO
+                                                AND TW.CD_YOYAKU = T101.CD_YOYAKU
+                                        ) 
+                                        AND NOT EXISTS ( 
+                                            SELECT
+                                                1 
+                                            FROM
+                                                TVWL225T T25 
+                                            WHERE
+                                                T25.CD_KAISYA = T101.CD_KAISYA 
+                                                AND T25.CD_TENPO = T101.CD_TENPO 
+                                                AND T25.CD_VCL = T101.CD_VCL 
+                                                AND T25.CD_CSTMR = T101.CD_CSTMR 
+                                                AND T25.DT_KENTI BETWEEN TRUNC(SYSDATE) AND SYSDATE 
+                                                AND TGT.DT_SAKUSEI > T25.DT_SAKUSEI 
+                                                AND T25.CD_UKEST IN ('00', '10', '20')
+                                        ) 
+                                        AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL) 
+                                        AND T101.CD_KAISYA = :CD_KAISYA
+                                        AND T101.CD_TENPO = :CD_TENPO
+                                    UNION ALL 
+                                    SELECT
+                                        T106.CD_KAISYA
+                                        , T106.CD_TENPO
+                                        , T106.CD_VCL
+                                        , T106.CD_CSTMR
+                                        , T106.DT_YOYAKU DT_RAITEN
+                                        , T106.MJ_MOKUP
+                                        , T106.CD_MOKUTEKI
+                                        , T106.CD_YOYAKU 
+                                    FROM
+                                        TVWL106T T106 
+                                    WHERE
+                                        T106.DT_RAITEN = TO_CHAR(SYSDATE, 'YYYYMMDD') 
+                                        AND (T106.KB_DELETE = '0' OR T106.KB_DELETE IS NULL)
+                                        AND T106.CD_KAISYA = :CD_KAISYA
+                                        AND T106.CD_TENPO = :CD_TENPO
+                                ) L101T                            
+                                LEFT JOIN TVWL221M M 
+                                    ON L101T.CD_KAISYA = M.CD_KAISYA 
+                                    AND L101T.CD_TENPO = M.CD_TENPO 
+                                    AND L101T.CD_MOKUTEKI = M.CD_MOKUTEKI 
+                            GROUP BY
+                                L101T.CD_KAISYA
+                                , L101T.CD_TENPO
+                                , L101T.CD_VCL
+                                , L101T.CD_CSTMR
+                                , L101T.DT_RAITEN
+                        ) L101T                 
+                            ON L225T.CD_KAISYA = L101T.CD_KAISYA 
+                            AND L225T.CD_TENPO = L101T.CD_TENPO 
+                            AND L225T.CD_VCL = L101T.CD_VCL 
+                            AND L225T.CD_CSTMR = L101T.CD_CSTMR 
+                            AND L225T.DT_KENTI BETWEEN TO_DATE(L101T.DT_RAITEN, 'YYYYMMDD') AND TO_DATE(L101T.DT_RAITEN || '235959', 'YYYYMMDDHH24MISS')
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO

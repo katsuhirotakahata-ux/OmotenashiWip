@@ -1106,7 +1106,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sb.AppendFormat("\"{0}\":\"{1}\",", SecurityElement.Escape(key), JsonValueEscape(parameters[key]));
             }
 
-            sb.Append("\"DISPLAYFLG\":\"33554431\"");
+            sb.Append("\"DISPLAYFLG\":\"134217727\"");
             sb.Append("}}");
 
             return sb.ToString();

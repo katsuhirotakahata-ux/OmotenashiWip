@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="chipNo"></param>
         /// <returns></returns>
         List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo);
-        
+
         /// <summary>
         /// お客様情報取得(フロア毎)
         /// </summary>
@@ -88,5 +88,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<COMPANION_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId);
         #endregion
 
+        #region 移動情報登録
+        /// <summary>
+        /// 移動を登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <returns></returns>
+        void CreateMoveHistory(string cdKaisya, string cdTenpo, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor);
+        #endregion
+
+        #region 移動情報取得
+        /// <summary>
+        /// 来店者チップの最終移動情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店者チップの最終移動情報</returns>
+        LAST_MOVE_DTO GetLastMove(string cdKaisya, string cdTenpo, decimal cdRtt);
+        #endregion
     }
 }

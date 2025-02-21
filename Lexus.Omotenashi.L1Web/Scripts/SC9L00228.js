@@ -770,6 +770,7 @@ SC9L00228.setData = function(data) {
   // お好み表示
   $('#okonomiView').text(data.Okonomi);
   $('#okonomiEdit').val(data.Okonomi);
+  SC9L00228.OkonomiShowAllDisplay(data.Okonomi);
 };
 
 /**
@@ -1000,13 +1001,14 @@ SC9L00228.getPurposeDataFrom = function(purposeClass) {
 /**
  * 来店日時
  */
-SC9L00228.raitenDateTime = new Date();
+SC9L00228.raitenDateTime = new URLSearchParams(window.location.search).get("raitenDateTime") ? new Date(new URLSearchParams(window.location.search).get("raitenDateTime")) : new Date();
 
 /**
  * 来店日時を設定します。
  * @param {Object} purposeData - 来店目的情報
  */
 SC9L00228.setRaitenDateTime = function(purposeData) {
+
   if (purposeData.DdRaiten && purposeData.DdRaiten.length >= 8) {
     var s = purposeData.DdRaiten.substr(0, 4)
       + '/' + purposeData.DdRaiten.substr(4, 2)
@@ -3274,6 +3276,28 @@ SC9L00228.formatTime = function(dateTime) {
   return s;
 };
 
+/**
+ * 全表示ボタンの表示処理
+ */
+SC9L00228.OkonomiShowAllDisplay = function (okonomiText) {
+  let len = 0;
+  for (let i = 0; i < okonomiText.length; i++) {
+    (okonomiText[i].match(/[ -~]/)) ? len += 1 : len += 2;
+  }
+
+  // 72バイト以上の場合は全表示ボタンを表示
+  if (len > 71) {
+    $("#okonomiView").css("background-size", "679px 45px");
+    $("#okonomiView").css("width", "679px");
+    $("#okonomiEdit").css("width", "679px");
+    $('#btnOkonomiShowAll').css('display', '');
+  } else {
+    $("#okonomiView").css("background-size", "771px 45px");
+    $("#okonomiView").css("width", "771px");
+    $("#okonomiEdit").css("width", "771px");
+    $('#btnOkonomiShowAll').css('display', 'none');
+  }
+}
 
 $(function() {
   // 来店日時を変更
@@ -3491,18 +3515,40 @@ $(function() {
     SC9L00228.cancelCarWashReservation();
   });
 
-    // お好みボタン押下
-  $('#btnFavorite').click( function () {
-      if ($('#okonomiView').css('display') == 'none') {
-          $('#okonomiView').text($('#okonomiEdit').val());
-          $('#okonomiView').css('display', '');
-          $('#okonomiEdit').css('display', 'none');
-      } else {
-          $('#okonomiView').css('display', 'none');
-          $('#okonomiEdit').css('display', '');
-          $('#okonomiEdit').focus();
-          document.getElementById("okonomiEdit").value += '';
-      }
+  // お好みボタン押下
+  $('#btnFavorite').click(function () {
+    if ($('#okonomiView').css('display') == 'none') {
+      $('#okonomiView').text($('#okonomiEdit').val());
+      $('#okonomiView').css('display', '');
+      $('#okonomiEdit').css('display', 'none');
+      SC9L00228.OkonomiShowAllDisplay($('#okonomiEdit').val());
+    } else {
+      $('#okonomiView').css('display', 'none');
+      $('#okonomiEdit').css('display', '');
+      $('#okonomiEdit').focus();
+      document.getElementById("okonomiEdit").value += '';
+    }
+  });
+
+  // 全表示ボタン押下
+  $(document).on("click", "#btnOkonomiShowAll", function () {
+    $('.okonomi-popup-overlay').show();
+    $('.okonomi-popup').show();
+    $('.okonomi-popup-text').text($('#okonomiEdit').val());
+  });
+
+  // お好み全表示ポップアップを閉じる
+  $(document).ready(function () {
+    const $closeButton = $('#okonomi-popup-close');
+    const $overlay = $('.okonomi-popup-overlay');
+    const $popup = $('.okonomi-popup');
+    function closePopup() {
+      $overlay.hide();
+      $popup.hide();
+    }
+
+    $closeButton.on('click', closePopup);
+    $overlay.on('click', closePopup);
   });
 });
 

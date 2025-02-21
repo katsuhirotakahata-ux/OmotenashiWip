@@ -72,9 +72,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       L240V.MJ_COLOR,
                       L240V.NO_NOSEIRI,
                       L240V.MJ_RYUUI,
-                      CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
-                           WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
-                           WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
+                      CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM(L240V.KJ_KYAYOBI2)
+                           WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM(L240V.KJ_KYAYOBI1)
+                           WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM(L240V.KJ_KYAYOBI1) || '/' || TRIM(L240V.KJ_KYAYOBI2)
                       ELSE NULL END TOKKI, -- 特記事項
                       L240V.MJ_MOUSI,      -- 申し送り事項
                       L240V.CD_STAFF,      -- スタッフコード
@@ -85,7 +85,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       L240V.DT_KENTI,      -- 来店時間
                       L240V.DD_SGYOED,     -- 作業完了予定年月日
                       L240V.TM_SGYOED,     -- 作業完了予定時間
-                      L302M.MJ_TABLENO     -- テーブル名称
+                      L225T.MJ_VCLPICNM,   --車両画像ファイル名
+                      L302M.MJ_TABLENO,    -- テーブル名称
+                      TRIM(L316M.MJ_TFLOORA || ' ' || L301M.MJ_TANAMEA || ' ' || L302MA.MJ_TABLENO) AS LAST_SEAT --最終座席
                     FROM 
                       TVWL310T L310T
                     LEFT JOIN 
@@ -95,12 +97,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       TVWL241V L241V
                       ON L310T.CD_RTT   = L241V.CD_RTT
                       AND L310T.CD_CSTMR = L241V.CD_CSTMR
+                    LEFT JOIN
+                      TVWL225T L225T
+                      ON L310T.CD_RTT = L225T.CD_RTT
                     LEFT JOIN 
                       TVWL302M L302M 
                       ON  L310T.CD_KAISYA   = L302M.CD_KAISYA
                       AND L310T.CD_TENPO    = L302M.CD_TENPO 
                       AND L310T.CD_TAREA    = L302M.CD_TAREA 
                       AND L310T.CD_TABLENO  = L302M.CD_TABLENO
+                    LEFT JOIN ( 
+                    SELECT
+                      CD_RTT,
+                      CD_TFLOOR,
+                      CD_TENPO,
+                      CD_TAREA,
+                      CD_TABLENO,
+                      DT_SAKUSEI,
+                      ROW_NUMBER() OVER (PARTITION BY CD_RTT ORDER BY DT_SAKUSEI DESC) AS RN 
+                       FROM TVWL321T 
+                       WHERE KB_RCHIP = '1' 
+                       AND KB_TFLOOR = '01' 
+                       ORDER BY DT_SAKUSEI DESC
+                     ) L321T 
+                       ON L310T.CD_RTT = L321T.CD_RTT 
+                       AND L321T.RN = 1      
+                    LEFT JOIN TVWL316M L316M
+                      ON L310T.CD_KAISYA = L316M.CD_KAISYA
+                      AND L310T.CD_TENPO = L316M.CD_TENPO
+                      AND L321T.CD_TFLOOR = L316M.CD_TFLOOR
+                    LEFT JOIN TVWL301M L301M
+                      ON L310T.CD_KAISYA = L301M.CD_KAISYA
+                      AND L310T.CD_TENPO = L301M.CD_TENPO
+                      AND L321T.CD_TAREA = L301M.CD_TAREA
+                    LEFT JOIN TVWL302M L302MA
+                      ON L310T.CD_KAISYA = L302MA.CD_KAISYA
+                      AND L310T.CD_TENPO = L302MA.CD_TENPO
+                      AND L321T.CD_TAREA = L302MA.CD_TAREA
+                      AND L321T.CD_TABLENO = L302MA.CD_TABLENO
                     WHERE 
                            L310T.CD_KAISYA    = :kaisyaCd
                        AND L310T.CD_TENPO = :tenpoCd
@@ -141,6 +175,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.DdSagyo       = dt.Rows[0]["DD_SGYOED"].ToString();
                     result.TmSagyo       = dt.Rows[0]["TM_SGYOED"].ToString();
                     result.MjTable       = dt.Rows[0]["MJ_TABLENO"].ToString();
+                    result.VclImageUrl   =dt.Rows[0]["MJ_VCLPICNM"].ToString();
+                    result.LastSeat      = dt.Rows[0]["LAST_SEAT"].ToString();
                 }
 
                 return result;

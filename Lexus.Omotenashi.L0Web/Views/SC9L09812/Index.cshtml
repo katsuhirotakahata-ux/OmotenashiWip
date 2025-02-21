@@ -99,6 +99,21 @@
                             <div class="editBtn" id="btnFavorite">お好み</div>
                             <div id="okonomiView" class="okonomi view"></div>
                             <input id="okonomiEdit" class="okonomi edit" value="" style="display: none" />
+                            <div class="editBtn" id="btnOkonomiShowAll">全表示</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="okonomi-popup-overlay"></div>
+                <div class="okonomi-popup">
+                    <div class="okonomi-popup-header">
+                        <div></div>
+                        <p>お好み</p>
+                        <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+                    </div>
+                    <div class="okonomi-popup-content">
+                        <div class="okonomi-popup-content-container">
+                            <p class="okonomi-popup-text"></p>
                         </div>
                     </div>
                 </div>

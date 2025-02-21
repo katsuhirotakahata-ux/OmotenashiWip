@@ -1555,12 +1555,20 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
     var action = function () {
 
         $('#divLoadingIcon').show();
+
+        let selectedDate = new Date($('#SC9L10101-datepicker').val().replaceAll("/", "-"));
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        // 過去日の場合は当日を設定する
+        selectedDate = selectedDate < today ? new Date() : selectedDate;
+
         SC9L00228.showResave(
             cstId,
             vclId,
             0,
             0,
             0,
+            selectedDate.toISOString().split("T")[0],
             function () {
                 // 画面読込完了
                 $('#divLoadingIcon').hide();
@@ -1570,7 +1578,8 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
                 SC9L10101.load($('#SC9L10101-datepicker').val(), false);
             },
             function () {
-            });
+            }
+        );
     };
 
     var error = hideLoading();

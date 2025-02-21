@@ -205,6 +205,22 @@
 </div>
 <!--reservation-information-okyakusama-->
 <div class="reservation-information-carinfo">
+
+    <div class="reservation-information-carinfo-name width50">
+        <div class="reservation-information-carinfo-number-box2">
+            <div class="reservation-information-carinfo-number03">
+                @if (string.IsNullOrWhiteSpace(@Model.MjVclpicnm))
+                {
+                    <img class="gkCarPic" src='@Url.Content("~/Image/Common/Car000.png")'>
+                }
+                else
+                {
+                   <img class="gkCarPic" src='@Url.Content(@Model.MjVclpicnm)' onerror="this.src='@Url.Content("~/Image/Common/Car000.png")';">
+                }
+            </div>
+        </div>
+    </div>
+
     <div class="reservation-information-carinfo-name width530">
         <div class="reservation-information-carinfo-number-box">
             <div class="reservation-information-carinfo-number01">@Model.KjRikusim @Model.KbNosyashu @Model.CdNogyotaid</div>
@@ -212,7 +228,7 @@
         </div>
         <div class="reservation-information-carinfo-model-box">
             <div class="reservation-information-carinfo-model Ellipsis">@Model.MjSyasyu</div>
-            <div class="reservation-information-carinfo-color Ellipsis" style="max-width: 160px;">@Model.MjColor</div>
+            <div class="reservation-information-carinfo-model-color Ellipsis">@Model.MjColor</div>
         </div>
     </div>
     <div class="reservation-information-carinfo-shopdetails">

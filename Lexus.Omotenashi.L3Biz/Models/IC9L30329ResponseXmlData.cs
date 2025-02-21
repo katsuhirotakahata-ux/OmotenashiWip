@@ -811,6 +811,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outSelfCarWashFlg; }
                 set { outSelfCarWashFlg = value; }
             }
+
+            /// <summary>
+            /// Imageタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outVclImage;
+
+            /// <summary>
+            /// Imageタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "VclImage", IsNullable = false)]
+            public string VclImage
+            {
+                get { return outVclImage; }
+                set { outVclImage = value; }
+            }
         }
 
         /// <summary>

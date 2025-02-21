@@ -860,6 +860,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 画像URL
             if (!string.IsNullOrEmpty(dto.ImageUrl))
                 param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 車両画像URL
+            if (!string.IsNullOrEmpty(dto.VclImageUrl))
+                param["VCLIMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.GATE_CAMERA_IMAGE_PATH_BASE_AW] + dto.VclImageUrl;
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 param["RYUI"] = dto.Note;
@@ -884,6 +887,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 作業完了時間
             param["KANRYO"] = dto.DdSagyo + dto.TmSagyo;
             param["LTCFLG"] = LtcFlg;
+            // 最終座席
+            param["LASTSEAT"] = dto.LastSeat;
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);

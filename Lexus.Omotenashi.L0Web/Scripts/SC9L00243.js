@@ -227,6 +227,16 @@ SC9L00243.hideLoadingRightInfo = function () {
   $('#rightInfoLoading').hide();
 };
 
+/**
+ * バイト数を取得
+ */
+SC9L00243.getByteCount = function (str) {
+  let len = 0;
+  for (let i = 0; i < str.length; i++) {
+    (str[i].match(/[ -~]/)) ? len += 1 : len += 2;
+  }
+  return len;
+}
 
 /////////////////////////////////////////////////////////////////////////
 // 初期表示
@@ -857,12 +867,47 @@ $(function () {
       $('#okonomiView').text($('#okonomiEdit').val());
       $('#okonomiView').css('display', '');
       $('#okonomiEdit').css('display', 'none');
+
+      // 66バイト以上の場合は全表示ボタンを表示
+      if (SC9L00243.getByteCount($('#okonomiView').text()) > 65) {
+        $("#okonomiView").css("background-size", "614px 45px");
+        $("#okonomiView").css("width", "614px");
+        $("#okonomiEdit").css("width", "614px");
+        $('#btnOkonomiShowAll').css('display', '');
+      } else {
+        $("#okonomiView").css("background-size", "707px 45px");
+        $("#okonomiView").css("width", "707px");
+        $("#okonomiEdit").css("width", "707px");
+        $('#btnOkonomiShowAll').css('display', 'none');
+      }
     } else {
       $('#okonomiView').css('display', 'none');
       $('#okonomiEdit').css('display', '');
       $('#okonomiEdit').focus();
       document.getElementById("okonomiEdit").value += '';
     }
+  });
+
+  // 全表示ボタン押下
+  $(document).on("click", "#btnOkonomiShowAll", function () {
+    $('.okonomi-popup-overlay').show();
+    $('.okonomi-popup').show();
+    $('.okonomi-popup-text').text($('#okonomiEdit').val());
+  });
+
+  // お好み全表示ポップアップを閉じる
+  $(document).ready(function () {
+    const $closeButton = $('#okonomi-popup-close');
+    const $overlay = $('.okonomi-popup-overlay');
+    const $popup = $('.okonomi-popup');
+
+    function closePopup() {
+      $overlay.hide();
+      $popup.hide();
+    }
+
+    $closeButton.on('click', closePopup);
+    $overlay.on('click', closePopup);
   });
 
   // キャンセルボタン押下

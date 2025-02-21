@@ -1,4 +1,5 @@
 ﻿@*来店詳細(SC9L00243) 呈茶*@
+@using System.Text;
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Teicya
 <div class="tit">呈茶情報</div>
 @{
@@ -12,8 +13,25 @@
 <div class="inner">
     <div class="textBox">
         <div class="editBtn" id="btnFavorite">お好み</div>
-        <div id="okonomiView" class="okonomi view">@Model.Okonomi</div>
-        <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display:none"></input>
+        @{
+            string okonomi = Model.Okonomi ?? "";
+            Encoding shiftJisEncoding = Encoding.GetEncoding("shift_jis");
+            int byteLength = shiftJisEncoding.GetByteCount(okonomi);
+            if (byteLength > 65)
+            {
+                // 全表示ボタンあり
+                <div id="okonomiView" class="okonomi view" style="background-size: 614px 45px; width: 614px;">@Model.Okonomi</div>
+                <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display: none; width: 614px;"></input>
+                <div class="editBtn" id="btnOkonomiShowAll">全表示</div>
+            }
+            else
+            {
+                // 全表示ボタンなし
+                <div id="okonomiView" class="okonomi view" style="background-size:707px 45px; width:707px;">@Model.Okonomi</div>
+                <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display: none; width: 707px;"></input>
+                <div class="editBtn" id="btnOkonomiShowAll" style="display: none;">全表示</div>
+            }
+        }
     </div>
     <div class="tableBox">
         <table id="teicyaBox" border="0" cellpadding="0" cellspacing="0">
@@ -23,5 +41,18 @@
                 </tr>
             </tbody>
         </table>
+    </div>
+    <div class="okonomi-popup-overlay"></div>
+    <div class="okonomi-popup">
+        <div class="okonomi-popup-header">
+            <div></div>
+            <p>お好み</p>
+            <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+        </div>
+        <div class="okonomi-popup-content">
+            <div class="okonomi-popup-content-container">
+                <p class="okonomi-popup-text"></p>
+            </div>
+        </div>
     </div>
 </div>

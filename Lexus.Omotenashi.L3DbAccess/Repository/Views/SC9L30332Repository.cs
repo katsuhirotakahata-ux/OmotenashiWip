@@ -140,9 +140,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo) 
+        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo)
         {
-            return GetCustmrListData(cdKaisya, cdTenpo); 
+            return GetCustmrListData(cdKaisya, cdTenpo);
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="cdTenpo"></param>
         /// <param name="cdTFloor"></param>
         /// <returns></returns>
-        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, string cdTFloor) 
+        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, string cdTFloor)
         {
             return GetCustmrListData(cdKaisya, cdTenpo, cdTFloor);
         }
@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId) 
+        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId)
         {
             return GetCustmrListData(cdKaisya, cdTenpo, null, rttId);
         }
@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo) 
+        public List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
             return GetCustmrListData(cdKaisya, cdTenpo, null, rttId, chipNo);
         }
@@ -258,7 +258,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sql.AppendLine("     , L307T.CD_WCOMPSC  AS CD_WCOMPSC                      -- 作業完了報告社員コード   ");
             sql.AppendLine("     , L313T.DT_MAINTED  AS DT_MAINTED                      -- 整備終了実績日時         ");
             sql.AppendLine("     , L313T.DT_WIPEED   AS DT_WIPEED                       -- 拭き上げ終了実績日時     ");
-            sql.AppendLine("     , L240V.MJ_RTMEMO   AS MJ_RTMEMO                       -- 呈茶メモ                 "); 
+            sql.AppendLine("     , L240V.MJ_RTMEMO   AS MJ_RTMEMO                       -- 呈茶メモ                 ");
             sql.AppendLine("  FROM TVWL240V L240V");
             sql.AppendLine("INNER JOIN TVWL310T L310T                ");
             sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT      ");
@@ -310,21 +310,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sql.AppendLine(" 　AND L240V.CD_TENPO  = :CD_TENPO");
 
             // フロアコード
-            if (cdTFloor != null) 
+            if (cdTFloor != null)
             {
                 sql.AppendLine(" AND L301M.CD_TFLOOR = :CD_TFLOOR");
                 cmd.Add(":CD_TFLOOR", cdTFloor);
             }
 
             // 来店通知ID
-            if (rttId != null) 
+            if (rttId != null)
             {
                 sql.AppendLine(" AND L240V.CD_RTT = :CD_RTT");
                 cmd.Add(":CD_RTT", rttId);
             }
 
             // チップNo
-            if (rttId != null && chipNo != null) 
+            if (rttId != null && chipNo != null)
             {
                 sql.AppendLine(" AND L310T.NO_RCHIP = :NO_RCHIP");
                 cmd.Add(":NO_RCHIP", chipNo);
@@ -390,6 +390,136 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             }
         }
 
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <returns></returns>
+        /// <exception cref="ApplicationException"></exception>
+        public void CreateMoveHistory(string cdKaisya, string cdTenpo, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT INTO TVWL321T ( ");
+                sql.AppendLine("   CD_LOG ");
+                sql.AppendLine("   , CD_KAISYA ");
+                sql.AppendLine("   , CD_TENPO ");
+                sql.AppendLine("   , CD_RTT ");
+                sql.AppendLine("   , KB_TFLOOR ");
+                sql.AppendLine("   , CD_TFLOOR ");
+                sql.AppendLine("   , CD_TAREA ");
+                sql.AppendLine("   , CD_TABLENO ");
+                sql.AppendLine("   , DT_MOVE ");
+                sql.AppendLine("   , KB_RCHIP ");
+                sql.AppendLine("   , DT_SAKUSEI ");
+                sql.AppendLine("   , DT_KOSIN ");
+                sql.AppendLine("   , CD_SKSISYA ");
+                sql.AppendLine("   , CD_KSNSYA ");
+                sql.AppendLine("   , CD_SKSIKINO ");
+                sql.AppendLine("   , CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" VALUES ( ");
+                sql.AppendLine("   TVWL321S.NEXTVAL ");
+                sql.AppendLine("   , :CD_KAISYA ");
+                sql.AppendLine("   , :CD_TENPO ");
+                sql.AppendLine("   , :CD_RTT ");
+                sql.AppendLine("   , :KB_TFLOOR ");
+                sql.AppendLine("   , :CD_TFLOOR ");
+                sql.AppendLine("   , :CD_TAREA ");
+                sql.AppendLine("   , :CD_TABLENO ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :KB_RCHIP ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :CD_SKSISYA ");
+                sql.AppendLine("   , :CD_KSNSYA ");
+                sql.AppendLine("   , :CD_SKSIKINO ");
+                sql.AppendLine("   , :CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_RTT", cdRtt);
+                command.Add(":CD_TAREA", cdTarea);
+                command.Add(":CD_TABLENO", cdTableNo);
+                command.Add(":CD_TFLOOR", cdTfloor);
+                command.Add(":KB_TFLOOR", kbTfloor);
+
+                if (chipNo == L3Constant.DB.KB_RCHIP.PARENT)
+                {
+                    command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                }
+                else
+                {
+                    command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
+                }
+
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                command.CommandText = sql.ToString();
+                this.ExecuteNonQuery(command);
+            }
+        }
+
+        /// <summary>
+        /// 来店者チップの最終移動情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店者チップの最終移動情報</returns>
+        public LAST_MOVE_DTO GetLastMove(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("  T321.KB_TFLOOR ");                            // フロア区分
+                sql.AppendLine("  , T321.CD_TFLOOR");                           // フロアコード
+                sql.AppendLine("  , T321.CD_TAREA ");                           // 店内エリアコード
+                sql.AppendLine("  , T321.CD_TABLENO ");                         // テーブルNO
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("  TVWL321T T321 ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  AND T321.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("  AND T321.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  AND TRUNC(T321.DT_MOVE) = TRUNC(SYSDATE) ");
+                sql.AppendLine("  AND T321.KB_RCHIP = :KB_RCHIP");
+                sql.AppendLine(" ORDER BY ");
+                sql.AppendLine("  T321.DT_MOVE DESC FETCH FIRST 1 ROWS ONLY ");
+
+                // パラメータ構築
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", cdRtt);
+                cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+
+                cmd.CommandText = sql.ToString();
+
+                Fill(dt, cmd);
+
+                var data = new LAST_MOVE_DTO();
+                CommonUtil.SetDTOValueFromDataTable(data, dt);
+
+                return data;
+            }
+        }
         #endregion
 
     }

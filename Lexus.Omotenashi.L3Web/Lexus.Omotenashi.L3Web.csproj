@@ -171,6 +171,7 @@
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
+    <Compile Include="Controllers\SC9L00254Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L30313Controller.cs" />
@@ -252,6 +253,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00248.css">
       <Link>Content\SC9L00248.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00254.css">
+      <Link>Content\SC9L00254.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -568,6 +572,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248PopUp.js">
       <Link>Scripts\SC9L00248PopUp.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00254.js">
+      <Link>Scripts\SC9L00254.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00254PopUp.js">
+      <Link>Scripts\SC9L00254PopUp.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -690,6 +700,7 @@
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\channel_e-crb_logo.png" />
+    <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\potal_icon.png" />
     <Content Include="Image\Common\select_arrow.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
@@ -799,6 +810,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L09912\Index.cshtml">
       <Link>Views\SC9L09912\Index.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00254\Index.cshtml">
+      <Link>Views\SC9L00254\Index.cshtml</Link>
     </Content>
     <None Include="Properties\PublishProfiles\L3.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />

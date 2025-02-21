@@ -76,11 +76,12 @@ SC9L00228.show = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoad
  * @param {number} yoyakuCd - 予約ID
  * @param {number} rttCd - 来店通知ID
  * @param {number} chipNo - チップNO
+ * @param {string} raitenDateTime - 来店日時の初期値
  * @param {Object} callBackLoadComplete - 画面表示完了時のコールバック関数
  * @param {Object} callBackRegist - 登録時のコールバック関数
  * @param {Object} callBackCancel - キャンセル時のコールバック関数
  */
-SC9L00228.showResave = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoadComplete, callBackRegist, callBackCancel) {
+SC9L00228.showResave = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, raitenDateTime, callBackLoadComplete, callBackRegist, callBackCancel) {
     // callback関数を保持
     SC9L00228.callBackRegist = callBackRegist;
     SC9L00228.callBackCancel = callBackCancel;
@@ -93,6 +94,7 @@ SC9L00228.showResave = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBa
       + '&CdRtt=' + rttCd
       + '&ChipNo=' + chipNo
       + '&FgCallResave=1'
+      + '&raitenDateTime=' + raitenDateTime
       + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // スタイル指定

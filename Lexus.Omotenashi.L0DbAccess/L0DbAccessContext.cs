@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
         private ISC9L00402Repository _SC9L00402Repository;
         private ISC9L00242Repository _SC9L00242Repository;
+        private ISC9L00254Repository _SC9L00254Repository;
         private ISC9L00225Repository _SC9L00225Repository;
         private INotifyVisitRepository _NotifyVisitRepository;
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
@@ -249,6 +250,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ISC9L00242Repository SC9L00242
         {
             get { return _SC9L00242Repository ?? (_SC9L00242Repository = DbProxy<ISC9L00242Repository>.Create(new SC9L00242Repository(this))); }
+        }
+        public ISC9L00254Repository SC9L00254
+        {
+            get { return _SC9L00254Repository ?? (_SC9L00254Repository = DbProxy<ISC9L00254Repository>.Create(new SC9L00254Repository(this))); }
         }
         public ISC9L00225Repository SC9L00225
         {

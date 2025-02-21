@@ -283,6 +283,68 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
+
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cp">共通パラメータ</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <returns></returns>
+        public void CreateMoveHistory(CommonParameter cp, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor)
+        {
+            this.DbContext.SC9L30332.CreateMoveHistory(cp.cdKaisya, cp.cdTenpo, cdRtt, cdTarea, cdTableNo, cdTfloor, chipNo, kbTfloor);
+        }
+
+        /// <summary>
+        /// 来店者チップの最終移動情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店者チップの最終移動情報</returns>
+        public SC9L30332LastMove GetLastMove(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            try
+            {
+                var dto = this.DbContext.SC9L30332.GetLastMove(cdKaisya, cdTenpo, cdRtt);
+
+                Boolean isMoveInfo = false;
+
+                if (string.IsNullOrEmpty(dto.CdTarea) && string.IsNullOrEmpty(dto.CdTfloor) && string.IsNullOrEmpty(dto.KbTfloor))
+                {
+                    isMoveInfo = false;
+                }
+                else
+                {
+                    isMoveInfo = true;
+                }
+
+                SC9L30332LastMove data = new SC9L30332LastMove
+                {
+                    KbTfloor = dto.KbTfloor,
+                    CdTfloor = dto.CdTfloor,
+                    CdTarea = dto.CdTarea,
+                    CdTableNo = dto.CdTableNo,
+                    IsMoveInfo = isMoveInfo
+                };
+
+                return data;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                SC9L30332LastMove data = new SC9L30332LastMove
+                {
+                    IsMoveInfo = false
+                };
+                return data;
+            }
+        }
         #endregion
 
         #endregion

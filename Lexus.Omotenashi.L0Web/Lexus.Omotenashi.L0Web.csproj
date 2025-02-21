@@ -195,6 +195,7 @@
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00251Controller.cs" />
+    <Compile Include="Controllers\SC9L00254Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
@@ -257,6 +258,7 @@
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
     <Content Include="Content\SC9L00253_ipad.css" />
+    <Content Include="Content\SC9L00254.css" />
     <Content Include="Content\SC9L09801.css" />
     <Content Include="Content\SC9L09802.css" />
     <Content Include="Content\SC9L09804.css" />
@@ -370,6 +372,7 @@
     <Content Include="Image\Common\button_blue.png" />
     <Content Include="Image\Common\button_gray.png" />
     <Content Include="Image\Common\button_yellow.png" />
+    <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\chipComstoreButton1.png" />
     <Content Include="Image\Common\chipComstoreButton2.png" />
     <Content Include="Image\Common\chipComstoreButton3.png" />
@@ -541,6 +544,8 @@
     <Content Include="Scripts\SC9L00243.js" />
     <Content Include="Scripts\SC9L00251.js" />
     <Content Include="Scripts\SC9L00253.js" />
+    <Content Include="Scripts\SC9L00254.js" />
+    <Content Include="Scripts\SC9L00254PopUp.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\L0.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
@@ -673,6 +678,7 @@
     <Content Include="Views\SC9L09816\Index.cshtml" />
     <Content Include="Views\SC9L09912\Index.cshtml" />
     <Content Include="Views\SC9L09817\Index.cshtml" />
+    <Content Include="Views\SC9L00254\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

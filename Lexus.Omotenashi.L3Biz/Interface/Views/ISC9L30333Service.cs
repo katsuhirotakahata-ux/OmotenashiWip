@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="toTeicyaAlertKb"></param>
         /// <param name="toTeicyaAreaKb"></param>
         /// <returns></returns>
-        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor, 
+        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor,
                       string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb,
                       string toArea, string toAreaKb, string toTable, string toTeicyaAlertKb, string toTeicyaAreaKb);
 
@@ -227,6 +227,42 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="noWash"></param>
         /// <returns></returns>
         int CancelWash(CommonParameter cp, decimal noWash);
+
+        /// <summary>
+        /// 移動回数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfoor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTarea">エリアコード</param>
+        /// <returns>回数</returns>
+        List<CountList> GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, List<string> cdTarea);
+
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cp">共通パラメータ</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        void CreateMoveHistory(CommonParameter cp, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor);
+
+        /// <summary>
+        /// 座席またはエリア使用情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>座席使用情報</returns>
+        List<SeatList> GetSeatList(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfloor, string cdTarea, string cdTableNo);
 
         #region 個室予約
         /// <summary>

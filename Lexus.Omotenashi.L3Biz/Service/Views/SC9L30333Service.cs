@@ -316,7 +316,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="toTeicyaAlertKb"></param>
         /// <param name="toTeicyaAreaKb"></param>
         /// <returns></returns>
-        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor, 
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor,
                              string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb,
                              string toArea, string toAreaKb, string toTable, string toTeicyaAlertKb, string toTeicyaAreaKb)
         {
@@ -454,9 +454,119 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
                 return (int)VehicleWashService.ReservErr.OK;
             }
-            
+
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+        }
+
+        /// <summary>
+        /// 移動回数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfoor">フロアコード</param>
+        /// <param name="cdTarea">エリアコード</param>
+        /// <returns>回数</returns>
+        public List<CountList> GetSeatCount(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfoor, List<string> cdTarea)
+        {
+            try
+            {
+                List<CountList> countList = new List<CountList>();
+                var dto = this.DbContext.SC9L30333.GetSeatCount(cdKaisya, cdTenpo, kbTfloor, cdTfoor, cdTarea);
+
+                foreach (var item in dto)
+                {
+                    CountList data = new CountList
+                    {
+                        AreaCd = item.CdTarea,
+                        TableId = item.CdTableNo,
+                        Count = item.Count,
+                    };
+
+                    countList.Add(data);
+                }
+                return countList;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                List<CountList> countList = new List<CountList>();
+                return countList;
+            }
+        }
+
+        /// <summary>
+        /// 移動履歴を登録
+        /// </summary>
+        /// <param name="cp">共通パラメータ</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="chipNo">チップNO</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        public void CreateMoveHistory(CommonParameter cp, decimal cdRtt, string cdTarea, string cdTableNo, string cdTfloor, string chipNo, string kbTfloor)
+        {
+            this.DbContext.SC9L30333.CreateMoveHistory(cp.cdKaisya, cp.cdTenpo, cdRtt, cdTarea, cdTableNo, cdTfloor, chipNo, kbTfloor);
+        }
+
+        /// <summary>
+        /// 座席またはエリア使用情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbTfloor">フロア区分</param>
+        /// <param name="cdTfloor">フロアコード</param>
+        /// <param name="cdTarea">店内エリアコード</param>
+        /// <param name="cdTableNo">テーブルNO</param>
+        /// <returns>座席使用情報</returns>
+        public List<SeatList> GetSeatList(string cdKaisya, string cdTenpo, string kbTfloor, string cdTfloor, string cdTarea, string cdTableNo)
+        {
+            List<SeatList> seatList = new List<SeatList>();
+
+            var dto = this.DbContext.SC9L30333.GetSeatList(cdKaisya, cdTenpo, kbTfloor, cdTfloor, cdTarea, cdTableNo);
+
+            foreach (SC9L30333SeatList_DTO row in dto)
+            {
+                // 受付ステータスの値変換処理
+                if (row.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.Leaving)
+                {
+                    row.CdUkest = "退店";
+                }
+                else
+                {
+                    row.CdUkest = String.Empty;
+                }
+                // お客さま名漢字が取得できた場合
+                if (!String.IsNullOrEmpty(row.KjOkyakum))
+                {
+                    // お客さま名漢字の値変換
+                    if (row.KbRchip == L3Constant.DB.KB_RCHIP.CHILD)
+                    {
+                        row.KjOkyakum = row.KjOkyakum + "(同伴者)";
+                    }
+                }
+                // お客さま名漢字がnullまたは空文字の場合
+                else
+                {
+                    row.KjOkyakum = String.Empty;
+                }
+
+                SeatList data = new SeatList
+                {
+                    DtMove = row.DtMove.ToString("HH:mm"),
+                    KjOkyakum = row.KjOkyakum,
+                    KjTanscmei = row.KjTanscmei ?? String.Empty,
+                    MjSyasyu = row.MjSyasyu ?? String.Empty,
+                    MjNoToroku = row.KjRikusim + row.KbNosyasyu + " " + row.CdNogyotai + " " + row.NoNoseiri,
+                    MjRtmokuteki = row.MjRtmokuteki,
+                    CdUkest = row.CdUkest,
+                };
+                seatList.Add(data);
+            }
+
+            return seatList;
         }
 
         #region 個室予約

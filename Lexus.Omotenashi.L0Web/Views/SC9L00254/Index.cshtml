@@ -1,0 +1,56 @@
+@*座席使用リスト(SC9L00254)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00254Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>座席使用リスト</title>
+    <script>
+        // 引数退避
+        SC9L00254.rttId = @Model.CdRtt;
+        SC9L00254.dtMove = @Model.DtMove;
+
+        // 座席検索
+        SC9L00254.serarchSeatList(SC9L00254.rttId, SC9L00254.dtMove);
+
+        // 閉じる 押下時処理
+        $('.seat-list-popup-btn').click(function () {
+            SC9L00254.closePopup();
+        });
+
+        // 背景 押下時処理
+        $('.seat-list-popup-overlay').click(function () {
+            SC9L00254.closePopup();
+        });
+    </script>
+</head>
+<body>
+    <!-- Loading -->
+    <div id="SC9L00254-Loading">
+        <img id="SC9L00254_LoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <div class="seat-list-popup">
+        <div class="seat-list-popup-content">
+            <table border="1" class="seat-list-table" cellspacing="0" cellpadding="0">
+                <thead>
+                    <tr>
+                        <th class="sit-time">配席時間</th>
+                        <th class="floor-name">フロア名</th>
+                        <th class="area-name">店内エリア名</th>
+                        <th class="table-name">座席名</th>
+                        <th class="okyaku-name">対象者</th>
+                    </tr>
+                </thead>
+            </table>
+            <div class="seat-list-popup-btn-container">
+                <div class="seat-list-popup-btn">
+                    <p>閉じる</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
