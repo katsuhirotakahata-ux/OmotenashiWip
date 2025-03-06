@@ -154,54 +154,55 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
         public bool ChkOnOmtnsSchedule()
         {
 
+            return true;
             // 当日のai21運用情報(TVWL041T)を取得する
-            BC9L09909TVWL041TDTO TVWL041TDTO = this.DbContext.BC9L09909Repository.SelectTVWL041T();
+            //BC9L09909TVWL041TDTO TVWL041TDTO = this.DbContext.BC9L09909Repository.SelectTVWL041T();
 
             // データが取得できなかった
-            if (TVWL041TDTO == null)
-            {
-                throw new OmtnsScheduleException(Constant.EXIT_CODE.Ai21_NO_RECORD_ERR
-                                                , "ai21運用情報(TVWL041T)が取得できませんでした");
-            }
+            //if (TVWL041TDTO == null)
+            //{
+            //    throw new OmtnsScheduleException(Constant.EXIT_CODE.Ai21_NO_RECORD_ERR
+            //                                    , "ai21運用情報(TVWL041T)が取得できませんでした");
+            //}
 
             // 結果更新時間の有効時間の閾値を取得する
-            int ai21RunsThreshold = 0;
+            //int ai21RunsThreshold = 0;
             SettingMasterModel setting = GetSettingMaster(Constant.TVWL003MConst.COMMON_CD_KAISYA,
                                                           Constant.TVWL003MConst.COMMON_CD_TENPO,
                                                           Constant.TVWL003MConst.CD_GMBLOCK_L0,
                                                           Constant.TVWL003MConst.CD_SETTING.AI21_RUNS_THRESHOLD);
 
             // 設定値が取得できたら値を反映させる
-            if (setting != null )
-            {
-                // intに変換できたらai21RunsThresholdに設定される
-                int.TryParse(setting.SettingValue, out ai21RunsThreshold);
-            }
+            //if (setting != null )
+            //{
+            //    // intに変換できたらai21RunsThresholdに設定される
+            //    int.TryParse(setting.SettingValue, out ai21RunsThreshold);
+            //}
 
             // 結果更新日付を
             DateTime kekka = DateTime.Now;
-            if (DateTime.TryParse(TVWL041TDTO.dtKekkaKosin, out kekka))
-            {
-                //  現在時刻 > 結果更新日付を + 2分たってたら
-                if (DateTime.Now >= kekka.AddMinutes(ai21RunsThreshold))
-                {
-                    return true;
-                }
-            }
+            //if (DateTime.TryParse(TVWL041TDTO.dtKekkaKosin, out kekka))
+            //{
+            //    //  現在時刻 > 結果更新日付を + 2分たってたら
+            //    if (DateTime.Now >= kekka.AddMinutes(ai21RunsThreshold))
+            //    {
+            //        return true;
+            //    }
+            //}
 
             // ai21の疎通NG
-            bool result = false;
-            if (TVWL041TDTO.FlOnlnFail == Constant.TVWL041TConst.FL_ONLN_FAIL.NG)
-            {
-                result = false;
-            }
+            //bool result = false;
+            //if (TVWL041TDTO.FlOnlnFail == Constant.TVWL041TConst.FL_ONLN_FAIL.NG)
+            //{
+            //    result = false;
+            //}
             // ai21の疎通OK
-            else
-            {
-                result = true;
-            }
+            //else
+            //{
+            //    result = true;
+            //}
 
-            return result;
+            
         }
 
         /// <sammary>
