@@ -1753,23 +1753,29 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0232M@ai21j SRSC ON S1.CD_KAISYA = SRSC.CD_KAISYA");
             sb.AppendLine("                               AND S1.CD_21SYAMEI = SRSC.CD_SYAMEI");
             sb.AppendLine(" WHERE ");
-            sb.AppendLine("   TRIM(S1.CD_KAISYA) = :CD_KAISYA");
-            sb.AppendLine(" AND TRIM(S1.CD_OKYAKU) = :CD_OKYAKU");
-            sb.AppendLine(" AND TRIM(S1.CD_NORIKUSI) = :CD_NORIKUSI");
-            sb.AppendLine(" AND TRIM(S1.KB_NOSYASYU) = :KB_NOSYASYU");
-            sb.AppendLine(" AND TRIM(S1.CD_NOGYOTAI) = :CD_NOGYOTAI");
-            sb.AppendLine(" AND TRIM(S1.NO_NOSEIRI) = :NO_NOSEIRI");
+            sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" AND S1.CD_OKYAKU = :CD_OKYAKU");
+            sb.AppendLine(" AND S1.CD_NORIKUSI = :CD_NORIKUSI");
+            sb.AppendLine(" AND S1.KB_NOSYASYU = :KB_NOSYASYU");
+            sb.AppendLine(" AND S1.CD_NOGYOTAI = :CD_NOGYOTAI");
+            sb.AppendLine(" AND S1.NO_NOSEIRI = :NO_NOSEIRI");
             sb.AppendLine(" AND S1.KB_SYAMASSY != '1'");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", dto.CdKaisya!=null?dto.CdKaisya.Trim():"");
             command.Add(":CD_OKYAKU", dto.CDOKYAKU != null ? dto.CDOKYAKU.Trim() : "");
-            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI != null ? dto.CDNORIKUSI.Trim() : "");
-            command.Add(":KB_NOSYASYU", dto.KBNOSYASYU != null ? dto.KBNOSYASYU.Trim() : "");
-            command.Add(":CD_NOGYOTAI", dto.CDNOGYOTAI != null ? dto.CDNOGYOTAI.Trim() : "");
-            command.Add(":NO_NOSEIRI", dto.NONOSEIRI != null ? dto.NONOSEIRI.Trim() : "");
-
+            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI != null ? dto.CDNORIKUSI.Trim().PadRight(5) : "");
+            string noGyotaiCd = dto.CDNOGYOTAI != null ? dto.CDNOGYOTAI.Trim() : "";
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+            Microsoft.VisualBasic.VbStrConv.Katakana |
+            Microsoft.VisualBasic.VbStrConv.Narrow,
+            0x411);
+            command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            string keyNoSyasyuKb = (dto.KBNOSYASYU ?? string.Empty).Trim().PadRight(3);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            string keyNoSeiriNo = (dto.NONOSEIRI ?? string.Empty).Trim().PadLeft(4, '0');
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             DataTable dt = new DataTable();
             try
             {
@@ -2250,12 +2256,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sql.AppendLine("  INNER JOIN TVWL010T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND RTRIM(T1.KJ_RIKUSIM,' 　') = :KJ_RIKUSIM");
-            sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
-            sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
-            sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND T2.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND T1.KJ_RIKUSIM= :KJ_RIKUSIM");
+            sql.AppendLine("  AND T1.KB_NOSYASYU= :KB_NOSYASYU");
+            sql.AppendLine("  AND T1.CD_NOGYOTAID= :CD_NOGYOTAID");
+            sql.AppendLine("  AND T1.NO_NOSEIRI= :NO_NOSEIRI");
             sql.AppendLine("  AND T2.KB_ITIGEN = '1'"); // 一見客データのみ対象
             sql.AppendLine("ORDER BY T1.DT_SAKUSEI DESC");
 
@@ -2264,10 +2270,16 @@ namespace Lexus.Omotenashi.L1DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             //command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKj ?? string.Empty);
-            command.Add(":KB_NOSYASYU", noSyasyuKb ?? string.Empty);
-            command.Add(":CD_NOGYOTAID", noGyotaiCd ?? string.Empty);
-            command.Add(":NO_NOSEIRI", noSeiriNo ?? string.Empty);
+            string keyRikusimKj = (rikusimKj ?? string.Empty).Trim();
+            keyRikusimKj = ChangeValue(keyRikusimKj, 8);
+            command.Add(":KJ_RIKUSIM", keyRikusimKj);
+            string keyNoSyasyuKb = (noSyasyuKb ?? string.Empty).Trim().PadRight(3);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            string cdNogyotaid = (noGyotaiCd ?? string.Empty).Trim();
+            cdNogyotaid = ChangeValue(cdNogyotaid, 3);
+            command.Add(":CD_NOGYOTAID", cdNogyotaid);
+            string keyNoSeiriNo = (noSeiriNo ?? string.Empty).Trim().PadLeft(4, '0');
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
 
             // 実行
             DataTable dt = new DataTable();
@@ -2618,5 +2630,20 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             return list;
            }
-      } 
+        private string ChangeValue(string parameter, int length)
+        {
+            while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) < length)
+            {
+                parameter += " ";
+            }
+            if (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+            {
+                while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+                {
+                    parameter = parameter.Substring(0, parameter.Length - 1);
+                }
+            }
+            return parameter;
+        }
+    } 
 }

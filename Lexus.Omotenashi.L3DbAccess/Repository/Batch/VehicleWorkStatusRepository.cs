@@ -128,37 +128,42 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             {
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                      SELECT L101T.CD_KAISYA,
-                             L101T.CD_TENPO,
-                             TO_NUMBER(SUBSTR(L101T.CD_SMBYOYAKU,2)) CD_SMBYOYAKU,
-                             L101T.DT_YOYAKU,
-                             L225T.CD_RTT,
-                             L101T.CD_VCL,
-                             L313T.CD_STTSWORK,
-                             L313T.DT_MAINTST,
-                             L313T.DT_MAINTED,
-                             L313T.CD_MAINTSTAT,
-                             L225T.DD_SGYOED,
-                             L225T.TM_SGYOED,
-                             L225T.DT_UKETSIKE
-                        FROM TVWL306T L306T
-                       INNER JOIN TVWL225T L225T
-                          ON L306T.CD_RTT       = L225T.CD_RTT
-                       INNER JOIN TVWL101T L101T
-                          ON L225T.CD_YOYAKU    = L101T.CD_YOYAKU
-                         AND L101T.CD_SMBYOYAKU > 0 
-                         AND L101T.CD_SMBYOYAKU IS NOT NULL
-                         AND L101T.CD_MOKUTEKI  = :SERVICE
-                         AND L101T.DT_YOYAKU    >= :FROM_DATE
-                         AND L101T.KB_DELETE    = :NOT_DELETE
-                       INNER JOIN TVWL313T L313T
-                          ON L225T.CD_KAISYA    = L313T.CD_KAISYA
-                         AND L225T.CD_TENPO     = L313T.CD_TENPO
-                         AND L225T.CD_RTT       = L313T.CD_RTT
-                       WHERE L306T.CD_KAISYA    = :CD_KAISYA
-                         AND L306T.CD_TENPO     = :CD_TENPO
-                         AND L306T.DT_DELIVERY IS NULL
-                         AND L225T.CD_UKEST <> :CD_UKEST_TAITEN
+                      SELECT 		
+                          L101T.CD_KAISYA,		
+                          L101T.CD_TENPO,		
+                          TO_NUMBER(SUBSTR(L101T.CD_SMBYOYAKU,2)) CD_SMBYOYAKU,		
+                          L101T.DT_YOYAKU,		
+                          L225T.CD_RTT,		
+                          L101T.CD_VCL,		
+                          L313T.CD_STTSWORK,		
+                          L313T.DT_MAINTST,		
+                          L313T.DT_MAINTED,		
+                          L313T.CD_MAINTSTAT,		
+                          L225T.DD_SGYOED,		
+                          L225T.TM_SGYOED,		
+                          L225T.DT_UKETSIKE		
+                      FROM  TVWL101T L101T		
+                      INNER JOIN 		
+                          TVWL225T L225T		
+                         ON L101T.CD_RTT       = L225T.CD_RTT		
+                      INNER JOIN 		
+                          TVWL306T L306T		
+                          ON L306T.CD_RTT = L225T.CD_RTT		
+                          AND L306T.CD_KAISYA = :CD_KAISYA		
+                          AND L306T.CD_TENPO = :CD_TENPO		
+                          AND L306T.DT_DELIVERY IS NULL		
+                      INNER JOIN 		
+                          TVWL313T L313T		
+                           ON L225T.CD_KAISYA    = L313T.CD_KAISYA		
+                          AND L225T.CD_TENPO     = L313T.CD_TENPO		
+                          AND L225T.CD_RTT = L313T.CD_RTT		
+                      WHERE 		
+                          L225T.CD_UKEST <> :CD_UKEST_TAITEN		
+                          AND L101T.CD_SMBYOYAKU > 0 		
+                          AND L101T.CD_MOKUTEKI = :SERVICE		
+                          AND L101T.DT_YOYAKU >= :FROM_DATE		
+                          AND L101T.KB_DELETE = :NOT_DELETE		
+                          AND L225T.CD_YOYAKU = L101T.CD_YOYAKU		
                     ";
 
                 // パラメータ設定
