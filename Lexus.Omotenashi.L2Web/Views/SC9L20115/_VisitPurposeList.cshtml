@@ -7,33 +7,33 @@
     {
         if (L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(item.CdMokuteki))
         {
-          <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
-            <div class="purposeName-2line">@Html.Raw(Model.GetWaikInService(item.MjMokuteki))</div>
-            <div class="purposeChipImg">
-             <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+            <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
+                <div class="purposeName-2line">@Html.Raw(Model.GetWaikInService(item.MjMokuteki))</div>
+                <div class="purposeChipImg">
+                    <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")' />
+                </div>
             </div>
-          </div>
         }
         else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieCafe.Equals(item.CdMokuteki))
         {
-          <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
-            <div class="purposeName-2line">@Html.Raw(Model.GetMiraieCafe(item.MjMokuteki))</div>
-            <div class="purposeChipImg">
-             <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+            <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
+                <div class="purposeName-2line">@Html.Raw(Model.GetMiraieCafe(item.MjMokuteki))</div>
+                <div class="purposeChipImg">
+                    <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")' />
+                </div>
             </div>
-          </div>
         }
         else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieEvent.Equals(item.CdMokuteki))
         {
             <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
-            <div class="purposeName-2line">@Html.Raw(Model.GetMiraieEvent(item.MjMokuteki))</div>
-            <div class="purposeChipImg">
-             <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+                <div class="purposeName-2line">@Html.Raw(Model.GetMiraieEvent(item.MjMokuteki))</div>
+                <div class="purposeChipImg">
+                    <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")' />
+                </div>
             </div>
-          </div>
         }
-        else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki) 
-            || L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki) 
+        else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki)
+            || L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki)
             || L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki)
             || L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki)
             || L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdMokuteki)
@@ -41,12 +41,21 @@
             || L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(item.CdMokuteki)
             || L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper.Equals(item.CdMokuteki))
         {
-           <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
-              <div class="purposeName">@item.MjMokuteki</div>
-              <div class="purposeChipImg">
-                <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
-              </div>
-           </div>
+            <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
+                <div class="purposeName">@item.MjMokuteki</div>
+                <div class="purposeChipImg">
+                    <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")' />
+                </div>
+            </div>
+        }
+        else if (int.Parse(item.CdMokuteki) >= 100)
+        {
+            <div class="purposeChip" data-cdmokuteki="@item.CdMokuteki">
+                <div class="purposeName">@item.MjMokuteki</div>
+                <div class="purposeChipImg">
+                    <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")' />
+                </div>
+            </div>
         }
     }
-  }
+}

@@ -94,6 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISC9L09815Repository _ISC9L09815;
         private ISC9L09816Repository _ISC9L09816;
         private ISC9L09817Repository _ISC9L09817;
+        private ISC9L09818Repository _ISC9L09818;
 
         private ISC9L00401Repository _ISC9L00401;
 
@@ -439,6 +440,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _ISC9L09817 ?? (_ISC9L09817 = DbProxy<ISC9L09817Repository>.Create(new SC9L09817Repository(this))); }
         }
+        public ISC9L09818Repository SC9L09818
+        {
+            get { return _ISC9L09818 ?? (_ISC9L09818 = DbProxy<ISC9L09818Repository>.Create(new SC9L09818Repository(this))); }
+        }
+
 
         public ISC9L00401Repository SC9L00401
         {

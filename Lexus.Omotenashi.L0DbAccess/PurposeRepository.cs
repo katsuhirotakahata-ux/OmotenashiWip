@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<MokutekiDTO> GetMokutekiMasterList(string cdKaisya, string cdTenpo)
         {
             string sql =
-                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, NO_DISPODR "
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, NO_DISPODR, KB_MEMO "
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public MokutekiDTO GetMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki)
         {
             string sql =
-                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, KB_MEMO "
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
@@ -886,7 +886,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      T225.CD_UKEST IN ( :CD_UKEST1, :CD_UKEST2, :CD_UKEST3) ");
             sql.Append("  AND T225.CD_YOYAKU IN (");
 
-            for (int i=0; i < cdYoyakuList.Count; i++)
+            for (int i = 0; i < cdYoyakuList.Count; i++)
             {
                 sql.Append(":CD_YOYAKU").Append(i).Append(" ,");
                 command.Add(":CD_YOYAKU" + i, cdYoyakuList[i]);
@@ -961,6 +961,68 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 予約IDから来店通知IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>来店通知ID</returns>
+        public decimal? GetRaitenTutiIdByYoyakuId(string cdKaisya, string cdTenpo, decimal cdYoyaku)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT CD_RTT ");
+            sql.Append("FROM TVWL225T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND CD_YOYAKU = :CD_YOYAKU ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_YOYAKU", cdYoyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0) return decimal.Parse(dt.Rows[0]["CD_RTT"].ToString());
+
+            return null;
+        }
+
+        /// <summary>
+        /// 顧客IDから最新の来店通知IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>来店通知ID</returns>
+        public decimal? GetRaitenTutiIdByCdCstmr(string cdKaisya, string cdTenpo, decimal cdCstmr)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT CD_RTT ");
+            sql.Append("FROM TVWL225T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND CD_CSTMR = :CD_CSTMR ");
+            sql.Append("  AND TRUNC(DT_KENTI) = TRUNC(SYSDATE) ");
+            sql.Append("ORDER BY DT_KENTI DESC FETCH FIRST 1 ROW ONLY ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0) return decimal.Parse(dt.Rows[0]["CD_RTT"].ToString());
+
+            return null;
+        }
+
+        /// <summary>
         /// 洗車区分を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -1002,7 +1064,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>True/False</returns>
         public bool IsSmbReservation(decimal cdRtt)
         {
-         
+
             StringBuilder sql = new StringBuilder();
             DbCommand command = this.Connection.CreateCommand();
             sql.Append("SELECT t101.CD_SMBYOYAKU, t101.KB_TOROKMOT ");
@@ -1023,7 +1085,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     return true;
                 }
             }
-            
+
             return false;
         }
     }

@@ -28,6 +28,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdMokuteki = dto.CdMokuteki;
             KbMokuteki = dto.KbMokuteki;
             MjMokuteki = dto.MjMokuteki;
+            KbMemo = dto.KbMemo;
         }
 
         /// <summary>
@@ -44,5 +45,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 来店目的名称
         /// </summary>
         public string MjMokuteki { get; set; }
+
+        /// <summary>
+        /// メモ区分
+        /// </summary>
+        public string KbMemo { get; set; }
     }
 }

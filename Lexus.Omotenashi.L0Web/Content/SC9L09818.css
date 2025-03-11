@@ -1,0 +1,439 @@
+﻿/**
+ * @fileOverview 来店目的マスタ設定(SC9L09818).
+ */
+.L09818 {
+    width: 1920px;
+    height: 1009px;
+    background: url('../Image/background1.png') no-repeat !important;
+}
+
+.L09818-Area1 {
+    background-color: #BBBBBB;
+    height: 100%;
+    width: 99%;
+    border-radius: 8px;
+}
+
+.L09818-Head {
+    background-color: black;
+    height: 80px;
+    border-radius: 8px;
+    font-size: 21pt;
+    text-align: center;
+}
+
+.L09818-Add-Mokuteki-tr {
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius: 8px;
+    width: 98.9%;
+    height: 90px;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+.L09818-Add-Mokuteki-tr2 {
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius: 8px;
+    width: 99.2%;
+    height: 90px;
+    margin-left: 0px;
+    margin-top: 5px;
+}
+
+    .L09818-Add-Mokuteki-tr2 > div {
+        display: inline-block;
+    }
+
+.L09818-Add-Mokuteki-td1 {
+    padding-top: 1.2%;
+    width: 10%;
+}
+
+.L09818-Add-Mokuteki-td1-btn {
+    height: 100%;
+    position: relative;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 25pt;
+    color: white;
+}
+
+.L09818-Add-Mokuteki-td2 {
+    padding-top: 1.2%;
+    width: 2%;
+}
+
+.L09818-Add-Mokuteki-td2-bar {
+    height: 42px;
+    width: 1px;
+    vertical-align: text-bottom;
+}
+
+.L09818-Add-Mokuteki-td4 {
+    padding-top: 1.2%;
+    width: 45%;
+}
+
+.L09818-Add-Mokuteki-td5 {
+    vertical-align: middle;
+    width: 18%;
+    padding-left: 100px;
+    text-align: center;
+}
+
+.L09818-Add-Mokuteki-td6 {
+    width: 7%;
+    vertical-align: middle;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.L09818-Add-Mokuteki-td7 {
+    vertical-align: middle;
+    padding-left: 130px;
+    text-align: center;
+}
+
+
+.L09818-td {
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+}
+
+.L09818_table_div tr {
+    border-width: 1px;
+    height: 30px;
+}
+
+.L09818_tr2 {
+    color: #ffffff;
+    display: none;
+}
+
+.L09818_table_div {
+    padding-left: 15px;
+    padding: 0 7px;
+}
+
+#L09818_txtNewMokutekiName {
+    background-color: #FFFFFF;
+    font-size: 23px;
+}
+
+.L09818_tr1,
+.L09818_table tbody .L09818_tr1,
+.L09818_table tbody {
+    background-color: #FFFFFF;
+    font-size: 20px;
+}
+
+#headerTable {
+    margin-left: 15px;
+    padding: 5px;
+}
+
+    #headerTable .L09818_tr_list {
+        font-size: 17px;
+        text-align: center;
+    }
+
+#L09818_txtNewMokutekiName {
+    text-align: left;
+}
+
+#headerTable .L09818_tr_list {
+    width: 77px;
+}
+
+#headerTable .L09818_tr_list {
+    width: 60px;
+}
+
+#headerTable {
+    text-align: left;
+}
+
+    #headerTable td {
+        border: solid 2px #414141;
+        border-collapse: separate;
+    }
+
+#L09818-separate-txt td {
+    height: 80px;
+}
+
+#L09818_txtNewMokutekiName {
+    height: 55px;
+    width: 400px;
+}
+
+.L09818-scrollbar {
+    /*スクロールバー*/
+    height: 670px;
+    margin-left: 10px;
+    overflow-y: scroll;
+    scrollbar-base-color: #BBBBBB;
+    scrollbar-track-color: #BBBBBB;
+    scrollbar-face-color: #BBBBBB;
+    scrollbar-shadow-color: #BBBBBB;
+    scrollbar-darkshadow-color: #BBBBBB;
+    scrollbar-highlight-color: #BBBBBB;
+    scrollbar-3dlight-color: #BBBBBB;
+    scrollbar-arrow-color: #BBBBBB;
+    filter: chroma(color=#BBBBBB);
+}
+
+.L09818_table {
+    padding: 5px;
+    /* 角丸の指定 */
+    -moz-border-bottom-left-radius: 6px;
+    -moz-border-bottom-right-radius: 6px;
+    -webkit-border-bottom-left-radius: 6px;
+    -webkit-border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.L09818_table_div {
+    height: 321px;
+}
+
+    .L09818_table_div table tr td {
+        border: solid 2px gray;
+        border-collapse: separate;
+    }
+
+.L09818_table {
+    width: 44.5%;
+}
+/* グラデーションボタン */
+.L09818_table_div .L09818-btn,
+.L09818-btn {
+    /* 追加、削除ボタン */
+    font-size: 1.2em;
+    padding: 5px 12.7px;
+    height: 55px;
+    width: 55px;
+}
+/* グラデーションボタン */
+#L09818_btnRowAdd {
+    /* 追加、削除ボタン */
+    font-size: 1.6em;
+    padding: 1px 0.7px;
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    border-style: none;
+    color: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.L09818_Regist {
+    /* 登録、キャンセルボタン */
+    text-align: center;
+    margin: 25px;
+}
+
+    .L09818_Regist .L09818-btn {
+        font-size: 1.2em;
+        margin: 0 20px;
+        padding: 16px 35px;
+    }
+/*チェックボックスへ変更の為追記*/
+.L09818_tr7 {
+    width: 13.3%;
+    text-align: center;
+}
+
+/*追加ボタンの配置場所変更により追記*/
+#L09818-separate-txt {
+    padding: 0 7px;
+    padding-left: 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+#L0_btnPopUpClose {
+    position: relative;
+    left: 32%;
+}
+
+td {
+    vertical-align: middle;
+}
+
+.L09818_Regist {
+    /* 登録、キャンセルボタン */
+    text-align: center;
+    margin: 25px;
+}
+
+    .L09818_Regist .L09818-btn {
+        font-size: 1.2em;
+        margin: 0 20px;
+        padding: 16px 35px;
+    }
+
+
+.L0-btn {
+    border-style: none;
+    color: #ffffff;
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    border-radius: 4px;
+}
+
+[id^="L09818_btnSortDown_"] {
+    float: right
+}
+
+[id^="L09818_btnSortUp_"] {
+    float: left;
+}
+
+td {
+    vertical-align: middle;
+}
+
+/* 下部ボタン表示部 */
+#L09818-footer-wrap {
+    width: 100%;
+    height: 120px;
+    margin-top: 15px;
+    padding-top: 20px;
+    background-color: black;
+    text-align: center;
+}
+
+.L09818_footer_btn {
+    width: 250px;
+    height: 45px;
+    border-width: 0;
+    border-radius: 5px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-size: 252px 46px;
+    background-repeat: no-repeat;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
+}
+
+#L09818_regist_btn {
+    margin-left: 100px;
+}
+
+.L09818-Add-Mokuteki-input {
+    width: 400px;
+    font-size: 22pt;
+    color: black;
+    background-color: white;
+    padding: 5px;
+}
+
+    .L09818-Add-Mokuteki-input:disabled {
+        color: black;
+        background-color: #8E8E8E;
+    }
+
+
+/********************************
+   テキスト
+********************************/
+
+.L0-txt {
+    border-color: silver;
+    background-color: white;
+}
+
+.L0-txt-Disable {
+    border-color: black;
+    background-color: #BFBFBF;
+    color: black;
+}
+/********************************
+   チェックボックス
+********************************/
+
+.L0-chk {
+    display: none;
+}
+
+    .L0-chk, .L0-chk:after, .L0-chk:before, .L0-chk *, .L0-chk *:after, .L0-chk *:before, .L0-chk + .L0-chk-btn {
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+        .L0-chk::-moz-selection, .L0-chk:after::-moz-selection, .L0-chk:before::-moz-selection, .L0-chk *::-moz-selection, .L0-chk *:after::-moz-selection, .L0-chk *:before::-moz-selection, .L0-chk + .L0-chk-btn::-moz-selection {
+            background: none;
+        }
+
+        .L0-chk::selection, .L0-chk:after::selection, .L0-chk:before::selection, .L0-chk *::selection, .L0-chk *:after::selection, .L0-chk *:before::selection, .L0-chk + .L0-chk-btn::selection {
+            background: none;
+        }
+
+        .L0-chk + .L0-chk-btn {
+            outline: 0;
+            display: block;
+            width: 3em;
+            height: 1.5em;
+            position: relative;
+            cursor: pointer;
+            margin: 5px 10px 10px 10px;
+        }
+
+            .L0-chk + .L0-chk-btn:after, .L0-chk + .L0-chk-btn:before {
+                position: relative;
+                display: block;
+                content: "";
+                width: 50%;
+                height: 100%;
+            }
+
+            .L0-chk + .L0-chk-btn:after {
+                left: 0;
+            }
+
+            .L0-chk + .L0-chk-btn:before {
+                display: none;
+            }
+
+        .L0-chk:checked + .L0-chk-btn:after {
+            left: 50%;
+        }
+
+.L0-chk-light + .L0-chk-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 2px;
+    -webkit-transition: all .4s ease;
+    transition: all .4s ease;
+}
+
+    .L0-chk-light + .L0-chk-btn:after {
+        border-radius: 50%;
+        background: #fff;
+        -webkit-transition: all .2s ease;
+        transition: all .2s ease;
+    }
+
+.L0-chk-light:checked + .L0-chk-btn {
+    background: #4cd864;
+}
+
+
+/* 非活性のチェックボックスを灰色にする */
+.L0-chk:disabled + .L0-chk-btn {
+    background: #d3d3d3 !important; /* 灰色 */
+    cursor: not-allowed; /* カーソル変更 */
+    opacity: 0.6; /* 半透明にする */
+}
+
+    /* 非活性のチェックボックスのラベルを灰色に */
+    .L0-chk:disabled + .L0-chk-btn::after {
+        background: #a0a0a0 !important; /* さらに濃い灰色 */
+    }
+
+/* 非活性時のボタンも灰色 */
+.L0-chk:disabled {
+    filter: grayscale(100%);
+}

@@ -61,9 +61,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
+                // 来店通知IDを取得する
+                decimal? cdRtt = l0Context.PurposeService.GetRaitenTutiIdByCdCstmr(Model.CdKaisya, Model.CdTenpo, Model.CdCstmr);
+
                 Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
-                    GetNullableId(Model.CdRtt),
+                    cdRtt,
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo, "0");
