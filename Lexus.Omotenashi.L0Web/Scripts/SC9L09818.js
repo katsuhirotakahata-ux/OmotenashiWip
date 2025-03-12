@@ -283,8 +283,8 @@ L09818 = {
         $("#L09818_masterTable").append(addhtml.join(''));
 
         // 各ボタンのイベントを追加する
-        $("#" + kbMemo).prop("checked", false);
-        $("#" + mjSiyo).prop("checked", false);
+        $("#" + kbMemo).prop("checked", true);
+        $("#" + mjSiyo).prop("checked", true);
         $("#" + upID).on("click", L09818_eventSortUp);
         $("#" + downID).on("click", L09818_eventSortDown);
 

@@ -63,12 +63,26 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 予約ID取得
                 List<decimal> yoyakuCdList = l0Context.PurposeService.GetYoyakuId(Model.CdKaisya, Model.CdTenpo, Model.CdCstmr, Model.CdVcl, Model.DtYoyaku, Model.TmYotei);
 
+                // 来店通知ID取得
+                decimal? cdRtt = null;
+
+                foreach (var yoyakuCd in yoyakuCdList)
+                {
+                    decimal? tmp = l0Context.PurposeService.GetRaitenTutiIdByYoyakuId(Model.CdKaisya, Model.CdTenpo, yoyakuCd);
+
+                    if (tmp != null)
+                    {
+                        cdRtt = tmp;
+                        break;
+                    }
+                }
+
                 if (yoyakuCdList.Count > 0)
                 {
                     Model.CdYoyaku = yoyakuCdList[0];
                     Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     Model.CdYoyaku,
-                    null,
+                    cdRtt,
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo, "0");
@@ -78,7 +92,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     Model.CdYoyaku = 0;
                     Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                         null,
-                        null,
+                        cdRtt,
                         GetNullableId(Model.CdVcl),
                         GetNullableId(Model.CdCstmr),
                         Model.CdTenpo, "0");
@@ -115,8 +129,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
 
+                // 来店通知ID取得
+                decimal? cdRtt = l0Context.PurposeService.GetRaitenTutiIdByYoyakuId(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdYoyaku);
+
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(cdYoyaku, null, cdVcl, cdCstmr, UserInfo.CdSyozoTen, "0");
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(cdYoyaku, cdRtt, cdVcl, cdCstmr, UserInfo.CdSyozoTen, "0");
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
