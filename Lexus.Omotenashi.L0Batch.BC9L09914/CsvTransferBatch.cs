@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
         /// メイン処理
         /// </summary>
         /// <param name="args"></param>
-        static async Task Main(string[] args)
+        static void Main(string[] args)
         {
             // ログ出力
             Log.Info(string.Format("Start."));
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09914
                     try
                     {
                         attempt++;
-                 await   context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
+                      context.BC9L09914Service.Upload(fileName + ".csv", csvfile);
                        // 正常終了のコードを設定
                        code = Constant.EXIT_CODE.SUCCESS;
                         break;

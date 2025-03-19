@@ -15,11 +15,13 @@ using Lexus.Omotenashi.BC9L09914Biz.Service;
 using Lexus.Omotenashi.BC9L09914DBAccess;
 using Lexus.Omotenashi.BC9L09914DBAccess.DTO;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
+using Microsoft.WindowsAzure.Storage.Blob;
 
-using Azure.Storage.Blobs;
-using Azure.Storage.Blobs.Models;
+
 using System.Net.Http;
 using System.Net;
+using Microsoft.WindowsAzure.Storage;
+using Microsoft.WindowsAzure.Storage.Auth;
 
 namespace Lexus.Omotenashi.BC9L09914Biz
 {
@@ -81,15 +83,21 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         /// </summary>
         /// <param name="blobName">ファイル名</param>
         /// <param name="filePath">ファイルパス</param>
-        public async Task Upload(string blobName,string filePath)
+        public void Upload(string blobName,string filePath)
         {
             System.Net.ServicePointManager.SecurityProtocol =
     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
             string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
             string proxyFlg = ConfigurationManager.AppSettings["ProxyFlg"];
-            BlobServiceClient blobServiceClient = new BlobServiceClient(new Uri($"{blobServiceUri}?{sasToken}"));
+            string containerName = "omotenashi"; // コンテナ名
+            StorageCredentials credentials = new StorageCredentials(sasToken);
+            CloudStorageAccount storageAccount = new CloudStorageAccount(credentials, new StorageUri(new Uri(blobServiceUri)), null, null, null);
+            CloudBlobClient blobClient = storageAccount.CreateCloudBlobClient();
             if (!String.IsNullOrEmpty(proxyFlg)&&proxyFlg.Equals("1")){
+                ServicePointManager.Expect100Continue = true;
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                ServicePointManager.DefaultConnectionLimit = 100;
                 string proxyUrl = "http://proxy03.tns.ne.jp:8080";
                 Environment.SetEnvironmentVariable("HTTPS_PROXY", proxyUrl);
                 Environment.SetEnvironmentVariable("HTTPS_PROXY_ENABLED", "true");
@@ -97,29 +105,21 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
                 {
                     BypassProxyOnLocal = false
                 };
-
-                var httpClientHandler = new HttpClientHandler
+                WebRequest.DefaultWebProxy = proxy;
+                blobClient.DefaultRequestOptions = new BlobRequestOptions
                 {
-                    Proxy = proxy,
-                    UseProxy = true
+                    RetryPolicy = new Microsoft.WindowsAzure.Storage.RetryPolicies.ExponentialRetry(TimeSpan.FromSeconds(3), 3)
                 };
-                var httpClient = new HttpClient(httpClientHandler);
-                var blobClientOptions = new BlobClientOptions
-                {
-                    Transport = new Azure.Core.Pipeline.HttpClientTransport(httpClient)
-                };
-                blobServiceClient = new BlobServiceClient(new Uri($"{blobServiceUri}?{sasToken}"), blobClientOptions);
             }
-            string containerName = "omotenashi"; // コンテナ名
             try
             {
-                BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
-                await containerClient.CreateIfNotExistsAsync();
-                BlobClient blobClient = containerClient.GetBlobClient(blobName);
+                CloudBlobContainer container = blobClient.GetContainerReference(containerName);
+                container.CreateIfNotExists();
+                CloudBlockBlob blockBlob = container.GetBlockBlobReference(blobName);
                 // ファイルをアップロード (上書き可能)
                 using (var fs = File.OpenRead(filePath))
                 {
-                    blobClient.Upload(fs, overwrite: true);
+                    blockBlob.UploadFromStream(fs);
                 }
                 Console.WriteLine("ファイルが正常にアップロードされました。");
             }
