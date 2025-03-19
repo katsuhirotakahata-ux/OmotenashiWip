@@ -293,7 +293,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  FROM");
             sb.AppendLine("  (");
             sb.AppendLine("    SELECT");
-            sb.AppendLine("      MIN(T101.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY NVL(T101.CD_MOKUTEKI,'99')) CD_YOYAKU, ");
+            sb.AppendLine("      MIN(T101.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY TO_NUMBER(NVL(T101.CD_MOKUTEKI,'99'))) CD_YOYAKU, ");
             sb.AppendLine("      T101.CD_KAISYA,");
             sb.AppendLine("      T101.CD_TENPO,");
             sb.AppendLine("      T101.DT_YOYAKU,");
@@ -499,7 +499,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  TO_CHAR(T225.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
             sb.AppendLine("  NVL((");
             sb.AppendLine("    SELECT");
-            sb.AppendLine("      LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M221.KB_MOKUTEKI, T101.CD_MOKUTEKI, T101.CD_YOYAKU)");
+            sb.AppendLine("      LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M221.KB_MOKUTEKI, TO_NUMBER(T101.CD_MOKUTEKI), T101.CD_YOYAKU)");
             sb.AppendLine("    FROM");
             sb.AppendLine("      TVWL101T T101");
             sb.AppendLine("        LEFT JOIN TVWL221M M221 /* 来店目的マスタ */");

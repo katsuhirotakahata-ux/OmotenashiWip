@@ -575,7 +575,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  AND CD_TENPO = :CD_TENPO "
               + "  AND MJ_SRSIYO = '1' "
               + "  AND MJ_SIYO = '1' "
-              + "ORDER BY CD_MOKUTEKI ";
+              + "ORDER BY TO_NUMBER(CD_MOKUTEKI) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;

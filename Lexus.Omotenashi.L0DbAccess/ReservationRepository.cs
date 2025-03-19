@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 MIN(TVWL101T.CD_YOYAKU) KEEP( 
                                     DENSE_RANK FIRST 
                                     ORDER BY
-                                        NVL(TVWL101T.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER)
+                                        TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER))
                                 ) CD_YOYAKU 
                             FROM
                                 TVWL101T 
@@ -269,7 +269,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 MIN(T1.CD_YOYAKU) KEEP( 
                                     DENSE_RANK FIRST 
                                     ORDER BY
-                                        NVL(T1.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER)
+                                        TO_NUMBER(NVL(T1.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER))
                                 ) CD_YOYAKU 
                             FROM
                                 TVWL101T T1 
@@ -389,7 +389,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
             sb.AppendLine(" ORDER BY");
             sb.AppendLine(" T1.TM_YOTEI");
-            sb.AppendLine(",T1.CD_MOKUTEKI");
+            sb.AppendLine(",TO_NUMBER(T1.CD_MOKUTEKI)");
             sb.AppendLine(",T1.CD_YOYAKU");
 
             command.CommandText = sb.ToString();

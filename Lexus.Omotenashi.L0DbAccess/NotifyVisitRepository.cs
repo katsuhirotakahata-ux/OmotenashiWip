@@ -2098,7 +2098,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sql.AppendLine(" SELECT T1.DT_YOYAKU ");
             sql.AppendLine("      , T1.TM_YOTEI ");
-            sql.AppendLine("      , LISTAGG(T1.MJ_MOKUP,'/') WITHIN GROUP(ORDER BY M.KB_MOKUTEKI, T1.CD_MOKUTEKI ,T1.CD_YOYAKU) MJ_MOKUTEKI_YDAY ");
+            sql.AppendLine("      , LISTAGG(T1.MJ_MOKUP,'/') WITHIN GROUP(ORDER BY M.KB_MOKUTEKI, TO_NUMBER(T1.CD_MOKUTEKI) ,T1.CD_YOYAKU) MJ_MOKUTEKI_YDAY ");
             sql.AppendLine("   FROM TVWL101T T1 ");
             sql.AppendLine("  INNER JOIN ( ");
             sql.AppendLine("         SELECT T2.CD_KAISYA ");

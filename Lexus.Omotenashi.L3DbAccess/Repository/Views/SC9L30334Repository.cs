@@ -284,13 +284,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                                     DENSE_RANK FIRST 
                                     ORDER BY
                                         M.KB_MOKUTEKI
-                                        , T101.CD_MOKUTEKI
+                                        , TO_NUMBER(T101.CD_MOKUTEKI)
                                         , T101.CD_YOYAKU
                                 ) CD_MOKUTEKI                       --目的名称の結合
                                 , LISTAGG(T101.MJ_MOKUP, '/') WITHIN GROUP ( 
                                     ORDER BY
                                         M.KB_MOKUTEKI
-                                        , T101.CD_MOKUTEKI
+                                        , TO_NUMBER(T101.CD_MOKUTEKI)
                                         , T101.CD_YOYAKU
                                 ) MJ_MOKUP 
                             FROM
@@ -320,13 +320,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                                     DENSE_RANK FIRST 
                                     ORDER BY
                                         M.KB_MOKUTEKI
-                                        , L101T.CD_MOKUTEKI
+                                        , TO_NUMBER(L101T.CD_MOKUTEKI)
                                         , L101T.CD_YOYAKU
                                 ) CD_MOKUTEKI                       --目的名称の結合
                                 , LISTAGG(L101T.MJ_MOKUP, '/') WITHIN GROUP ( 
                                     ORDER BY
                                         M.KB_MOKUTEKI
-                                        , L101T.CD_MOKUTEKI
+                                        , TO_NUMBER(L101T.CD_MOKUTEKI)
                                         , L101T.CD_YOYAKU
                                 ) AS MJ_MOKUP 
                             FROM

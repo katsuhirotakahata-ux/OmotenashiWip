@@ -832,7 +832,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  AND EXISTS (SELECT 1 FROM TVWL107V V1 WHERE V1.CD_YOYAKU = T1.CD_YOYAKU)");
                 sql.AppendLine("ORDER BY");
                 sql.AppendLine("  T1.TM_YOTEI ASC");
-                sql.AppendLine(" ,T1.CD_MOKUTEKI ASC");
+                sql.AppendLine(" ,TO_NUMBER(T1.CD_MOKUTEKI) ASC");
                 sql.AppendLine(" ,T1.CD_YOYAKU ASC");
 
                 command.CommandText = sql.ToString();

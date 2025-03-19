@@ -392,18 +392,18 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   INNER JOIN ( ");
 
                 // 未来店の場合は、来店通知IDを使用せずにグルーピングして取得 (未削除の予約に限る)
-                sql.AppendLine(" 		SELECT MIN(TVWL101T.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKU ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_YOYAKU,',') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKUS     --複数予約ID ");
+                sql.AppendLine(" 		SELECT MIN(TVWL101T.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_YOYAKU ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_YOYAKU,',') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_YOYAKUS     --複数予約ID ");
                 sql.AppendLine(" 			  ,MIN(TVWL101T.CD_MOKUTEKI) CD_MOKUTEKI ");
-                sql.AppendLine(" 			  ,MIN(TVWL221M.KB_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKI ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.MJ_MOKUP,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) MJ_MOKUP     --予約目的 ");
+                sql.AppendLine(" 			  ,MIN(TVWL221M.KB_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) KB_MOKUTEKI ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.MJ_MOKUP,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) MJ_MOKUP     --予約目的 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.CD_NYUSYUKKO) CD_NYUSYUKKO                                            --入出庫区分 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.DD_HKYOTEI) DD_HKYOTEI                                                --引渡日付 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.TM_HKYOTEI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.DD_HKYOTEI,0) DESC) TM_HKYOTEI  --引渡時刻 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.KB_EXTECARE) KB_EXTECARE                                              --ECARE ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_MOKUTEKIS     --予約目的コード ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) KB_MOKUTEKIS     --予約目的分類 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.DT_YOYAKU) DT_YOYAKU --予約日付 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KJ_DRIKUSIM) KJ_DRIKUSIM --代車_陸支名称 ");
@@ -496,18 +496,18 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // L予約フラグが 2 しかない = 予約がない = 検索対象外
                 // L予約フラグが 2 以外が含まれる = 予約がある = 検索対象
                 sql.AppendLine(" 		UNION ");
-                sql.AppendLine(" 		SELECT MIN(TVWL101T.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKU ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_YOYAKU,',') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKUS     --複数予約ID ");
+                sql.AppendLine(" 		SELECT MIN(TVWL101T.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_YOYAKU ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_YOYAKU,',') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_YOYAKUS     --複数予約ID ");
                 sql.AppendLine(" 			  ,MIN(TVWL101T.CD_MOKUTEKI) CD_MOKUTEKI ");
-                sql.AppendLine(" 			  ,MIN(TVWL221M.KB_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKI ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.MJ_MOKUP,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) MJ_MOKUP     --予約目的 ");
+                sql.AppendLine(" 			  ,MIN(TVWL221M.KB_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) KB_MOKUTEKI ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.MJ_MOKUP,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) MJ_MOKUP     --予約目的 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.CD_NYUSYUKKO) CD_NYUSYUKKO                                            --入出庫区分 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.DD_HKYOTEI) DD_HKYOTEI                                                --引渡日付 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.TM_HKYOTEI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.DD_HKYOTEI,0) DESC) TM_HKYOTEI  --引渡時刻 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.KB_EXTECARE) KB_EXTECARE                                              --ECARE ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
-                sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) CD_MOKUTEKIS     --予約目的コード ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY TO_NUMBER(NVL(TVWL101T.CD_MOKUTEKI,'99'))) KB_MOKUTEKIS     --予約目的分類 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.DT_YOYAKU) DT_YOYAKU --予約日付 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KJ_DRIKUSIM) KJ_DRIKUSIM --代車_陸支名称 ");
@@ -885,7 +885,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND MJ_SIYO = '1'");
-                sql.AppendLine(" ORDER BY CD_MOKUTEKI");
+                sql.AppendLine(" ORDER BY TO_NUMBER(CD_MOKUTEKI)");
 
                 command.CommandText = sql.ToString();
 

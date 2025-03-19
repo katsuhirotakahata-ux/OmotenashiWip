@@ -699,7 +699,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                        , NO_NOSEIRI");
             sql.AppendLine("                        , TM_YOTEI");
             sql.AppendLine("                        --目的名称の結合");
-            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("                        ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_NORIKUSI, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("                       FROM    TVWL101T");
             sql.AppendLine("                       WHERE   ");
@@ -990,7 +990,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                        , NO_NOSEIRI");
             sql.AppendLine("                        , TM_YOTEI");
             sql.AppendLine("                        --目的名称の結合");
-            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("                        ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_NORIKUSI, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("                       FROM    TVWL101T");
             sql.AppendLine("                       WHERE   ");
@@ -1167,7 +1167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                             , CD_OKYAKU
                                             , TM_YOTEI
                                             --目的名称の結合
-                                            , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST
+                                            , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST
                                             ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_OKYAKU ORDER BY TM_YOTEI ) ROW_NUM
                                            FROM    TVWL101T
                                            WHERE   
@@ -1345,7 +1345,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                             , CD_OKYAKU
                                             , TM_YOTEI
                                             --目的名称の結合
-                                            , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST
+                                            , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST
                                             ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_OKYAKU ORDER BY TM_YOTEI ) ROW_NUM
                                            FROM    TVWL101T
                                            WHERE   
@@ -1677,7 +1677,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , NULL AS CD_OKYAKU");
             sql.AppendLine("       , TM_YOTEI");
             sql.AppendLine("       --目的名称の結合");
-            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("       ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_NORIKUSI, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("     FROM TVWL101T ");
             sql.AppendLine("     WHERE   ");
@@ -1710,7 +1710,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                  , NULL AS NO_NOSEIRI");
             sql.AppendLine("                  , CD_OKYAKU");
             sql.AppendLine("                  , TM_YOTEI");
-            sql.AppendLine("                  , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MOCK_UP_LIST");
+            sql.AppendLine("                  , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MOCK_UP_LIST");
             sql.AppendLine("                  , ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_OKYAKU ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("                    FROM TVWL101T");
             sql.AppendLine("                    WHERE");
@@ -1962,7 +1962,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , CD_OKYAKU AS CD_OKYAKU");
             sql.AppendLine("       , TM_YOTEI");
             sql.AppendLine("       --目的名称の結合");
-            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("     FROM TVWL101T ");
             sql.AppendLine("     WHERE   ");
             sql.AppendLine("         CD_KAISYA = :CD_KAISYA");
@@ -2163,7 +2163,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , CD_OKYAKU AS CD_OKYAKU");
             sql.AppendLine("       , TM_YOTEI");
             sql.AppendLine("       --目的名称の結合");
-            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("       , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("     FROM TVWL101T ");
             sql.AppendLine("     WHERE   ");
             sql.AppendLine("         CD_KAISYA = :CD_KAISYA");
@@ -2698,7 +2698,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                        , NO_NOSEIRI");
             sql.AppendLine("                        , TM_YOTEI");
             sql.AppendLine("                        --目的名称の結合");
-            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("                        ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, KJ_RIKUSIM, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("                       FROM    TVWL101T");
             sql.AppendLine("                       WHERE   ");
@@ -2740,7 +2740,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                        , CD_CSTMR");
             sql.AppendLine("                        , TM_YOTEI");
             sql.AppendLine("                        --目的名称の結合");
-            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by CD_MOKUTEKI ) MJ_MOKUP_LIST");
+            sql.AppendLine("                        , LISTAGG(MJ_MOKUP,'/') WITHIN GROUP( order by TO_NUMBER(CD_MOKUTEKI) ) MJ_MOKUP_LIST");
             sql.AppendLine("                        ,ROW_NUMBER() OVER( PARTITION BY CD_KAISYA, CD_TENPO, CD_VCL, CD_CSTMR ORDER BY TM_YOTEI ) ROW_NUM");
             sql.AppendLine("                       FROM    TVWL101T");
             sql.AppendLine("                       WHERE   ");

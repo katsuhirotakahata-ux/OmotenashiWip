@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND TM_YOTEI = :TM_YOTEI "
             + "AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) "
             + "AND CD_STATUS <> :CD_STATUS "
-            + "ORDER BY CD_MOKUTEKI,CD_YOYAKU ";
+            + "ORDER BY TO_NUMBER(CD_MOKUTEKI),CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -745,7 +745,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND T1.DT_RAITEN = :DT_RAITEN ");
-                sql.AppendLine("  ORDER BY T1.CD_MOKUTEKI ");
+                sql.AppendLine("  ORDER BY TO_NUMBER(T1.CD_MOKUTEKI) ");
 
                 command.CommandText = sql.ToString();
 
