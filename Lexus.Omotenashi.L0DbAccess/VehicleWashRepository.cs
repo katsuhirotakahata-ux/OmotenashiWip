@@ -2873,9 +2873,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    LEFT JOIN (");
             sb.AppendLine("        SELECT");
             sb.AppendLine("            T101.CD_RTT");
-            sb.AppendLine("            , MIN(T101.CD_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, T101.CD_MOKUTEKI, T101.CD_YOYAKU) CD_MOKUTEKI");
-            sb.AppendLine("            , LISTAGG(T101.MJ_MOKUP, '/') WITHIN GROUP (ORDER BY M.KB_MOKUTEKI, T101.CD_MOKUTEKI, T101.CD_YOYAKU) MJ_MOKUP");
-            sb.AppendLine("            , LISTAGG(T101.CD_MOKUTEKI, ',') WITHIN GROUP (ORDER BY M.KB_MOKUTEKI, T101.CD_MOKUTEKI, T101.CD_YOYAKU) CD_MOKUTEKI_ALL");
+            sb.AppendLine("            , MIN(T101.CD_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, TO_NUMBER(T101.CD_MOKUTEKI), T101.CD_YOYAKU) CD_MOKUTEKI");
+            sb.AppendLine("            , LISTAGG(T101.MJ_MOKUP, '/') WITHIN GROUP (ORDER BY M.KB_MOKUTEKI, TO_NUMBER(T101.CD_MOKUTEKI), T101.CD_YOYAKU) MJ_MOKUP");
+            sb.AppendLine("            , LISTAGG(T101.CD_MOKUTEKI, ',') WITHIN GROUP (ORDER BY M.KB_MOKUTEKI, TO_NUMBER(T101.CD_MOKUTEKI), T101.CD_YOYAKU) CD_MOKUTEKI_ALL");
             sb.AppendLine("            , COUNT(CASE WHEN T101.CD_MOKUTEKI <> '98' THEN T101.CD_MOKUTEKI ELSE NULL END) NO_MOKUTEKI");
             sb.AppendLine("            , MAX(T101.DD_HKYOTEI) DD_HKYOTEI");
             sb.AppendLine("            , MAX(T101.TM_HKYOTEI) TM_HKYOTEI");
@@ -2900,11 +2900,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ,   V107.CD_CSTMR");
             sb.AppendLine("        ,   V107.DT_RAITEN");
             sb.AppendLine("        --最優先目的の決定");
-            sb.AppendLine("        , MIN( V107.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) CD_MOKUTEKI");
+            sb.AppendLine("        , MIN( V107.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) CD_MOKUTEKI");
             sb.AppendLine("        --目的名称の結合");
-            sb.AppendLine("        ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) MJ_MOKUP");
+            sb.AppendLine("        ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) MJ_MOKUP");
             sb.AppendLine("        --目的コードの結合");
-            sb.AppendLine("        ,   LISTAGG(V107.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) CD_MOKUTEKI_ALL");
+            sb.AppendLine("        ,   LISTAGG(V107.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) CD_MOKUTEKI_ALL");
             sb.AppendLine("        --目的件数の集計（98：予約無しは除く・・・予定テーブルには98登録されない前提）");
             sb.AppendLine("        ,   COUNT(V107.CD_MOKUTEKI) NO_MOKUTEKI");
             sb.AppendLine("        --引渡し時間");

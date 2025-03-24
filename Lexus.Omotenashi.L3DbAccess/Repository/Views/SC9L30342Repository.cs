@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("      SELECT");
             sb.AppendLine("        T101.CD_RTT");
             sb.AppendLine("      --目的名称の結合");
-            sb.AppendLine("      , LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI , T101.CD_MOKUTEKI,T101.CD_YOYAKU )           MJ_MOKUP");
+            sb.AppendLine("      , LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI , TO_NUMBER(T101.CD_MOKUTEKI),T101.CD_YOYAKU )           MJ_MOKUP");
             sb.AppendLine("      FROM    TVWL101T T101");
             sb.AppendLine("        LEFT JOIN");
             sb.AppendLine("          TVWL221M M");
@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("      ,   V107.CD_CSTMR");
             sb.AppendLine("      ,   V107.DT_RAITEN");
             sb.AppendLine("      --目的名称の結合");
-            sb.AppendLine("      ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) MJ_MOKUP");
+            sb.AppendLine("      ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) MJ_MOKUP");
             sb.AppendLine("      FROM (");
             sb.AppendLine("        SELECT");
             sb.AppendLine("          T101.CD_KAISYA");

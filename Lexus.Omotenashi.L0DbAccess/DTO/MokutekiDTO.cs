@@ -49,5 +49,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_SIYO")]
         public string MjSiyo { get; set; }
+
+        /// <summary>
+        /// メモ区分
+        /// </summary>
+        [Column("KB_MEMO")]
+        public string KbMemo { get; set; }
     }
 }

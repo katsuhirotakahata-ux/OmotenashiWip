@@ -76,6 +76,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 予約IDから来店通知IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>来店通知ID</returns>
+        public decimal? GetRaitenTutiIdByYoyakuId(string cdKaisya, string cdTenpo, decimal cdYoyaku)
+        {
+            return DbContext.PurposeRepository.GetRaitenTutiIdByYoyakuId(cdKaisya, cdTenpo, cdYoyaku);
+        }
+
+        /// <summary>
+        /// 顧客IDから最新の来店通知IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>来店通知ID</returns>
+        public decimal? GetRaitenTutiIdByCdCstmr(string cdKaisya, string cdTenpo, decimal cdCstmr)
+        {
+            return DbContext.PurposeRepository.GetRaitenTutiIdByCdCstmr(cdKaisya, cdTenpo, cdCstmr);
+        }
+
+        /// <summary>
         /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -354,8 +378,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 //重要メモ取得
                 UpdateLtcFlg(cdKaisya, cdCstmr);
-               // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
-               oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+                // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
 
             }
             else
@@ -1148,7 +1172,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var cstmr = this.DbContext.CustomerDetails.GetCustomer(purpose.CdCstmr);
             var vcl = this.DbContext.CustomerDetails.GetCustomerDetailsCar(purpose.CdVcl, purpose.CdCstmr);
             string KbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
-            if(L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(cstmr.KbTemp) && L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(vcl.KbTemp))
+            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(cstmr.KbTemp) && L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(vcl.KbTemp))
             {
                 KbTemp = L0Constant.TVWL101TConst.KB_TEMP.TEMP;
             }
@@ -1173,7 +1197,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //    }
                 //}
             }
-            
+
             dto.CdStatus = cdStatus;
             dto.KbLyoyaku = kbLyoyaku;
 
@@ -1576,14 +1600,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdCstmr">顧客</param>
-        private int UpdateLtcFlg(string cdKaisya,decimal cdCstmr)
+        private int UpdateLtcFlg(string cdKaisya, decimal cdCstmr)
         {
             int ret = 0;
             string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');
-                int i= ServiceContext.ZyuyoMemoService.CheckLTC(cdKaisya, cdCstmr,ltcValues);
+                int i = ServiceContext.ZyuyoMemoService.CheckLTC(cdKaisya, cdCstmr, ltcValues);
                 if (i > 0)
                 {
                     ret = this.DbContext.CustomerDetails.UpdateLtcFlag(cdCstmr, "1");

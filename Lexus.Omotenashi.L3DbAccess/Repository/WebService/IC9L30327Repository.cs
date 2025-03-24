@@ -289,11 +289,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 			            SELECT	
 			                  T101.CD_RTT	
 			                --最優先目的の決定	
-			                , MIN( T101.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI , T101.CD_MOKUTEKI,T101.CD_YOYAKU )    CD_MOKUTEKI	
+			                , MIN( T101.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI , TO_NUMBER(T101.CD_MOKUTEKI),T101.CD_YOYAKU )    CD_MOKUTEKI	
 			                --目的名称の結合	
-			                , LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI , T101.CD_MOKUTEKI,T101.CD_YOYAKU )           MJ_MOKUP	
+			                , LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI , TO_NUMBER(T101.CD_MOKUTEKI),T101.CD_YOYAKU )           MJ_MOKUP	
 			                --目的コードの結合	
-			                , LISTAGG(T101.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, T101.CD_MOKUTEKI ,T101.CD_YOYAKU)         CD_MOKUTEKI_ALL	
+			                , LISTAGG(T101.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(T101.CD_MOKUTEKI) ,T101.CD_YOYAKU)         CD_MOKUTEKI_ALL	
 			                --目的件数の集計（98：予約無しは除く・・・予定テーブルには98登録されない前提）	
 			                , COUNT( CASE WHEN T101.CD_MOKUTEKI <> '98' THEN T101.CD_MOKUTEKI ELSE NULL END ) NO_MOKUTEKI	
 			                --引渡し時間	
@@ -322,11 +322,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 			                ,   V107.CD_CSTMR	
 			                ,   V107.DT_RAITEN	
 			                --最優先目的の決定	
-			                , MIN( V107.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) CD_MOKUTEKI	
+			                , MIN( V107.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) CD_MOKUTEKI	
 			                --目的名称の結合	
-			                ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) MJ_MOKUP	
+			                ,   LISTAGG(V107.MJ_MOKUP,'/') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) MJ_MOKUP	
 			                --目的コードの結合	
-			                ,   LISTAGG(V107.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, V107.CD_MOKUTEKI ,V107.CD_YOYAKU) CD_MOKUTEKI_ALL	
+			                ,   LISTAGG(V107.CD_MOKUTEKI,',') WITHIN GROUP( order by M.KB_MOKUTEKI, TO_NUMBER(V107.CD_MOKUTEKI) ,V107.CD_YOYAKU) CD_MOKUTEKI_ALL	
 			                --目的件数の集計（98：予約無しは除く・・・予定テーブルには98登録されない前提）	
 			                ,   COUNT(V107.CD_MOKUTEKI) NO_MOKUTEKI	
 			                --引渡し時間	

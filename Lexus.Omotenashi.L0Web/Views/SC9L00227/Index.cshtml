@@ -2,13 +2,13 @@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00227Model
 @using Lexus.Omotenashi.L0Biz.Models;
 @{
-  Layout = null;
+    Layout = null;
 }
 
 <!DOCTYPE html>
 <html lang="">
 <head>
-  <title>予約確認</title>
+    <title>予約確認</title>
 
   <!-- CSS -->
   @Styles.Render("~/Content/themes/base/css")
@@ -26,108 +26,106 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201902041020")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227.js?202502260000")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227.js?202503100000")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?202503060000")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?202404241700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
 
-  <script>
+    <script>
     $(function() {
       SC9L00227.controllerPath = '@Url.Content("~/SC9L00227")';
       SC9L00227.yoyakuId = '@Model.CdYoyaku';
       SC9L00227.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.DtYoyaku', '@Model.TmYotei', '@Model.CdYoyaku');
     });
-  </script>
+    </script>
 </head>
 <body>
 
-  <!-- Loading -->
-  <div id="divLoadingIcon">
-    <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
-  </div>
-  <!-- End Loading -->
-
-  <!-- Overlay -->
-  <div id="overlay"></div>
-  <!-- End Overlay -->
-
-  <!-- MainArea -->
-  <div id="mainArea" class="main">
-
-    <!-- 詳細画面共通ヘッダ -->
-    <div id="reservation-information">
-      @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
     </div>
+    <!-- End Loading -->
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+    <!-- MainArea -->
+    <div id="mainArea" class="main">
 
-    <div id="reservation-information-details">
-      <div id="reservation-information-detailsbox01">
-
-        <!-- 来店日時 -->
-        <div class="detailsbox-visitdate02">
-          <div class="tit">来店日時</div>
-          <div class="inner">
-            <div class="raitendatetime-year"></div>
-            <div class="raitendatetime-date"></div>
-            <div class="raitendatetime-time"></div>
-          </div>
+        <!-- 詳細画面共通ヘッダ -->
+        <div id="reservation-information">
+            @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
         </div>
 
-        <!-- 来店目的 -->
-        <div class="detailsbox-purpose02">
-          <div class="tit">来店目的</div>
-          <div class="inner">
-            <div class="SC9L00227-purpose-box">
+        <div id="reservation-information-details">
+            <div id="reservation-information-detailsbox01">
+
+                <!-- 来店日時 -->
+                <div class="detailsbox-visitdate02">
+                    <div class="tit">来店日時</div>
+                    <div class="inner">
+                        <div class="raitendatetime-year"></div>
+                        <div class="raitendatetime-date"></div>
+                        <div class="raitendatetime-time"></div>
+                    </div>
+                </div>
+
+                <!-- 来店目的 -->
+                <div class="detailsbox-purpose02">
+                    <div class="tit">来店目的</div>
+                    <div class="inner">
+                        <div class="SC9L00227-purpose-box">
+                        </div>
+                    </div>
+                </div>
+
             </div>
-          </div>
-        </div>
+            <div id="reservation-information-detailsbox02">
 
-      </div>
-      <div id="reservation-information-detailsbox02">
+                <!-- 情報 -->
+                <div class="detailsbox-info">
+                    <div class="tit">情　報</div>
+                    <div class="inner">
+                        <div class="SC9L00227-info-box">
+                        </div>
+                    </div>
+                </div>
 
-        <!-- 情報 -->
-        <div class="detailsbox-info">
-          <div class="tit">情　報</div>
-          <div class="inner">
-            <div class="SC9L00227-info-box">
+                <div class="detailsbox-tea">
+                    <div class="tit">呈茶情報</div>
+                    <div class="inner">
+                        <div class="textBox">
+                            <div class="editBtn" id="btnFavorite">お好み</div>
+                            <div id="okonomiView" class="okonomi view"></div>
+                            <div class="editBtnDisp" id="btnOkonomiShowAll">全表示</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="okonomi-popup-overlay"></div>
+                <div class="okonomi-popup">
+                    <div class="okonomi-popup-header">
+                        <div></div>
+                        <p>お好み</p>
+                        <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+                    </div>
+                    <div class="okonomi-popup-content">
+                        <div class="okonomi-popup-content-container">
+                            <p class="okonomi-popup-text"></p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-          </div>
-        </div>
-
-        <div class="detailsbox-tea">
-          <div class="tit">呈茶情報</div>
-          <div class="inner">
-            <div class="textBox">
-              <div class="editBtn" id="btnFavorite">お好み</div>
-              <div id="okonomiView" class="okonomi view"></div>
-              <div class="editBtnDisp" id="btnOkonomiShowAll">全表示</div>
+            <div id="reservation-information-detailsbox03">
+                @Html.Partial("_OC9L00230")
             </div>
-          </div>
         </div>
-
-        <div class="okonomi-popup-overlay"></div>
-        <div class="okonomi-popup">
-          <div class="okonomi-popup-header">
-            <div></div>
-            <p>お好み</p>
-            <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
-          </div>
-          <div class="okonomi-popup-content">
-            <div class="okonomi-popup-content-container">
-              <p class="okonomi-popup-text"></p>
-            </div>
-          </div>
+        <!-- 下部ボタン -->
+        <div id="detailsbox-btn">
+            <div class="btn-box-left SC9L00227-cancel">キャンセル</div>
+            <div class="btn-box-right SC9L00227-edit">編集</div>
         </div>
-
-      </div>
-      <div id="reservation-information-detailsbox03">
-        @Html.Partial("_OC9L00230")
-      </div>
     </div>
-    <!-- 下部ボタン -->
-    <div id="detailsbox-btn">
-      <div class="btn-box-left SC9L00227-cancel">キャンセル</div>
-      <div class="btn-box-right SC9L00227-edit">編集</div>
-    </div>
-  </div>
 </body>
 </html>

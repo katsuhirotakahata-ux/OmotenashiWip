@@ -71,6 +71,7 @@
     <Compile Include="DTO\SC9L00254DTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\SC9L09813DTO.cs" />
+    <Compile Include="DTO\SC9L09818DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
     <Compile Include="DTO\StaffActionMasterDTO.cs" />
     <Compile Include="DTO\StaffViewDTO.cs" />
@@ -155,6 +156,7 @@
     <Compile Include="Interface\ISC9L09807Repository.cs" />
     <Compile Include="Interface\ISC9L09803Repository.cs" />
     <Compile Include="Interface\ISC9L09813Repository.cs" />
+    <Compile Include="Interface\ISC9L09818Repository.cs" />
     <Compile Include="Interface\ISC9L09817Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
@@ -194,6 +196,7 @@
     <Compile Include="SC9L09807Repository.cs" />
     <Compile Include="SC9L09803Repository.cs" />
     <Compile Include="SC9L09813Repository.cs" />
+    <Compile Include="SC9L09818Repository.cs" />
     <Compile Include="SC9L09817Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />

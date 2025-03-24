@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  OR KB_DELETE = '0')");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  OR KB_DELETE = '0')");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND (KB_DELETE IS NULL");
             sb.AppendLine("  OR KB_DELETE = '0')");
             sb.AppendLine(" ORDER BY");
-            sb.AppendLine(" CD_MOKUTEKI");
+            sb.AppendLine(" TO_NUMBER(CD_MOKUTEKI)");
             sb.AppendLine(",TM_YOTEI");
 
             command.CommandText = sb.ToString();
@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //来店目的Viewに存在していることを条件とする。
             sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
             sb.AppendLine(" ORDER BY");
-            sb.AppendLine(" CD_MOKUTEKI");
+            sb.AppendLine(" TO_NUMBER(CD_MOKUTEKI)");
             sb.AppendLine(",TM_YOTEI");
 
             command.CommandText = sb.ToString();
@@ -269,7 +269,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
                 sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
@@ -297,7 +297,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
                 sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
                 sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
@@ -368,7 +368,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
                 sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
@@ -441,7 +441,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" OR TVWL101T.KB_DELETE = '0') ");
 
             sb.AppendLine(" ORDER BY ");
-            sb.AppendLine("  TM_YOTEI,CD_MOKUTEKI ");
+            sb.AppendLine("  TM_YOTEI,TO_NUMBER(CD_MOKUTEKI) ");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);

@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  AND TVWL107V.DT_RAITEN = :DT_RAITEN ");
                 sb.AppendLine("ORDER BY ");
                 sb.AppendLine("  TVWL221M.KB_MOKUTEKI, ");
-                sb.AppendLine("  TVWL221M.CD_MOKUTEKI ");
+                sb.AppendLine("  TO_NUMBER(TVWL221M.CD_MOKUTEKI )");
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  T225.CD_RTT = :CD_RTT");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  TVWL221M.KB_MOKUTEKI, ");
-                sb.AppendLine("  TVWL221M.CD_MOKUTEKI ");
+                sb.AppendLine("  TO_NUMBER(TVWL221M.CD_MOKUTEKI) ");
 
                 // パラメータ構築
                 command.Add(":CD_RTT", rttCd);

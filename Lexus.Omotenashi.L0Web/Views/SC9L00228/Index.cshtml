@@ -3,13 +3,13 @@
 @using Lexus.Omotenashi.L0Biz.Models;
 @using Lexus.Omotenashi.Common.Constant
 @{
-  Layout = null;
+    Layout = null;
 }
 
 <!DOCTYPE html>
 <html lang="">
 <head>
-  <title>予約登録</title>
+    <title>予約登録</title>
 
   <!-- CSS -->
   @Styles.Render("~/Content/themes/base/css")
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css?202502260000")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00231.css?201705261700")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?202502260000")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?202503100000")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?202404241600")" />
 
   <!-- script -->
@@ -31,7 +31,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00231.js?201705261700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201902041020")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?202502260000")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?202503100000")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?202404241700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/jquery.flickEndless-1.0.3.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
@@ -46,137 +46,206 @@
       // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
         SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo', '@Model.FgCallResave');
     });
-  </script>
+    </script>
     @Html.HiddenFor(model => model.MSG00228004)
 </head>
 <body>
 
-  <!-- Loading -->
-  <div id="divLoadingIcon">
-    <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
-  </div>
-  <!-- End Loading -->
-
-  <!-- Overlay -->
-  <div id="overlay"></div>
-  <!-- End Overlay -->
-
-  <!-- MainArea -->
-  <div id="mainArea" class="main">
-
-    <!-- 詳細画面共通ヘッダ -->
-    <div id="reservation-information">
-      @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
     </div>
+    <!-- End Loading -->
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+    <!-- MainArea -->
+    <div id="mainArea" class="main">
 
-    <div id="reservation-information-details">
-      <div id="reservation-information-detailsbox01">
-
-        <!-- 来店日時 -->
-        <div class="detailsbox-visitdate02">
-          <div class="tit">来店日時</div>
-          <div class="inner">
-            <div class="visitdatetime-box">
-              <div id="visitdatetime-ctl" class="drumroll">
-                <ul class="day"></ul>
-                <ul class="hour"></ul>
-                <ul class="min"></ul>
-                <div class="ans">
-                  <input id="visitdatetime-value" type="hidden">
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- 詳細画面共通ヘッダ -->
+        <div id="reservation-information">
+            @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
         </div>
 
-        <!-- 来店目的 -->
-        <div class="detailsbox-purpose02">
-          <div class="tit">来店目的</div>
-          <div class="inner">
-            <div class="PurposeList">
-            @if(Model.MokutekiMasterList != null && Model != null){
-                    foreach (var item in Model.MokutekiMasterList){
-                         if (L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(item.CdMokuteki)){
-                            <button class="purpose-button service">@Html.Raw(Model.GetWaikInService(item.MjMokuteki))</button>
-                            <button class="purpose-button smb" disabled="disabled">サービス</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieCafe.Equals(item.CdMokuteki)){
-                            <button class="purpose-button cafe">@Html.Raw(Model.GetMiraieCafe(item.MjMokuteki))</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieEvent.Equals(item.CdMokuteki)){
-                            <button class="purpose-button event">@Html.Raw(Model.GetMiraieEvent(item.MjMokuteki))</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki)){
-                            <button class="purpose-button carwash">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki)){
-                            <button class="purpose-button opportunity">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki)){
-                            <button class="purpose-button testdrive">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki)){
-                            <button class="purpose-button luse">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdMokuteki)){
-                            <button class="purpose-button puse">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki)){
-                            <button class="purpose-button deliverycar">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(item.CdMokuteki)){
-                            <button class="purpose-button other">@item.MjMokuteki</button>
-                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper.Equals(item.CdMokuteki)){
-                            <button class="purpose-button keeper">@item.MjMokuteki</button>
-                         }
-                    }
-                }
-              </div>
-            
-          </div>
-        </div>
+        <div id="reservation-information-details">
+            <div id="reservation-information-detailsbox01">
 
-      </div>
-      <div id="reservation-information-detailsbox02">
-
-        <!-- 情報 -->
-        <div class="detailsbox-info">
-          <div class="tit">情　報</div>
-        <ul class="tab">
-          <li class="opportunityTab">商　談</li>
-          <li class ="testdriveTab">試　乗</li>
-          <li class ="deliverycarTab">納　車</li>
-          <li class ="carwashTab">洗車来店</li>
-          <li class ="luseTab">L利用</li>
-          <li class ="puseTab">P利用</li>
-          <li class ="otherTab">その他</li>
-          <li class ="serviceTab">サービス飛び込み</li>
-          <li class ="cafeTab">Miraieカフェ</li>
-          <li class ="eventTab">Miraieイベント</li>
-          <li class ="keeperTab">Keeper</li>
-          <li class ="smbTab">サービス</li>
-        </ul>
-          <div class="inner">
-
-            <!-- SMB -->
-            <div class="purpose-info smb-panel">
-              <div class="smb-info-box"></div>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td>
-                        <button id="smb-mati" class="mati-gaisyutu-button">待ち</button>
-                        <button id="smb-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
-                        <button id="smb-gaisyutu" class="mati-gaisyutu-button">外出</button>
-                    </td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="smb-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="smb-returntime-value" type="hidden"></div>
+                <!-- 来店日時 -->
+                <div class="detailsbox-visitdate02">
+                    <div class="tit">来店日時</div>
+                    <div class="inner">
+                        <div class="visitdatetime-box">
+                            <div id="visitdatetime-ctl" class="drumroll">
+                                <ul class="day"></ul>
+                                <ul class="hour"></ul>
+                                <ul class="min"></ul>
+                                <div class="ans">
+                                    <input id="visitdatetime-value" type="hidden">
+                                </div>
+                            </div>
                         </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
+                    </div>
+                </div>
 
-            
+                <!-- 来店目的 -->
+                <div class="detailsbox-purpose02">
+                    <div class="tit">来店目的</div>
+                    <div class="inner">
+                        <div class="PurposeList">
+                            @if (Model.MokutekiMasterList != null && Model != null)
+                            {
+                                foreach (var item in Model.MokutekiMasterList)
+                                {
+                                    if (L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button service">@Html.Raw(Model.GetWaikInService(item.MjMokuteki))</button>
+                                        <button class="purpose-button smb" disabled="disabled">サービス</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieCafe.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button cafe">@Html.Raw(Model.GetMiraieCafe(item.MjMokuteki))</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieEvent.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button event">@Html.Raw(Model.GetMiraieEvent(item.MjMokuteki))</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button carwash">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button opportunity">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button testdrive">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button luse">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button puse">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button deliverycar">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button other">@item.MjMokuteki</button>
+                                    }
+                                    else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper.Equals(item.CdMokuteki))
+                                    {
+                                        <button class="purpose-button keeper">@item.MjMokuteki</button>
+                                    }
+                                    else if (int.Parse(item.CdMokuteki) >= 100)
+                                    {
+
+                                    }<button class="purpose-button @("customPurpose" + item.CdMokuteki) custom-purpose-button" id="custom-purpose-button" data-custom-purpose-button="@(item.CdMokuteki)">@item.MjMokuteki</button>
+                                }
+                            }
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div id="reservation-information-detailsbox02">
+
+                <!-- 情報 -->
+                <div class="detailsbox-info">
+                    <div class="tit">情　報</div>
+                    <ul class="tab">
+                        @if (Model.MokutekiMasterList != null && Model != null)
+                        {
+                            foreach (var item in Model.MokutekiMasterList)
+                            {
+                                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(item.CdMokuteki))
+                                {
+                                    <li class="serviceTab">サービス飛び込み</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieCafe.Equals(item.CdMokuteki))
+                                {
+                                    <li class="cafeTab">Miraieカフェ</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieEvent.Equals(item.CdMokuteki))
+                                {
+                                    <li class="eventTab">Miraieイベント</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki))
+                                {
+                                    <li class="carwashTab">洗車来店</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki))
+                                {
+                                    <li class="opportunityTab">商　談</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki))
+                                {
+                                    <li class="testdriveTab">試　乗</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki))
+                                {
+                                    <li class="luseTab">L利用</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdMokuteki))
+                                {
+                                    <li class="puseTab">P利用</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki))
+                                {
+                                    <li class="deliverycarTab">納　車</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(item.CdMokuteki))
+                                {
+                                    <li class="otherTab">その他</li>
+                                }
+                                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper.Equals(item.CdMokuteki))
+                                {
+                                    <li class="keeperTab">Keeper</li>
+                                }
+                                else if (int.Parse(item.CdMokuteki) >= 100)
+                                {
+                                    <li class="@("customPurpose" + item.CdMokuteki + "Tab")">@item.MjMokuteki</li>
+                                }
+                            }
+                        }
+
+                    </ul>
+                    <div class="inner">
+
+                        <!-- SMB -->
+                        <div class="purpose-info smb-panel">
+                            <div class="smb-info-box"></div>
+                            <div class="mati-gaisyutu">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button id="smb-mati" class="mati-gaisyutu-button">待ち</button>
+                                            <button id="smb-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                                            <button id="smb-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                                        </td>
+                                        <td>
+                                            <div class="returntime-box">
+                                                <div id="smb-returntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="smb-returntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
                         <!-- 商談 -->
                         <div class="purpose-info opportunity-panel">
                             @*<div class="purpose-info-title">商談予約</div>*@
@@ -212,356 +281,379 @@
                             </div>
                         </div>
 
-            <!-- 試乗 -->
-            <div class="purpose-info testdrive-panel">
+                        <!-- 試乗 -->
+                        <div class="purpose-info testdrive-panel">
 
-              <div id="testdrive-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 納車 -->
-            <div class="purpose-info deliverycar-panel">
-
-              <div id="deliverycar-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 洗車来店 -->
-            <div class="purpose-info carwash-panel">
-              @*<div class="purpose-info-title">洗車来店</div>*@
-              <table>
-                <tr>
-                  <th>待ち時間</th>
-                  <td id="carwash-waittime"></td>
-                </tr>
-              </table>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td>
-                        <button id="carwash-mati" class="mati-gaisyutu-button">待ち</button>
-                        <button id="carwash-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
-                        <button id="carwash-gaisyutu" class="mati-gaisyutu-button">外出</button>
-                    </td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="carwash-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="carwash-returntime-value" type="hidden"></div>
+                            <div id="testdrive-facility" class="facility-reservation-box">
+                                <div class="resDr_grab"></div>
+                                <div class="resDr_date">
+                                    <div class="prev-date">&lt;</div>
+                                    <div class="current-date"></div>
+                                    <div class="next-date">&gt;</div>
+                                </div>
+                                <div class="resDr_time">
+                                    <hr>
+                                    <ul>
+                                    </ul>
+                                </div>
+                                <div class="reseration-drumroll">
+                                    <div>
+                                        <dl class="resDr_list">
+                                            <dd>
+                                                <ul></ul>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
 
-            <!-- L利用 -->
-            <div class="purpose-info luse-panel">
+                        <!-- 納車 -->
+                        <div class="purpose-info deliverycar-panel">
 
-              <div id="luse-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- P利用 -->
-            <div class="purpose-info puse-panel">
-              <table>
-                <tr>
-                  <th>駐車場利用<br>戻り時間</th>
-                  <td>
-                    <div class="pusereturntime-out">
-                      <div class="pusereturntime-box">
-                        <div id="pusereturntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="pusereturntime-value" type="hidden"></div>
+                            <div id="deliverycar-facility" class="facility-reservation-box">
+                                <div class="resDr_grab"></div>
+                                <div class="resDr_date">
+                                    <div class="prev-date">&lt;</div>
+                                    <div class="current-date"></div>
+                                    <div class="next-date">&gt;</div>
+                                </div>
+                                <div class="resDr_time">
+                                    <hr>
+                                    <ul>
+                                    </ul>
+                                </div>
+                                <div class="reseration-drumroll">
+                                    <div>
+                                        <dl class="resDr_list">
+                                            <dd>
+                                                <ul></ul>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </div>
+
+                        <!-- 洗車来店 -->
+                        <div class="purpose-info carwash-panel">
+                            @*<div class="purpose-info-title">洗車来店</div>*@
+                            <table>
+                                <tr>
+                                    <th>待ち時間</th>
+                                    <td id="carwash-waittime"></td>
+                                </tr>
+                            </table>
+                            <div class="mati-gaisyutu">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button id="carwash-mati" class="mati-gaisyutu-button">待ち</button>
+                                            <button id="carwash-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                                            <button id="carwash-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                                        </td>
+                                        <td>
+                                            <div class="returntime-box">
+                                                <div id="carwash-returntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="carwash-returntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- L利用 -->
+                        <div class="purpose-info luse-panel">
+
+                            <div id="luse-facility" class="facility-reservation-box">
+                                <div class="resDr_grab"></div>
+                                <div class="resDr_date">
+                                    <div class="prev-date">&lt;</div>
+                                    <div class="current-date"></div>
+                                    <div class="next-date">&gt;</div>
+                                </div>
+                                <div class="resDr_time">
+                                    <hr>
+                                    <ul>
+                                    </ul>
+                                </div>
+                                <div class="reseration-drumroll">
+                                    <div>
+                                        <dl class="resDr_list">
+                                            <dd>
+                                                <ul></ul>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- P利用 -->
+                        <div class="purpose-info puse-panel">
+                            <table>
+                                <tr>
+                                    <th>駐車場利用<br>戻り時間</th>
+                                    <td>
+                                        <div class="pusereturntime-out">
+                                            <div class="pusereturntime-box">
+                                                <div id="pusereturntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="pusereturntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- その他 -->
+                        <div class="purpose-info other-panel">
+                            @*<div class="purpose-info-title">その他</div>*@
+                            <table>
+                                <tr>
+                                    <td><div class="other-buttons"></div></td>
+                                </tr>
+                                <tr>
+                                    <td><textarea class="purpose-memo" id="other-memo" rows="3" cols="28"></textarea></td>
+                                </tr>
+                            </table>
+                            <div class="mati-gaisyutu">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button id="other-mati" class="mati-gaisyutu-button">待ち</button>
+                                            <button id="other-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                                            <button id="other-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                                        </td>
+                                        <td>
+                                            <div class="returntime-box">
+                                                <div id="other-returntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="other-returntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- サービス飛び込み -->
+                        <div class="purpose-info service-panel">
+                            @*<div class="purpose-info-title">サービス飛び込み</div>*@
+                            <table>
+                                <tr>
+                                    <th>メモ</th>
+                                    <td>
+                                        <textarea class="purpose-memo" id="service-memo" rows="3" cols="28"></textarea>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="mati-gaisyutu">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button id="service-mati" class="mati-gaisyutu-button">待ち</button>
+                                            <button id="service-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                                            <button id="service-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                                        </td>
+                                        <td>
+                                            <div class="returntime-box">
+                                                <div id="service-returntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="service-returntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Miraieｶﾌｪ -->
+                        <div class="purpose-info cafe-panel">
+                            @*<div class="purpose-info-title">Miraieカフェ</div>*@
+                        </div>
+
+                        <!-- Miraieイベント -->
+                        <div class="purpose-info event-panel">
+                            @*<div class="purpose-info-title">Miraieイベント</div>*@
+                        </div>
+
+
+                        <!-- Keeper -->
+                        <div class="purpose-info keeper-panel">
+                            @*<div class="purpose-info-title">Keeper</div>*@
+                            <table>
+                                <tr>
+                                    <th>メモ</th>
+                                    <td>
+                                        <textarea class="purpose-memo" id="keeper-memo" rows="3" cols="28"></textarea>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="mati-gaisyutu">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button id="keeper-mati" class="mati-gaisyutu-button">待ち</button>
+                                            <button id="keeper-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                                            <button id="keeper-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                                        </td>
+                                        <td>
+                                            <div class="returntime-box">
+                                                <div id="keeper-returntime-ctrl" class="drumroll">
+                                                    <ul class="day"></ul>
+                                                    <ul class="hour"></ul>
+                                                    <ul class="min"></ul>
+                                                    <div class="ans">
+                                                        <input id="keeper-returntime-value" type="hidden">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 追加来店目的（メモ区分:1） -->
+                        @foreach (var item in Model.MokutekiMasterList)
+                        {
+                            if (int.Parse(item.CdMokuteki) >= 100 && item.KbMemo == "1")
+                            {
+                                <div class="purpose-info @("customPurpose" + item.CdMokuteki + "-panel")">
+                                    <table>
+                                        <tr>
+                                            <th>メモ</th>
+                                            <td>
+                                                <textarea class="purpose-memo" id="@("customPurpose" + item.CdMokuteki + "-memo")" rows="3" cols="28"></textarea>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            }
+                        }
                     </div>
-                  </td>
-                </tr>
-              </table>
-            </div>
-
-            <!-- その他 -->
-            <div class="purpose-info other-panel">
-              @*<div class="purpose-info-title">その他</div>*@
-              <table>
-                <tr>
-                  <td><div class="other-buttons"></div></td>
-                </tr>
-                <tr>
-                  <td><textarea class="purpose-memo" id="other-memo" rows="3" cols="28"></textarea></td>
-                </tr>
-              </table>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td>
-                        <button id="other-mati" class="mati-gaisyutu-button">待ち</button>
-                        <button id="other-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
-                        <button id="other-gaisyutu" class="mati-gaisyutu-button">外出</button>
-                    </td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="other-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="other-returntime-value" type="hidden"></div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-
-            <!-- サービス飛び込み -->
-            <div class="purpose-info service-panel">
-              @*<div class="purpose-info-title">サービス飛び込み</div>*@
-              <table>
-                <tr>
-                  <th>メモ</th>
-                  <td>
-                    <textarea class="purpose-memo" id="service-memo" rows="3" cols="28"></textarea>
-                  </td>
-                </tr>
-              </table>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td>
-                        <button id="service-mati" class="mati-gaisyutu-button">待ち</button>
-                        <button id="service-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
-                        <button id="service-gaisyutu" class="mati-gaisyutu-button">外出</button>
-                    </td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="service-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="service-returntime-value" type="hidden"></div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-
-            <!-- Miraieｶﾌｪ -->
-            <div class="purpose-info cafe-panel">
-              @*<div class="purpose-info-title">Miraieカフェ</div>*@
-            </div>
-
-            <!-- Miraieイベント -->
-            <div class="purpose-info event-panel">
-              @*<div class="purpose-info-title">Miraieイベント</div>*@
-            </div>
-
-
-            <!-- Keeper -->
-            <div class="purpose-info keeper-panel">
-              @*<div class="purpose-info-title">Keeper</div>*@
-              <table>
-                <tr>
-                  <th>メモ</th>
-                  <td>
-                    <textarea class="purpose-memo" id="keeper-memo" rows="3" cols="28"></textarea>
-                  </td>
-                </tr>
-              </table>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td>
-                        <button id="keeper-mati" class="mati-gaisyutu-button">待ち</button>
-                        <button id="keeper-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
-                        <button id="keeper-gaisyutu" class="mati-gaisyutu-button">外出</button>
-                    </td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="keeper-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="keeper-returntime-value" type="hidden"></div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="detailsbox-tea">
-            <div class="tit">呈茶情報</div>
-            <div class="inner">
-                <div class="textBox">
-                    <div class="editBtn" id="btnFavorite">お好み</div>
-                    <div id="okonomiView" class="okonomi view"></div>
-                    <input id="okonomiEdit" class="okonomi edit" value="" style="display:none" />
-                    <div class="editBtn" id="btnOkonomiShowAll">全表示</div>
                 </div>
+
+                <div class="detailsbox-tea">
+                    <div class="tit">呈茶情報</div>
+                    <div class="inner">
+                        <div class="textBox">
+                            <div class="editBtn" id="btnFavorite">お好み</div>
+                            <div id="okonomiView" class="okonomi view"></div>
+                            <input id="okonomiEdit" class="okonomi edit" value="" style="display:none" />
+                            <div class="editBtn" id="btnOkonomiShowAll">全表示</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="okonomi-popup-overlay"></div>
+                <div class="okonomi-popup">
+                    <div class="okonomi-popup-header">
+                        <div></div>
+                        <p>お好み</p>
+                        <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+                    </div>
+                    <div class="okonomi-popup-content">
+                        <div class="okonomi-popup-content-container">
+                            <p class="okonomi-popup-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="reservation-information-detailsbox03">
+                @Html.Partial("_OC9L00230")
             </div>
         </div>
-
-        <div class="okonomi-popup-overlay"></div>
-        <div class="okonomi-popup">
-            <div class="okonomi-popup-header">
-                <div></div>
-                <p>お好み</p>
-                <img id="okonomi-popup-close" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
-            </div>
-            <div class="okonomi-popup-content">
-                <div class="okonomi-popup-content-container">
-                    <p class="okonomi-popup-text"></p>
-                </div>
-            </div>
+        <!-- 下部ボタン -->
+        <div id="detailsbox-btn">
+            <div class="btn-box-left SC9L00228-cancel">キャンセル</div>
+            <div class="btn-box-right SC9L00228-commit">登録</div>
         </div>
-
-      </div>
-      <div id="reservation-information-detailsbox03">
-          @Html.Partial("_OC9L00230")
-      </div>
     </div>
-    <!-- 下部ボタン -->
-    <div id="detailsbox-btn">
-      <div class="btn-box-left SC9L00228-cancel">キャンセル</div>
-      <div class="btn-box-right SC9L00228-commit">登録</div>
+
+    <!-- 施設予約の日時選択ダイアログ -->
+    <div id="pop-facility">
+        <div class="pop-facility-close pop-facility-cancel"></div>
+        <div class="pop-facility-title">予約</div>
+        <div class="pop-facility-select">選択した項目</div>
+
+        <table>
+            <tr>
+                <th>開始</th>
+                <th></th>
+                <th>終了</th>
+            </tr>
+            <tr>
+                <td class="pop-facility-time">
+                    <div class="visitdatetime-box">
+                        <div id="pop-facility-start-ctl" class="drumroll">
+                            <ul class="day"></ul>
+                            <ul class="hour"></ul>
+                            <ul class="min"></ul>
+                            <div class="ans">
+                                <input id="pop-facility-start-value" type="hidden">
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td>～</td>
+                <td class="pop-facility-time">
+                    <div class="visitdatetime-box">
+                        <div id="pop-facility-end-ctl" class="drumroll">
+                            <ul class="day"></ul>
+                            <ul class="hour"></ul>
+                            <ul class="min"></ul>
+                            <div class="ans">
+                                <input id="pop-facility-end-value" type="hidden">
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="pop-facility-button-frame">
+            <button class="pop-facility-button pop-facility-delete">削除</button>
+            <button class="pop-facility-button pop-facility-cancel">キャンセル</button>
+            <button class="pop-facility-button pop-facility-ok">登録</button>
+        </div>
     </div>
-  </div>
 
-  <!-- 施設予約の日時選択ダイアログ -->
-  <div id="pop-facility">
-    <div class="pop-facility-close pop-facility-cancel"></div>
-    <div class="pop-facility-title">予約</div>
-    <div class="pop-facility-select">選択した項目</div>
 
-    <table>
-      <tr>
-        <th>開始</th>
-        <th></th>
-        <th>終了</th>
-      </tr>
-      <tr>
-        <td class="pop-facility-time">
-            <div class="visitdatetime-box">
-              <div id="pop-facility-start-ctl" class="drumroll">
-                <ul class="day"></ul>
-                <ul class="hour"></ul>
-                <ul class="min"></ul>
-                <div class="ans">
-                  <input id="pop-facility-start-value" type="hidden">
-                </div>
-              </div>
-            </div>
-        </td>
-        <td>～</td>
-        <td class="pop-facility-time">
-            <div class="visitdatetime-box">
-              <div id="pop-facility-end-ctl" class="drumroll">
-                <ul class="day"></ul>
-                <ul class="hour"></ul>
-                <ul class="min"></ul>
-                <div class="ans">
-                  <input id="pop-facility-end-value" type="hidden">
-                </div>
-              </div>
-            </div>
-        </td>
-      </tr>
-    </table>
 
-    <div class="pop-facility-button-frame">
-      <button class="pop-facility-button pop-facility-delete">削除</button>
-      <button class="pop-facility-button pop-facility-cancel">キャンセル</button>
-      <button class="pop-facility-button pop-facility-ok">登録</button>
+    <div id="facility-pop">
+        <div id="del-close" class="del-close"></div>
+        <div class="pop-message">予約を削除しますか？</div>
+        <div class="pop-button-frame">
+            <button id="del-cancel" class="pop-button del-close">キャンセル</button>
+            <button id="del-ok" class="pop-button">OK</button>
+        </div>
     </div>
-  </div>
-
-
-
-<div id="facility-pop">
-    <div id="del-close" class="del-close"></div>
-    <div class="pop-message">予約を削除しますか？</div>
-    <div class="pop-button-frame">
-        <button id="del-cancel" class="pop-button del-close">キャンセル</button>
-        <button id="del-ok" class="pop-button">OK</button>
-    </div>
-</div>
 
 
 </body>

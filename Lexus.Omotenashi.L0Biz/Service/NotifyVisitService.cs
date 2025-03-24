@@ -783,7 +783,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     string mjKatudo = string.Empty;
                                     if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                                     {
-                                        info.PlanInfoList.Sort();
+                                        info.PlanInfoList.Sort((a, b) =>  int.Parse(a.CdMokuteki) - int.Parse(b.CdMokuteki));
                                         mjKatudo = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(
                                             notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdNyusyukko);
                                     }
@@ -1681,7 +1681,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
-                info.PlanInfoList.Sort();
+                info.PlanInfoList.Sort((a, b) =>  int.Parse(a.CdMokuteki) - int.Parse(b.CdMokuteki));
             }
 
             decimal carVclCd = 0;
