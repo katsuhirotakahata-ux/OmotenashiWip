@@ -419,12 +419,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  INNER JOIN TVWL010T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND T2.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND T1.KJ_RIKUSIM = :KJ_RIKUSIM");
             sql.AppendLine("  AND T1.KB_NOSYASYU = :KB_NOSYASYU");
-            sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
-            sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+            sql.AppendLine("  AND T1.CD_NOGYOTAID = :CD_NOGYOTAID");
+            sql.AppendLine("  AND T1.NO_NOSEIRI = :NO_NOSEIRI");
             sql.AppendLine("ORDER BY T1.DT_SAKUSEI DESC");
 
             command.CommandText = sql.ToString();
@@ -432,9 +432,13 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             //command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKj);
+            string keyRikusimKj = (rikusimKj ?? string.Empty).Trim();
+            keyRikusimKj = ChangeValue(keyRikusimKj, 8);
+            command.Add(":KJ_RIKUSIM", keyRikusimKj);
             command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
-            command.Add(":CD_NOGYOTAID", noGyotaiCd);
+            string cdNogyotaid = (noGyotaiCd ?? string.Empty).Trim();
+            cdNogyotaid = ChangeValue(cdNogyotaid, 3);
+            command.Add(":CD_NOGYOTAID", cdNogyotaid);
             command.Add(":NO_NOSEIRI", keyNoSeiriNo);
 
             // 実行
@@ -959,7 +963,21 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return dt;
         }
-
+        private string ChangeValue(string parameter, int length)
+        {
+            while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) < length)
+            {
+                parameter += " ";
+            }
+            if (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+            {
+                while (System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(parameter) > length)
+                {
+                    parameter = parameter.Substring(0, parameter.Length - 1);
+                }
+            }
+            return parameter;
+        }
         #endregion
     }
 }

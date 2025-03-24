@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             try
             {
                 model.ConnectionResult = true;
-                this.DbContext.BC9L09906Repository.SelectKaisyaCodeDB();
+                //this.DbContext.BC9L09906Repository.SelectKaisyaCodeDB();
             }
             catch (Exception ex)
             {
