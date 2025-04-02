@@ -451,14 +451,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU <= :DT_YOYAKU2 ");
                     if (searchFlag == "1")
                     {
-                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
+                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE  :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
-                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI LIKE '%'|| :NO_NOSEIRI ||'%' ");
+                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI = :NO_NOSEIRI");
                     }
                 }
                 sql.AppendLine(" 		   AND TVWL101T.MJ_MOKUP IS NOT NULL ");
@@ -547,14 +547,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU <= :DT_YOYAKU2 ");
                     if (searchFlag == "1")
                     {
-                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
+                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE  :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
-                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI LIKE '%'|| :NO_NOSEIRI ||'%' ");
+                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI = :NO_NOSEIRI");
                     }
                 }
                 sql.AppendLine(" 		   AND TVWL101T.MJ_MOKUP IS NOT NULL ");
@@ -630,14 +630,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU <= :DT_YOYAKU2 ");
                         if (searchFlag == "1")
                         {
-                            sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                            sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                            sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                            sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
+                            sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE :KN_OKYAKUSEME ||'%' ");
+                            sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE :KN_OKYAKUSEME ||'%' ");
+                            sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
+                            sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE :KJ_OKYAKUM ||'%' )");
                         }
                         else if (searchFlag == "2")
                         {
-                            sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI LIKE '%'|| :NO_NOSEIRI ||'%' ");
+                            sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI = :NO_NOSEIRI");
                         }
                     }
                     sql.AppendLine(" 		   AND TVWL101T.MJ_MOKUP IS NOT NULL ");
