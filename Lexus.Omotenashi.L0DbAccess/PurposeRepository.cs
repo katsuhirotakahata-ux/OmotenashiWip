@@ -975,6 +975,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
             sql.Append("  AND CD_TENPO = :CD_TENPO ");
             sql.Append("  AND CD_YOYAKU = :CD_YOYAKU ");
+            sql.Append("  AND TRUNC(DT_KENTI) = TRUNC(SYSDATE) ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
