@@ -688,7 +688,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 if (!string.IsNullOrEmpty(word) && isKanji != null)
                 {
                     //検索条件を持っている場合
-                    cmd.Add(":WORD", word);
+                    switch (target)
+                    {
+                        case (int)sMode.cstmrName:
+                            //名前検索の場合
+                            cmd.Add(":WORD", word + "%");
+                            break;
+                        case (int)sMode.noSeiri:
+                            //車番検索の場合
+                            cmd.Add(":WORD", word);
+                            break;
+                        default:
+                            cmd.Add(":WORD", word);
+                            break;
+                    }
                 }
                 if (rttId != null)
                 {

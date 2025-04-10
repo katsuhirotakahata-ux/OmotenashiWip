@@ -302,12 +302,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                             sb.AppendLine("   AND (L240V.KN_OKYAKUSE   LIKE :KJ_OKYAKUM ");
                             sb.AppendLine("   OR L240V.KN_OKYAKUME   LIKE :KJ_OKYAKUM ) ");
                         }
-                        cmd.Add(":KJ_OKYAKUM", "%" + searchKey + "%");
+                        cmd.Add(":KJ_OKYAKUM",  searchKey + "%");
                         break;
 
                     case SearchMode.NoSeiri:
                         sb.AppendLine("   AND L240V.NO_NOSEIRI LIKE :NO_NOSEIRI ");
-                        cmd.Add(":NO_NOSEIRI", "%" + searchKey + "%");
+                        cmd.Add(":NO_NOSEIRI",  searchKey);
                         break;
                 }
                 sb.AppendLine("ORDER BY L240V.DT_KENTI DESC");

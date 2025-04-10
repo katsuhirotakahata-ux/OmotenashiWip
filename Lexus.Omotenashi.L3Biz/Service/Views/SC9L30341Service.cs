@@ -126,8 +126,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 word = ConvertKana(word);
             }
 
-            //検索条件
-            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
@@ -181,9 +179,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 //検索条件がかな・カナだったとき、ｶﾅに変換する
                 word = ConvertKana(word);
             }
-
-            //検索条件
-            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
