@@ -1794,19 +1794,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (isKanji)
                 {
                     //漢字の場合、使用者名漢字から検索
-                    return washlist.Where(s => s.user.Contains(user)).ToList();
+                    return washlist.Where(s => s.user.StartsWith(user)).ToList();
                 }
                 else
                 {
                     //かな・カナ・ｶﾅの場合、使用者名性・名から検索
-                    return washlist.Where(s => s.userMei.Contains(user) || s.userSei.Contains(user)).ToList();
+                    return washlist.Where(s => s.userMei.StartsWith(user) || s.userSei.StartsWith(user)).ToList();
                 }
 
             }
             else if (!string.IsNullOrEmpty(addNumber))
             {
                 // 引数の車番が設定されている場合、その車番を含むレコードのみを返却
-                return washlist.Where(s => s.addNumber.Contains(addNumber)).ToList();
+                return washlist.Where(s => s.addNumber.Equals(addNumber)).ToList();
             }
             else
             {
