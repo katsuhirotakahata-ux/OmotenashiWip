@@ -413,9 +413,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //もしかしてフラグ
                     Parameter["FGMOSI"] = string.Empty;
 
+                    List<ZyuyoMemoModel> zyuyoMemoList = ServiceContext.ZyuyoMemoService.GetZyuyoMemoList(notifyEntity.CdKaisya, notifyEntity.CdCstmr);
+                    Parameter["JUYOMEMO"] = ServiceContext.GeneralPurposeNotification.ToParameterValue(zyuyoMemoList);
+                    Parameter["FGJMS"] = zyuyoMemoList.Count > 1 ? "1" : "0";                    
                     //車両画像
-                    Parameter["VCLIMAGE"] = string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm) ? string.Empty : Path.Combine(ConfigurationManager.AppSettings["CarPicturePathAppleWatch"], notifyEntity.MjVclpicnm);
-
+                    Parameter["VCLIMAGE"] = string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm) ? string.Empty : Path.Combine(ConfigurationManager.AppSettings["CarPicturePathAppleWatch"], notifyEntity.MjVclpicnm);                    
                     //予約情報有りの場合
                     if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
                     {

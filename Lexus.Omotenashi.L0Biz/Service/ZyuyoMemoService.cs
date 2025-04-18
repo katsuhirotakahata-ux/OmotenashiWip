@@ -32,14 +32,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private CustomerCarModel GetCustomerInfo(string cdKaisya, decimal cdCstmr)
         {
-            Log.Trace(string.Format("★2：GetCustomerInfo Begin ****************"));
             CustomerCarDTO customer=  this.DbContext.ZyuyoMemoRepository.GetCustomerInfo(cdKaisya, cdCstmr);
             if (customer == null)
             {
-                Log.Trace(string.Format("★2：GetCustomerInfo fail ****************"));
                 return null;
             }
-            Log.Trace(string.Format("★2：GetCustomerInfo success ****************"));
             return new CustomerCarModel(customer);
         }
 
@@ -52,16 +49,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("★１：GetZyuyoMemoList Begin. cdKaisya:{0}, cdCstmr:{1}", cdKaisya, cdCstmr));
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             CustomerCarModel customerCar=GetCustomerInfo(cdKaisya, cdCstmr);
-            Log.Trace(string.Format("★4：get customerCar Begin ****************"));
             if (customerCar == null)
             {
-                Log.Trace(string.Format("★4：customerCar is null ****************"));
                 return ZyuyoMemoList;
             }
-            Log.Trace(string.Format("★4：get customerCar success ****************"));
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr)){
                 ZyuyoMemoList = GetZyuyoMemoListById(cdKaisya, customerCar.CdDcstmr);
             }
@@ -72,7 +65,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ZyuyoMemoList = GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
                 }
             }
-            Log.Trace(string.Format("★１：GetZyuyoMemoList End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ZyuyoMemoList;
         }
 
@@ -114,7 +106,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListById(string cdKaisya, string cdDcstmr)
         {
-            Log.Trace(string.Format("★5：get GetZyuyoMemoListById Begin ****************"));
             List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr);
             List <ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList != null && dtoList.Count > 0)
@@ -124,7 +115,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ZyuyoMemoList.Add(new ZyuyoMemoModel(dto));
                 }
             }
-            Log.Trace(string.Format("★5：get GetZyuyoMemoListById End ****************"));
             return ZyuyoMemoList;
         }
 
@@ -136,7 +126,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
-            Log.Trace(string.Format("★5：get GetZyuyoMemoListByNo Begin ****************"));
             List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri);
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList!=null&&dtoList.Count > 0)
@@ -146,7 +135,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ZyuyoMemoList.Add(new ZyuyoMemoModel(dto));
                 }
             }
-            Log.Trace(string.Format("★5：get GetZyuyoMemoListByNo End ****************"));
             return ZyuyoMemoList;
         }
 

@@ -122,6 +122,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
+            // L0サービス作成
+            L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            // L0サービスからDBコンテキストを取得
+            L0DbAccess.L0DbAccessContext l0DbContext = (L0DbAccess.L0DbAccessContext)L0Service.DbContext;
+
             //データ取得
             List<IC9L30327_DTO> list = new List<IC9L30327_DTO>();
             list = DbContext.IC9L30327.GetCustomerInfo(kaisyaCd, tenpoCd, AreaCode);
@@ -155,6 +161,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 customer.RyuuiFlag = data.RyuuiFlag;
                 customer.MousiFlag = data.MousiFlag;
                 customer.InformationMarkFlag = GetInformationMarkFlag(kaisyaCd, tenpoCd, customer.CdRtt, customer.RyuuiFlag, customer.MousiFlag);
+                customer.LtcFlg = l0DbContext.CustomerDetails.GetLtcFlag(data.CdCstmr, kaisyaCd);
 
                 if (saveAreaCd.Trim().Length == 0)
                 {
@@ -292,6 +299,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                 customerinfo.RyuuiFlag = customer.RyuuiFlag != null ? customer.RyuuiFlag : "";
                                 customerinfo.MousiFlag = customer.MousiFlag != null ? customer.MousiFlag : "";
                                 customerinfo.InformationMarkFlag = customer.InformationMarkFlag;
+                                customerinfo.LtcFlg = customer.LtcFlg;
                                 tableinfo.CustomerInfo.Add(customerinfo);
                             }
                             arealist.TableListInfo.Add(tableinfo);

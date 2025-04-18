@@ -184,7 +184,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string InformationMarkFlag { get; set; }
 
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        public string LtcFlg { get; set; }
+
         #endregion
-    
+
     }
 }

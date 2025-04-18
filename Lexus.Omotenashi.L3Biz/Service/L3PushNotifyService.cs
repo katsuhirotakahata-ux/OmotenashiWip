@@ -887,8 +887,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 作業完了時間
             param["KANRYO"] = dto.DdSagyo + dto.TmSagyo;
             param["LTCFLG"] = LtcFlg;
+            List<ZyuyoMemoModel> zyuyoMemoList = L0Service.ZyuyoMemoService.GetZyuyoMemoList(cp.cdKaisya, cstmrId);
+            param["JUYOMEMO"] = L0Service.GeneralPurposeNotification.ToParameterValue(zyuyoMemoList);
+            param["FGJMS"] = zyuyoMemoList.Count > 1 ? "1" : "0";
             // 最終座席
-            param["LASTSEAT"] = dto.LastSeat;
+            param["LASTSEAT"] = dto.LastSeat;            
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);

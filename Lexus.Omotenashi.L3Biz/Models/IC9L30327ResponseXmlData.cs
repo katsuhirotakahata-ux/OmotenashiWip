@@ -401,6 +401,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "InformationMarkFlag", IsNullable = false)]
             private string outInformationMarkFlag;
 
+            /// <summary>
+            /// LtcFlgタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "LtcFlg", IsNullable = false)]
+            private string outLtcFlg;
+
             #endregion
 
             #region プロパティ
@@ -502,6 +508,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outInformationMarkFlag; }
                 set { outInformationMarkFlag = value; }
+            }
+
+            /// <summary>
+            /// LtcFlgタグ用のプロパティ 
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "LtcFlg", IsNullable = false)]
+            public string LtcFlg
+            {
+                get { return outLtcFlg; }
+                set { outLtcFlg = value; }
             }
 
             #endregion
