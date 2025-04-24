@@ -52,6 +52,23 @@ namespace Lexus.Omotenashi.Common.Util
         }
 
         /// <summary>
+        /// 作成されたインスタンスからUserIDを取得
+        /// </summary>
+        /// <returns>ロガー</returns>
+        public static string GetLoginUserName()
+        {
+            if (LoggerProvider.instance == null)
+            {
+                LoggerProvider.instance = new LoggerProvider();
+            }
+            if (instance.userIdFunc != null)
+            {
+                return instance.userIdFunc();
+            }
+            return null;
+        }
+
+        /// <summary>
         /// UserIDとLocalDateTimeを設定後にSQL用ロガーを取得
         /// </summary>
         /// <returns>ロガー</returns>

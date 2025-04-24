@@ -19,45 +19,93 @@ namespace Lexus.Omotenashi.Common.Util
     {
         public static void Trace(params object[] args)
         {
-            string message = BuildMessage(args);
+            _ = TraceAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetTraceLogger().Debug(message);
+        private static async Task TraceAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessage(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetTraceLogger().Debug(message);
+            });
         }
 
         public static void Info(params object[] args)
         {
-            string message = BuildMessage(args);
+            _ = InfoAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetTraceLogger().Info(message);
+        private static async Task InfoAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessage(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetTraceLogger().Info(message);
+            });
         }
 
         public static void Warn(params object[] args)
         {
-            string message = BuildMessage(args);
+            _ = WarnAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetTraceLogger().Warn(message);
+        private static async Task WarnAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessage(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetTraceLogger().Warn(message);
+            });
         }
 
         public static void Error(params object[] args)
         {
-            string message = BuildMessage(args);
+            _ = ErrorAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetTraceLogger().Error(message);
+        private static async Task ErrorAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessage(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetTraceLogger().Error(message);
+            });
         }
 
         public static void Fatal(params object[] args)
         {
-            string message = BuildMessage(args);
+            _ = FatalAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetTraceLogger().Fatal(message);
+        private static async Task FatalAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessage(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetTraceLogger().Fatal(message);
+            });
         }
 
 
         public static void TraceSQL(params object[] args)
         {
-            string message = BuildMessageSQL(args);
+            _ = TraceSQLAsync(args, LoggerProvider.GetLoginUserName());
+        }
 
-            LoggerProvider.GetSqlLogger().Debug(message);
+        private static async Task TraceSQLAsync(object[] args, string loginUserName)
+        {
+            _ = Task.Run(() =>
+            {
+                string message = BuildMessageSQL(args);
+                log4net.ThreadContext.Properties["LoginUserName"] = loginUserName;
+                LoggerProvider.GetSqlLogger().Debug(message);
+            });
         }
 
         private static string BuildMessage(object[] args)
