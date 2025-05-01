@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.ReturnUrl = TopPageUrl;
             return View(Model);
         }
-        
+
         /// <summary>
         /// POSTされたログインID、パスワードでログイン処理
         /// </summary>
@@ -93,6 +93,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Model.Message = "入力されたIDは存在しません。";
                 Model.ReturnUrl = TopPageUrl;
                 //Model.ReturnUrl = returnUrl;
+                return View(Model);
+            }
+            else if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
+            {
+                Model.Id = loginId;
+                Model.Message = "ログインに失敗しました。";
+                Model.ReturnUrl = TopPageUrl;
                 return View(Model);
             }
             else

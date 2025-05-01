@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             Log.Trace("userId.." + this.UserId);
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
+            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD, CD_HANBAITEN");
             sb.AppendLine("FROM TVWL001M");
             sb.AppendLine("WHERE");
             sb.AppendLine("      CD_SYAIN = :CD_SYAIN");
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             Log.Trace("userId(2).." + this.UserId);
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
+            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD, CD_HANBAITEN");
             sb.AppendLine("FROM TVWL001M");
             sb.AppendLine("WHERE");
             sb.AppendLine("      CD_SYAIN = :CD_SYAIN");

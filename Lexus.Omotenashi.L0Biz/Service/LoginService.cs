@@ -181,6 +181,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = dto.CdDealer,
+                CdHanbaiten = dto.CdHanbaiten,
 
                 // おもてなし-1004 y.abe 2019/06/04 START
                 IsLexus = isLexus
@@ -288,7 +289,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = dto.CdDealer,
-
+                CdHanbaiten = dto.CdHanbaiten,
                 // おもてなし-1004 y.abe 2019/06/04 START
                 IsLexus = isLexus
                 // おもてなし-1004 y.abe 2019/06/04 END

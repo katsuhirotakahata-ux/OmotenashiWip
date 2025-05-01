@@ -50,5 +50,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DD_SAISINUP")]
         public DateTime DdSaisinUp { get; set; }
+
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        [Column("CD_HANBAITEN")]
+        public string CdHanbaiten { get; set; }
     }
 }
