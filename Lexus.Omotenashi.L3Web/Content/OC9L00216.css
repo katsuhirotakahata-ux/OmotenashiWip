@@ -322,12 +322,12 @@
 }
 
 .drumContainer {
-    position: absolute;
+    position: fixed;
     top: 110%;
     bottom: unset;
     left: 0;
-    width: 100%;
-    height: 200px;
+    width: 332.984px;
+    height: 360px;
     overflow: hidden;
     border: 1px solid #ccc;
     border-radius: 2px;
