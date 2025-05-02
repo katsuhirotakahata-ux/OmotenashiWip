@@ -61,6 +61,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.KbBunrui = "予約一覧";
                 }
+                else if (dto.KbBunrui.Trim() == L0Constant.TVWL046TConst.KbBunrui.raitenGraphYoteiItiran)
+                {
+                    dto.KbBunrui = "来店グラフ_予定一覧";
+                }
+                else if (dto.KbBunrui.Trim() == L0Constant.TVWL046TConst.KbBunrui.raitenGraphJissekiItiran)
+                {
+                    dto.KbBunrui = "来店グラフ_実績一覧";
+                }
                 dataList.Add(new SC9L09817CsvOutputLog()
                 {
                     DtSyuturyoku = dto.DtSyuturyoku,

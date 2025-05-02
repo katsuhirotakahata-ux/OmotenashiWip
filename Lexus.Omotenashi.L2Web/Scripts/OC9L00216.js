@@ -138,7 +138,7 @@ OC9L00216.Show = function (customerInfo) {
         tableList.push('        <div class="selectContainer">');
         tableList.push('          <input type="hidden" id="selectedValue1-' + i + '"/>');
         tableList.push('          <div class="selectBox" id="selectBox1-' + i + '">');
-        tableList.push('            <p class="selectedLabel" id="selectedLabel1-' + i +'"></p>');
+        tableList.push('            <p class="selectedLabel" id="selectedLabel1-' + i + '"></p>');
         tableList.push('            <svg');
         tableList.push('              xmlns="http://www.w3.org/2000/svg"');
         tableList.push('              width="24"');
@@ -152,7 +152,7 @@ OC9L00216.Show = function (customerInfo) {
         tableList.push('            </svg>');
         tableList.push('          </div>');
         tableList.push('          <div class="drumContainer" id="drumContainer1-' + i + '">');
-        tableList.push('            <div class="drumRoll" id="drumRoll1-' + i +'">');
+        tableList.push('            <div class="drumRoll" id="drumRoll1-' + i + '">');
         tableList.push('              <div class="drumCenterBackground"></div>');
         tableList.push('            </div>');
         tableList.push('          </div>');
@@ -160,12 +160,12 @@ OC9L00216.Show = function (customerInfo) {
         tableList.push('    <td class="OC9L00216-tblCell OC9L00216-Table-Column-Right">');
         tableList.push('　');
         if (customerInfo.KyakuList[i].DrinkCdList[0] != "" && customerInfo.KyakuList[i].DrinkCdList[0] !== OC9L00216.DRINK_NOT_NEED) {
-          isDrink2 = "";
+            isDrink2 = "";
         }
 
         tableList.push('        <div class="selectContainer">');
         tableList.push('          <input type="hidden" id="selectedValue2-' + i + '"/>');
-      tableList.push('          <div class="selectBox ' + isDrink2  + '" id="selectBox2-' + i + '">');
+        tableList.push('          <div class="selectBox ' + isDrink2 + '" id="selectBox2-' + i + '">');
         tableList.push('            <p class="selectedLabel" id="selectedLabel2-' + i + '"></p>');
         tableList.push('            <svg');
         tableList.push('              xmlns="http://www.w3.org/2000/svg"');
@@ -332,13 +332,13 @@ OC9L00216.CommitTeicyaActual = function () {
         var drinkName1 = $(`#selectedValue1-${count}`).data("retname"); // ドリンク名1
         var drinkId2 = $(`#selectedValue2-${count}`).val();             // ドリンクID2
         var drinkName2 = $(`#selectedValue2-${count}`).data("retname"); // ドリンク名2
-        var huyoKbn    = (drinkId1 == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE); // 呈茶不要区分
+        var huyoKbn = (drinkId1 == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE); // 呈茶不要区分
 
-        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[0]   = drinkId1;     // ドリンクID1
+        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[0] = drinkId1;     // ドリンクID1
         OC9L00216.customerInfo.KyakuList[count].DrinkNameList[0] = drinkName1;   // ドリンク名1
-        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[1]   = drinkId2;     // ドリンクID2
+        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[1] = drinkId2;     // ドリンクID2
         OC9L00216.customerInfo.KyakuList[count].DrinkNameList[1] = drinkName2;   // ドリンク名2
-        OC9L00216.customerInfo.KyakuList[count].TFuyoFlag        = huyoKbn;           // 呈茶不要区分
+        OC9L00216.customerInfo.KyakuList[count].TFuyoFlag = huyoKbn;           // 呈茶不要区分
 
         count += 1;
     })
@@ -423,7 +423,7 @@ function createDrumForSelectBox(
     /**
      * 項目の2つ分の高さ（表示を中央に合わせる用途で使用）
      */
-    const twoItemHeight = ITEM_HEIGHT * 2;
+    const twoItemHeight = ITEM_HEIGHT * 0;
     /**
      * valueを一時保存するためのオブジェクト
      */
@@ -519,7 +519,7 @@ function createDrumForSelectBox(
      */
     function highlightSelected() {
         const topItemIndex = Math.floor(Math.abs(parseInt($drumUl.css("top"), 10)) / ITEM_HEIGHT) % itemsCount;
-        const centerIndex = (topItemIndex + 2) % itemsCount;
+        const centerIndex = (topItemIndex) % itemsCount;
 
         // データを一時的に保持しておく
         tmpValue.key = items[centerIndex].key;
@@ -662,12 +662,12 @@ function createDrumForSelectBox(
                 $("#drumOverlay").show();
 
                 // ドラムロールを上に表示するか、下に表示するかを判定する
-                if ($selectBox.offset().top < 266) {
-                    $drumContainer.css("top", "110%");
-                    $drumContainer.css("bottom", "unset");
+                if ($selectBox.offset().top < 370) {
+                    $drumContainer.css("top", $selectBox.offset().top + 40);
+                    $drumContainer.css("left", $selectBox.offset().left);
                 } else {
-                    $drumContainer.css("top", "unset");
-                    $drumContainer.css("bottom", "110%");
+                    $drumContainer.css("top", $selectBox.offset().top - 360);
+                    $drumContainer.css("left", $selectBox.offset().left);
                 }
 
                 $drumContainer.show();

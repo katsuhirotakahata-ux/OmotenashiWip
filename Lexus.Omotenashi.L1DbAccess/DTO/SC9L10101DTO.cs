@@ -493,5 +493,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KB_SYRYSKBT")]
         public string KbSyryskbt { get; set; }
+
+        /// <summary>
+        /// お客様コード
+        /// </summary>
+        [Column("CD_OKYAKU")]
+        public string CdOkyaku { get; set; }
     }
 }

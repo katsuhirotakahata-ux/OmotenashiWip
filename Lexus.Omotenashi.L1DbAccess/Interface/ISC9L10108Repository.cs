@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="dtStart">取得開始日時</param>
-        /// <param name="dtEnd">取得終了日時</param>
+        /// <param name="dtStart">取得開始日付</param>
+        /// <param name="dtEnd">取得終了日付</param>
         /// <returns>来店実績CSV情報</returns>
         DataTable GetActualCsvData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd);
 
@@ -61,5 +61,16 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
         string GetSmbUnit(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// CSV出力ログ作成
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        /// <returns>件数</returns>
+        void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd);
     }
 }

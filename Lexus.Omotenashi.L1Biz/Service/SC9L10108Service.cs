@@ -95,7 +95,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 "購入店鋪", "担当スタッフ店鋪", "移管元販売店コード", "移管先販売店コード", "移管先店鋪コード",
                 "新中区分", "CPO区分", "来店目的", "担当ＳＣ", "担当ＴＳ", "ご用命マスタ", "フリーメモ",
                 "メモマスタ", "フリーメモ", "留意事項マスタ", "フリーメモ", "呈茶(時間)", "特記事項",
-                "代車", "代車陸支", "代車車種", "代車業態", "代車No", "陸支コード", "お客様コード" };
+                "代車", "代車陸支", "代車車種", "代車業態", "代車No", "陸支コード", "お客様コード", 
+                "来店日", "予約ID", "誕生日", "重要メモ", "受付ステータス", "車種区分", "初度登録日", "お出迎え応答日時",
+                "お出迎えスタッフコード", "お出迎えスタッフ名称", "作業終了年月日", "作業終了時間", "前回来店日時",
+                "外出戻り日時", "未来来店予定日", "未来来店予定時間", "未来来店予定目的", "性別", "LTCフラグ", "車両識別区分"};
 
         /// <summary>
         /// 呈茶実績フォーマット(SQL取得時)
@@ -223,7 +226,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public string GetPlanCsvData(string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate)
         {
             return this.ServiceContext.SC9L10101Service.GetCsv(cdKaisya, cdTenpo,
-                stDate.ToString("yyyy/MM/dd"), stDate.ToString("HH:mm"), edDate.ToString("yyyy/MM/dd"), edDate.ToString("HH:mm"),
+                stDate.ToString("yyyy/MM/dd"), edDate.ToString("yyyy/MM/dd"),
                 "1", string.Empty, string.Empty);
         }
 
@@ -232,8 +235,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="stDate">取得対象開始日時</param>
-        /// <param name="edDate">取得対象終了日時</param>
+        /// <param name="stDate">取得対象開始日付</param>
+        /// <param name="edDate">取得対象終了日付</param>
         /// <returns>来店実績CSVデータ（文字列）</returns>
         public string GetActualCsvData(string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate)
         {
@@ -550,6 +553,104 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 SetCsvColumn(csv, dto.CdNorikusi);
                 // お客様コード 
                 SetCsvColumn(csv, dto.CdDcstmr);
+                // 来店日
+                SetCsvColumn(csv, dto.DtKenti.ToString("yyyy/MM/dd"));
+                // 予約ID
+                SetCsvColumn(csv, dto.CdYoyaku);
+                // 誕生日
+                SetCsvColumn(csv, dto.DdSeinen);
+                // 重要メモ
+                SetCsvColumn(csv, dto.MjZyuyomem);
+                // 受付ステータス
+                var cdUkestMap = new Dictionary<string, string>
+                {
+                    { "30", "受付完了" },
+                    { "60", "退店" },
+                };
+
+                if (cdUkestMap.TryGetValue(dto.CdUkest, out var cdUkest))
+                {
+                    SetCsvColumn(csv, cdUkest);
+                }
+
+                // 車種区分
+                var kbSyasyuMap = new Dictionary<string, string>
+                {
+                    { "1", "自家用" },
+                    { "2", "事業用" },
+                };
+
+                
+                if (!string.IsNullOrEmpty(dto.KbSyasyu) && kbSyasyuMap.TryGetValue(dto.KbSyasyu, out var kbSyasyu))
+                {
+                    SetCsvColumn(csv, kbSyasyu);
+                }
+                else
+                {
+                    SetCsvColumn(csv, string.Empty);
+                }
+
+                // 初度登録日
+                SetCsvColumn(csv, dto.DtShodo.ToString("yyyy/MM/dd"));
+                // お出迎え応答日時
+                SetCsvColumn(csv, dto.DtWel.ToString("yyyy/MM/dd HH:mm"));
+                // お出迎えスタッフコード
+                SetCsvColumn(csv, dto.CdWelst);
+                // お出迎えスタッフ名称
+                SetCsvColumn(csv, dto.MjWelst);
+                // 作業終了年月日
+                SetCsvColumn(csv, dto.DdSgyoed);
+                // 作業終了時間
+                SetCsvColumn(csv, dto.TmSgyoed);
+                // 前回来店日時
+                SetCsvColumn(csv, dto.DtZraiten.ToString("yyyy/MM/dd HH:mm"));
+                // 外出戻り日時
+                SetCsvColumn(csv, dto.DtGmodori.ToString("yyyy/MM/dd HH:mm"));
+                // 未来来店予定日
+                SetCsvColumn(csv, dto.DdMiraiyotei);
+                // 未来来店予定時間
+                SetCsvColumn(csv, dto.TmMiraiyotei);
+                // 未来来店予定目的
+                SetCsvColumn(csv, dto.MjMiraiyotei);
+                // 性別
+                var kbSexMap = new Dictionary<string, string>
+                {
+                    { "1", "男" },
+                    { "2", "女" },
+                    { "3", "その他法人" },
+                    { "9", "未設定" },
+                };
+
+                if (!string.IsNullOrEmpty(dto.KbSex) && kbSexMap.TryGetValue(dto.KbSex, out var kbSex))
+                {
+                    SetCsvColumn(csv, kbSex);
+                }
+                else
+                {
+                    SetCsvColumn(csv, string.Empty);
+                }
+                // LTCフラグ
+                SetCsvColumn(csv, dto.KbLtc);
+                // 車両識別区分
+                var kbSyryskbtMap = new Dictionary<string, string>
+                {
+                    { "1", "試乗車" },
+                    { "2", "社用車" },
+                    { "3", "サービス代車" },
+                    { "4", "TMC所有車" },
+                    { "5", "他社試験研究車" },
+                    { "6", "他社移管車" },
+                    { "7", "その他" },
+                };
+
+                if (!string.IsNullOrEmpty(dto.KbSyryskbt) && kbSyryskbtMap.TryGetValue(dto.KbSyryskbt, out var KbSyryskbt))
+                {
+                    SetCsvColumn(csv, KbSyryskbt);
+                }
+                else
+                {
+                    SetCsvColumn(csv, string.Empty);
+                }
 
                 SetCsvLine(csv);
             }
@@ -558,6 +659,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
             AddLastRowActualCsv(csv, sumCntCstmr, sumCntNegotiation, sumCntFirstNegotiation, sumCntRestore, goyomeiList.Count, memoList.Count, ryuiList.Count, tokkiList.Count, isTsView);
 
             return csv.ToString();
+        }
+
+        /// <summary>
+        /// CSV出力ログを作成する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        public void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd)
+        {
+            this.DbContext.SC9L10108Repository.CreatCsvOutputLog(cdKaisya, cdTenpo, kbBunrui, ddSyuturyokuSt, ddSyuturyokuEd);
         }
 
         #endregion

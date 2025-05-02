@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SC9L00254Model data = new SC9L00254Model
                 {
                     DtMove = row.DtMove.ToString("HH:mm"),
-                    KjOkyakum = row.KjOkyakum,
+                    KjOkyakum = row.KjOkyakum ?? String.Empty,
                     MjTaname = row.MjTaname,
                     MjTableNo = row.MjTableNo ?? String.Empty,
                     MjTfloorp = row.MjTfloorp,

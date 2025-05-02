@@ -205,9 +205,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDtSt">予約年月日開始</param>
-        /// <param name="yoyakuTmSt">予約時間開始</param>
         /// <param name="yoyakuDtEd">予約年月日終了</param>
-        /// <param name="yoyakuTmEd">予約時間終了</param>
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
@@ -215,7 +213,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="csvFlg">CSVフラグ</param>
         /// <returns>来店予定リスト</returns>
         public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd,
-            string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn, string csvFlg)
+            string yoyakuDtSt, string yoyakuDtEd, string displayMode, string searchFlag, string searchText, string searchTextKn, string csvFlg)
         {
             DataTable dt = new DataTable();
             string searchCondtion = string.Empty;
@@ -282,6 +280,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , MEIGI.KB_LTC                                   --LTCフラグ");
                 sql.AppendLine("      , TVWL011T.KB_SYRYSKBT                           --車両識別区分");
                 // CSV項目追加 END
+                sql.AppendLine("      , TVWL101T.CD_OKYAKU                             --お客様コード");
 
                 sql.AppendLine("      , ( ");
                 sql.AppendLine(" 		SELECT COUNT(1) ");
@@ -417,32 +416,17 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                            command.Add(":DT_YOYAKU", yoyakuDtSt.Replace("/", ""));
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine(" 		   AND TVWL101T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                            command.Add(":DT_YOYAKU", yoyakuDtSt.Replace("/", ""));
-                            command.Add(":TM_YOTEI_ST", yoyakuTmSt.Replace(":", ""));
-                            command.Add(":TM_YOTEI_ED", yoyakuTmEd.Replace(":", ""));
-                        }
+                        sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                        command.Add(":DT_YOYAKU", yoyakuDtSt.Replace("/", ""));
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine(" 		   AND ((TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST AND TVWL101T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine(" 		   AND (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("                OR (TVWL101T.DT_YOYAKU > :DT_YOYAKU_ST AND TVWL101T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED AND TVWL101T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("                OR TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                         command.Add(":DT_YOYAKU_ST", yoyakuDtSt.Replace("/", ""));
                         command.Add(":DT_YOYAKU_ED", yoyakuDtEd.Replace("/", ""));
-                        command.Add(":TM_YOTEI_ST", yoyakuTmSt.Replace(":", ""));
-                        command.Add(":TM_YOTEI_ED", yoyakuTmEd.Replace(":", ""));
                     }
                 }
                 else if (displayMode == "2")
@@ -521,24 +505,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine(" 		   AND TVWL101T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine(" 		   AND ((TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST AND TVWL101T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine(" 		   AND (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("                OR (TVWL101T.DT_YOYAKU > :DT_YOYAKU_ST AND TVWL101T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED AND TVWL101T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("                OR TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -604,24 +578,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                         if (yoyakuDtSt.Equals(yoyakuDtEd))
                         {
                             // 検索対象の開始と終了の日付が同日
-                            if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                            {
-                                // 丸一日の場合、予約年月日のみが検索条件
-                                sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                            }
-                            else
-                            {
-                                // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                                sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                                sql.AppendLine(" 		   AND TVWL101T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                            }
+                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
                         }
                         else
                         {
                             // 検索対象の開始と終了の日付が異なる
-                            sql.AppendLine(" 		   AND ((TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST AND TVWL101T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                            sql.AppendLine(" 		   AND (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日＋開始時刻 以上
                             sql.AppendLine("                OR (TVWL101T.DT_YOYAKU > :DT_YOYAKU_ST AND TVWL101T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                            sql.AppendLine("                OR (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED AND TVWL101T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                            sql.AppendLine("                OR TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                         }
                     }
                     else if (displayMode == "2")
@@ -670,26 +634,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 {
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
-
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T101.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T101.DT_YOYAKU = :DT_YOYAKU_ST AND T101.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T101.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T101.DT_YOYAKU > :DT_YOYAKU_ST AND T101.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T101.DT_YOYAKU = :DT_YOYAKU_ED AND T101.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T101.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -717,24 +670,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED) ");    // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -769,24 +712,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED)"); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -816,24 +749,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -915,24 +838,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T101.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T101.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T101.DT_YOYAKU = :DT_YOYAKU_ST AND T101.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T101.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T101.DT_YOYAKU > :DT_YOYAKU_ST AND T101.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T101.DT_YOYAKU = :DT_YOYAKU_ED AND T101.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T101.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -960,24 +873,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -1012,24 +915,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST ");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")
@@ -1059,24 +952,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (yoyakuDtSt.Equals(yoyakuDtEd))
                     {
                         // 検索対象の開始と終了の日付が同日
-                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
-                        {
-                            // 丸一日の場合、予約年月日のみが検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                        }
-                        else
-                        {
-                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
-                            sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
-                        }
+                        sql.AppendLine("    AND T.DT_YOYAKU = :DT_YOYAKU ");
                     }
                     else
                     {
                         // 検索対象の開始と終了の日付が異なる
-                        sql.AppendLine("      AND ((T.DT_YOYAKU = :DT_YOYAKU_ST AND T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("      AND (T.DT_YOYAKU = :DT_YOYAKU_ST");    // 開始日 以上
                         sql.AppendLine("      OR (T.DT_YOYAKU > :DT_YOYAKU_ST AND T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
-                        sql.AppendLine("      OR (T.DT_YOYAKU = :DT_YOYAKU_ED AND T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        sql.AppendLine("      OR T.DT_YOYAKU = :DT_YOYAKU_ED) "); // 終了日 以下
                     }
                 }
                 else if (displayMode == "2")

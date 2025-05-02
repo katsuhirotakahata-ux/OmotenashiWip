@@ -210,8 +210,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="dtStart">取得開始日時</param>
-        /// <param name="dtEnd">取得終了日時</param>
+        /// <param name="dtStart">取得開始日付</param>
+        /// <param name="dtEnd">取得終了日付</param>
         /// <returns>来店実績CSV情報</returns>
         public DataTable GetActualCsvData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd)
         {
@@ -327,7 +327,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
                 sql.AppendLine("		AND T.CD_RYUUI IS NULL ");
                 sql.AppendLine("	) RYUI_FREE ");
-                sql.AppendLine("  , V303.MJ_DRINKACT ");   // 呈茶(時間)
+                sql.AppendLine("  , T303.MJ_DRINKACT ");   // 呈茶(時間)
                 sql.AppendLine("  , T225.KJ_KYAYOBI1 ");   // 特記事項１
                 sql.AppendLine("  , T225.KJ_KYAYOBI2 ");   // 特記事項２
                 sql.AppendLine("  , T101.MJ_DAISYAME ");   // 代車 ");
@@ -337,6 +337,32 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  , T101.NO_DNOSEIRI ");   // 代車NO
                 sql.AppendLine("  , T011.CD_NORIKUSI ");   // 陸支コード
                 sql.AppendLine("  , T010.CD_DCSTMR ");     // お客様コード
+                sql.AppendLine("  , T225.CD_YOYAKU ");     // 予約ID
+                sql.AppendLine("  , M001.DD_SEINEN ");     // 誕生日
+                sql.AppendLine("  , ( ");
+                sql.AppendLine("        SELECT MJ_ZYUYOMEM");
+                sql.AppendLine("        FROM TBTEC00G@ai21j T2");
+                sql.AppendLine("        WHERE T2.CD_KAISYA = T225.CD_KAISYA");
+                sql.AppendLine("        AND T2.CD_OKYAKU = T101.CD_OKYAKU");
+                sql.AppendLine("        ORDER BY DT_KOSIN DESC");
+                sql.AppendLine("        FETCH FIRST 1 ROWS ONLY");
+                sql.AppendLine("    ) AS MJ_ZYUYOMEM                                 --重要メモ");
+                sql.AppendLine("  , T225.CD_UKEST ");      // 受付ステータス
+                sql.AppendLine("  , T225.KB_SYASYU ");     // 車種区分
+                sql.AppendLine("  , T225.DT_SHODO ");      // 初度登録日
+                sql.AppendLine("  , T225.DT_WEL ");        // お出迎え応答日時
+                sql.AppendLine("  , T225.CD_WELST ");      // お出迎えスタッフコード
+                sql.AppendLine("  , T225.MJ_WELST ");      // お出迎えスタッフ名称
+                sql.AppendLine("  , T225.DD_SGYOED ");     // 作業終了年月日
+                sql.AppendLine("  , T225.TM_SGYOED ");     // 作業終了時間
+                sql.AppendLine("  , T225.DT_ZRAITEN ");    // 前回来店日時
+                sql.AppendLine("  , T225.DT_GMODORI ");    // 外出戻り日時
+                sql.AppendLine("  , T225.DD_MIRAIYOTEI "); // 未来来店予定日
+                sql.AppendLine("  , T225.TM_MIRAIYOTEI "); // 未来来店予定時間
+                sql.AppendLine("  , T225.MJ_MIRAIYOTEI "); // 未来来店予定目的
+                sql.AppendLine("  , T010.KB_SEX ");        // 性別
+                sql.AppendLine("  , T010.KB_LTC ");        // LTCフラグ
+                sql.AppendLine("  , T011.KB_SYRYSKBT ");   // 車両識別区分
                 sql.AppendLine("FROM ");
                 sql.AppendLine("  TVWL225T T225 ");
                 sql.AppendLine("	LEFT OUTER JOIN ( "); // 来店者数
@@ -359,6 +385,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("			, MIN(T101.CD_DNOGYOTAID) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) CD_DNOGYOTAID ");
                 sql.AppendLine("			, MIN(T101.NO_DNOSEIRI) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) NO_DNOSEIRI ");
                 sql.AppendLine("			, MIN(T101.MJ_DAISYAME) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) MJ_DAISYAME ");
+                sql.AppendLine("		    , MIN(T101.CD_OKYAKU) CD_OKYAKU ");
                 sql.AppendLine("		FROM ");
                 sql.AppendLine("			TVWL101T T101 ");
                 sql.AppendLine("				LEFT JOIN TVWL221M M ");
@@ -453,8 +480,38 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T011.KB_NOSYASYU = M086.KB_NOSYASYU AND T011.CD_NOGYOTAI = M086.CD_NOGYOTAI AND T011.NO_NOSEIRI = M086.NO_NOSEIRI ");
                 sql.AppendLine("	LEFT OUTER JOIN TVWL227T T227 "); // 呈茶実績
                 sql.AppendLine("		ON T225.CD_RTT = T227.CD_RTT AND T227.KB_ZOKUGARA = :KB_ZOKUGARA ");
-                sql.AppendLine("		LEFT OUTER JOIN  (select * from TVWL303V where CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO) V303  ");
-                sql.AppendLine("			ON T225.CD_KAISYA = V303.CD_KAISYA AND T225.CD_TENPO = V303.CD_TENPO AND T225.CD_RTT = V303.CD_RTT AND T227.CD_CSTMR = V303.CD_CSTMR ");
+                sql.AppendLine("    LEFT OUTER JOIN (");
+                sql.AppendLine("        SELECT");
+                sql.AppendLine("            L303T.CD_KAISYA");
+                sql.AppendLine("            , L303T.CD_TENPO");
+                sql.AppendLine("            , L303T.CD_RTT");
+                sql.AppendLine("            , L303T.CD_CSTMR");
+                sql.AppendLine("            , LISTAGG( ");
+                sql.AppendLine("                REPLACE ( ");
+                sql.AppendLine("                    ( ");
+                sql.AppendLine("                        TO_CHAR(L303T.DT_TEICYA, 'YYYY/MM/DD HH24:MI') || ' ' || L303T.MJ_DNAME1 || NVL2(L303T.MJ_DNAME2, ('/' || L303T.MJ_DNAME2), NULL) ");
+                sql.AppendLine("                    ) ");
+                sql.AppendLine("                    , ',' ");
+                sql.AppendLine("                    , '&#44;' ");
+                sql.AppendLine("                ) ");
+                sql.AppendLine("                , ',' ");
+                sql.AppendLine("               ) WITHIN GROUP (ORDER BY L303T.DT_TEICYA) AS MJ_DRINKACT ");
+                sql.AppendLine("        FROM ");
+                sql.AppendLine("            TVWL303T L303T ");
+                sql.AppendLine("        WHERE ");
+                sql.AppendLine("            L303T.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("            AND L303T.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("            AND L303T.KB_DELETE = '0' ");
+                sql.AppendLine("        GROUP BY ");
+                sql.AppendLine("            L303T.CD_KAISYA ");
+                sql.AppendLine("            , L303T.CD_TENPO ");
+                sql.AppendLine("            , L303T.CD_RTT ");
+                sql.AppendLine("            , L303T.CD_CSTMR ");
+                sql.AppendLine("    ) T303" );
+                sql.AppendLine("			ON T225.CD_KAISYA = T303.CD_KAISYA AND T225.CD_TENPO = T303.CD_TENPO AND T225.CD_RTT = T303.CD_RTT AND T227.CD_CSTMR = T303.CD_CSTMR ");
+                sql.AppendLine("    LEFT OUTER JOIN TBAZ001M@AI21J M001 ");
+                sql.AppendLine("        ON T225.CD_KAISYA = M001.CD_KAISYA ");
+                sql.AppendLine("        AND T101.CD_OKYAKU = M001.CD_OKYAKU ");
                 sql.AppendLine("WHERE ");
                 sql.AppendLine("	  T225.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("  AND T225.CD_TENPO = :CD_TENPO ");
@@ -577,6 +634,74 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// CSV出力ログ作成
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        /// <returns>件数</returns>
+        public void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd)
+        {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+
+                    sql.AppendLine(" INSERT INTO TVWL046T ( ");
+                    sql.AppendLine("   CD_KAISYA ");
+                    sql.AppendLine("   , CD_TENPO ");
+                    sql.AppendLine("   , CD_LOG ");
+                    sql.AppendLine("   , DT_SYUTURYOKU ");
+                    sql.AppendLine("   , CD_SYUTURYOKU ");
+                    sql.AppendLine("   , KB_BUNRUI ");
+                    sql.AppendLine("   , DD_SYUTURYOKUST ");
+                    sql.AppendLine("   , DD_SYUTURYOKUED ");
+                    sql.AppendLine("   , DT_SAKUSEI ");
+                    sql.AppendLine("   , DT_KOSIN ");
+                    sql.AppendLine("   , CD_SKSISYA ");
+                    sql.AppendLine("   , CD_KSNSYA ");
+                    sql.AppendLine("   , CD_SKSIKINO ");
+                    sql.AppendLine("   , CD_KSNKINO ");
+                    sql.AppendLine(" ) ");
+
+                    sql.AppendLine(" VALUES ( ");
+                    sql.AppendLine("   :CD_KAISYA ");
+                    sql.AppendLine("   , :CD_TENPO ");
+                    sql.AppendLine("   , TVWL046S.NEXTVAL ");
+                    sql.AppendLine("   , SYSDATE ");
+                    sql.AppendLine("   , :CD_SYUTURYOKU ");
+                    sql.AppendLine("   , :KB_BUNRUI ");
+                    sql.AppendLine("   , :DD_SYUTURYOKUST ");
+                    sql.AppendLine("   , :DD_SYUTURYOKUED ");
+                    sql.AppendLine("   , SYSDATE ");
+                    sql.AppendLine("   , SYSDATE ");
+                    sql.AppendLine("   , :CD_SKSISYA ");
+                    sql.AppendLine("   , :CD_KSNSYA ");
+                    sql.AppendLine("   , :CD_SKSIKINO ");
+                    sql.AppendLine("   , :CD_KSNKINO ");
+                    sql.AppendLine(" ) ");
+
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", cdKaisya);
+                    command.Add(":CD_TENPO", cdTenpo);
+                    command.Add(":CD_SYUTURYOKU", this.UserId);
+                    command.Add(":KB_BUNRUI", kbBunrui);
+                    command.Add(":DD_SYUTURYOKUST", ddSyuturyokuSt);
+                    command.Add(":DD_SYUTURYOKUED", ddSyuturyokuEd);
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    command.CommandText = sql.ToString();
+
+                    this.ExecuteNonQuery(command);
+                }
         }
 
         #endregion

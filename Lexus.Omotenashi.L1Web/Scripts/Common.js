@@ -207,6 +207,16 @@ Common.hanKana = new Array('ｱ', 'ｲ', 'ｳ', 'ｴ', 'ｵ', 'ｶ', 'ｷ', 'ｸ
     'ﾊﾞ', 'ﾋﾞ', 'ﾌﾞ', 'ﾍﾞ', 'ﾎﾞ', 'ﾊﾟ', 'ﾋﾟ', 'ﾌﾟ', 'ﾍﾟ', 'ﾎﾟ', 'ｳﾞ');
 
 /**
+ * CSV出力時のパスワード許容文字(使用画面：来店予定リスト、来店目的グラフ)
+ */
+Common.allowableCharacter = "23456789abcdefghijkmnprstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
+
+/**
+ * CSV出力時のパスワードの桁数
+ */
+Common.passwordLength = 8;
+
+/**
  * 入力された文字列を半角カナに変換します。
  * @param {Object} text - 対象のテキストボックス
  * @param {number} maxLength - 最大文字数
@@ -392,4 +402,16 @@ Common.maxLengthCheck = function (str, maxLen) {
             break;
         }
     }
+}
+
+/**
+ * CSV出力時のパスワード生成
+ * @returns 8桁パスワード
+ */
+Common.createPassword = function () {
+    let password = '';
+    for (let i = 0; i < Common.passwordLength; i++) {
+        password += Common.allowableCharacter.charAt(Math.floor(Math.random() * Common.allowableCharacter.length));
+    }
+    return password;
 }

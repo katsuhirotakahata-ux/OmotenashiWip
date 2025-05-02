@@ -943,6 +943,15 @@ function dateSubmit() {
     $('#chip-list').find('div').remove();
     SC9L10101.load($('#SC9L10101-datepicker').val(), false);
 }
+
+/**
+* 日付変更時を一括でデータ出力ボタンの日付を変更します
+*/
+function updateAllDate() {
+    let selectedDate = $("#SC9L10101-datepicker").datepicker("getDate");
+    $("#SC9L10101-datepicker-csv-from").datepicker("setDate", selectedDate);
+    $("#SC9L10101-datepicker-csv-to").datepicker("setDate", selectedDate);
+}
 //
 function csv(gyakutenMessage, maxDateOverMessage) {
     const dateFrom = $("#SC9L10101-datepicker-csv-from").val().replaceAll("/", "-");
@@ -966,7 +975,26 @@ function csv(gyakutenMessage, maxDateOverMessage) {
         return;
     }
 
-    window.open(SC9L10101.controllerPath + "/Csv?dateFrom=" + dateFrom + "&dateTo=" + dateTo + "&displayMode=" + SC9L10101.displayMode + "&searchFlag=" + SC9L10101.searchFlag + "&searchText=" + SC9L10101.searchText);
+    var password = Common.createPassword();
+
+    window.open(SC9L10101.controllerPath + "/Csv?dateFrom=" + dateFrom + "&dateTo=" + dateTo + "&displayMode=" + SC9L10101.displayMode + "&searchFlag=" + SC9L10101.searchFlag + "&searchText=" + SC9L10101.searchText + "&password=" + password);
+
+    // パスワード通知ポップアップ表示
+    $('.csv-password-overlay').show();
+    $('.csv-password-popup').show();
+    $('#csv-password-popup-value').text(password);
+
+    // 閉じるボタン押下時処理
+    $('.csv-password-popup-btn').click(function () {
+        $('.csv-password-overlay').hide();
+        $('.csv-password-popup').hide();
+    });
+
+    // クリップボードにコピー
+    $('#csv-password-popup-value').click(function () {
+        var text = $(this).text();
+        navigator.clipboard.writeText(text)
+    })
 }
 //
 $(document).ready(function () {

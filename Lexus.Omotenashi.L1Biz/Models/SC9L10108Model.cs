@@ -45,5 +45,25 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// グラフ情報
         /// </summary>
         public SC9L10108Graph GraphData { get; set; }
+
+        /// <summary>
+        /// CSV最大出力期間
+        /// </summary>
+        public int CsvMaxOutputDate { get; set; }
+
+        /// <summary>
+        /// 逆転メッセージ
+        /// </summary>
+        public string GyakutenMessage { get; set; }
+
+        /// <summary>
+        /// 最大出力期間メッセージ
+        /// </summary>
+        public string MaxDateOverMessage { get; set; }
+
+        ///<summary>
+        /// カレンダー過去日付選択不可期間
+        /// </summary>
+        public string CalendarNotSelectDate { get; set; }
     }
 }

@@ -45,6 +45,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         private const string FuncId = "SC9L10108";
 
+        /// <summary>
+        /// 文字コード
+        /// </summary>
+        private const string CharacterCode = "Shift_JIS";
         #endregion
 
         #region 公開関数
@@ -81,6 +85,16 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         L0Constant.TVWL003MConst.L1.TmDisplayEndTime.CdSetting, "20");
                 this.Model.TmDisplayIntervalTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
                         L0Constant.TVWL003MConst.L1.TmDisplayIntervalTime.CdSetting, "60");
+                this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
+                        L0Constant.TVWL003MConst.L0.CalendarNotSelectDate.CdSetting, "3");
+                // 設定値マスタからCSV最大出力期間取得
+                var maxDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting,"31");
+                this.Model.CsvMaxOutputDate = int.Parse(maxDate);
+
+                // メッセージマスタからメッセージを取得
+                this.Model.GyakutenMessage = Message[Msg.MSG10101004];
+                this.Model.MaxDateOverMessage = string.Format(Message[Msg.MSG10101005], maxDate);
 
                 // 表示対象時間情報を取得
                 this.Context.SC9L10108Service.SetTmDisplayData(this.Model);
@@ -101,11 +115,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// グラフ情報取得処理
         /// </summary>
         /// <param name="displayDate">取得対象日</param>
-        /// <param name="displayTime">取得対象時間</param>
         /// <param name="isGetPlanData">予定取得フラグ</param>
         /// <param name="isGetActualData">実績取得フラグ</param>
         /// <returns></returns>
-        public ActionResult GetGraphData(string displayDate, string displayTime, string isGetPlanData, string isGetActualData)
+        public ActionResult GetGraphData(string displayDate, string isGetPlanData, string isGetActualData)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -114,8 +127,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
 
             var watch = Stopwatch.StartNew();
-            string param = string.Format("(param:displayDate=[{0}], displayTime=[{1}], isGetPlanData=[{2}], isGetActualData=[{3}])", 
-                displayDate, displayTime, isGetPlanData, isGetActualData);
+            string param = string.Format("(param:displayDate=[{0}], isGetPlanData=[{1}], isGetActualData=[{2}])",
+                displayDate, isGetPlanData, isGetActualData);
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             ActionResult ret;
@@ -126,17 +139,9 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 DateTime.TryParseExact(displayDate, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
 
                 DateTime edDate;
-                if (string.IsNullOrWhiteSpace(displayTime))
-                {
-                    // 取得対象時間未指定時、取得対象日の23:59:59までとする
-                    edDate = new DateTime(stDate.Year, stDate.Month, stDate.Day, 23, 59, 59);
-                }
-                else
-                {
-                    DateTime.TryParseExact(displayDate + displayTime, "yyyy/MM/ddHH:mm", null, DateTimeStyles.None, out edDate);
-                }
+                edDate = new DateTime(stDate.Year, stDate.Month, stDate.Day, 23, 59, 59);
 
-                SC9L10108Model data = new SC9L10108Model() { 
+                SC9L10108Model data = new SC9L10108Model() {
                     AndonData = new SC9L10108Andon(),
                     GraphData = new SC9L10108Graph()
                 };
@@ -181,54 +186,51 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <summary>
         /// CSVファイルの出力処理
         /// </summary>
-        /// <param name="displayDate">取得対象日</param>
-        /// <param name="displayTime">取得対象時間</param>
         /// <param name="isGetPlanData">予定取得フラグ</param>
         /// <param name="isGetActualData">実績取得フラグ</param>
+        /// <param name="dateFrom">CSV出力開始日</param>
+        /// <param name="dateTo">CSV出力終了日</param>
+        /// <param name="password">パスワード</param>
         /// <returns></returns>
-        public ActionResult OutputCsv(string displayDate, string displayTime, string isGetPlanData, string isGetActualData)
+        public ActionResult OutputCsv(string isGetPlanData, string isGetActualData, string dateFrom, string dateTo, string password)
         {
             var watch = Stopwatch.StartNew();
-            string param = string.Format("(param:displayDate=[{0}], displayTime=[{1}], isGetPlanData=[{2}], isGetActualData=[{3}])",
-                displayDate, displayTime, isGetPlanData, isGetActualData);
+            string param = string.Format("(param:isGetPlanData=[{0}], isGetActualData=[{1}]), dateFrom=[{2}], dateTo=[{3}], password=[{4}]",
+                isGetPlanData, isGetActualData, dateFrom, dateTo, password);
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             try
             {
-                string csvFileNamePrefix = string.Empty;
-
-                // 取得開始日時
+                // 取得開始日付
                 DateTime stDate;
-                DateTime.TryParseExact(displayDate, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
+                DateTime.TryParseExact(dateFrom, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
 
-                // 取得終了日時
+                // 取得終了日付
                 DateTime edDate;
-                if (string.IsNullOrWhiteSpace(displayTime))
-                {
-                    // 取得対象時間未指定時、取得対象日の23:59:59までとする
-                    edDate = new DateTime(stDate.Year, stDate.Month, stDate.Day, 23, 59, 59);
-                    csvFileNamePrefix = stDate.ToString("yyyyMMdd_HHmm_");
-                }
-                else
-                {
-                    DateTime.TryParseExact(displayDate + displayTime, "yyyy/MM/ddHH:mm", null, DateTimeStyles.None, out edDate);
-                    csvFileNamePrefix = edDate.ToString("yyyyMMdd_HHmm_");
-                }
+                DateTime.TryParseExact(dateTo, "yyyy/MM/dd", null, DateTimeStyles.None, out edDate);
+                edDate = new DateTime(edDate.Year, edDate.Month, edDate.Day, 23, 59, 59);
 
-                var zip = new Ionic.Zip.ZipFile(Encoding.GetEncoding("shift_jis"));
+                var zip = new Ionic.Zip.ZipFile(Encoding.GetEncoding(CharacterCode))
+                {
+                    Password = password
+                };
 
                 // 来店予定データ取得
                 if (isGetPlanData == "1")
                 {
                     string csvDataPln = this.Context.SC9L10108Service.GetPlanCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
-                    zip.AddEntry(csvFileNamePrefix + "来店予定.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataPln));
+                    zip.AddEntry(this.Context.UserId + "_" + stDate.ToString("yyyyMMdd") + "-" + edDate.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店予定.csv", Encoding.GetEncoding(CharacterCode).GetBytes(csvDataPln));
+
+                    this.Context.SC9L10108Service.CreatCsvOutputLog(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL046TConst.KbBunrui.raitenGraphYoteiItiran, stDate.ToString("yyyy/MM/dd"), edDate.ToString("yyyy/MM/dd"));
                 }
 
                 // 来店実績データ取得
                 if (isGetActualData == "1")
                 {
                     string csvDataAct = this.Context.SC9L10108Service.GetActualCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
-                    zip.AddEntry(csvFileNamePrefix + "来店実績.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataAct));
+                    zip.AddEntry(this.Context.UserId + "_" + stDate.ToString("yyyyMMdd") + "-" + edDate.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店実績.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataAct));
+
+                    this.Context.SC9L10108Service.CreatCsvOutputLog(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL046TConst.KbBunrui.raitenGraphJissekiItiran, stDate.ToString("yyyy/MM/dd"), edDate.ToString("yyyy/MM/dd"));
                 }
 
                 var ms = new MemoryStream();
@@ -236,7 +238,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 ms.Position = 0;
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                return File(ms, System.Net.Mime.MediaTypeNames.Application.Zip, csvFileNamePrefix + "来店情報.zip");
+                return File(ms, System.Net.Mime.MediaTypeNames.Application.Zip, this.Context.UserId + "_" + stDate.ToString("yyyyMMdd") + "-" + edDate.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店情報.zip");
             }
             catch (Exception e)
             {
