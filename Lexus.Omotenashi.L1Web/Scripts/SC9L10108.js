@@ -236,8 +236,17 @@ SC9L10108.csv = function (gyakutenMessage, maxDateOverMessage, csvMaxOutputDate)
 
     // クリップボードにコピー
     $('#csv-password-popup-value').click(function () {
-        var text = $(this).text();
-        navigator.clipboard.writeText(text)
+        var targetText = $(this).text();
+        var textArea = $('<textarea></textarea>');
+        textArea.text(targetText);
+        $(this).append(textArea);
+        textArea.select();
+
+        // コピー
+        document.execCommand('copy');
+
+        // テキストエリアの削除
+        textArea.remove();
     })
 }
 
