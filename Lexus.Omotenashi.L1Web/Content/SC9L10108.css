@@ -447,6 +447,7 @@
     background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     padding: 32px;
     color: black;
+    text-align: center;
 }
 
 .csv-password-popup-btn-container {
@@ -475,5 +476,10 @@
 #csv-password-popup-value {
     text-align: center;
     font-size: 30px;
-    padding: 8px;
+    margin-top: 10px;
+}
+
+.csv-password-popup-comment {
+    font-size: 20px;
+    margin-top: 10px;
 }
