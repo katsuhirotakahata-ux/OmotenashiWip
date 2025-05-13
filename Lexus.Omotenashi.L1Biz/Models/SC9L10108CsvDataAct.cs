@@ -252,5 +252,119 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// </summary>
         [Column("CD_DCSTMR")]
         public string CdDcstmr { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public string CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 誕生日
+        /// </summary>
+        [Column("DD_SEINEN")]
+        public string DdSeinen { get; set; }
+
+        /// <summary>
+        /// 重要メモ
+        /// </summary>
+        [Column("MJ_ZYUYOMEM")]
+        public string MjZyuyomem { get; set; }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("CD_UKEST")]
+        public string CdUkest { get; set; }
+
+        /// <summary>
+        /// 車種区分
+        /// </summary>
+        [Column("KB_SYASYU")]
+        public string KbSyasyu { get; set; }
+
+        /// <summary>
+        /// 初度登録日
+        /// </summary>
+        [Column("DT_SHODO")]
+        public DateTime DtShodo { get; set; }
+
+        /// <summary>
+        /// お出迎え応答日時
+        /// </summary>
+        [Column("DT_WEL")]
+        public DateTime DtWel { get; set; }
+
+        /// <summary>
+        /// お出迎えスタッフコード
+        /// </summary>
+        [Column("CD_WELST")]
+        public string CdWelst { get; set; }
+
+        /// <summary>
+        /// お出迎えスタッフ名称
+        /// </summary>
+        [Column("MJ_WELST")]
+        public string MjWelst { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
+        /// 前回来店日時
+        /// </summary>
+        [Column("DT_ZRAITEN")]
+        public DateTime DtZraiten { get; set; }
+
+        /// <summary>
+        /// 外出戻り日時
+        /// </summary>
+        [Column("DT_GMODORI")]
+        public DateTime DtGmodori { get; set; }
+
+        /// <summary>
+        /// 未来来店予定日
+        /// </summary>
+        [Column("DD_MIRAIYOTEI")]
+        public string DdMiraiyotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定時間
+        /// </summary>
+        [Column("TM_MIRAIYOTEI")]
+        public string TmMiraiyotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定目的
+        /// </summary>
+        [Column("MJ_MIRAIYOTEI")]
+        public string MjMiraiyotei { get; set; }
+
+        /// <summary>
+        /// 性別
+        /// </summary>
+        [Column("KB_SEX")]
+        public string KbSex { get; set; }
+
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        [Column("KB_LTC")]
+        public string KbLtc { get; set; }
+
+        /// <summary>
+        /// 車両識別区分
+        /// </summary>
+        [Column("KB_SYRYSKBT")]
+        public string KbSyryskbt { get; set; }
     }
 }

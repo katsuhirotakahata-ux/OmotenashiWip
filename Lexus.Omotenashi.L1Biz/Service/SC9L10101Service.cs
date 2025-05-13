@@ -123,7 +123,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
-            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
 
 
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
@@ -511,6 +511,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             new CsvItem(){Column = "KbLtc", Name="LTCフラグ"},
             new CsvItem(){Column = "KbSyryskbt", Name="車両識別区分"},
             // CSV項目追加 END
+            new CsvItem(){Column = "CdYoyaku", Name="予約ID"},
+            new CsvItem(){Column = "CdOkyaku", Name="お客様コード"},
         };
 
         /// <summary>
@@ -519,15 +521,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDtSt">予約年月日開始</param>
-        /// <param name="yoyakuTmSt">予約時刻開始</param>
         /// <param name="yoyakuDtEd">予約年月日終了</param>
-        /// <param name="yoyakuTmEd">予約時刻終了</param>
         /// <param name="displayMode">画面表示モード 2：名前車番検索の場合, 1：以外の場合</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
         /// <returns>CSV文字列</returns>
-        public string GetCsv(string kaisyaCd, string tenpoCd, string yoyakuDtSt, string yoyakuTmSt,
-            string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText)
+        public string GetCsv(string kaisyaCd, string tenpoCd, string yoyakuDtSt,
+            string yoyakuDtEd, string displayMode, string searchFlag, string searchText)
         {
             // プロパティの設定
             IEnumerable<PropertyInfo> properties = ((new SC9L10101DTO()).GetType()).GetProperties(
@@ -547,7 +547,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyakuDtSt, yoyakuTmSt, yoyakuDtEd, yoyakuTmEd, displayMode, searchFlag, searchText, searchTextKn, "1");
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyakuDtSt, yoyakuDtEd, displayMode, searchFlag, searchText, searchTextKn, "1");
             foreach (var dto in list)
             {
                 csv.AppendLine(string.Join(",", CsvItemList.Select(item => $"\"{GetCsvValue(item, dto, dto.DtYoyaku)}\"")));

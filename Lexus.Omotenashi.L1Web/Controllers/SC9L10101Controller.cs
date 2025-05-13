@@ -19,6 +19,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L1Biz.Service;
 using System.Reflection;
 using Lexus.Omotenashi.Common.Constant;
+using System.IO;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -48,6 +49,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         private const string FuncId = "SC9L10101";
 
+        /// <summary>
+        /// 文字コード
+        /// </summary>
+        private const string CharacterCode = "Shift_JIS";
         #endregion
 
         #region 公開関数
@@ -74,6 +79,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                                                      L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting,
                                                      L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting);
                 this.Model.MaxDateOverMessage = string.Format(Message[Msg.MSG10101005], maxDate);
+
+                // 設定値マスタからカレンダー過去日付選択不可期間
+                this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
+                                                    L0Constant.TVWL003MConst.L0.CalendarNotSelectDate.CdSetting,
+                                                    "3");
             }
 
             return View(this.Model);
@@ -217,14 +227,29 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 searchText = Request["searchText"];
             }
+            string password = "";
+            if (!string.IsNullOrEmpty(Request["password"]))
+            {
+                password = Request["password"];
+            }
 
             var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
-                dateFrom.ToString("yyyy/MM/dd"), SC9L10101Service.MinTime, dateTo.ToString("yyyy/MM/dd"), SC9L10101Service.MaxTime, displayMode, searchFlag, searchText);
-            var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
+                dateFrom.ToString("yyyy/MM/dd"), dateTo.ToString("yyyy/MM/dd"), displayMode, searchFlag, searchText);
 
             this.Context.SC9L10101Service.CreatCsvOutputLog(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL046TConst.KbBunrui.YoyakuIchiran, dateFrom.ToString("yyyy/MM/dd"), dateTo.ToString("yyyy/MM/dd"));
 
-            return File(data, "text/csv", this.Context.UserId + "_" + dateFrom.ToString("yyyyMMdd") + "-" + dateTo.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店予定.csv");
+            var zip = new Ionic.Zip.ZipFile(Encoding.GetEncoding(CharacterCode))
+            {
+                Password = password
+            };
+
+            zip.AddEntry(this.Context.UserId + "_" + dateFrom.ToString("yyyyMMdd") + "-" + dateTo.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店予定.csv", Encoding.GetEncoding(CharacterCode).GetBytes(csv));
+
+            var ms = new MemoryStream();
+            zip.Save(ms);
+            ms.Position = 0;
+
+            return File(ms, System.Net.Mime.MediaTypeNames.Application.Zip, this.Context.UserId + "_" + dateFrom.ToString("yyyyMMdd") + "-" + dateTo.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店予定.zip");
         }
 
         /// <summary>

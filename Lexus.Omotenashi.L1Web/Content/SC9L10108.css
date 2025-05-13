@@ -75,52 +75,15 @@
     text-align: center;
     cursor: pointer;
   }
-  
-.time-control {
-  position: absolute;
-  top: 20px;
-  left: 200px;
-  width: 150px;
-  height: 80px;
-  background: none;
-  background-image: url("../Image/calendar.png");
-  background-size: 100% 100%;
-}
-  .time-control select {
-    width: 148px;
-    height: 79px;
-    background: rgba(0,0,0,0);
-    border: none;
-    cursor: pointer;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    font-size: 25px;
-    font-weight: bold;
-    opacity: 0;
-  }
-  .time-control select > option:not(:checked) {
-    color: black;
-  }
 
   ::-ms-expand {		/* select要素のデザインを無効にする（IE用） */
 	  display: none;
-  }
-  .time-control p {
-    position: absolute;
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    width: 100%;
-    height: 80px;
-    text-align: center;
-    line-height: 80px;
   }
 
 .graph-display-type {
   position: absolute;
   top: 20px;
-  left: 370px;
+  left: 240px;
   width: 300px;
   height: 80px;
 }
@@ -147,7 +110,7 @@
   background: -ms-linear-gradient(#dedede, #5d5d5d);
   background: linear-gradient(#dedede, #5d5d5d);
   font-weight: bold;
-  color: black;
+  color: gray;
 }
 
 .display-type-label {
@@ -173,15 +136,59 @@
 #graph-data-button {
   position: absolute;
   top: 15px;
-  left: 670px;
+  left: 580px;
   width: 150px;
   height: 90px;
   background-image: url("../Image/data.png");
   background-size: 100% 100%;
-  padding-top: 12px;
-  padding-left: 15px;
-  line-height: 32px;
+  line-height: 24px;
   cursor: pointer;
+  display: flex;
+}
+
+.graph-data-button-left {
+    height: 100%;
+    width: 107px;
+}
+
+.graph-data-button-right {
+    height: 100%;
+    flex-grow: 1;
+}
+
+.graph-button-title-csv {
+    font-size: 14px;
+    text-align: center;
+    width: 105px;
+}
+
+.csv-from-sign {
+    line-height: 12px;
+    width: 12px;
+    transform: rotate(90deg);
+    display: flex;
+    margin: 0 auto;
+}
+
+.graph-calendar-control-csv {
+    float: left;
+    width: 100%;
+    text-align: center;
+}
+
+.graph-calendar-control-csv input {
+    background: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    background-size: 100% 100%;
+    border: none;
+    width: 89px;
+    height: 20px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 2px;
+    text-align: center;
+    cursor: pointer;
 }
 
 #graph-andon {
@@ -323,4 +330,156 @@
   background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
   background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);*/
   background-color: rgba(231,51,110,1);
+}
+
+/* CSVエラー表示ポップアップ */
+.csv-error-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.csv-error-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 100;
+}
+
+.csv-error-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.csv-error-popup-content {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 32px;
+    color: black;
+}
+
+.csv-error-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.csv-error-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* パスワード通知表示ポップアップ */
+.csv-password-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.csv-password-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 100;
+}
+
+.csv-password-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.csv-password-popup-content {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 32px;
+    color: black;
+    text-align: center;
+}
+
+.csv-password-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.csv-password-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#csv-password-popup-value {
+    text-align: center;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.csv-password-popup-comment {
+    font-size: 20px;
+    margin-top: 10px;
 }

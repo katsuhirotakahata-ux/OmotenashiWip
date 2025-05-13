@@ -61,9 +61,19 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="stDate">取得対象開始日時</param>
-        /// <param name="edDate">取得対象終了日時</param>
+        /// <param name="stDate">取得対象開始日付</param>
+        /// <param name="edDate">取得対象終了日付</param>
         /// <returns>来店実績CSVデータ（文字列）</returns>
         string GetActualCsvData(string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
+
+        /// <summary>
+        /// CSV出力ログを作成する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd);
     }
 }

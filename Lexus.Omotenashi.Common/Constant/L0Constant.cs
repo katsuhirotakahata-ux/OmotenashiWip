@@ -674,6 +674,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string Off = "0";
                 }
+
+                /// <summary>
+                /// カレンダー過去日付選択不可期間
+                /// </summary>
+                public static class CalendarNotSelectDate
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0053";
+                }
             }
 
             /// <summary>
@@ -1255,6 +1266,14 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 予約一覧
                 /// </summary>
                 public static readonly string YoyakuIchiran = "1";
+                /// <summary>
+                /// 来店グラフ_予定一覧
+                /// </summary>
+                public static readonly string raitenGraphYoteiItiran = "2";
+                /// <summary>
+                /// 来店グラフ_実績一覧
+                /// </summary>
+                public static readonly string raitenGraphJissekiItiran = "3";
             }
         }
 

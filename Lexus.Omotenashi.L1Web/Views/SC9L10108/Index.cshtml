@@ -7,119 +7,144 @@
 <!DOCTYPE html>
 <html lang="">
 <head>
-  <!-- Css -->
-  @Styles.Render("~/Content/themes/base/css")
-  @Styles.Render("~/Content/css")
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10108.css?201707191300")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
-  <!-- Script -->
-  <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js?202503060000")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/Chart.js?201707191300")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108.js?20210120000000")"></script>
-    
-  <script>
+    <!-- Css -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10108.css?202505080000")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+    <!-- Script -->
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?202505020000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?202504240000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js?202503060000")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/Chart.js?201707191300")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108.js?202505070000")"></script>
+
+    <script>
+      // カレンダー過去日付選択不可期間を設定
+      OC9L00203_CalendarNotSelectDate = '@Model.CalendarNotSelectDate';
+
       SC9L10108.ACTIONS.GET_GRAPH_DATA = '@Url.Action("GetGraphData")';
       SC9L10108.ACTIONS.OUTPUT_CSV = '@Url.Action("OutputCsv")';
-  </script>
+    </script>
 </head>
 <body class="graph-body">
-  <div id="common-details">
-    <div class="common-details-border">
+    <div id="common-details">
+        <div class="common-details-border">
 
-      <!-- タイトルエリア -->
-      <div class="common-details-title">
-        <div>来店グラフ</div>
-        <div class="common-details-close">
-          <img id="common-details-close-img" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
-        </div>
-      </div>
+            <!-- タイトルエリア -->
+            <div class="common-details-title">
+                <div>来店グラフ</div>
+                <div class="common-details-close">
+                    <img id="common-details-close-img" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+                </div>
+            </div>
 
-      <!-- ヘッダエリア -->
-      <div class="common-details-header">
-        <!-- 表示対象日 -->
-        <div class="calendar-control">
-            <input type="hidden" id="SC9L10108-datepicker" name="date" class="day-picker-noyear" value="@Model.DtDisplay" onchange="SC9L10108.dateSubmit()"/>
-        </div>
+            <!-- ヘッダエリア -->
+            <div class="common-details-header">
+                <!-- 表示対象日 -->
+                <div class="calendar-control">
+                    <input type="hidden" id="SC9L10108-datepicker" name="date" class="day-picker-noyear-min-three-month" value="@Model.DtDisplay" onchange="SC9L10108.dateSubmit(); SC9L10108.updateAllDate();" />
+                </div>
 
-        <!-- 表示対象時間 -->
-        <div class="time-control">
-            <p id="SC9L10108-timeSelecter-disp">--:--</p>
-            <select id="SC9L10108-timeSelecter">
-                <option value="--:--" selected>--:--</option>
+                <!-- グラフ条件 -->
+                <div class="graph-display-type">
+                    <input type="checkbox" id="display-type-plan" class="display-type" value="予定" checked="checked" />
+                    <label class="display-type-label" for="display-type-plan">予定</label>
 
-                @if (Model.TmDisplay != null && Model.TmDisplay.Count() > 0)
-                {
-                    foreach (var time in Model.TmDisplay)
-                    {
-                        <option value="@time">@time</option>
+                    <input type="checkbox" id="display-type-actual" class="display-type" value="実績" checked="checked" />
+                    <label class="display-type-label" for="display-type-actual">実績</label>
+                </div>
+
+                <!-- CSV出力ボタン -->
+                <div id="graph-data-button">
+                    <div class="graph-data-button-left">
+                        <div class="graph-button-title-csv">データ出力</div>
+                        <div class="graph-calendar-control-csv">
+                            <input type="hidden" id="SC9L10108-datepicker-csv-from" name="date" class="day-picker-noyear-min-three-month" value="@Model.DtDisplay" />
+                        </div>
+                        <div class="graph-button-title-csv"><span class="csv-from-sign">～</span></div>
+                        <div class="graph-calendar-control-csv">
+                            <input type="hidden" id="SC9L10108-datepicker-csv-to" name="date" class="day-picker-noyear-min-three-month" value="@Model.DtDisplay" />
+                        </div>
+                    </div>
+                    <div class="graph-data-button-right" onclick="SC9L10108.csv('@Model.GyakutenMessage', '@Model.MaxDateOverMessage', '@Model.CsvMaxOutputDate')"></div>
+                </div>
+
+                <!-- アンドンエリア -->
+                <div id="graph-andon">
+                    @{
+                        string crwTitle = "洗車";
+                        string crwPlnValue = "0";
+                        string crwActValue = "0";
                     }
-                }
-            </select>
-        </div>
-          
-        <!-- グラフ条件 -->
-        <div class="graph-display-type">
-            <input type="checkbox" id="display-type-plan" class="display-type" value="予定" checked="checked"/>
-            <label class="display-type-label" for="display-type-plan">予定</label>
+                    <table class="graph-andon-table">
+                        <tr>
+                            <th></th>
+                            <th>来店数</th>
+                            <th id="andon-title-crw">@crwTitle</th>
+                            <th>サービス</th>
+                            <th>商談</th>
+                            <th>その他</th>
+                        </tr>
+                        <tr>
+                            <td><label class="andon-title">予定</label></td>
+                            <td><label id="andon-pln-vis">0</label></td>
+                            <td><label id="andon-pln-crw">@crwPlnValue</label></td>
+                            <td><label id="andon-pln-svc">0</label></td>
+                            <td><label id="andon-pln-opp">0</label></td>
+                            <td><label id="andon-pln-oht">0</label></td>
+                        </tr>
+                        <tr>
+                            <td class="graph-andon-border"><label class="andon-title">実績</label></td>
+                            <td class="graph-andon-border"><label id="andon-act-vis">0</label></td>
+                            <td class="graph-andon-border"><label id="andon-act-crw">@crwActValue</label></td>
+                            <td class="graph-andon-border"><label id="andon-act-svc">0</label></td>
+                            <td class="graph-andon-border"><label id="andon-act-opp">0</label></td>
+                            <td class="graph-andon-border"><label id="andon-act-oht">0</label></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
 
-            <input type="checkbox" id="display-type-actual" class="display-type" value="実績" checked="checked"/>
-            <label class="display-type-label" for="display-type-actual">実績</label>
+            <!-- グラフエリア -->
+            <div class="common-details-body">
+                <div id="graph-area">
+                    <div id="chart-area">
+                        <canvas id="chart" height="790" width="1840"></canvas>
+                    </div>
+                </div>
+            </div>
         </div>
-          
-        <!-- CSV出力ボタン -->
-        <div id="graph-data-button" onclick="SC9L10108.csv()">
-          <div class="button-title">データ<br />出力</div>
+        <div class="csv-error-overlay"></div>
+        <div class="csv-error-popup">
+            <div class="csv-error-popup-header">データ出力 入力エラー</div>
+            <div class="csv-error-popup-content">
+                <p id="csv-error-popup-message"></p>
+                <div class="csv-error-popup-btn-container">
+                    <div class="csv-error-popup-btn">
+                        <p>閉じる</p>
+                    </div>
+                </div>
+            </div>
         </div>
-          
-        <!-- アンドンエリア -->
-        <div id="graph-andon">
-          @{
-            string crwTitle = "洗車";
-            string crwPlnValue = "0";
-            string crwActValue = "0";
-          }
-            <table class="graph-andon-table">
-                <tr>
-                    <th></th>
-                    <th>来店数</th>
-                    <th id="andon-title-crw">@crwTitle</th>
-                    <th>サービス</th>
-                    <th>商談</th>
-                    <th>その他</th>
-                </tr>
-                <tr>
-                    <td><label class="andon-title">予定</label></td>
-                    <td><label id="andon-pln-vis">0</label></td>
-                    <td><label id="andon-pln-crw">@crwPlnValue</label></td>
-                    <td><label id="andon-pln-svc">0</label></td>
-                    <td><label id="andon-pln-opp">0</label></td>
-                    <td><label id="andon-pln-oht">0</label></td>
-                </tr>
-                <tr>
-                    <td class="graph-andon-border"><label class="andon-title">実績</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-vis">0</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-crw">@crwActValue</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-svc">0</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-opp">0</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-oht">0</label></td>
-                </tr>
-            </table>
+        <div class="csv-password-overlay"></div>
+        <div class="csv-password-popup">
+            <div class="csv-password-popup-header">パスワード通知</div>
+            <div class="csv-password-popup-content">
+                <p>ファイルの開封パスワードは以下です</p>
+                <div class="csv-password-popup-inner">
+                    <p id="csv-password-popup-value"></p>
+                    <div class="csv-password-popup-comment">※上記パスワードをタッチまたはクリックでコピーできます</div>
+                </div>
+                <div class="csv-password-popup-btn-container">
+                    <div class="csv-password-popup-btn">
+                        <p>閉じる</p>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-
-      <!-- グラフエリア -->
-      <div class="common-details-body">
-        <div id="graph-area">
-          <div id="chart-area">
-            <canvas id="chart" height="790" width="1840"></canvas>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 </body>
 </html>

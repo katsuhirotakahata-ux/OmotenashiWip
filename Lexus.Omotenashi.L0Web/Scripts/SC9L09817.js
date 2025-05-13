@@ -13,6 +13,8 @@ SC9L09817.CONST = {
     COLUMN: { PADDING: 20 },
     BUNRUI: [
         { KEY: "1", VALUE: "予約一覧" },
+        { KEY: "2", VALUE: "来店グラフ_予定一覧" },
+        { KEY: "3", VALUE: "来店グラフ_実績一覧" },
     ]
 };
 

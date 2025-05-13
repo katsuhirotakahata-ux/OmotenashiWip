@@ -6,24 +6,26 @@
 
 @section header{
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709041500")" />
-    <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?20240729143000")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?202505080000")" />
 
     <script>
       var PUSH_SERVER_IP = '@WebUtil.PushServer';
     </script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?202505020000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?202504240000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108261700")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227PopUp.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228PopUp.js?202503060000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709041500")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?202503060000")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?202505070000")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108PopUp.js?201709041500")"></script>
 
     <script>
+    // カレンダー過去日付選択不可期間を設定
+    OC9L00203_CalendarNotSelectDate = '@Model.CalendarNotSelectDate';
 
     // プッシュID登録
     icrop.getUser = function () {
@@ -74,7 +76,7 @@
 <div id="mainArea" class="main">
     <div id="menu">
         <div class="calendar-control">
-            <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
+            <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear-min-three-month" value="" onchange="dateSubmit(); updateAllDate();" />
         </div>
         <div class="schedule-number-box">
             <div class="schedule-total">
@@ -109,11 +111,11 @@
                 <div class="data-button-left">
                     <div class="button-title-csv">データ出力</div>
                     <div class="calendar-control-csv">
-                        <input type="hidden" id="SC9L10101-datepicker-csv-from" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
+                        <input type="hidden" id="SC9L10101-datepicker-csv-from" name="date" class="day-picker-noyear-min-three-month" value="" onchange="dateSubmit(this)" />
                     </div>
                     <div class="button-title-csv"><span class="csv-from-sign">～</span></div>
                     <div class="calendar-control-csv">
-                        <input type="hidden" id="SC9L10101-datepicker-csv-to" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
+                        <input type="hidden" id="SC9L10101-datepicker-csv-to" name="date" class="day-picker-noyear-min-three-month" value="" onchange="dateSubmit(this)" />
                     </div>
                 </div>
                 <div class="data-button-right" onclick="csv('@Model.GyakutenMessage', '@Model.MaxDateOverMessage')"></div>
@@ -178,6 +180,20 @@
             <p id="csv-error-popup-message"></p>
             <div class="csv-error-popup-btn-container">
                 <div class="csv-error-popup-btn">
+                    <p>閉じる</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="csv-password-overlay"></div>
+    <div class="csv-password-popup">
+        <div class="csv-password-popup-header">パスワード通知</div>
+        <div class="csv-password-popup-content">
+            <p>ファイルの開封パスワードは以下です</p>
+            <p id="csv-password-popup-value"></p>
+            <div class="csv-password-popup-comment">※上記パスワードをタッチまたはクリックでコピーできます</div>
+            <div class="csv-password-popup-btn-container">
+                <div class="csv-password-popup-btn">
                     <p>閉じる</p>
                 </div>
             </div>

@@ -191,27 +191,78 @@ SC9L10108.dateSubmit = function () {
 }
 
 /**
- * 対象時刻変更時
- */
-SC9L10108.changeTargetTime = function () {
-
-  // 表示用に設定
-  $('#SC9L10108-timeSelecter-disp').text($('#SC9L10108-timeSelecter').val());
-
-  // 画面リロード
-  SC9L10108.update();
-}
-
-/**
  * Csv出力ボタン押下
  */
-SC9L10108.csv = function () {
+SC9L10108.csv = function (gyakutenMessage, maxDateOverMessage, csvMaxOutputDate) {
 
-  // 更新条件取得
-  var param = SC9L10108.getGraphUpdateConditions();
+    // 更新条件取得
+    var param = SC9L10108.getGraphUpdateConditions();
 
-  window.open(SC9L10108.ACTIONS.OUTPUT_CSV + '?displayDate=' + param.displayDate + '&displayTime=' + param.displayTime + '&isGetPlanData=' + param.isGetPlanData + '&isGetActualData=' + param.isGetActualData);
+    const dateFrom = $("#SC9L10108-datepicker-csv-from").val();
+    const dateTo = $("#SC9L10108-datepicker-csv-to").val();
+
+    if (dateFrom > dateTo) {
+        $('.csv-error-overlay').show();
+        $('.csv-error-popup').show();
+        $('#csv-error-popup-message').text(gyakutenMessage);
+        return;
+    }
+
+    let from = new Date(dateFrom);
+    let to = new Date(dateTo);
+    from.setDate(from.getDate() + Number(csvMaxOutputDate));
+
+    if (from <= to) {
+        $('.csv-error-overlay').show();
+        $('.csv-error-popup').show();
+        $('#csv-error-popup-message').text(maxDateOverMessage);
+        return;
+    }
+
+    var password = Common.createPassword();
+
+    window.open(SC9L10108.ACTIONS.OUTPUT_CSV + '?displayDate=' + param.displayDate + '&isGetPlanData=' + param.isGetPlanData + '&isGetActualData=' + param.isGetActualData + '&dateFrom=' + dateFrom + '&dateTo=' + dateTo + '&password=' + password);
+
+    // パスワード通知ポップアップ表示
+    $('.csv-password-overlay').show();
+    $('.csv-password-popup').show();
+    $('#csv-password-popup-value').text(password);
+
+    // 閉じるボタン押下時処理
+    $('.csv-password-popup-btn').click(function () {
+        $('.csv-password-overlay').hide();
+        $('.csv-password-popup').hide();
+    });
+
+    // クリップボードにコピー
+    $('#csv-password-popup-value').click(function () {
+        var targetText = $(this).text();
+        var textArea = $('<textarea></textarea>');
+        textArea.text(targetText);
+        $(this).append(textArea);
+        textArea.select();
+
+        // コピー
+        document.execCommand('copy');
+
+        // テキストエリアの削除
+        textArea.remove();
+    })
 }
+
+$(document).ready(function () {
+    const $closeButton = $('.csv-error-popup-btn');
+    const $overlay = $('.csv-error-overlay');
+    const $popup = $('.csv-error-popup');
+
+    function closePopup() {
+        $overlay.hide();
+        $popup.hide();
+    }
+
+    $closeButton.on('click', closePopup);
+    $overlay.on('click', closePopup);
+});
 
 /**
  * データ更新
@@ -250,14 +301,6 @@ SC9L10108.getGraphUpdateConditions = function () {
 
   // 取得日
   parameter.displayDate = $('#SC9L10108-datepicker').val();
-
-  // 取得時間
-  var time = $("#SC9L10108-timeSelecter").val();
-  if (time == "--:--") {
-    parameter.displayTime = "";
-  } else {
-    parameter.displayTime = time;
-  }
 
   // 来店予定データの取得有無
   parameter.isGetPlanData = "0";
@@ -439,12 +482,6 @@ $(function () {
     SC9L10108.init();
   });
 
-  // 対象時間変更時
-  $(document).on("change", "#SC9L10108-timeSelecter", function () {
-    // フォーカスを外す
-    SC9L10108.changeTargetTime();
-  });
-
   // 表示条件切り替え
   $(document).on("change", ".display-type", function () {
 
@@ -471,3 +508,12 @@ $(function () {
   });
 
 });
+
+/**
+* 日付変更時を一括でデータ出力ボタンの日付を変更します
+*/
+SC9L10108.updateAllDate = function () {
+    let selectedDate = $("#SC9L10108-datepicker").datepicker("getDate");
+    $("#SC9L10108-datepicker-csv-from").datepicker("setDate", selectedDate);
+    $("#SC9L10108-datepicker-csv-to").datepicker("setDate", selectedDate);
+}
