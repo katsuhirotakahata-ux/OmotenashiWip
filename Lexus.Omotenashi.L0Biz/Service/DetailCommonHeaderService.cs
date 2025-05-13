@@ -91,8 +91,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店通知
                 // 来店通知情報取得
-                dto = this.DbContext.DetailCommonHeader.GetRaitenInfo(rttCd.Value);
-
+               decimal cstmr = cstmrCd == null ? 0 : cstmrCd.Value;
+                dto = this.DbContext.DetailCommonHeader.GetRaitenInfo(rttCd.Value, cstmr);
                 if (!string.IsNullOrWhiteSpace(dto.MjVclpicnm))
                 {
                     headerInfo.MjVclpicnm = Path.Combine(ConfigurationManager.AppSettings["CarPicturePath"], dto.MjVclpicnm);
