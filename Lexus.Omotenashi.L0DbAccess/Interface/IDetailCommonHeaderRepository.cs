@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>ヘッダー情報（来店通知）</returns>
-        DetailCommonHeaderDTO GetRaitenInfo(decimal rttCd);
+        DetailCommonHeaderDTO GetRaitenInfo(decimal rttCd,decimal cstmrCd);
 
         /// <summary>
         /// 来店予定リストを元にしたヘッダー情報を取得する
