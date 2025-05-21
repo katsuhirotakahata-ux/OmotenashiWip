@@ -391,10 +391,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("				LEFT JOIN TVWL221M M ");
                 sql.AppendLine("				ON  T101.CD_KAISYA = M.CD_KAISYA AND T101.CD_TENPO = M.CD_TENPO AND T101.CD_MOKUTEKI = M.CD_MOKUTEKI ");
                 sql.AppendLine("		WHERE ");
-                sql.AppendLine("			T101.CD_STATUS IN (:CD_STATUS_COMINGSTORE, :CD_STATUS_LEAVING) "); // 来店済み・退店
+                sql.AppendLine("			T101.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("			AND T101.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("			AND T101.CD_STATUS IN (:CD_STATUS_COMINGSTORE, :CD_STATUS_LEAVING) "); // 来店済み・退店
                 sql.AppendLine("			AND T101.KB_DELETE <> :KB_DELETE ");   // 非削除
-                sql.AppendLine("			AND T101.CD_KAISYA = :CD_KAISYA ");   
-                sql.AppendLine("			AND T101.CD_TENPO = :CD_TENPO ");   
                 sql.AppendLine("		GROUP BY  ");
                 sql.AppendLine("			  T101.CD_RTT ");
                 sql.AppendLine("	) T101 ON T225.CD_RTT = T101.CD_RTT ");
@@ -502,6 +502,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("            L303T.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("            AND L303T.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("            AND L303T.KB_DELETE = '0' ");
+                sql.AppendLine("            AND L303T.DT_TEICYA BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
                 sql.AppendLine("        GROUP BY ");
                 sql.AppendLine("            L303T.CD_KAISYA ");
                 sql.AppendLine("            , L303T.CD_TENPO ");
