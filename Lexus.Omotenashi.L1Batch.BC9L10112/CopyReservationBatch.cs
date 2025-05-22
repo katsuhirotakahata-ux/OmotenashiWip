@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
             try
             {
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 //今回バッチ起動日時として、SYSDATEを取得
                 DateTime newDtLastUpdate = l0ServiceContext.GetCopyBatchTargetTenpoService.GetSysDate();

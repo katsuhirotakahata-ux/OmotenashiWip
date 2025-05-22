@@ -276,8 +276,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
+                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 try
                 {
@@ -1550,7 +1550,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // エビデンス出力
             WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, true, paraXml);
             // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION);
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             //リクエストデータの項目チェック結果を保持
             List<IC9L20130ResultData> resultList = new List<IC9L20130ResultData>();
             //
@@ -1737,7 +1737,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 // トランザクション開始
                 l2ServiceContext.Start();
@@ -1831,7 +1831,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (resultCode == WebServiceUtil.Succeed)
                     {
                         //関連機能への通知を行う
-                        L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
+                        L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                         Dictionary<string, string> parameters = new Dictionary<string, string>();
 
                         //来店表示（管理モニター）への通知
@@ -1924,7 +1924,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             List<IC9L20135GateCameraData> gcList = null;
 
             // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext(FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG);
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l2ServiceContext.Start();
             try
             {
@@ -2233,7 +2233,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, true, paraXml);
 
             // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext(FUNC_ID_COM_PURPOSE_CREATE);
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_COM_PURPOSE_CREATE, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, l2ServiceContext);
 
@@ -2800,7 +2800,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-            L2ServiceContext l2ServiceContext = new L2ServiceContext(FUNC_ID);
+            L2ServiceContext l2ServiceContext = new L2ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l2ServiceContext.Start();
             try
             {

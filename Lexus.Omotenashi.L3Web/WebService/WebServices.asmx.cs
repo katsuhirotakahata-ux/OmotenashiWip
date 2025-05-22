@@ -145,7 +145,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string message = string.Empty;                  // Message
 
             // サービスコンテキスト
-            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l3ServiceContext.Start();
             try
             {
@@ -555,7 +555,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
 
                 // サービスコンテキスト
-                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+                l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
@@ -575,7 +575,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     CommonKey cmnKey = new CommonKey();
                     cmnKey.KaisyaCd = xmlData.Detail.CdKaisya;
                     cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
-                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
+                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     Log.Trace("通知送信 開始");
                     l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus, decimal.Parse(xmlData.Detail.CdNotifyVisit));
                     Log.Trace("通知送信 終了");
@@ -663,7 +663,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 xmlData = new IC9L30414RequestXmlData(reqXml);
 
                 // 洗車待ち時間の取得
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 carWashWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
             catch (WebServiceException wex)
@@ -687,7 +687,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             finally
             {
                 // ResponseXML生成
-                L3ServiceContext l3SvcCon = new L3ServiceContext(FUNC_ID);
+                L3ServiceContext l3SvcCon = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 resData = l3SvcCon.IC9L30414Service.CreateResponseXml(resultCode, message, carWashWaitTime, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
@@ -937,7 +937,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string message = string.Empty;                  // Message
 
             //サービスコンテキスト生成
-            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -999,7 +999,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                         //3-1.	iPhone（AS用)へ来店通知する
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                         L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
                     }
@@ -1192,7 +1192,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string message = string.Empty;                  // Message
 
             // サービスコンテキスト生成
-            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -1455,7 +1455,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string message = string.Empty;                  // Message
 
             // サービスコンテキスト
-            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l3ServiceContext.Start();
             try
             {
@@ -1533,7 +1533,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l3ServiceContext.Start();
             try
             {
@@ -1603,7 +1603,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             l3ServiceContext.Start();
             try
             {
