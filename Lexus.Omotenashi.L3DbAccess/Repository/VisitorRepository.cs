@@ -116,6 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.CommandText =
                     @"--
                       INSERT INTO TVWL311T (
+                        CD_HANBAITEN,
                         CD_KAISYA,
                         CD_TENPO,
                         CD_SYAIN,
@@ -132,6 +133,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         CD_SKSIKINO,
                         CD_KSNKINO)
                       VALUES (
+                        :CD_HANBAITEN,
                         :kaisya,
                         :tenpo,
                         :syain,
@@ -148,6 +150,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         :app,
                         :app)";
                 var now = DateTime.Now;
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":kaisya", kaisyaCd);
                 cmd.Add(":tenpo", tenpoCd);
                 cmd.Add(":syain", dto.CdSyain);

@@ -32,6 +32,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         /// <summary>カラム名：社員名役職</summary>
         public const string MJ_SYAINYAKU = "MJ_SYAINYAKU";
+
+        /// <summary>カラム名：販売店コード</summary>
+        public const string CD_HANBAITEN = "CD_HANBAITEN";
         #endregion
 
         /// <summary>
@@ -43,6 +46,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         }
 
         #region 列プロパティ定義
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -82,6 +86,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(MJ_SYAINYAKU)]
         public string mjSyainYaku { get; set; }
+
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        [Column(CD_HANBAITEN)]
+        public string cdHanbaiten { get; set; }
         #endregion
     }
 }

@@ -38,6 +38,9 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         /// <summary>カラム名：削除フラグ</summary>
         public const string KB_DELETE = "KB_DELETE";
+
+        /// <summary>カラム名：販売店コード</summary>
+        public const string CD_HANBAITEN = "CD_HANBAITEN";
         #endregion
 
         /// <summary>
@@ -99,6 +102,12 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(KB_DELETE)]
         public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        [Column(CD_HANBAITEN)]
+        public string CdHanbaiten { get; set; }
 
         #endregion
     }

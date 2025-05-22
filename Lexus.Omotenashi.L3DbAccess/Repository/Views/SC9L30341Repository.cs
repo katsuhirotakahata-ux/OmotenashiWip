@@ -960,6 +960,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
             sb.AppendLine(" INSERT INTO TVWL306T                              ");
             sb.AppendLine("   (                                               ");
+            sb.AppendLine("     CD_HANBAITEN,                                 ");
             sb.AppendLine("     CD_KAISYA,                                    ");
             sb.AppendLine("     CD_VCL,                                       ");
             sb.AppendLine("     CD_TENPO,                                     ");
@@ -983,6 +984,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("   )                                               ");
             sb.AppendLine(" VALUES                                            ");
             sb.AppendLine("   (                                               ");
+            sb.AppendLine("     :CD_HANBAITEN,                                ");
             sb.AppendLine("     :CD_KAISYA,                                   ");
             sb.AppendLine("     :CD_VCL,                                      ");
             sb.AppendLine("     :CD_TENPO,                                    ");
@@ -1022,6 +1024,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_VCL", vclCd);

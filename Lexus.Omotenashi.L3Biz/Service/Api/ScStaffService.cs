@@ -237,6 +237,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                 // 応対登録
                 ScOutaiT_DTO outai = new ScOutaiT_DTO(FUNC_ID, this.ServiceContext.UserId);
+                outai.cdHanbaiten = this.ServiceContext.HanbaitenCd;
                 outai.cdKaisya = cp.cdKaisya;
                 outai.cdTenpo = cp.cdTenpo;
                 outai.rttId = rttId;

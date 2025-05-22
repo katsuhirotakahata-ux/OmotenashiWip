@@ -111,7 +111,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. date:{0},displayMode:[1],searchFlag:[2],searchText:[3]", date, displayMode, searchFlag, searchText));
-
+            
             SC9L10101Model todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
 
             // 入出庫区分の編集
@@ -379,7 +379,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
-
+            
             try
             {
                 // 既に来店しているかチェック

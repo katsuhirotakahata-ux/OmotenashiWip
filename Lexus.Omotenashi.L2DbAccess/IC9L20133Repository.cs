@@ -61,7 +61,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 cmd.CommandText = @"
 INSERT INTO TVWL230T (
-      CD_KAISYA
+      CD_HANBAITEN
+    , CD_KAISYA
     , CD_TENPO
     , CD_SYAIN
     , CD_GCAMERA
@@ -73,7 +74,8 @@ INSERT INTO TVWL230T (
     , CD_SKSIKINO
     , CD_KSNKINO
 ) VALUES ( 
-      :CD_KAISYA
+      :CD_HANBAITEN
+    , :CD_KAISYA
     , :CD_TENPO
     , :CD_SYAIN
     , :CD_GCAMERA
@@ -87,6 +89,7 @@ INSERT INTO TVWL230T (
 )
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_SYAIN", shainCd);
