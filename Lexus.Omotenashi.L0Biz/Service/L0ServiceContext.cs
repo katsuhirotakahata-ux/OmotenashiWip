@@ -124,11 +124,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
+        public L0ServiceContext(string programId, string hanbaitenCd)
+            : base(programId, new L0DbAccessContext(programId))
+        {
+            this.SetCdHanbaitenFunc(() => hanbaitenCd);
+        }
+
         public L0ServiceContext(string programId, BaseServiceContext serviceContext)
             : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection,
                 serviceContext.DbContext.TransactionHolder))
         {
             this.SetUserIdFunc(serviceContext.UserIdFunc);
+            this.SetCdHanbaitenFunc(serviceContext.CdHanbaitenFunc);
         }
 
         #region サービスコンテキスト取得

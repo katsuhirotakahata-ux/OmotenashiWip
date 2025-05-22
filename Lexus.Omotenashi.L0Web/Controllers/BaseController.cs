@@ -75,6 +75,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return userId;
             });
 
+            _context.SetCdHanbaitenFunc(() =>
+            {
+                string id = "*****";
+                if (_userInfo != null)
+                {
+                    id = _userInfo.CdHanbaiten;
+                }
+                return id;
+            });
+
             _context.SetCdKaisyaFunc(() =>
             {
                 string id = "**";

@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.MVCUtil
         private BaseDbAccessContext _context;
         private string _programId;
         private Func<string> _userIdFunc;
+        private Func<string> _hanbaitenCdFunc;
         #endregion
 
         public BaseServiceContext(string programId)
@@ -52,11 +53,32 @@ namespace Lexus.Omotenashi.BC9L09909Common.MVCUtil
             }
         }
 
+        public string HanbaitenCd
+        {
+            get
+            {
+                if (this._hanbaitenCdFunc == null)
+                {
+                    return "*****";
+                }
+                else
+                {
+                    return this._hanbaitenCdFunc();
+                }
+            }
+        }
+
         public void SetUserIdFunc(Func<string> func)
         {
             this._userIdFunc = func;
             this._context.SetUserIdFunc(func);
             LoggerProvider.SetUserIdFunc(func);
+        }
+
+        public void SetCdHanbaitenFunc(Func<string> func)
+        {
+            this._hanbaitenCdFunc = func;
+            this._context.SetCdHanbaitenFunc(func);
         }
 
         public void SetCdKaisyaFunc(Func<string> func)
@@ -77,6 +99,11 @@ namespace Lexus.Omotenashi.BC9L09909Common.MVCUtil
         public Func<string> UserIdFunc
         {
             get { return this._userIdFunc; }
+        }
+
+        public Func<string> CdHanbaitenFunc
+        {
+            get { return this._hanbaitenCdFunc; }
         }
 
         public void Start()

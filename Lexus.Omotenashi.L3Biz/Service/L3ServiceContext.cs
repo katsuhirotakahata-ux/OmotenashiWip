@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
         }
 
+        public L3ServiceContext(string programId, string hanbaitenCd)
+            : base(programId, new L3DbAccessContext(programId))
+        {
+            this.SetCdHanbaitenFunc(() => hanbaitenCd);
+        }
+
         public L3ServiceContext(string programId, BaseDbAccessContext dbContext)
             : base(programId, dbContext)
         {
