@@ -782,6 +782,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "INSERT INTO TVWL101T ( "
+              + "CD_HANBAITEN, "
               + "CD_YOYAKU, "
               + "CD_KAISYA, "
               + "CD_TENPO, "
@@ -824,6 +825,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_KSNKINO "
               + ") "
               + "SELECT "
+              + "t101.CD_HANBAITEN, "
               + "t101.CD_YOYAKU, "
               + "t101.CD_KAISYA, "
               + "t101.CD_TENPO, "
@@ -866,6 +868,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.CD_SKSIKINO "
               + "FROM  "
               + "(SELECT DISTINCT "
+              + ":CD_HANBAITEN CD_HANBAITEN, "
               + ":CD_YOYAKU CD_YOYAKU, "
               + ":CD_KAISYA CD_KAISYA, "
               + ":CD_TENPO CD_TENPO, "
@@ -905,6 +908,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", reserve.CdYoyaku);
             command.Add(":CD_KAISYA", reserve.CdKaisya);
             command.Add(":CD_TENPO", reserve.CdTenpo);
@@ -1206,6 +1210,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "MERGE INTO TVWL014T "
               + "USING ( SELECT "
+              + "  :CD_HANBAITEN CD_HANBAITEN, "
               + "  :CD_TODOID CD_TODOID, "
               + "  :CD_KOTEI CD_KOTEI, "
               + "  :CD_RNBAN CD_RNBAN, "
@@ -1228,6 +1233,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  CD_KSNKINO = t.CD_KINO "
               + "WHEN NOT MATCHED THEN "
               + "INSERT ( "
+              + "  CD_HANBAITEN, "
               + "  CD_TODOID, "
               + "  CD_KOTEI, "
               + "  CD_RNBAN, "
@@ -1238,6 +1244,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  CD_SKSISYA, "
               + "  CD_SKSIKINO "
               + ") VALUES ( "
+              + "  t.CD_HANBAITEN, "
               + "  t.CD_TODOID, "
               + "  t.CD_KOTEI, "
               + "  t.CD_RNBAN, "
@@ -1251,6 +1258,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_TODOID", todo.CdTodoid);
             command.Add(":CD_KOTEI", todo.CdKotei);
             command.Add(":CD_RNBAN", todo.CdRnban);
@@ -1609,6 +1617,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             string insertSql =
                 "INSERT INTO TVWL012T ( "
+              + "  CD_HANBAITEN, "
               + "  CD_RYUI, "
               + "  CD_KAISYA, "
               + "  CD_TENPO, "
@@ -1620,6 +1629,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  CD_SKSISYA, "
               + "  CD_SKSIKINO "
               + ") VALUES ( "
+              + "  :CD_HANBAITEN, "
               + "  TVWL012S.NEXTVAL, "
               + "  :CD_KAISYA, "
               + "  :CD_TENPO, "
@@ -1634,6 +1644,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = insertSql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", caution.CdKaisya);
             command.Add(":CD_TENPO", caution.CdTenpo);
             command.Add(":CD_VCL", caution.CdVcl);

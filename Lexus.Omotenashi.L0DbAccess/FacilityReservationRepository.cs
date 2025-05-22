@@ -174,7 +174,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             // SQL構築
             string sql = "INSERT INTO TVWL111T( "
-                       + "       CD_SISETU "
+                       + "       CD_HANBAITEN "
+                       + "     , CD_SISETU "
                        + "     , CD_YOYAKU "
                        + "     , NO_SEQ "
                        + "     , DD_KAISI "
@@ -189,7 +190,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "     , CD_KSNKINO "
                        + ") "
                        + "VALUES( "
-                       + "       :CD_SISETU1 "
+                       + "       :CD_HANBAITEN "
+                       + "     , :CD_SISETU1 "
                        + "     , :CD_YOYAKU1 "
                        + "     , (SELECT NVL(MAX(NO_SEQ), 0) + 1 "
                        + "          FROM TVWL111T "
@@ -209,6 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_SISETU1", dto.FacilityId);
             command.Add(":CD_YOYAKU1", dto.YoyakuId);
             command.Add(":CD_SISETU2", dto.FacilityId);

@@ -252,7 +252,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "INSERT INTO TVWL021T( "
-              + "       CD_GYMELIST "
+              + "       CD_HANBAITEN "
+              + "     , CD_GYMELIST "
               + "     , CD_YOYAKU "
               + "     , CD_RTUKE "
               + "     , CD_KAISYA "
@@ -273,7 +274,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , KB_GOYOMEI "
               + ") "
               + "VALUES ( "
-              + "       TVWL021S.NEXTVAL "
+              + "       :CD_HANBAITEN "
+              + "     , TVWL021S.NEXTVAL "
               + "     , :CD_YOYAKU "
               + "     , :CD_RTUKE "
               + "     , :CD_KAISYA "
@@ -296,6 +298,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN",this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku == 0 ? DBNull.Value : (object)cdYoyaku);
             command.Add(":CD_RTUKE", cdRtuke == 0 ? DBNull.Value : (object)cdRtuke);
             command.Add(":CD_KAISYA", cdKaisya);
@@ -352,7 +355,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                    " MERGE INTO TVWL021T "
                  + " USING (SELECT "
-                 + "       :CD_YOYAKU AS CD_YOYAKU "
+                 + "       :CD_HANBAITEN AS CD_HANBAITEN "
+                 + "     , :CD_YOYAKU AS CD_YOYAKU "
                  + "     , :CD_KAISYA AS CD_KAISYA "
                  + "     , :CD_TENPO AS CD_TENPO "
                  + "     , :CD_CSTMR AS CD_CSTMR "
@@ -380,7 +384,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , TVWL021T.TM_YOTEI = SMB.TM_YOTEI "
                  + "  WHEN NOT MATCHED THEN "
                  + "INSERT ( "
-                 + "       CD_GYMELIST "
+                 + "       CD_HANBAITEN "
+                 + "     , CD_GYMELIST "
                  + "     , CD_YOYAKU "
                  + "     , CD_KAISYA "
                  + "     , CD_TENPO "
@@ -399,7 +404,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , TM_YOTEI "
                  + "     , KB_GOYOMEI) "
                  + "VALUES ( "
-                 + "       TVWL021S.NEXTVAL "
+                 + "       SMB.CD_HANBAITEN "
+                 + "     , TVWL021S.NEXTVAL "
                  + "     , SMB.CD_YOYAKU "
                  + "     , SMB.CD_KAISYA "
                  + "     , SMB.CD_TENPO "
@@ -420,6 +426,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);

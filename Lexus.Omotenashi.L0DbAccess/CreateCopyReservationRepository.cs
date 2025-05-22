@@ -136,7 +136,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T101.KB_TEMP = ORIG.KB_TEMP");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_YOYAKU");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_YOYAKU");
                     sb.AppendLine("    , CD_KAISYA");
                     sb.AppendLine("    , CD_TENPO");
                     sb.AppendLine("    , CD_OKYAKU");
@@ -212,7 +213,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_TEMP");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
-                    sb.AppendLine("    TVWL101S.nextval");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , TVWL101S.nextval");
                     sb.AppendLine("    , :CD_TOKAISYA");
                     sb.AppendLine("    , :CD_TOTENPO");
                     sb.AppendLine("    , ORIG.CD_OKYAKU");
@@ -288,6 +290,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , ORIG.KB_TEMP");
                     sb.AppendLine(")");
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -440,7 +443,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO ");
                     sb.AppendLine("WHEN NOT MATCHED THEN ");
                     sb.AppendLine("INSERT ( ");
-                    sb.AppendLine("    CD_YOYAKU");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_YOYAKU");
                     sb.AppendLine("    , NO_SEQ");
                     sb.AppendLine("    , MJ_SYAMEI");
                     sb.AppendLine("    , KN_MEISYOU");
@@ -455,7 +459,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(") ");
                     sb.AppendLine("VALUES ( ");
-                    sb.AppendLine("    T5.CD_YOYAKU_COPY");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , T5.CD_YOYAKU_COPY");
                     sb.AppendLine("    , T5.T2_NO_SEQ");
                     sb.AppendLine("    , T5.T2_MJ_SYAMEI");
                     sb.AppendLine("    , T5.T2_KN_MEISYOU");
@@ -471,6 +476,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -636,7 +642,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_SISETU");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_SISETU");
                     sb.AppendLine("    , CD_YOYAKU");
                     sb.AppendLine("    , NO_SEQ");
                     sb.AppendLine("    , DD_KAISI");
@@ -653,7 +660,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
-                    sb.AppendLine("    T5.T2_CD_SISETU");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , T5.T2_CD_SISETU");
                     sb.AppendLine("    , T5.CD_YOYAKU_COPY");
                     sb.AppendLine("    , T5.T2_NO_SEQ");
                     sb.AppendLine("    , T5.T2_DD_KAISI");
@@ -671,6 +679,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -843,7 +852,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     //sb.AppendLine("    , T1.CD_RTT = T4.CD_RTT");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_MSOKLIST");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_MSOKLIST");
                     sb.AppendLine("    , CD_KAISYA");
                     sb.AppendLine("    , CD_TENPO");
                     sb.AppendLine("    , CD_CSTMR");
@@ -866,7 +876,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
-                    sb.AppendLine("    TVWL022S.nextval");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , TVWL022S.nextval");
                     sb.AppendLine("    , :CD_TOKAISYA");
                     sb.AppendLine("    , :CD_TOTENPO");
                     sb.AppendLine("    , T4.CD_CSTMR");
@@ -890,6 +901,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -1033,7 +1045,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T1.CD_RYUUI = T2.CD_RYUUI");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_RYUI");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_RYUI");
                     sb.AppendLine("    , CD_KAISYA");
                     sb.AppendLine("    , CD_TENPO");
                     sb.AppendLine("    , CD_VCL");
@@ -1051,7 +1064,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES ( ");
-                    sb.AppendLine("    TVWL012S.nextval");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , TVWL012S.nextval");
                     sb.AppendLine("    , :CD_TOKAISYA");
                     sb.AppendLine("    , :CD_TOTENPO");
                     sb.AppendLine("    , T2.CD_VCL");
@@ -1070,6 +1084,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -1231,7 +1246,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T1.KB_DELRESERVE = T5.KB_DELRESERVE");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_GYMELIST");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_GYMELIST");
                     sb.AppendLine("    , CD_YOYAKU");
                     sb.AppendLine("    , CD_KAISYA");
                     sb.AppendLine("    , CD_TENPO");
@@ -1254,7 +1270,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
-                    sb.AppendLine("    TVWL021S.nextval");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , TVWL021S.nextval");
                     sb.AppendLine("    , T5.T4_CD_YOYAKU");
                     sb.AppendLine("    , :CD_TOKAISYA");
                     sb.AppendLine("    , :CD_TOTENPO");
@@ -1278,6 +1295,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
@@ -1430,7 +1448,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
-                    sb.AppendLine("    CD_KAISYA");
+                    sb.AppendLine("    CD_HANBAITEN");
+                    sb.AppendLine("    , CD_KAISYA");
                     sb.AppendLine("    , CD_TENPO");
                     sb.AppendLine("    , CD_VCL");
                     sb.AppendLine("    , CD_CSTMR");
@@ -1446,7 +1465,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
-                    sb.AppendLine("    :CD_TOKAISYA");
+                    sb.AppendLine("    :CD_HANBAITEN");
+                    sb.AppendLine("    , :CD_TOKAISYA");
                     sb.AppendLine("    , :CD_TOTENPO");
                     sb.AppendLine("    , T4.CD_VCL");
                     sb.AppendLine("    , T4.CD_CSTMR");
@@ -1463,6 +1483,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(")");
 
                     command.CommandText = sb.ToString();
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);
                     command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
