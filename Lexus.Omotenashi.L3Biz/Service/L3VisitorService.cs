@@ -192,6 +192,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
 
             var dto = new TodoHistoryT_DTO(funcId, UserId);
+            dto.cdHanbaiten = this.ServiceContext.HanbaitenCd;
             if (delay == "1") 
             {
                 dto.KbYotei = delay;

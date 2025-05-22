@@ -268,6 +268,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private void InsertTeicyaMaster(CommonKey cmnkey, L30313_REGIST_DRINK infoc, string drinkCd, DateTime now)
         {
             var insertData = new DrinkM_DTO(FUNC_ID, UserId);
+            insertData.CdHanbaiten = this.ServiceContext.HanbaitenCd;
             insertData.CdKaisya = cmnkey.KaisyaCd;
             insertData.CdTenpo = cmnkey.TenpoCd;
             insertData.CdDrink = drinkCd;

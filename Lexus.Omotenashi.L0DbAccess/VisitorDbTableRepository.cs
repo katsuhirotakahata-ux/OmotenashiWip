@@ -412,6 +412,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.CommandText = sb.ToString();
 
+                /* 販売店コード */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
                 /* 主キー */
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);

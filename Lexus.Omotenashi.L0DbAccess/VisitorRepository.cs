@@ -255,7 +255,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --来店者_同伴者ステータスに未登録の顧客IDを追加(AC9L30312) ");
             sb.AppendLine(" INSERT INTO TVWL301T ");
-            sb.AppendLine("     (CD_KAISYA,      ");
+            sb.AppendLine("     (CD_HANBAITEN,   ");
+            sb.AppendLine("      CD_KAISYA,      ");
             sb.AppendLine("      CD_TENPO,       ");
             sb.AppendLine("      CD_CSTMR,       ");
             sb.AppendLine("      DD_RAITEN,       ");
@@ -269,7 +270,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_SKSIKINO,    ");
             sb.AppendLine("      CD_KSNKINO )    ");
             sb.AppendLine(" VALUES               ");
-            sb.AppendLine("     (:CD_KAISYA,     ");
+            sb.AppendLine("     (:CD_HANBAITEN,   ");
+            sb.AppendLine("      :CD_KAISYA,     ");
             sb.AppendLine("      :CD_TENPO,      ");
             sb.AppendLine("      :CD_CSTMR,      ");
             sb.AppendLine("      TO_CHAR(SYSDATE, :DD_RAITEN),");
@@ -286,6 +288,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_CSTMR", cstmrCd);
@@ -863,6 +866,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
             sb.AppendLine(" INSERT INTO TVWL306T                              ");
             sb.AppendLine("   (                                               ");
+            sb.AppendLine("     CD_HANBAITEN,                                 ");
             sb.AppendLine("     CD_KAISYA,                                    ");
             sb.AppendLine("     CD_VCL,                                       ");
             sb.AppendLine("     CD_TENPO,                                     ");
@@ -888,6 +892,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   )                                               ");
             sb.AppendLine(" VALUES                                            ");
             sb.AppendLine("   (                                               ");
+            sb.AppendLine("     :CD_HANBAITEN,                                ");
             sb.AppendLine("     :CD_KAISYA,                                   ");
             sb.AppendLine("     :CD_VCL,                                      ");
             sb.AppendLine("     :CD_TENPO,                                    ");
@@ -915,6 +920,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_VCL", vehicleId);
@@ -1113,6 +1119,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 初期ステータス登録(車両作業実績のレコード追加)(AC9L30312) ");
             sb.AppendLine(" INSERT INTO TVWL313T(                                     ");
+            sb.AppendLine("   CD_HANBAITEN,                                           ");
             sb.AppendLine("   CD_KAISYA,                                              ");
             sb.AppendLine("   CD_VCL,                                                 ");
             sb.AppendLine("   NO_WORKACT,                                             ");
@@ -1140,6 +1147,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_SKSIKINO,                                            ");
             sb.AppendLine("   CD_KSNKINO                                              ");
             sb.AppendLine(" ) VALUES(                                                 ");
+            sb.AppendLine("   :CD_HANBAITEN,                                          ");
             sb.AppendLine("   :CD_KAISYA,                                             ");
             sb.AppendLine("   :CD_VCL,                                                ");
             sb.AppendLine("   :NO_WORKACT,                                            ");
@@ -1171,6 +1179,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand cmd = Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
 
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_VCL", vehicleId);
             cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
