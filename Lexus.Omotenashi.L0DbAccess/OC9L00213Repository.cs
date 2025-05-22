@@ -256,15 +256,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" INSERT INTO TVWL227T ");
-                sql.AppendLine(" (CD_RTT,CD_KAOTUTI,CD_CSTMR,KB_ZOKUGARA ");
+                sql.AppendLine(" (CD_HANBAITEN,CD_RTT,CD_KAOTUTI,CD_CSTMR,KB_ZOKUGARA ");
                 sql.AppendLine(" ,DT_SAKUSEI,DT_KOSIN,CD_SKSISYA,CD_KSNSYA,CD_SKSIKINO,CD_KSNKINO) ");
                 sql.AppendLine(" VALUES ");
-                sql.AppendLine(" (:CD_RTT,:CD_KAOTUTI,'0',:KB_ZOKUGARA ");
+                sql.AppendLine(" (:CD_HANBAITEN,:CD_RTT,:CD_KAOTUTI,'0',:KB_ZOKUGARA ");
                 sql.AppendLine(" ,SYSDATE,SYSDATE,:CD_SKSISYA,:CD_KSNSYA,:CD_SKSIKINO,:CD_KSNKINO) ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_RTT", RaitenTutiId);
                 command.Add(":CD_KAOTUTI", FaceNotifyId);
                 command.Add(":KB_ZOKUGARA", RelationVal);

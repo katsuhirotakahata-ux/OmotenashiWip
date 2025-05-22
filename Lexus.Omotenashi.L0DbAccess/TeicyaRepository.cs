@@ -83,6 +83,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 呈茶指示履歴:登録 (AC9L30310) --");
             sb.AppendLine(" INSERT INTO TVWL302T (");
+            sb.AppendLine("   CD_HANBAITEN, ");
             sb.AppendLine("   CD_KAISYA, ");
             sb.AppendLine("   CD_TENPO, ");
             sb.AppendLine("   CD_RTT, ");
@@ -97,6 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_KSNKINO, ");
             sb.AppendLine("   NO_SEQ");
             sb.AppendLine("   )  VALUES (");
+            sb.AppendLine("   :CD_HANBAITEN, ");
             sb.AppendLine("   :CD_KAISYA, ");
             sb.AppendLine("   :CD_TENPO, ");
             sb.AppendLine("   :CD_RTT, ");
@@ -114,6 +116,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_RTT", rttCd);
@@ -393,7 +396,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --来店者_同伴者ステータスに未登録の顧客IDを追加(AC9L30312) ");
             sb.AppendLine(" INSERT INTO TVWL301T ");
-            sb.AppendLine("     (CD_KAISYA,      ");
+            sb.AppendLine("     (CD_HANBAITEN,   ");
+            sb.AppendLine("      CD_KAISYA,      ");
             sb.AppendLine("      CD_TENPO,       ");
             sb.AppendLine("      CD_CSTMR,       ");
             sb.AppendLine("      DD_RAITEN,      ");
@@ -408,7 +412,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_SKSIKINO,    ");
             sb.AppendLine("      CD_KSNKINO )    ");
             sb.AppendLine(" VALUES               ");
-            sb.AppendLine("     (:CD_KAISYA,     ");
+            sb.AppendLine("     (:CD_HANBAITEN,  ");
+            sb.AppendLine("      :CD_KAISYA,     ");
             sb.AppendLine("      :CD_TENPO,      ");
             sb.AppendLine("      :CD_CSTMR,      ");
             sb.AppendLine("      TO_CHAR(SYSDATE, :DD_RAITEN),");
@@ -426,6 +431,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_CSTMR", cstmrCd);
@@ -478,6 +484,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316)(呈茶実績履歴追加) --");
             sb.AppendLine("INSERT INTO TVWL303T ( ");
+            sb.AppendLine("  CD_HANBAITEN,      ");
             sb.AppendLine("  NO_SEQ,            ");
             sb.AppendLine("  CD_KAISYA,         ");
             sb.AppendLine("  CD_TENPO,          ");
@@ -502,6 +509,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CD_SKSIKINO,       ");
             sb.AppendLine("  CD_KSNKINO         ");
             sb.AppendLine(") VALUES (           ");
+            sb.AppendLine("  :CD_HANBAITEN,     ");
             sb.AppendLine("  :NO_SEQ,           ");
             sb.AppendLine("  :CD_KAISYA,        ");
             sb.AppendLine("  :CD_TENPO,         ");
@@ -530,6 +538,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.CommandText = sb.ToString();
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":NO_SEQ", seq);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);

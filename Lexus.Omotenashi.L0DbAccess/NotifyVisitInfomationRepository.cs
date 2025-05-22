@@ -303,7 +303,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" INSERT  ");
                     sql.AppendLine("   INTO TVWL227T ( ");
-                    sql.AppendLine("        CD_RTT ");
+                    sql.AppendLine("        CD_HANBAITEN ");
+                    sql.AppendLine("      , CD_RTT ");
                     sql.AppendLine("      , CD_KAOTUTI ");
                     sql.AppendLine("      , CD_CSTMR ");
                     sql.AppendLine("      , KN_OKYAKUSE ");
@@ -318,7 +319,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNKINO ");
                     sql.AppendLine(" ) ");
                     sql.AppendLine(" VALUES ( ");
-                    sql.AppendLine("        :CD_RTT ");
+                    sql.AppendLine("        :CD_HANBAITEN ");
+                    sql.AppendLine("      , :CD_RTT ");
                     sql.AppendLine("      , :CD_KAOTUTI ");
                     sql.AppendLine("      , :CD_CSTMR ");
                     sql.AppendLine("      , :KN_OKYAKUSE ");
@@ -336,6 +338,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築;
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_RTT", raitenKyakuDto.CdRtt);
                     command.Add(":CD_KAOTUTI", raitenKyakuDto.CdKaotuti);
                     command.Add(":CD_CSTMR", csutomerId);

@@ -357,6 +357,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 車両作業実績の追加  ");
             sb.AppendLine(" INSERT INTO TVWL306T(  ");
+            sb.AppendLine("   CD_HANBAITEN  ,      ");
             sb.AppendLine("   CD_KAISYA     ,      ");
             sb.AppendLine("   CD_VCL        ,      ");
             sb.AppendLine("   CD_TENPO      ,      ");
@@ -381,6 +382,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_SKSIKINO   ,      ");
             sb.AppendLine("   CD_KSNKINO           ");
             sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_HANBAITEN ,      ");
             sb.AppendLine("   :CD_KAISYA    ,      ");
             sb.AppendLine("   :CD_VCL       ,      ");
             sb.AppendLine("   :CD_TENPO     ,      ");
@@ -411,6 +413,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
 
                 /* 主キー */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_VCL", dto.cdVcl);
 
@@ -921,6 +924,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 車両作業実績の追加  ");
             sb.AppendLine(" INSERT INTO TVWL313T(  ");
+            sb.AppendLine("   CD_HANBAITEN,        ");
             sb.AppendLine("   CD_KAISYA,           ");
             sb.AppendLine("   CD_VCL,              ");
             sb.AppendLine("   NO_WORKACT,          ");
@@ -949,6 +953,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_SKSIKINO,         ");
             sb.AppendLine("   CD_KSNKINO           ");
             sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_HANBAITEN,       ");
             sb.AppendLine("   :CD_KAISYA,          ");
             sb.AppendLine("   :CD_VCL,             ");
             sb.AppendLine("   :NO_WORKACT,         ");
@@ -983,6 +988,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
 
                 /* 主キー */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_VCL", dto.cdVcl);
                 cmd.Add(":NO_WORKACT", dto.noActual);
@@ -1575,7 +1581,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("-- 洗車時間枠マスタ登録(AC9L00250)              ");
             sb.AppendLine(" INSERT ");
             sb.AppendLine("   INTO TVWL314M (   ");
-            sb.AppendLine("        CD_KAISYA    ");
+            sb.AppendLine("        CD_HANBAITEN ");
+            sb.AppendLine("      , CD_KAISYA    ");
             sb.AppendLine("      , CD_TENPO     ");
             sb.AppendLine("      , DD_WASHPLAN  ");
             sb.AppendLine("      , TM_WASHHOUR  ");
@@ -1589,7 +1596,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , CD_KSNKINO   ");
             sb.AppendLine(" ) ");
             sb.AppendLine(" VALUES ( ");
-            sb.AppendLine("        :CD_KAISYA    ");
+            sb.AppendLine("        :CD_HANBAITEN ");
+            sb.AppendLine("      , :CD_KAISYA    ");
             sb.AppendLine("      , :CD_TENPO     ");
             sb.AppendLine("      , :DD_WASHPLAN  ");
             sb.AppendLine("      , :TM_WASHHOUR  ");
@@ -1608,6 +1616,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
 
                 /* 主キー */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
@@ -1638,7 +1647,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("-- 洗車時間枠マスタ登録(AC9L00250)              ");
             sb.AppendLine(" INSERT ");
             sb.AppendLine("   INTO TVWL314M (   ");
-            sb.AppendLine("        CD_KAISYA    ");
+            sb.AppendLine("        CD_HANBAITEN ");
+            sb.AppendLine("      , CD_KAISYA    ");
             sb.AppendLine("      , CD_TENPO     ");
             sb.AppendLine("      , DD_WASHPLAN  ");
             sb.AppendLine("      , TM_WASHHOUR  ");
@@ -1652,7 +1662,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , CD_KSNKINO   ");
             sb.AppendLine(" ) ");
             sb.AppendLine(" VALUES ( ");
-            sb.AppendLine("        :CD_KAISYA    ");
+            sb.AppendLine("        :CD_HANBAITEN ");
+            sb.AppendLine("      , :CD_KAISYA    ");
             sb.AppendLine("      , :CD_TENPO     ");
             sb.AppendLine("      , :DD_WASHPLAN  ");
             sb.AppendLine("      , :TM_WASHHOUR  ");
@@ -1673,6 +1684,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 foreach (var data in dto)
                 {
                     /* 主キー */
+                    cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     cmd.Add(":CD_KAISYA", data.CdKaisya);
                     cmd.Add(":CD_TENPO", data.CdTenpo);
                     cmd.Add(":DD_WASHPLAN", data.DdWashplan);
@@ -1938,6 +1950,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 洗車作業人数マスタの追加 ");
             sb.AppendLine(" INSERT INTO TVWL320M(  ");
+            sb.AppendLine("   CD_HANBAITEN,        ");
             sb.AppendLine("   CD_KAISYA,           ");
             sb.AppendLine("   CD_TENPO,            ");
             sb.AppendLine("   NO_WPEOPLE,          ");
@@ -1950,6 +1963,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_SKSIKINO,         ");
             sb.AppendLine("   CD_KSNKINO           ");
             sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_HANBAITEN,       ");
             sb.AppendLine("   :CD_KAISYA,          ");
             sb.AppendLine("   :CD_TENPO,           ");
             sb.AppendLine("   :NO_WPEOPLE,         ");
@@ -1968,6 +1982,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
 
                 /* 主キー */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_TENPO", dto.cdTenpo);
                 cmd.Add(":NO_WPEOPLE", dto.noWashPeople);

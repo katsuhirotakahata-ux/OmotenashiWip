@@ -174,7 +174,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:作成 (AC9L30322)");
             sb.AppendLine(" INSERT INTO TVWL310T");
-            sb.AppendLine("   ( CD_KAISYA,");
+            sb.AppendLine("   ( CD_HANBAITEN,");
+            sb.AppendLine("     CD_KAISYA,");
             sb.AppendLine("     CD_TENPO,");
             sb.AppendLine("     CD_RTT,");
             sb.AppendLine("     NO_RCHIP,");
@@ -194,6 +195,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_KSNKINO,");
             sb.AppendLine("     DD_TAITEN)");
             sb.AppendLine(" SELECT");
+            sb.AppendLine("     :CD_HANBAITEN,");
             sb.AppendLine("     CD_KAISYA,");
             sb.AppendLine("     CD_TENPO,");
             sb.AppendLine("     CD_RTT,");
@@ -221,6 +223,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_RTT", rttCd);
@@ -452,7 +455,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --お客様チップ作成 (AC9L30323-3) ");
             sb.AppendLine("  INSERT INTO TVWL310T ");
-            sb.AppendLine("    ( CD_KAISYA, 　　　");
+            sb.AppendLine("    ( CD_HANBAITEN,    ");
+            sb.AppendLine("      CD_KAISYA, 　　　");
             sb.AppendLine("      CD_TENPO,  　　　");
             sb.AppendLine("      CD_RTT,          ");
             sb.AppendLine("      CD_CSTMR,        ");
@@ -472,6 +476,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KSNKINO,      ");
             sb.AppendLine("      DD_TAITEN)       ");
             sb.AppendLine("  SELECT               ");
+            sb.AppendLine("      :CD_HANBAITEN,   ");
             sb.AppendLine("      CD_KAISYA,       ");
             sb.AppendLine("      CD_TENPO,        ");
             sb.AppendLine("      :CD_RTT,         ");
@@ -498,6 +503,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_RTT", RttCd);
@@ -528,7 +534,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --お客様チップ作成 (AC9L30323-3) ");
             sb.AppendLine("  INSERT INTO TVWL310T ");
-            sb.AppendLine("    ( CD_KAISYA, 　　　");
+            sb.AppendLine("    ( CD_HANBAITEN,    ");
+            sb.AppendLine("      CD_KAISYA, 　　　");
             sb.AppendLine("      CD_TENPO,  　　　");
             sb.AppendLine("      CD_RTT,          ");
             sb.AppendLine("      CD_CSTMR,        ");
@@ -551,6 +558,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KSNKINO,      ");
             sb.AppendLine("      DD_TAITEN)       ");
             sb.AppendLine("  VALUES(              ");
+            sb.AppendLine("      :CD_HANBAITEN,   ");
             sb.AppendLine("      :CD_KAISYA,      ");
             sb.AppendLine("      :CD_TENPO,       ");
             sb.AppendLine("      :CD_RTT,         ");
@@ -577,6 +585,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_RTT", RttCd);
@@ -609,7 +618,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --お客様チップ作成 (AC9L30323-4) ");
             sb.AppendLine("  INSERT INTO TVWL301T ");
-            sb.AppendLine("   (CD_KAISYA,         ");
+            sb.AppendLine("   (CD_HANBAITEN,      ");
+            sb.AppendLine("    CD_KAISYA,         ");
             sb.AppendLine("    CD_TENPO,          ");
             sb.AppendLine("    CD_CSTMR,          ");
             sb.AppendLine("    DD_RAITEN,         ");
@@ -623,7 +633,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    CD_SKSIKINO,       ");
             sb.AppendLine("    CD_KSNKINO )       ");
             sb.AppendLine("  VALUES               ");
-            sb.AppendLine("   (:CD_KAISYA,        ");
+            sb.AppendLine("   (:CD_HANBAITEN,     ");
+            sb.AppendLine("    :CD_KAISYA,        ");
             sb.AppendLine("    :CD_TENPO,         ");
             sb.AppendLine("    :CD_CSTMR,         ");
             sb.AppendLine("    TO_CHAR(SYSDATE, :FORMAT),");
@@ -639,6 +650,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", CstmrCd);
