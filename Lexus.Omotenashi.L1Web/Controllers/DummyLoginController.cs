@@ -95,6 +95,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 //Model.ReturnUrl = returnUrl;
                 return View(Model);
             }
+            else if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
+            {
+                Model.Id = loginId;
+                Model.Message = "ログインに失敗しました。";
+                Model.ReturnUrl = TopPageUrl;
+                return View(Model);
+            }
             else
             {
                 Response.Cookies[UserIdCookieName].Value = loginId;

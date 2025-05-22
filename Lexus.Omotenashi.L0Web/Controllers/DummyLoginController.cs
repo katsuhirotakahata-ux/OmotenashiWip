@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             return View(Model);
         }
-        
+
         /// <summary>
         /// POSTされたログインID、パスワードでログイン処理
         /// </summary>
@@ -101,6 +101,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info("Login end(Error userInfo)");
                 Model.Id = loginId;
                 Model.ReturnUrl = returnUrl ?? TopPageUrl;
+                return View(Model);
+            }
+            else if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
+            {
+                Model.Id = loginId;
+                Model.Message = "ログインに失敗しました。";
+                Model.ReturnUrl = TopPageUrl;
                 return View(Model);
             }
             else

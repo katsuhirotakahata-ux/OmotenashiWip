@@ -8,7 +8,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class UserInfo
     {
-         /// <summary>
+        /// <summary>
         /// 会社コード
         /// </summary>
         public string CdKaisya { get; set; }
@@ -49,5 +49,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 最新更新日
         /// </summary>
         public DateTime DdSaisinUp { get; set; }
+
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string CdHanbaiten { get; set; }
     }
 }
