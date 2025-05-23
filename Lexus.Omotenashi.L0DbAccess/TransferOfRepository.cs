@@ -133,8 +133,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_RTT "
               + ") "
               + "VALUES ( "
-              + "       TVWL022S.NEXTVAL "
-              + "     , :CD_HANBAITEN "
+              + "       :CD_HANBAITEN "
+              + "     , TVWL022S.NEXTVAL "
               + "     , :CD_KAISYA "
               + "     , :CD_TENPO "
               + "     , :CD_CSTMR "
@@ -418,8 +418,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var sql = @"
                                 INSERT 
                                 INTO TVWL022T( 
-                                      CD_MSOKLIST
-                                    , CD_HANBAITEN
+                                      CD_HANBAITEN
+                                    , CD_MSOKLIST
                                     , CD_KAISYA
                                     , CD_TENPO
                                     , CD_CSTMR
@@ -440,8 +440,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_RTT
                                 ) 
                                 SELECT
-                                    TVWL022S.NEXTVAL
-                                    , :CD_HANBAITEN
+                                      :CD_HANBAITEN
+                                    , TVWL022S.NEXTVAL
                                     , CD_KAISYA
                                     , CD_TENPO
                                     , CD_CSTMR

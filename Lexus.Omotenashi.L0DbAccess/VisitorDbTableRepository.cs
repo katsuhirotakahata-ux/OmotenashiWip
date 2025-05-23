@@ -416,7 +416,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
                 /* 主キー */
-                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_VCL", dto.cdVcl);
 
@@ -990,8 +989,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.CommandText = sb.ToString();
 
-                /* 主キー */
+                /* 販売店コード */
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                /* 主キー */
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_VCL", dto.cdVcl);
                 cmd.Add(":NO_WORKACT", dto.noActual);
@@ -1618,8 +1619,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.CommandText = sb.ToString();
 
-                /* 主キー */
+                /* 販売店コード */
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                /* 主キー */
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
@@ -1686,8 +1689,10 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 foreach (var data in dto)
                 {
-                    /* 主キー */
+                    /* 販売店コード */
                     cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                    /* 主キー */
                     cmd.Add(":CD_KAISYA", data.CdKaisya);
                     cmd.Add(":CD_TENPO", data.CdTenpo);
                     cmd.Add(":DD_WASHPLAN", data.DdWashplan);
@@ -1984,8 +1989,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.CommandText = sb.ToString();
 
-                /* 主キー */
+                /* 販売店コード */
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                /* 主キー */
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_TENPO", dto.cdTenpo);
                 cmd.Add(":NO_WPEOPLE", dto.noWashPeople);
