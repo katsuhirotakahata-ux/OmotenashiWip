@@ -575,7 +575,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.CommandText = sql.ToString();
 
                         // パラメータ構築
-                        command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                        command.Add(":CD_HANBAITEN", ChangeNulltoDBNull(this.HanbaitenCd));
                         command.Add(":CD_RTT", ChangeNulltoDBNull(rttCd));
                         command.Add(":CD_KAISYA", ChangeNulltoDBNull(kaisyaCd));
                         command.Add(":CD_TENPO", ChangeNulltoDBNull(tenpoCd));

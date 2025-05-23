@@ -894,7 +894,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sql.ToString();
 
             // パラメータ構築
-            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);// 販売店コード
             command.Add(":NEW_CD_RTT", ChangeNulltoDBNull(dto.CdRtt));// 来店通知ID
             command.Add(":DT_KENTI", ChangeNulltoDBNull(dto.DtKenti));// 検知日時
             command.Add(":DT_UKETSIKE", ChangeNulltoDBNull(dto.DtUketsike));// 受付日時
