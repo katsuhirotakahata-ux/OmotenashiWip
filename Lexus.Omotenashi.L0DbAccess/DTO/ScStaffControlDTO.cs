@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>カラム名：戻り時間</summary>
         public const string DT_SCMODORI = "DT_SCMODORI";
 
-                /// <summary>カラム名：会社コード</summary>
+        /// <summary>カラム名：販売店コード</summary>
         public const string CD_HANBAITEN = "CD_HANBAITEN";
         #endregion
 
