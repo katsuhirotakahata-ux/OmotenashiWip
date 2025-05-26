@@ -176,6 +176,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int cnt = 0;
             bool flSelfOpen = false;
 
+            dto.hanbaitenCd = this.ServiceContext.HanbaitenCd;
+
             // コネクション判定
             if (this.DbContext.Connection.State != ConnectionState.Open)
             {

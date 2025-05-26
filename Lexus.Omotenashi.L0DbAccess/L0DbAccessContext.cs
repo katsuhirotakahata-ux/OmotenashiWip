@@ -820,18 +820,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.Append(dto.TableName);
             sb.AppendFormat(" ({0}) ",
                 String.Join(", ",
-                new[] { "CD_HANBAITEN" },
                     insColumns.Select(c => c.Name).Concat(seqColumns.Select(c => c.Name))));
             sb.Append(" VALUES ");
             sb.AppendFormat("({0})",
                 String.Join(", ",
-                new[] { ":CD_HANBAITEN" },
                     insColumns.Select(c => ":" + c.Name).Concat(seqColumns.Select(s => s.Value + ".NEXTVAL"))));
 
             var cmd = this.Connection.CreateCommand();
 
             cmd.CommandText = sb.ToString();
-            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             if (txn != null)
                 cmd.Transaction = txn;
 

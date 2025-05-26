@@ -1330,7 +1330,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sb.ToString();
 
                     // パラメータ構築
-                    command.Add(":CD_HANBAITEN", IdkaoTuti);
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_KAOTUTI", IdkaoTuti);
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_KAOTOROKU", IdkaoTouroku);
