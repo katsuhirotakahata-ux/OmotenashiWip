@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                   + "     , CD_KSNKINO) "
                   + "VALUES ( "
                   + "       :CD_HANBAITEN "
-                  + "       :CD_KAISYA1 "
+                  + "     , :CD_KAISYA1 "
                   + "     , :CD_TENPO1 "
                   + "     , :CD_TUTI1 "
                   + "     , (SELECT NVL(MAX(NO_TUTI), 0) + 1 "
