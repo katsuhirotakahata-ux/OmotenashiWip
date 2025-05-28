@@ -856,13 +856,13 @@ var L30332Const;
         /**
          * 顧客チップのクリックイベント(詳細時)
          */
-        onbtnChipClickDeatail: function (id, chipno, type) {
+        onbtnChipClickDeatail: function (id, chipno, customerNo, type) {
 
             // ロードパネルを出す
             L3Common.Loading();
 
             // 詳細画面を表示する
-            SC9L00243.Show(id, chipno,
+            SC9L00243.Show(id, chipno, customerNo,
                 "",
                 "2", "2", "2", "2", "2", "2",
                 L30332.detailLoadComp,

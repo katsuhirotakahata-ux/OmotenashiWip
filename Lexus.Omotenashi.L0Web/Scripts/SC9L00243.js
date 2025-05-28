@@ -392,7 +392,7 @@ SC9L00243.callSC9L00228 = function () {
         SC9L00243.showLoadingRightInfo();
         $('#overlay').hide();
         // ヘッダー情報リロード
-        SC9L00243.reloadHeader(SC9L00243.rttId);
+          SC9L00243.reloadHeader(SC9L00243.rttId, SC9L00243.cstmrCd);
         // 予約情報リロード
         SC9L00243.reloadReservation(SC9L00243.rttId);
         // ご用命、申送り、留意事項リロード
@@ -403,7 +403,7 @@ SC9L00243.callSC9L00228 = function () {
       function () {
         $('#overlay').hide();
         // ヘッダー情報リロード
-        SC9L00243.reloadHeader(SC9L00243.rttId);
+          SC9L00243.reloadHeader(SC9L00243.rttId, SC9L00243.cstmrCd);
       });
   };
 
@@ -743,12 +743,13 @@ SC9L00243.reloadReservation = function (cdRtt) {
 /**
  * ヘッダー情報リロード
  */
-SC9L00243.reloadHeader = function (cdRtt) {
+SC9L00243.reloadHeader = function (cdRtt, cstmrCd) {
   // ローディングアイコン
   // $("#LinkedListLoading").show();
 
   var postParam = {
-    cdRtt: cdRtt
+      cdRtt: cdRtt,
+      cstmrCd: cstmrCd
   };
 
   $.ajax({

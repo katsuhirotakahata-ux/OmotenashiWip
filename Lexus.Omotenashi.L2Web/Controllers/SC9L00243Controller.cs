@@ -102,6 +102,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // パラメータ取得
                 this.Model.CdRtt = GetId("rttId");
                 this.Model.ChipNo = GetId("chipNo");
+                decimal cstmrCd = GetId("cstmrCd");
                 this.Model.BackUrl = Request["backUrl"];
                 this.Model.ModeM = Request["modeM"];
                 this.Model.ModeD = Request["modeD"];
@@ -118,7 +119,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen, "1");
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, cstmrCd, UserInfo.CdSyozoTen, "1");
                 this.Model.CstmrCd = this.Model.DetailCommonHeader.CdCstmr;
                 this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
 
@@ -503,7 +504,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns></returns>
-        public ActionResult ReloadHeader(decimal cdRtt)
+        public ActionResult ReloadHeader(decimal cdRtt,decimal cstmrCd)
         {
             try
             {
@@ -515,7 +516,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen, "1");
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, cstmrCd, UserInfo.CdSyozoTen, "1");
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
