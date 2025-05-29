@@ -419,7 +419,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
 
                 // ReservationBoardへのPush
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -467,7 +467,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
 
@@ -512,7 +512,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                 // 詳細共通ヘッダー作成処理
                 this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen, "1");
@@ -543,7 +543,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                 // お好み取得
                 string Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
@@ -624,7 +624,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public bool IsRePresentationAlertFlag(decimal count, decimal rttCd, string kaisyaCd, string tenpoCd)
         {
             // データ取得
-            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
             // 来店者情報取得
             DataTable visitorInformation = l0Context.SC9L00243Service.GetVisitorInformation(rttCd, kaisyaCd, tenpoCd);
             // 再呈茶アラートフラグ(isAlert)
@@ -739,7 +739,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }
@@ -797,7 +797,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
-            var l0SvcCon = new L0ServiceContext(FUNC_ID);
+            var l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))

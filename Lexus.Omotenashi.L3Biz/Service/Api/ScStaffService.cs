@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return ret;
 
             // L0コンテキスト取得
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             // SC紐づけを解除する
             int cancel = context.ScStaffControlService.SetScOutaiCancel(cp, rttId);

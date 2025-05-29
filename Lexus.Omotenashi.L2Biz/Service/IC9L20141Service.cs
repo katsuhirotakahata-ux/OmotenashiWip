@@ -419,6 +419,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ret = 0;
             TVWL106TDTO dto = new TVWL106TDTO();
             L0DbAccessContext l0DbAc = new L0DbAccessContext("IC9L20141");
+            l0DbAc.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
 
             try
@@ -657,6 +658,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             var ret = 0;
             var l0DbAc = new L0DbAccessContext("IC9L20141");
+            l0DbAc.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             ret = l0DbAc.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
             return ret;  

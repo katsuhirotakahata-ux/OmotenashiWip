@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 String syainCd = string.Empty;                                  // 社員コード
 
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
                 // 来店通知ID
                 if (tWashFrameInfoList[0].cdRtt == null)

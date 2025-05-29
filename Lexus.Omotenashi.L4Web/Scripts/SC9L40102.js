@@ -28,6 +28,10 @@ SC9L40102.MasterMaintenancePath = '/SC9L00251';
  */
 SC9L40102.UpdateWashWaitTimeTutiId = ['2150', '2320', '2340'];
 /**
+ * 販売店コード
+ */
+SC9L40102.cdHanbaiten = '';
+/**
  * 会社コード
  */
 SC9L40102.cdKaisya = '';
@@ -202,6 +206,7 @@ SC9L40102.LoadVehicleList = function () {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
             'cdSyain': SC9L40102.cdSyain,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 全データの読み込みが完了
@@ -263,6 +268,7 @@ SC9L40102.LoadAndon = function () {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
             'cdSyain': SC9L40102.cdSyain,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 全データの読み込みが完了
@@ -304,6 +310,7 @@ SC9L40102.GetFinishList = function () {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
             'cdSyain': SC9L40102.cdSyain,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 完了車両データの読み込みが完了
@@ -332,6 +339,7 @@ SC9L40102.Commit = function (cdVcl, rttId, cdStatus) {
             'rttId': rttId,
             'cdStatus': cdStatus,
             'cdSyain': SC9L40102.cdSyain,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 更新していない場合
@@ -371,6 +379,7 @@ SC9L40102.GetWashWaitTime = function () {
         data: {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 洗車待ち時間セット
@@ -409,6 +418,7 @@ SC9L40102.GetWorkerNumber = function () {
         data: {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
+            'cdHanbaiten': SC9L40102.cdHanbaiten,
         },
         success: function (data) {
             // 作業人数セット

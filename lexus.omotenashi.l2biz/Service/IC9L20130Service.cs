@@ -640,7 +640,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     var resultCode = "0";
 
                     // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する 2024/05/15 顔認証設定追加対応 ADD
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, this.ServiceContext.HanbaitenCd);
                     var l2Settings = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock);
                     var reservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationTohoSetting);
                     var reservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationCarSetting);

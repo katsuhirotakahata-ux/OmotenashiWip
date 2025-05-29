@@ -15,6 +15,11 @@ namespace Lexus.Omotenashi.L4Biz.Models
         public string PushUserId { set; get; }
 
         /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string CdHanbaiten { set; get; }
+
+        /// <summary>
         /// 会社コード
         /// </summary>
         public string CdKaisya { set; get; }

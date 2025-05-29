@@ -1001,7 +1001,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string logictype = string.Empty;
             try
             {
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, this.ServiceContext.HanbaitenCd);
                 var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001") ?? new SettingMasterModel();
                 var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002") ?? new SettingMasterModel();
                 var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003") ?? new SettingMasterModel();
@@ -1106,6 +1106,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
 
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
                         kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr, null);
@@ -1243,7 +1244,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 // 予定情報よりおもてなし顧客Entity生成
                 TVWL101TDTO firstRow = reservationEntityList.First();
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, this.ServiceContext.HanbaitenCd);
                 TVWL010TDTO customerEntity = l0ServiceContext.NotifyVisitInfomationService.GetCustomerInfo(firstRow.CdCstmr);
 
                 // 予定情報よりおもてなし車両Entityを生成

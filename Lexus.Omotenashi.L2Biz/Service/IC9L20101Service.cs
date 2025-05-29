@@ -449,6 +449,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
 
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
                         kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr,null);
@@ -662,10 +663,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="rttCd">来店通知ID</param>
         public void PrintKeyTagLabel(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
 
             // おもてなし-1155 y.abe 2019/06/28 START
             L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+            l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             var dto = l0DbAccessContext.KeyTagLabel.GetKagiTag(rttCd);
             if (dto == null)
             {
@@ -695,6 +697,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public decimal? GetNoWash(string yoyakuCd, string kaisyaCode, string tenpoCode)
         {
             L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+            l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd),kaisyaCode,tenpoCode);
             return noWash;
         }

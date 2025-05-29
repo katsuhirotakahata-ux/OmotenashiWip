@@ -583,7 +583,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             string FORMAT = "yyyy/MM/dd HH:mm";
 
-            var l0Context = new L0ServiceContext(FUNC_ID);
+            var l0Context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
             var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, null);
 
             var list3 = new List<PrivateRoomReservInfo>();
@@ -630,7 +630,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 yoyakuDeci[i] = Decimal.Parse(yoyakuArr[i]);
             }
 
-            var l0Context = new L0ServiceContext(FUNC_ID);
+            var l0Context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
             var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, yoyakuDeci);
 
             foreach (var fr in fReserv)

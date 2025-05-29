@@ -343,7 +343,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     this.Context.Success();
 
                     // ReservationBoardへのPush
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101", this.UserInfo.CdHanbaiten);
                     l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
                 }
                 else
@@ -496,7 +496,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     this.Context.Success();
 
                     // ReservationBoardへのPush
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101", this.UserInfo.CdHanbaiten);
                     l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                     Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -559,7 +559,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
-            var l0SvcCon = new L0ServiceContext(FuncId);
+            var l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))

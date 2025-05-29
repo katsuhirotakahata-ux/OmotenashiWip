@@ -273,7 +273,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 // 通知送信
-                var context = new L0ServiceContext(func_id);
+                var context = new L0ServiceContext(func_id, this.ServiceContext.HanbaitenCd);
 
                 context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, PUSHID_RFID_UPDATE, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + PUSHID_RFID_UPDATE + ")"));

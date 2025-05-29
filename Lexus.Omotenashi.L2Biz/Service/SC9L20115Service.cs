@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             SC9L20115AreaData ret = new SC9L20115AreaData();
             ret.dispAreaType = type;
             ret.kaisyaCode = kaisyaCd;
@@ -196,7 +197,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return;
             }
 
-            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
 
             Task pushTask = Task.Run(() =>
             {
@@ -347,6 +348,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             decimal id;
 
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             id = l0DbCon.NotifyVisitRepository.GetRttCd();
 
             return id;
@@ -360,6 +362,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             decimal cdRtt;
 
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             //cdRtt = l0DbCon.NotifyVisitRepository.GetRttCd();
             cdRtt = l0DbCon.NotifyVisitRepository.GetCdRttFromCdVclCdCstmr(CdKaisya, TempoCd, OutCdVcl, OutCdCstmr);
 
@@ -481,6 +484,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public void CombineCarInfo(decimal dropRaitenTutiId, decimal dropSyaryoId, decimal dragKokyakuId, decimal dragRaitenTutiId)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             var newSyaryoId = l0DbCon.NotifyVisitRepository.GetVclCd();
 
             // ドロップ先の車両基本をドラッグ元の車両基本としても追加
@@ -514,6 +518,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public void TempRegisterFaceLink(List<FaceChipData> draggedFaceList, decimal dropRaitenTutiId, decimal dropKokyakuId, decimal dragRaitenTutiId)
         {
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             foreach (FaceChipData draggedFace in draggedFaceList)
             {
                 // 顔通知履歴の状態区分を1（連携前）に修正

@@ -199,7 +199,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
                 // 退店通知
-                L3ServiceContext cont = new L3ServiceContext(FUNC_ID);
+                L3ServiceContext cont = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 cont.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, CommonParam, Decimal.Parse(id), Decimal.Parse(chipNo), outsideInfo.ExistKbn);
 
                 // 顧客情報更新通知

@@ -3105,7 +3105,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 通知送信
                 // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
-                L0ServiceContext l0Context = new L0ServiceContext(funcId);
+                L0ServiceContext l0Context = new L0ServiceContext(funcId, this.ServiceContext.HanbaitenCd);
                 l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, item, parameters);
             }
             Log.Trace("おもてなし-1219 SendResultWash通知送信 終了");

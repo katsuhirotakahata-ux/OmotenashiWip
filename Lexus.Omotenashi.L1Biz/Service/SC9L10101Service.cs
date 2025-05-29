@@ -121,8 +121,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
+            l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
 
 
@@ -137,7 +138,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.KbService = this.DbContext.SC9L10101Repository.GetServiceKb(kaisyaCd, tenpoCd);
             model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, this.ServiceContext.HanbaitenCd);
             model.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd, tenpoCd, "L00", "0050", "0");
             var noShowSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd,
                                                                                 tenpoCd,
@@ -783,7 +784,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
         {
-            var l0SvcCon = new L0ServiceContext("SC9L10101");
+            var l0SvcCon = new L0ServiceContext("SC9L10101", this.ServiceContext.HanbaitenCd);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))

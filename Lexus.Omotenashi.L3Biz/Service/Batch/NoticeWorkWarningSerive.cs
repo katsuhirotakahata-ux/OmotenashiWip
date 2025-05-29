@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="parameters">パラメータ</param>
         private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
-            L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             L0cont.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
             
@@ -295,6 +295,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Parameter["TEAFAV"] = data.MjRtMemo;
 
             L0DbAccessContext l0db = new L0DbAccessContext(ProgramId);
+            l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             Parameter["LTCFLG"] = l0db.CustomerDetails.GetLtcFlag(data.CdCstmr, commonParam.cdKaisya);
 
             //3-1.	iPhone（AS用)へ来店通知する
@@ -368,6 +369,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Parameter["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + data.MjSKaoImg;
 
             L0DbAccessContext l0db = new L0DbAccessContext(ProgramId);
+            l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             Parameter["LTCFLG"] = l0db.CustomerDetails.GetLtcFlag(data.CdCstmr, commonParam.cdKaisya);
 
             //3-1.	iPhone（AS用)へ通知する

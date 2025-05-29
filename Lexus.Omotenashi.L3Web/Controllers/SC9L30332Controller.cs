@@ -625,11 +625,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (ret == L3VisitorService.TAITEN_CODE.OK)
             {
                 // 退店通知送信
-                L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                L3ServiceContext l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
 
                 // ReservationBoard_Push
-                var l0context = new L0ServiceContext(FUNC_ID);
+                var l0context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 l0context.SendNotifyUpdateReservationInfo.Leave(cp.cdKaisya, cp.cdTenpo);
             }
 
@@ -678,7 +678,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (ret != 0)
                 {
                     // コンテキスト再生成
-                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                     // お客様行先管理へのPush通知
                     l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(ret), tFloor, areaCd, tableNo, "0");
@@ -777,7 +777,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (ReturnCode.SUCCESS == ret)
                 {
-                    var l3context = new L3ServiceContext(FUNC_ID);
+                    var l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                     string kbn = "0";
                     if (delay == "1")
                     {
@@ -852,7 +852,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 this.Context.Success();
 
-                L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID);
+                L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                 // 顧客画面へ通知を送信する
                 l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
@@ -955,7 +955,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (ret == ReturnCode.SUCCESS)
                     {
                         // コンテキスト再生成
-                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                         // SC紐づけ通知
                         l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, dRttId, true);
@@ -1010,7 +1010,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (ret == ReturnCode.SUCCESS)
                     {
                         // コンテキスト再生成
-                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                         // SC紐づけ通知
                         l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, aRttId, false);
@@ -1055,7 +1055,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // コンテキスト再生成
-                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                     // SC在店設定変更通知
                     l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
@@ -1128,7 +1128,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 洗車ボードへ通知送信
                 Dictionary<string, string> param = new Dictionary<string, string>();
                 param.Add("TUTI", rttId.ToString());
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 l0Context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "3300", param);
 
                 return Json(ret);
@@ -1198,7 +1198,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult UpdateRFID(decimal cdRtt, string mjTagInfo)
         {
             bool result;
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
             result = context.RFtagInfo.UpdateRFID(UserInfo.CdKaisya,
                                                   UserInfo.CdSyozoTen.PadRight(3, ' '),
                                                   cdRtt,
@@ -1223,7 +1223,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
 
             bool result;
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
             result = context.RFtagInfo.DeleteRFID(UserInfo.CdKaisya,
                                                   UserInfo.CdSyozoTen.PadRight(3, ' '),
                                                   cdRtt,

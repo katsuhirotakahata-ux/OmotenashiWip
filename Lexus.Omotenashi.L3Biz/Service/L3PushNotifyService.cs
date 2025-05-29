@@ -716,7 +716,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             try
             {
                 // 通知送信
-                var context = new L0ServiceContext(funcId);
+                var context = new L0ServiceContext(funcId, this.ServiceContext.HanbaitenCd);
                 context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
 
                 string strparam = "";
@@ -844,6 +844,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // メインチップもしくは、最後のコピーチップ
             var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cp.cdKaisya, cp.cdTenpo, rtt, noChip, cstmrId);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(funcId);
+            l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             string LtcFlg = l0db.CustomerDetails.GetLtcFlag(cstmrId, cp.cdKaisya);
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
             var param = GetCommonParameter(cp);
