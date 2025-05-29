@@ -171,9 +171,9 @@ var L30337Const;
             var attr = L30337.getChipCustomAttributes(chip);
 
             // 詳細表示要求.
-            if (L30337.ShowDetailView && attr.id != '' && attr.chipNo != '' && attr.customerNo != '') {
+            if (L30337.ShowDetailView && attr.id != '' && attr.chipNo != '' && attr.mCustomerNo != '') {
 
-                L30337.ShowDetailView(attr.id, attr.chipNo, attr.customerNo);
+                L30337.ShowDetailView(attr.id, attr.chipNo, attr.mCustomerNo);
             }
         },
 
