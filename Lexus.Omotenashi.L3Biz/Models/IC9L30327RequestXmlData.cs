@@ -72,6 +72,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         {
             #region 変数
             /// <summary>
+            /// CdHanbaitenタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            private String outCdHanbaiten;
+
+            /// <summary>
             /// CdKaisyaタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
@@ -104,6 +110,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
             #endregion
 
             #region プロパティ
+
+            /// <summary>
+            /// CdHanbaitenタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public String CdHanbaiten
+            {
+                get { return outCdHanbaiten; }
+                set { outCdHanbaiten = value; }
+            }
 
             /// <summary>
             /// CdKaisyaタグ用のプロパティ

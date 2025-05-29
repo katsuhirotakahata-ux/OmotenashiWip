@@ -1657,6 +1657,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20132RequestXmlData(reqXml);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.HanbaitenCode))
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
+                }
+                else
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // ゲートカメラ情報の取得
                 gcList = l2ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
@@ -1747,6 +1757,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20134RequestXmlData(reqXml);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.HanbaitenCode))
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
+                }
+                else
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 //来店通知情報を取得する
                 // 排他フラグ
@@ -2042,6 +2064,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 //入力チェック
                 l2ServiceContext.IC9L20136Service.CheckData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 //顔認証紐付結果取得更新
                 l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.KbGet, ref ResultList);
 
@@ -2259,6 +2291,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // リクエストデータの項目チェックを実施
                     resultList = l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+
+                    // 販売店コードをコンテキストに設定する
+                    if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                    {
+                        l0ServiceContent.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                        l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                    }
+                    else
+                    {
+                        l0ServiceContent.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                        l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                    }
+
                     if (resultList.Count != 0 && !resultList[0].resultCode.Equals(WebServiceUtil.Succeed))
                     {
                         // トランザクション終了[ロールバック]
@@ -2513,6 +2558,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 //入力チェック
                 l2ServiceContext.IC9L20144Service.CheckData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 //来店目的取得
                 l2ServiceContext.IC9L20144Service.GetMokutekiMasterInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
 
@@ -2625,6 +2680,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 //入力チェック
                 l2ServiceContext.IC9L20153Service.CheckData(xmlData);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 //その他ご用命情報取得
                 l2ServiceContext.IC9L20153Service.GetGoyomeiMasterInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);

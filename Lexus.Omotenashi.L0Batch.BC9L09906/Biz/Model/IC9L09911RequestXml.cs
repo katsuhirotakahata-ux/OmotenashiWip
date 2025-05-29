@@ -82,6 +82,12 @@
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "UpdateDate", IsNullable = false)]
             private string outUpdateDate;
 
+            /// <summary>
+            /// CdHanbaitenタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            private string outCdHanbaiten;
+
             #endregion
 
             #region 公開プロパティ
@@ -104,6 +110,16 @@
             {
                 get { return outUpdateDate; }
                 set { outUpdateDate = value; }
+            }
+
+            /// <summary>
+            /// CdHanbaitenタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public string CdHanbaiten
+            {
+                get { return outCdHanbaiten; }
+                set { outCdHanbaiten = value; }
             }
 
             #endregion

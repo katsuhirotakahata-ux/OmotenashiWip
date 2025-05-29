@@ -22,6 +22,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string TransmissionDate { get; private set; }
 
         /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string HanbaitenCode { get; private set; }
+
+        /// <summary>
         /// 会社コード
         /// </summary>
         public string KaisyaCode { get; private set; }
@@ -107,6 +112,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// </summary>
             public static readonly string FgCancel = "007";
 
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "008";
+
         }
 
         /// <summary>
@@ -118,6 +128,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// 送信日付
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード
@@ -166,6 +181,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             // Detailノードの値設定
             XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Detail");
             KaisyaCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKaisya"));
+            HanbaitenCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdHanbaiten"));
             TenpoCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo"));
             NotifyVisitId = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdNotifyVisit"));
             WelcomeStaffCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdWelcomeStaff"));
@@ -181,6 +197,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             // 送信日付
             WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(HanbaitenCode, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
             // 会社コード
             WebServiceUtil.CheckItemValue(KaisyaCode, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);

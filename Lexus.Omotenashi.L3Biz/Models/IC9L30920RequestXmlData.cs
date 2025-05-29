@@ -46,6 +46,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class RootDetail
         {
             /// <summary>
+            /// CdHanbaitenタグ用のプロパティ
+            /// </summary>
+            [XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public String CdHanbaiten { get; set; }
+
+            /// <summary>
             /// CdKaisyaタグ用のプロパティ
             /// </summary>
             [XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]

@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 店内エリアコード
             /// </summary>
             public static readonly string TenpoAreaCode = "004";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "005";
         }
 
         #endregion
@@ -86,6 +91,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode,
                     WebServiceUtil.ErrorTypeMessage.Necessary);
             }
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode,
+                WebServiceUtil.ItemType.OPTIONAL, PgConst.XmlItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode,
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);

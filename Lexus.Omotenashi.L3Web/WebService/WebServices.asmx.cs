@@ -84,6 +84,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // エリア一覧情報の取得
                 tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
             }
@@ -249,6 +259,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30327Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // エリア一覧情報の取得
                 tCustomerList = l3ServiceContext.IC9L30327Service.GetAreaVisitors(xmlData.Detail.CdKaisya,
                                                                                   xmlData.Detail.CdTenpo,
@@ -329,6 +349,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30329Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // 顧客情報の取得
                 custmerInfo = l3ServiceContext.IC9L30329Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
                                                                                 xmlData.Detail.CdTenpo, 
@@ -404,6 +434,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30330Service.CheckXmlData(xmlData);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 // 共通キークラスにデータ挿入
                 ck.KaisyaCd = xmlData.Detail.CdKaisya;
@@ -662,8 +702,19 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L30414RequestXmlData(reqXml);
 
-                // 洗車待ち時間の取得
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.HanbaitenCode))
+                {
+                    l0SvcCon.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
+                }
+                else
+                {
+                    l0SvcCon.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
+                // 洗車待ち時間の取得
                 carWashWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
             catch (WebServiceException wex)
@@ -767,6 +818,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 //入力チェック
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 //回送指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
@@ -873,6 +934,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 //入力チェック
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // お見送り指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
@@ -956,6 +1027,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30505Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                string cdHanbaiten = ConfigurationManager.AppSettings["CD_HANBAITEN"];
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    cdHanbaiten = xmlData.Detail.CdHanbaiten;
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    cdHanbaiten = ConfigurationManager.AppSettings["CD_HANBAITEN"];
+                }
+
                 // 作業応対登録
                 int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit,
                                                                               xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
@@ -999,7 +1082,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                         //3-1.	iPhone（AS用)へ来店通知する
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID, cdHanbaiten);
                         L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
                     }
@@ -1127,6 +1210,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 //入力チェック
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // 作業通知指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
@@ -1208,6 +1301,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30917Service.CheckXmlData(xmlData);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 // 洗車実績登録
                 cnt = l3ServiceContext.IC9L30917Service.WashWorkRegist(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.KbnWash,
@@ -1296,6 +1399,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30919Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // 洗車枠時間取得
                 int washTime = l3ServiceContext.IC9L30919Service.GetWashHourSpec(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
 
@@ -1381,6 +1494,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30920Service.CheckXmlData(xmlData);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l3ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 try
                 {
