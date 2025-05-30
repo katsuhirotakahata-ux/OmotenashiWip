@@ -239,13 +239,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.Campaign = "&nbsp;"; // キャンペーン
             }
             model.FgTanjyobi = dto.FgTanjyobi; // 誕生日
-
-            if (!string.IsNullOrEmpty(dto.MjSntagyme))
+            if (!string.IsNullOrEmpty(dto.MjSntagyme) && !dto.MjSntagyme.Equals("0"))
             {
-                model.FgGoyomei = "1";
+                    model.FgGoyomei = "1";
             }
-
-            if (!string.IsNullOrEmpty(dto.MjDaisyame))
+            if (!string.IsNullOrEmpty(dto.MjDaisyame) && !dto.MjDaisyame.Equals("0"))
             {
                 model.FgDaisya = "1";
             }

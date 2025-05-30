@@ -3578,14 +3578,14 @@ $(function () {
     L30333.toggleAutoRefresh()
 
     // ダブルクリックイベントコールバック設定
-    L30337.ShowDetailView = function (id, chipNo) {
+    L30337.ShowDetailView = function (id, chipNo, cutomerNo) {
         L30333.toggleAutoRefresh()
 
         L3Common.Loading()
 
         // 詳細表示
         gPushQueue.StopMonitor();
-        SC9L00243.Show(id, chipNo, "", '2', '2', '2', '2', '2', '2',
+        SC9L00243.Show(id, chipNo, cutomerNo, "", '2', '2', '2', '2', '2', '2',
             // callBackLoadComplete
             function () {
                 L3Common.LoadComplete()
