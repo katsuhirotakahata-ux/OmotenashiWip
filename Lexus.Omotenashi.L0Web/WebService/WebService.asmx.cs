@@ -830,6 +830,15 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L09911RequestXmlData(reqXml);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaiten);
+                } else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 //ai21時間外判定共通部品のインスタンス生成
                 IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
 

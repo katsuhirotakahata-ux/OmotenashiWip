@@ -24,6 +24,8 @@ using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using static Lexus.Omotenashi.L2Biz.Models.IC9L20137RequestXmlData;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -131,6 +133,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// ご用命
             /// </summary>
             public static readonly string CdSntagyme = "010";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "011";
         }
 
         /// <summary>
@@ -142,6 +149,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 送信日時
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード
@@ -336,6 +348,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
+                // 販売店コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
                 // 会社コード
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
@@ -367,6 +382,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // ご用命
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdSntagyme, ItemID.CdSntagyme, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdSntagyme, WebServiceUtil.ValueType.OTHER);
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    this.DbContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    this.DbContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
 
                 // 排他チェック
                 // 来店通知情報を取得
