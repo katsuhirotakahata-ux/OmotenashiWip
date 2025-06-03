@@ -1157,7 +1157,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             try
             {
                 // 通知送信
-                var context = new L0ServiceContext(funcId);
+                var context = new L0ServiceContext(funcId, this.ServiceContext.HanbaitenCd);
                 context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, ((int)pushId).ToString(), param);
 
                 string strparam = "";
@@ -1201,7 +1201,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             string result = HIHYOUJI;
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(funcId);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(funcId, this.ServiceContext.HanbaitenCd);
 
             // インフォメーションマークフラグの取得用パラメータのセット(利用している値のみセットする)
             var infMarkParam = new InformationMarkDisplayJudgeInfo()
