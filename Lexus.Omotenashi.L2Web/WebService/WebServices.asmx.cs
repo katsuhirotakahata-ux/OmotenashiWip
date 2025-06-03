@@ -1759,15 +1759,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
                 // 販売店コードをコンテキストに設定する
+                string cdHanbaiten = "";
                 if (!string.IsNullOrEmpty(xmlData.HanbaitenCode))
                 {
                     l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
                     l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.HanbaitenCode);
+                    cdHanbaiten = xmlData.HanbaitenCode;
                 }
                 else
                 {
                     l2ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                    cdHanbaiten = ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 }
 
                 //来店通知情報を取得する
@@ -1853,7 +1856,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (resultCode == WebServiceUtil.Succeed)
                     {
                         //関連機能への通知を行う
-                        L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                        L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, cdHanbaiten);
                         Dictionary<string, string> parameters = new Dictionary<string, string>();
 
                         //来店表示（管理モニター）への通知
