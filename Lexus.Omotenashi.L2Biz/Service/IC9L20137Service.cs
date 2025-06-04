@@ -265,10 +265,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 販売店コードをコンテキストに設定する
                 if (!string.IsNullOrEmpty(KaoTourokuResultInformation.CdHanbaiten))
                 {
+                    this.ServiceContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
                     this.DbContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
                 }
                 else
                 {
+                    this.ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     this.DbContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 }
 

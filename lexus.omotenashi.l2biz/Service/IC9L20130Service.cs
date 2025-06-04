@@ -633,6 +633,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                     // 販売店コードをコンテキストに設定する
                     string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaiten) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaiten;
+                    this.ServiceContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     this.DbContext.SetCdHanbaitenFunc(() => cdHanbaiten);
 
                     //Push通知用の会社コード
