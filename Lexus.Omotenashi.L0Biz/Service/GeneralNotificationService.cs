@@ -568,7 +568,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string xml = CreateNotificationXml(dest, tutiCd, parameters);
 
             Log.Info("Notify Post. UserID:" + dest.CdProgram + "@" + dest.CdKaisya + dest.CdTenpo);
-            PushServerPostAsync(_pushUrl, xml).Wait();
+            try
+            {
+                PushServerPostAsync(_pushUrl, xml).Wait();
+            }
+            catch (AggregateException ae)
+            {
+                foreach (var inner in ae.InnerExceptions)
+                {
+                    Log.Error("Inner exception: " + inner.GetType().Name + ": " + inner.Message);
+                    Log.Error("Stack trace: " + inner.StackTrace);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Unhandled Exception: " + ex.Message);
+                Log.Error("StackTrace: " + ex.StackTrace);
+            }
+
         }
 
 
