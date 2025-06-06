@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 販売店コード
             /// </summary>
-            public static readonly string HanbaitenCode = "003";
+            public static readonly string HanbaitenCode = "004";
         }
 
         /// <summary>
