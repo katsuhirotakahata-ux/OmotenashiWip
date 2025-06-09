@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
 
             //サービスコンテキスト生成
-            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
             // 来店通知ID
             Parameter["TUTI"] = data.CdRtt.ToString();
             // 応対区分
@@ -317,7 +317,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
 
             //サービスコンテキスト生成
-            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             // 来店通知ID
             Parameter["TUTI"] = data.CdRtt.ToString();
