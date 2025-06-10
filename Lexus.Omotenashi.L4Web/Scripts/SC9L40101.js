@@ -1221,7 +1221,7 @@ SC9L40101.LoadAndon = function () {
     // 作業人数
     $('#worker-num-box').on(SC9L40101.EVENT_TOUCH_END, function () {
         // マスタメンテナンス画面へ遷移
-        location.href = SC9L40101.MasterMaintenancePath + '?cdKaisya=' + SC9L40101.cdKaisya + '&cdTenpo=' + SC9L40101.cdTenpo + '&backUrl=' + encodeURIComponent(location.href);
+        location.href = SC9L40101.MasterMaintenancePath + '?cdKaisya=' + SC9L40101.cdKaisya + '&cdTenpo=' + SC9L40101.cdTenpo + '&cdHanbaiten=' + SC9L40101.cdHanbaiten + '&backUrl=' + encodeURIComponent(location.href);
     });
     // 作業人数定期更新
     SC9L40101.UpdateWorkerNumber();

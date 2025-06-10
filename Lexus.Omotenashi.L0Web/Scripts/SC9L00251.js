@@ -36,6 +36,7 @@ L00251 = {
         button: '',
         box: ''
     },
+    cdHanbaiten: '',
     cdKaisya: '',
     cdTenpo: '',
     backUrl: '',
@@ -513,6 +514,7 @@ L00251 = {
                 data: JSON.stringify({
                     cdKaisya: L00251.cdKaisya,
                     cdTenpo: L00251.cdTenpo,
+                    cdHanbaiten: L00251.cdHanbaiten,
                     data: data
                 }),
                 dataType: 'json',
@@ -543,7 +545,8 @@ L00251 = {
             type: 'POST',
             data: {
                 cdKaisya: L00251.cdKaisya,
-                cdTenpo: L00251.cdTenpo
+                cdTenpo: L00251.cdTenpo,
+                cdHanbaiten: L00251.cdHanbaiten
             },
             async: true,
             success: function (data) {

@@ -24,7 +24,8 @@
     @Html.Js("~/Scripts/SC9L00253.js")
     @Html.Js("~/Scripts/SC9L00251.js")
 
-    <script>
+<script>
+        L00251.cdHanbaiten = '@Model.CdHanbaiten'
         L00251.cdKaisya = '@Model.CdKaisya'
         L00251.cdTenpo = '@Model.CdTenpo'
         L00251.backUrl = '@Html.Raw(Model.BackURL)'
@@ -35,7 +36,7 @@
         L00251.Image.del = encodeURIComponent('@Url.Content("~/Image/SC9L00251/close_button2.png")')
         L00251.Image.box = encodeURIComponent('@Url.Content("~/Image/SC9L00251/blackbox1.png")')
         L00251.Image.button = encodeURIComponent('@Url.Content("~/Image/SC9L00251/black_button.png")')
-    </script>
+</script>
 </head>
 <body>
     <div id="L00251-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/header.png"));'>
