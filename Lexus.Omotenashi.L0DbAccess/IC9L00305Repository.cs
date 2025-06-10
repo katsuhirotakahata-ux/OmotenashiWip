@@ -79,7 +79,7 @@ INSERT INTO TVWL045T (
     , CD_KSNKINO
 ) VALUES ( 
       :CD_HANBAITEN
-      :CD_KAISYA
+    , :CD_KAISYA
     , :CD_TENPO
     , :CD_SYAIN
     , :CD_PROCESS
