@@ -528,7 +528,7 @@ var app = {
             留意事項動作モード（1:参照、2:編集）：modeR        
          ----------------------------------------------------
          */
-        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo, cstmerCd) {
 
             // PUSH通知キュー監視停止
             gPushQueue.StopMonitor();
@@ -537,7 +537,7 @@ var app = {
             L3Common.Loading();
 
             // 詳細画面を表示する
-            SC9L00243.Show(cdRtt, chipNo,
+            SC9L00243.Show(cdRtt, chipNo, cstmerCd,
                 "",
                 "1", "1", "2", "2", "2", "1",
                 L30334Biz.detailLoadComp,
@@ -1066,7 +1066,7 @@ $(function () {
             if ($(this).hasClass('btn-box-disabled')) {
                 return;
             }
-            L30334Biz.dispVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
+            L30334Biz.dispVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo, L30334Model.SelectVisitor.cstmerCd);
         });
 
         // ボタン非活性

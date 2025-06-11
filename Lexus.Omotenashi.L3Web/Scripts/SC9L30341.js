@@ -844,7 +844,7 @@ var app = {
             呈茶実績動作モード（1:参照、2:編集）：modeC
          ----------------------------------------------------
          */
-        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo, cstmerCd) {
 
             // PUSH通知キュー監視停止
             gPushQueue.StopMonitor();
@@ -853,7 +853,7 @@ var app = {
             L3Common.Loading();
 
             // 詳細画面を表示する
-            SC9L00243.Show(cdRtt, chipNo,
+            SC9L00243.Show(cdRtt, chipNo, cstmerCd,
                 "",
                 "2", "2", "2", "2", "2", "2",
                 L30341Biz.detailLoadComp,
@@ -1985,7 +1985,7 @@ $(function () {
             L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya,
                                             L30341Model.Setting.CdTenpo,
                                             L30341Model.SelectVisitors[0].cdRtt,
-                                            L30341Model.SelectVisitors[0].chipNo);
+                L30341Model.SelectVisitors[0].chipNo, L30341Model.SelectVisitors[0].cstmerCd);
         });
 
         // ボタン非活性
