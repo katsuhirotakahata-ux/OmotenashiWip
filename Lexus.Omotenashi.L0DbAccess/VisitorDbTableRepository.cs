@@ -2167,6 +2167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 洗車作業時間マスタの追加 ");
             sb.AppendLine(" INSERT INTO TVWL321M(  ");
+            sb.AppendLine("   CD_HANBAITEN,        ");
             sb.AppendLine("   CD_KAISYA,           ");
             sb.AppendLine("   CD_TENPO,            ");
             //sb.AppendLine("   DD_WASHSPEC,         ");
@@ -2182,6 +2183,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_SKSIKINO,         ");
             sb.AppendLine("   CD_KSNKINO           ");
             sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_HANBAITEN,       ");
             sb.AppendLine("   :CD_KAISYA,          ");
             sb.AppendLine("   :CD_TENPO,           ");
             //sb.AppendLine("   :DD_WASHSPEC,        ");
@@ -2201,6 +2203,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+
+                /* 販売店コード */
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
                 /* 主キー */
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
