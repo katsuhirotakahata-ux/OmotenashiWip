@@ -303,7 +303,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             // L0コンテキスト取得
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             context.ScStaffControlService.SetStaffSchedule(cp, Schedule);
 
