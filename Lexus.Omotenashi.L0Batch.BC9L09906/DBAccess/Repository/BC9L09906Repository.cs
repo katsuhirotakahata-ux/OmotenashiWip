@@ -130,7 +130,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             string sql =
                 @"-- おもてなしai21運用情報データ追加
                 INSERT INTO TVWL041T (
-                      KB_SYSTEM
+                      CD_HANBAITEN
+                    , KB_SYSTEM
                     , FL_ONLN_FAIL
                     , DT_KEKKA_KOSIN
                     , DT_SAKUSEI
@@ -140,7 +141,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                     , CD_SKSIKINO
                     , CD_KSNKINO
                 ) VALUES (
-                      :KB_SYSTEM
+                      :CD_HANBAITEN
+                    , :KB_SYSTEM
                     , :FL_ONLN_FAIL
                     , SYSTIMESTAMP
                     , SYSTIMESTAMP
@@ -156,6 +158,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             {
                 cmd.CommandText = sql;
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":FL_ONLN_FAIL", flOnlnFail);
                 cmd.Add(":CD_KSNKINO", ProgramId);
                 cmd.Add(":KB_SYSTEM", TVWL041TConst.KB_SYSTEM_AI21);

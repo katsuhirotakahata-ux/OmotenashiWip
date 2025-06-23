@@ -156,7 +156,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public void InsertArea(SC9L09813DTO_TVWL301M dto, DbTransaction tx)
         {
             string sql = "INSERT INTO TVWL301M( "
-                        + "       CD_KAISYA "
+                        + "       CD_HANBAITEN "
+                        + "     , CD_KAISYA "
                         + "     , CD_TENPO "
                         + "     , CD_TAREA "
                         + "     , MJ_TANAME "
@@ -181,7 +182,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         + "     , KB_TEICYAAREA "
                         + ") "
                         + "VALUES( "
-                        + "       :CD_KAISYA "
+                        + "       :CD_HANBAITEN "
+                        + "     , :CD_KAISYA "
                         + "     , :CD_TENPO "
                         + "     , :CD_TAREA "
                         + "     , :MJ_TANAME "
@@ -210,6 +212,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Transaction = tx;
             command.CommandText = sql;
 
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", dto.cdKaisya);
             command.Add(":CD_TENPO", dto.cdTenpo);
             command.Add(":CD_TAREA", dto.cdTArea);

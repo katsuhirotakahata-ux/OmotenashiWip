@@ -96,6 +96,9 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
 
         /// <summary>カラム名：戻り時間</summary>
         public const string DT_SCMODORI = "DT_SCMODORI";
+
+        /// <summary>カラム名：販売店コード</summary>
+        public const string CD_HANBAITEN = "CD_HANBAITEN";
         #endregion
 
         /// <summary>
@@ -150,6 +153,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column(DT_SCMODORI)]
         public DateTime? dtScModori { get; set; }
+
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        [Column(CD_HANBAITEN)]
+        public string hanbaitenCd { get; set; }
         #endregion
     }
 

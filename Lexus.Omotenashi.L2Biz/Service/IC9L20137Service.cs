@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.Common.Util;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -76,6 +77,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 終了コード
             /// </summary>
             public static readonly string ResultCode = "008";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "009";
         }
 
         /// <summary>
@@ -87,6 +93,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 送信日付
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード
@@ -193,6 +204,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 try
                 {
+                    // 販売店コード
+                    WebServiceUtil.CheckItemValue(item.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
                     // 会社コード
                     WebServiceUtil.CheckItemValue(item.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
@@ -247,6 +261,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             for (int i = 0; i < resultList.Count; i++)
             {
                 var KaoTourokuResultInformation = xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation[i];
+
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(KaoTourokuResultInformation.CdHanbaiten))
+                {
+                    this.ServiceContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
+                    this.DbContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
+                }
+                else
+                {
+                    this.ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                    this.DbContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 var result = resultList[i];
                 int ret = -100;
 

@@ -41,12 +41,12 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
                 //サービスコンテキスト生成
-                L3ServiceContext = new L3ServiceContext(FUNC_ID);
+                L3ServiceContext = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 // 対象店舗分処理を繰り返す
                 for (int i = 0; i < tList.Count; i++)
@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void CancelCarWashReserv(MC9L30901Model delInfo)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30901");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30901", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -281,7 +281,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateCdJisekiStatus(MC9L30901ModelJiseki changeJisekiStInfo)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30901");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30901", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -359,7 +359,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void MakeCarWashReserv(CommonKey ck, MC9L30901Model makeCarWashReservInfo)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30901");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30901", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {

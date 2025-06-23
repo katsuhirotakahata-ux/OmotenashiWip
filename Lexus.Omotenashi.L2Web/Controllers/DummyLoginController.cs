@@ -105,6 +105,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             else
             {
                 Response.Cookies[UserIdCookieName].Value = loginId;
+                Response.Cookies[CdHanbaitenCookieName].Value = userInfo.CdHanbaiten;
                 Session[UserInfoSessionName] = userInfo;
                 FormsAuthentication.SetAuthCookie(loginId, false);
 

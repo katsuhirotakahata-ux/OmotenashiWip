@@ -232,7 +232,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }

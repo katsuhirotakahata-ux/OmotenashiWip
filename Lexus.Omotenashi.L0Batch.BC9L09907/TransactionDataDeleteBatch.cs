@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09907
                 //設定値をコンソール出力
                 Console.WriteLine("SQLFolderUrl:{0}", SQLFolderUrl);
                 //サービスコンテキスト生成
-                L0ServiceContext context = new L0ServiceContext("BC9L09907");
+                L0ServiceContext context = new L0ServiceContext("BC9L09907", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 try
                 {
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09907
                             //設定値をコンソール出力
                             Console.WriteLine("CdKaisya:{0};CdTenpo:{1}", item.CdKaisya, item.CdTenpo);
 
-                            context = new L0ServiceContext("BC9L09907");
+                            context = new L0ServiceContext("BC9L09907", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                             // トランザクション開始
                             context.Start();
 

@@ -32,6 +32,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Transaction
 
         /// <summary>カラム名：作業完了報告応対区分</summary>
         public const string FL_WCOMPPH = "FL_WCOMPPH";
+
+        /// <summary>カラム名：販売店コード</summary>
+        public const string CD_HANBAITEN = "CD_HANBAITEN";
         #endregion カラム名定義
 
         /// <summary>
@@ -66,6 +69,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Transaction
 
         [Column(FL_WCOMPPH)]
         public string flWCompPh { get; set; }
+
+        [Column(CD_HANBAITEN)]
+        public string cdHanbaiten { get; set; }
+
         #endregion 列プロパティ定義
     }
 }

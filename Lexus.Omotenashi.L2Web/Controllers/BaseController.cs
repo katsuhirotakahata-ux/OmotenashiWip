@@ -54,6 +54,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         protected const string UserIdCookieName = "LOmotenashiUserId";
 
+        /// <summary>
+        /// 販売店コードのクッキー名
+        /// </summary>
+        protected const string CdHanbaitenCookieName = "LOmotenashiCdHanbaiten";
+
         #endregion
 
         #region コンストラクタ
@@ -74,6 +79,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     userId = Request.Cookies[UserIdCookieName].Value;
                 }
                 return userId;
+            });
+
+            _context.SetCdHanbaitenFunc(() =>
+            {
+                string id = "*****";
+                if (Request != null
+                    && Request.Cookies[CdHanbaitenCookieName] != null)
+                {
+                    id = Request.Cookies[CdHanbaitenCookieName].Value;
+                }
+                return id;
             });
 
             _context.SetCdKaisyaFunc(() =>

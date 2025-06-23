@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 // アバターアイコン取得
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 // 来店通知へ未紐付けの顔データを取得
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
 
                 if (kaoTutiIdList != null)
@@ -214,7 +214,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                 // 来店通知IDに紐付くデータを設定
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
@@ -314,7 +314,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
                 List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp);
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
@@ -352,7 +352,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 string param = string.Format("(param:cdRtt=[{0}])", data.CdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 if (data.CdRtt == 0)
                 {
                     Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -412,7 +412,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 var list = l0SvcCon.SC9L00242Service.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, GroupId);
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 if (list.Count == 1)
@@ -441,7 +441,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 result = l0SvcCon.SC9L00242Service.HasGroupFace(UserInfo.CdKaisya, UserInfo.CdSyozoTen, GroupId);
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             }
@@ -466,7 +466,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }

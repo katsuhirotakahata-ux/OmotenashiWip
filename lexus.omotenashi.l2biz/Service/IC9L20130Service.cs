@@ -23,6 +23,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using System.Runtime.CompilerServices;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -120,6 +121,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 照合スコア  2024/04/25 顔認証対応 ADD
             /// </summary>
             public static readonly string VerifyScore = "009";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "010";
         }
 
         /// <summary>
@@ -171,6 +177,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 照合スコア  2024/04/25 顔認証対応 ADD
             /// </summary>
             public static readonly int VerifyScore = 10;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
         }
 
         /// <summary>
@@ -589,6 +600,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 try
                 {
+                    // 販売店コード
+                    WebServiceUtil.CheckItemValue(info.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
                     // 会社コード
                     WebServiceUtil.CheckItemValue(info.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
@@ -617,6 +631,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                     WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
 
+                    // 販売店コードをコンテキストに設定する
+                    string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaiten) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaiten;
+                    this.ServiceContext.SetCdHanbaitenFunc(() => cdHanbaiten);
+                    this.DbContext.SetCdHanbaitenFunc(() => cdHanbaiten);
+
                     //Push通知用の会社コード
                     kaisyaCd = info.CdKaisya;
                     //Push通知用の店舗コード
@@ -640,7 +659,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     var resultCode = "0";
 
                     // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する 2024/05/15 顔認証設定追加対応 ADD
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, cdHanbaiten);
                     var l2Settings = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock);
                     var reservationTohoSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationTohoSetting);
                     var reservationCarSetting =l2Settings.FirstOrDefault(setting => setting.SettingCode == FaceAuthenticatonKbn.CdReservationCarSetting);

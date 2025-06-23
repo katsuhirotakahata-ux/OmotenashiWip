@@ -20,6 +20,12 @@ namespace Lexus.Omotenashi.BC9L09909Biz
         {
         }
 
+        public BC9L09909ServiceContext(string programId, string hanbaitenCd)
+            : base(programId, new BC9L09909DbAccessContext(programId))
+        {
+            this.SetCdHanbaitenFunc(() => hanbaitenCd);
+        }
+
         public BC9L09909ServiceContext(string programId, BaseDbAccessContext dbContext)
             : base(programId, dbContext)
         {

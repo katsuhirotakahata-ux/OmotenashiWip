@@ -111,7 +111,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "INSERT INTO TVWL022T( "
-              + "       CD_MSOKLIST "
+              + "       CD_HANBAITEN "
+              + "     , CD_MSOKLIST "
               + "     , CD_KAISYA "
               + "     , CD_TENPO "
               + "     , CD_CSTMR "
@@ -132,7 +133,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_RTT "
               + ") "
               + "VALUES ( "
-              + "       TVWL022S.NEXTVAL "
+              + "       :CD_HANBAITEN "
+              + "     , TVWL022S.NEXTVAL "
               + "     , :CD_KAISYA "
               + "     , :CD_TENPO "
               + "     , :CD_CSTMR "
@@ -162,6 +164,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
@@ -415,7 +418,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var sql = @"
                                 INSERT 
                                 INTO TVWL022T( 
-                                    CD_MSOKLIST
+                                      CD_HANBAITEN
+                                    , CD_MSOKLIST
                                     , CD_KAISYA
                                     , CD_TENPO
                                     , CD_CSTMR
@@ -436,7 +440,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_RTT
                                 ) 
                                 SELECT
-                                    TVWL022S.NEXTVAL
+                                      :CD_HANBAITEN
+                                    , TVWL022S.NEXTVAL
                                     , CD_KAISYA
                                     , CD_TENPO
                                     , CD_CSTMR
@@ -463,6 +468,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql;
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_SKSISYA", this.UserId);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_SKSIKINO", this.ProgramId);

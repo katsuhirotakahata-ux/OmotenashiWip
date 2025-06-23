@@ -33,6 +33,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string UpdateDate { get; private set; }
 
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string CdHanbaiten { get; private set; }
+
         #endregion
 
         #region コンストラクタ
@@ -67,6 +72,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// 結果更新時間
             /// </summary>
             public static readonly string UpdateDate = "003";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string CdHanbaiten = "004";
         }
 
         /// <summary>
@@ -89,6 +99,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// 結果更新時間
             /// </summary>
             public static readonly int UpdateDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int CdHanbaiten = 5;
         }
 
         /// <summary>
@@ -137,6 +152,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Detail");
             ConnectionStatus = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "ConnectionStatus"));
             UpdateDate = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "UpdateDate"));
+            CdHanbaiten = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdHanbaiten"));
         }
 
         /// <summary>
@@ -153,6 +169,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
             // 結果更新時間
             WebServiceUtil.CheckItemValue(UpdateDate, ItemID.UpdateDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.UpdateDate, WebServiceUtil.ValueType.DATETIME);
+
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(CdHanbaiten, ItemID.CdHanbaiten, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdHanbaiten, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion

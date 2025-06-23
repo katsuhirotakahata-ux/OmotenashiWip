@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3Batch
         private const string FUNC_ID = "MC9L30343";
 
         //サービスコンテキスト生成
-        static MC9L30343ServiceContext ServiceContext = new MC9L30343ServiceContext("MC9L30343");
+        static MC9L30343ServiceContext ServiceContext = new MC9L30343ServiceContext("MC9L30343", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
         static void Main(string[] args)
         {
@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
@@ -105,7 +105,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void TaitenToroku(string kaisyaCode, string tenpoCode, MC9L30343Cstmr target) 
         {
             //サービスコンテキスト生成
-            MC9L30343ServiceContext cont = new MC9L30343ServiceContext("MC9L30343");
+            MC9L30343ServiceContext cont = new MC9L30343ServiceContext("MC9L30343", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3Batch
                 // 退店登録が正常終了かつ親チップの時
                 if (upcnt > 0 && target.kbChip == L3Constant.DB.KB_RCHIP.PARENT)
                 {
-                    var l3context = new L3ServiceContext(FUNC_ID);
+                    var l3context = new L3ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     var l0context = new L0ServiceContext(FUNC_ID, cont);
 
                     CommonParameter cp = new CommonParameter(FUNC_ID, kaisyaCode, tenpoCode);

@@ -53,7 +53,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("INSERT");
             sb.AppendLine("INTO TVWL225T(");
-            sb.AppendLine("    CD_RTT");
+            sb.AppendLine("    CD_HANBAITEN");
+            sb.AppendLine("  , CD_RTT");
             sb.AppendLine("  , CD_KAISYA");
             sb.AppendLine("  , CD_TENPO");
             sb.AppendLine("  , DT_KENTI");
@@ -123,7 +124,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , FG_KYUKEIGAISYUTU");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_RTT");
+            sb.AppendLine("    :CD_HANBAITEN");
+            sb.AppendLine("  , :CD_RTT");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_TENPO");
             sb.AppendLine("  , :DT_KENTI");
@@ -196,6 +198,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
+            command.Add(":CD_HANBAITEN", ChangeNulltoDBNull(this.HanbaitenCd));// 販売店コード
             command.Add(":CD_RTT", ChangeNulltoDBNull(dto.CdRtt));// 来店通知ID
             command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));// 会社コード
             command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));// 店舗コード
@@ -306,7 +309,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT");
             sb.AppendLine("(");
-            sb.AppendLine("  CD_CSTMR");
+            sb.AppendLine("    CD_HANBAITEN");
+            sb.AppendLine("  , CD_CSTMR");
             sb.AppendLine("  , CD_DCSTMR");
             sb.AppendLine("  , CD_KAISYA");
             sb.AppendLine("  , KN_OKYAKUSE");
@@ -334,7 +338,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , KB_TEMP");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_CSTMR");
+            sb.AppendLine("    :CD_HANBAITEN");
+            sb.AppendLine("  , :CD_CSTMR");
             sb.AppendLine("  , :CD_DCSTMR");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :KN_OKYAKUSE");
@@ -367,6 +372,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
+            command.Add(":CD_HANBAITEN", ChangeNulltoDBNull(this.HanbaitenCd)); // 販売店コード 
             command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));        // 顧客ID 
             command.Add(":CD_DCSTMR", ChangeNulltoDBNull(dto.CdDcstmr));        // 基幹顧客ID 
             command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));        // 会社コード 
@@ -441,7 +447,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , KB_TEMP = :KB_TEMP");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
-            sb.AppendLine("  CD_VCL");
+            sb.AppendLine("    CD_HANBAITEN");
+            sb.AppendLine("  , CD_VCL");
             sb.AppendLine("  , CD_CSTMR");
             sb.AppendLine("  , CD_KAISYA");
             sb.AppendLine("  , CD_NORIKUSI");
@@ -468,7 +475,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , KB_TEMP");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_VCL");
+            sb.AppendLine("    :CD_HANBAITEN");
+            sb.AppendLine("  , :CD_VCL");
             sb.AppendLine("  , :CD_CSTMR");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_NORIKUSI");
@@ -498,6 +506,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
+            command.Add(":CD_HANBAITEN", ChangeNulltoDBNull(this.HanbaitenCd)); // 販売店コード 
             command.Add(":CD_VCL", ChangeNulltoDBNull(dto.CdVcl));        // 車両ID 
             command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));        // 顧客ID 
             command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));        // 会社コード 
@@ -1777,7 +1786,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("INSERT");
             sb.AppendLine("INTO TVWL013T(");
-            sb.AppendLine("  CD_VCL");
+            sb.AppendLine("    CD_HANBAITEN");
+            sb.AppendLine("  , CD_VCL");
             sb.AppendLine("  , CD_CSTMR");
             sb.AppendLine("  , CD_KANRENCSTMR");
             sb.AppendLine("  , KB_ZOKUGARA");
@@ -1789,7 +1799,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_VCL");
+            sb.AppendLine("    :CD_HANBAITEN");
+            sb.AppendLine("  , :CD_VCL");
             sb.AppendLine("  , :CD_CSTMR");
             sb.AppendLine("  , :CD_KANRENCSTMR");
             sb.AppendLine("  , :KB_ZOKUGARA");
@@ -1804,6 +1815,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
+            command.Add(":CD_HANBAITEN", ChangeNulltoDBNull(this.HanbaitenCd)); // 販売店コード 
             command.Add(":CD_VCL", ChangeNulltoDBNull(dto.CdVcl));        // 車両ID 
             command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));        // 顧客ID 
             command.Add(":CD_KANRENCSTMR", ChangeNulltoDBNull(dto.CdKanrencstmr));        // 関連顧客ID 

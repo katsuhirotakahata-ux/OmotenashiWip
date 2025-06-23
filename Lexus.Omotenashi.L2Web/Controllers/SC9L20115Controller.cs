@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.MSG20115011 = Message[Msg.MSG20115011];
                     this.Model.MSG20115013 = Message[Msg.MSG20115013];
 
-                    var l0SvcCon = new L0ServiceContext(FuncId);
+                    var l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
 
                     // アバターアイコン情報取得
                     this.Model.AvatarIconList =
@@ -333,7 +333,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
-                var l0SvcCon = new L0ServiceContext(FuncId);
+                var l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 this.Model.OptionReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode,tenpoCode,noSeiriNo);
 
                 //取得した予約候補リストを未来店に絞込
@@ -418,7 +418,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             string result = string.Empty;
             string message = string.Empty;
-            var servicecontext = new L0ServiceContext(FuncId);
+            var servicecontext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
 
             try
             {
@@ -643,7 +643,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             }
             catch (Exception e)
@@ -676,7 +676,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
 
                 SC9L20115FaceAreaData data = new SC9L20115FaceAreaData
                 {
@@ -1512,7 +1512,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // ReservationBoardへのPush
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                     l0ServiceContext.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 }
@@ -1571,7 +1571,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 //複製先来店通知削除処理
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 string userId = this.Context.UserId;
 
                 // 受付完了した来店通知情報の取得
@@ -2239,7 +2239,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //エラー時のメッセージ
                 string message = string.Empty;
 
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
 
                 NotifyVisitModel notifyVisitModel = new NotifyVisitModel();
                 notifyVisitModel = l0ServiceContext.ReceptionService.GetRaitenTutiOrg(CdRtt);
@@ -2410,7 +2410,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
-            var l0SvcCon = new L0ServiceContext(FuncId);
+            var l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
@@ -2491,7 +2491,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         private string DeleteCopyVisitChip(NotifyVisitModel copyNotifyVisitModel, string CdUkesya)
         {
-            L2ServiceContext l2ServiceContext = new L2ServiceContext(FuncId);
+            L2ServiceContext l2ServiceContext = new L2ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
             
             L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId,l2ServiceContext);
             string resultCode = "0";
@@ -2526,7 +2526,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0ServiceContext.VisitorChipService.SetVisitorChip(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, VisitorChipService.OPERATION.DELETE, copyNotifyVisitModel.CdRtt, copyNotifyVisitModel.CdCstmr);
 
                     l0ServiceContext.Success();
-                    L0ServiceContext l0ServiceContext2 = new L0ServiceContext(FuncId);
+                    L0ServiceContext l0ServiceContext2 = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                     // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
                     l0ServiceContext2.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt);
 

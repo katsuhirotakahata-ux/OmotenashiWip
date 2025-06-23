@@ -43,6 +43,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
         }
 
+        public L2ServiceContext(string programId, string hanbaitenCd)
+            : base(programId, new L2DbAccessContext(programId))
+        {
+            this.SetCdHanbaitenFunc(() => hanbaitenCd);
+        }
+
         public L2ServiceContext(string programId, BaseDbAccessContext dbContext)
             : base(programId, dbContext)
         {

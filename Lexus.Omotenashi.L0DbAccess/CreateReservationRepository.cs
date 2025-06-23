@@ -43,7 +43,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 string sql = "INSERT INTO TVWL101T "
-                           + "     ( CD_YOYAKU "
+                           + "     ( CD_HANBAITEN "
+                           + "     , CD_YOYAKU "
                            + "     , CD_KAISYA "
                            + "     , CD_TENPO "
                            + "     , CD_OKYAKU "
@@ -83,7 +84,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                            + "     , CD_SKSIKINO "
                            + "     , CD_KSNKINO) "
                            + "SELECT "
-                           + "       TVWL101S.NEXTVAL "
+                           + "       t101.CD_HANBAITEN "
+                           + "     , TVWL101S.NEXTVAL "
                            + "     , t101.CD_KAISYA "
                            + "     , t101.CD_TENPO "
                            + "     , t010.CD_DCSTMR "
@@ -134,7 +136,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                            + "     , t101.CD_SKSIKINO "
                            + "  FROM "
                            + "(SELECT DISTINCT "
-                           + "        :CD_KAISYA CD_KAISYA "
+                           + "        :CD_HANBAITEN CD_HANBAITEN "
+                           + "      , :CD_KAISYA CD_KAISYA "
                            + "      , :CD_TENPO CD_TENPO "
                            + "      , :DT_YOYAKU DT_YOYAKU "
                            + "      , :TM_YOTEI TM_YOTEI "
@@ -172,6 +175,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql;
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);

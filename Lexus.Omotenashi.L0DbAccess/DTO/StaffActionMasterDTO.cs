@@ -75,5 +75,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_DETAIL2")]
         public string KbDetail2 { get; set; }
 
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        [Column("CD_HANBAITEN")]
+        public string hanbaitenCd { get; set; }
+
     }
 }

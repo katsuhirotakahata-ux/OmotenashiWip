@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="rttCd">来店通知ID</param>
         public void SendPush(string kaisyaCd, string tenpoCd, string cameraCode, decimal rttCd)
         {
-            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
+            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124", this.ServiceContext.HanbaitenCd);
 
             // SC9L20115 管理ﾓﾆﾀｰへPush通知
             Dictionary<string, string> SC9L20115Params = new Dictionary<string, string>();

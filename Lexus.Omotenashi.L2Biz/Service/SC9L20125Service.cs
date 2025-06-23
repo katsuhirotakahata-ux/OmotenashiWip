@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="raitenInfo">来店通知情報</param>
         public void ExecutPush(string kaisyaCd, string tenpoCd, SC9L20125VisitInfoModel raitenInfo)
         {
-            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
 
             // 来店通知情報が存在する場合
             if (raitenInfo != null)

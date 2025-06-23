@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 lr = client.login(null, null, username, password);
 
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 }
                     try
                     {
-                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                          Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                         , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
                         GetReservationBatchParamModel param = new GetReservationBatchParamModel();
@@ -192,7 +192,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     }
 
                 // 次期J予約削除
-                L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID);
+                L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 bool isSuccess = cont2.GetReservationBatch.DeleteReservationJikiJ();                //バッチ処理で発生したSQLログを同期書き込み
                 LogManager.GetInstance().LogsWriteSync();                // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10109", DateTime.Now);

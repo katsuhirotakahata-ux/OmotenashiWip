@@ -134,9 +134,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 string paramPrefix = $":p{index}_";
 
-                sql += "INTO TVWL221M (CD_KAISYA, CD_TENPO, CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, MJ_RSIYO, MJ_WRSIYO, MJ_SIYO, DT_SAKUSEI, DT_KOSIN, CD_SKSISYA, CD_KSNSYA, CD_SKSIKINO, CD_KSNKINO, MJ_SRSIYO, NO_DISPODR, KB_MEMO) ";
-                sql += $"VALUES ({paramPrefix}CD_KAISYA, {paramPrefix}CD_TENPO, {paramPrefix}CD_MOKUTEKI, {paramPrefix}KB_MOKUTEKI, {paramPrefix}MJ_MOKUTEKI, {paramPrefix}MJ_RSIYO, {paramPrefix}MJ_WRSIYO, {paramPrefix}MJ_SIYO, SYSDATE, SYSDATE, {paramPrefix}CD_SKSISYA, {paramPrefix}CD_KSNSYA, {paramPrefix}CD_SKSIKINO, {paramPrefix}CD_KSNKINO, {paramPrefix}MJ_SRSIYO, {paramPrefix}NO_DISPODR, {paramPrefix}KB_MEMO) ";
+                sql += "INTO TVWL221M (CD_HANBAITEN, CD_KAISYA, CD_TENPO, CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, MJ_RSIYO, MJ_WRSIYO, MJ_SIYO, DT_SAKUSEI, DT_KOSIN, CD_SKSISYA, CD_KSNSYA, CD_SKSIKINO, CD_KSNKINO, MJ_SRSIYO, NO_DISPODR, KB_MEMO) ";
+                sql += $"VALUES ({paramPrefix}CD_HANBAITEN, {paramPrefix}CD_KAISYA, {paramPrefix}CD_TENPO, {paramPrefix}CD_MOKUTEKI, {paramPrefix}KB_MOKUTEKI, {paramPrefix}MJ_MOKUTEKI, {paramPrefix}MJ_RSIYO, {paramPrefix}MJ_WRSIYO, {paramPrefix}MJ_SIYO, SYSDATE, SYSDATE, {paramPrefix}CD_SKSISYA, {paramPrefix}CD_KSNSYA, {paramPrefix}CD_SKSIKINO, {paramPrefix}CD_KSNKINO, {paramPrefix}MJ_SRSIYO, {paramPrefix}NO_DISPODR, {paramPrefix}KB_MEMO) ";
 
+                command.Add($"{paramPrefix}CD_HANBAITEN", this.HanbaitenCd);
                 command.Add($"{paramPrefix}CD_KAISYA", item.cdKaisya);
                 command.Add($"{paramPrefix}CD_TENPO", item.cdTenpo);
                 command.Add($"{paramPrefix}CD_MOKUTEKI", item.cdMokuteki);

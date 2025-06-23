@@ -55,6 +55,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int TRANSMISSION_DATE = 19;
 
+            /// <summary>   
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
+
             /// <summary>
             /// 会社コード
             /// </summary>
@@ -121,6 +126,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 送信日付
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード

@@ -240,7 +240,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             try
             {
-                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
 
                 context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "2340", new Dictionary<string, string>() { });
                 context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "4380", new Dictionary<string, string>() { });

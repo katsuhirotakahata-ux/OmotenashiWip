@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218", this.UserInfo.CdHanbaiten);
 
             Model.KaisyaCd = kaisyaCd;
             Model.TenpoCd = tenpoCd;
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 kaisyaCd, tenpoCd));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218", this.UserInfo.CdHanbaiten);
 
             Model.KaisyaCd = kaisyaCd;
             Model.TenpoCd = tenpoCd;
@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218", this.UserInfo.CdHanbaiten);
 
             Model.KaisyaCd = kaisyaCd;
             Model.TenpoCd = tenpoCd;
@@ -190,7 +190,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
 
             string message = "OK";
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218", this.UserInfo.CdHanbaiten);
 
             try
             {
@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             int workerNumber = 0;
             try
             {
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
                 var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
                 workerNumber = washNum.noWPeople;

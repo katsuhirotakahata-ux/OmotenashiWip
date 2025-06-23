@@ -332,7 +332,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
 		    Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
                         // レクサス店フラグの取得
-                        isLexus = new L0ServiceContext(this.ProgramId).StoreTypeService.IsLexus(tempKaisya, tempTenpo);
+                        isLexus = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd).StoreTypeService.IsLexus(tempKaisya, tempTenpo);
                         // 項目編集してDBに書き込む
                         //重要メモ取得
                         foreach (GetReservationBatchDTO dto in getTargetList)
@@ -412,7 +412,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     if (getTargetList.Any())
                     {
                         // 通知
-                        L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
+                        L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
                         l0ServiceContext.GeneralPurposeNotification.Notify(tempKaisya, tempTenpo, TUTI_ID);
 
                         // ReservationBoardへのPush
@@ -994,7 +994,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             //使用者登録
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel();
             if (dto.CDSRCSYS == SMB_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
             {
@@ -1272,7 +1272,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
-                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
                 var list = l0Context.ECareService.GetECareList(dto.CdKaisya, dto.CDTENPO, dto.CDVCL.Value, dto.CDCSTMR.Value);
                 if (list.Count > 0)
                 {
@@ -1318,7 +1318,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //    return;
             //}
 
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
             {
                 CdVcl = 0,
@@ -1445,7 +1445,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
             }
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
@@ -1499,7 +1499,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>顧客予備区分設定情報リスト</returns>
         private List<YobiKubun> GetYobiKubunList(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(this.ProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
             var list = new List<YobiKubun>();
 
@@ -1588,6 +1588,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private void RefreshTVWL010T(ReservationCheckTantoDTO dto)
         {
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
+            l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
             var custDto = l0db.CustomerDetails.GetCustomer(decimal.Parse(dto.CdCstmr));
             if (custDto == null)
             {
@@ -1599,7 +1600,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             kokyakuModel.CdStafften = dto.CD_STAFFTEN_NEW;
             kokyakuModel.CdStaff = dto.CD_STAFF_NEW;
 
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
         }
 
@@ -1661,7 +1662,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="cdyoyaku"></param>
         private void UpdateGoyomeiAggregation(string cdkaisya, string cdtenpo, decimal cdyoyaku)
         {
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             try
             {
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(cdkaisya, cdtenpo, cdyoyaku);
@@ -1687,7 +1688,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="cdyoyaku"></param>
         private void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyoumeiagg)
         {
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             try
             {
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = goyoumeiagg.CdKaisya, CdTenpo = goyoumeiagg.CdTenpo, CdCstmr = goyoumeiagg.CdCstmr, CdVcl = goyoumeiagg.CdVcl, CdRtuke = goyoumeiagg.CdRtuke });
@@ -1711,7 +1712,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="cdCstmr">顧客</param>
         private int UpdateLtcFlg(GetReservationBatchDTO dto)
         {
-            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             int ret = 0;
             string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
             if (!String.IsNullOrEmpty(ltcValue))

@@ -53,6 +53,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// </summary>
             public static readonly string TenpoCode = "003";
 
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "004";
+
         }
 
         /// <summary>
@@ -64,6 +69,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 送信日付
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード
@@ -132,6 +142,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // 送信日付
                 WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+                // 販売店コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
                 // 会社コード
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);

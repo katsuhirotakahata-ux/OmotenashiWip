@@ -61,10 +61,11 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="backUrl">キャンセル時の戻り先URL(encodeURIComponent済み)</param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, string backUrl)
+        public ActionResult Index(string cdKaisya, string cdTenpo, string cdHanbaiten, string backUrl)
         {
             try
             {
+                Model.CdHanbaiten = cdHanbaiten;
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
                 Model.BackURL = backUrl;
@@ -92,13 +93,14 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Load(string cdKaisya, string cdTenpo)
+        public ActionResult Load(string cdKaisya, string cdTenpo, string cdHanbaiten)
         {
             if (Request.IsAjaxRequest())
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
 
+                this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam)
                     .OrderBy(r => r.noWPeople).ToList();
@@ -142,13 +144,14 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Commit(string cdKaisya, string cdTenpo, List<WashTimeMasterInfo> data)
+        public ActionResult Commit(string cdKaisya, string cdTenpo, List<WashTimeMasterInfo> data, string cdHanbaiten)
         {
             try
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
 
+                this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 Context.Start();
                 List<WashTimeMasterInfo> before = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);

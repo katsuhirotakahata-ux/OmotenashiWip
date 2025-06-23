@@ -20,6 +20,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.DbUtil
         BaseDbAccessContext _context;
         private string _programId;
         private string _userId;
+        private string _hanbaitenCd;
         private DbConnection _connection;
         private DbDataAdapter _adapter;
 
@@ -36,6 +37,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.DbUtil
             }
             this._programId = context.ProgramId;
             this._userId = context.UserId;
+            this._hanbaitenCd = context.HanbaitenCd;
             this._connection = context.Connection;
             this._context = context;
         }
@@ -57,6 +59,14 @@ namespace Lexus.Omotenashi.BC9L09906Common.DbUtil
         protected string UserId
         {
             get { return _userId; }
+        }
+
+        /// <summary>
+        /// ログイン中の販売店コードを取得する。
+        /// </summary>
+        protected string HanbaitenCd
+        {
+            get { return _hanbaitenCd; }
         }
 
         internal void SetUserId(string userId)

@@ -52,9 +52,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string ACQUISITION_DATE_CODE = "004";
 
         /// <summary>
+        /// 項目コード：販売店コード
+        /// </summary>
+        private const string HANBAITEN_CD_CODE = "005";
+
+        /// <summary>
         /// 項目サイズ：送信日付
         /// </summary>
         private const int TRANSMISSION_DATE_SIZE = 19;
+
+        /// <summary>
+        /// 項目サイズ：販売店コード
+        /// </summary>
+        private const int HANBAITEN_CD_SIZE = 5;
 
         /// <summary>
         /// 項目サイズ：会社コード
@@ -148,6 +158,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 送信日付
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, TRANSMISSION_DATE_CODE, WebServiceUtil.ItemType.MANDATORY, TRANSMISSION_DATE_SIZE, WebServiceUtil.ValueType.DATETIME);
+
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, HANBAITEN_CD_CODE, WebServiceUtil.ItemType.OPTIONAL, HANBAITEN_CD_SIZE, WebServiceUtil.ValueType.OTHER);
 
             // 会社コード
             CheckCode(xmlData.Detail.CdKaisya, KAISYA_CD_CODE, KAISYA_CD_SIZE);

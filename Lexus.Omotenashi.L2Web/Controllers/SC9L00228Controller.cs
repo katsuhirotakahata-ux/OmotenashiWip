@@ -387,7 +387,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 // ReservationBoardへのPush
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

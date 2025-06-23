@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return ret;
 
             // L0コンテキスト取得
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             // SC紐づけを解除する
             int cancel = context.ScStaffControlService.SetScOutaiCancel(cp, rttId);
@@ -237,6 +237,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                 // 応対登録
                 ScOutaiT_DTO outai = new ScOutaiT_DTO(FUNC_ID, this.ServiceContext.UserId);
+                outai.cdHanbaiten = this.ServiceContext.HanbaitenCd;
                 outai.cdKaisya = cp.cdKaisya;
                 outai.cdTenpo = cp.cdTenpo;
                 outai.rttId = rttId;
@@ -302,7 +303,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             // L0コンテキスト取得
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             context.ScStaffControlService.SetStaffSchedule(cp, Schedule);
 

@@ -99,16 +99,18 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult Index(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
 
-            this.Model.IsLexus = new L0ServiceContext(FuncId).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
+            this.Model.IsLexus = new L0ServiceContext(FuncId, cdHanbaiten).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
             this.Model.PushUserId = FuncId + "@" + cdKaisya + cdTenpo;
             this.Model.CdKaisya = cdKaisya;
             this.Model.CdTenpo = cdTenpo;
             this.Model.CdSyain = string.Format("{0, -6}", cdSyain);
+            this.Model.CdHanbaiten = cdHanbaiten;
 
             return View(Model);
         }
@@ -119,14 +121,15 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>車両リスト</returns>
         [HttpPost]
-        public ActionResult LoadVehicleList(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult LoadVehicleList(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40102Model();
 
             model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);  // 拭上に変える
@@ -145,14 +148,15 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>アンドン</returns>
         [HttpPost]
-        public ActionResult LoadAndon(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult LoadAndon(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40102Model();
 
             model.VehicleWipeNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
@@ -174,14 +178,15 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>車両リスト</returns>
         [HttpPost]
-        public ActionResult GetFinishList(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult GetFinishList(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40102Model();
 
             model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH, KB_KANRYO);  // 拭上に変える
@@ -201,15 +206,16 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdVcl">車両ID</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>終了メッセージ</returns>
         [HttpPost]
-        public string Commit(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        public string Commit(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, rttId:{3}, cdStatus:{4}, cdSyain:{5}", cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, rttId:{3}, cdStatus:{4}, cdSyain:{5}, cdHanbaiten:{6}", cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
             string msg = SUCCESS_MESSAGE;
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             try
             {
                 l0Context.Start();
@@ -232,16 +238,17 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>作業人数</returns>
-        public int GetWorkerNumber(string cdKaisya, string cdTenpo)
+        public int GetWorkerNumber(string cdKaisya, string cdTenpo, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdHanbaiten:{2}", cdKaisya, cdTenpo, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
             int workerNumber = 0;
             try
             {
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
                 CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
                 var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
                 workerNumber = washNum.noWPeople;
@@ -261,16 +268,17 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>洗車待ち時間</returns>
-        public int GetWashWaitTime(string cdKaisya, string cdTenpo)
+        public int GetWashWaitTime(string cdKaisya, string cdTenpo, string cdHanbaiten)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdHanbaiten:{2}", cdKaisya, cdTenpo, cdHanbaiten));
             var watch = Stopwatch.StartNew();
 
             int washWaitTime = 0;
             try
             {
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
                 washWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
             }
             catch (Exception ex)

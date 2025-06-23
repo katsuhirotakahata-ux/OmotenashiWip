@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09904
             Log.Info(string.Format("CustomerVehicleImportBatch Start. "));
 
             //サービスコンテキスト生成
-            L0ServiceContext context = new L0ServiceContext("BC9L09904");
+            L0ServiceContext context = new L0ServiceContext("BC9L09904", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             //configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];

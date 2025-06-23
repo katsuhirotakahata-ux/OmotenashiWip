@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// IC9L30319_セルフ洗車／サービス洗車一覧（カルテレス連携）を格納するクラス
     /// </summary>
     /// <remarks>解析用のXML情報を格納するクラス</remarks>
-    [System.Xml.Serialization.XmlRoot("Request", Namespace = "http://tempuri.org/IC9L30919Request.xsd")]
+    [System.Xml.Serialization.XmlRoot("Request")]
     public class IC9L30919RequestXmlData
     {
         /// <summary>
@@ -84,6 +84,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <remarks></remarks>
         public class RootDetail
         {
+            /// <summary>
+            /// CdHanbaitenタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            private String outCdHanbaiten;
+
+            /// <summary>
+            /// CdHanbaitenタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public String CdHanbaiten
+            {
+                get { return outCdHanbaiten; }
+                set { outCdHanbaiten = value; }
+            }
+
             /// <summary>
             /// CdKaisyaタグの定義
             /// </summary>

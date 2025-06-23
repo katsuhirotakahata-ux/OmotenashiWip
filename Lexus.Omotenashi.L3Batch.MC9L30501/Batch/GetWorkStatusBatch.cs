@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L3Batch
     {
 
         //サービスコンテキスト生成
-        static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501");
+        static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
         private const string FUNC_ID = "MC9L30501";
 
@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
@@ -158,7 +158,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateLastUpdateDate(CommonKey ck)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -264,7 +264,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateChangedWorkEnd(WorkEndDateModel info)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateWorkStatus(CommonKey ck, WorkStatusModel info)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {
@@ -419,7 +419,7 @@ namespace Lexus.Omotenashi.L3Batch
             string WashManagementKbn = "0";
 
             // 基準サービスコンテキスト生成
-            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {

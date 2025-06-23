@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt);
 
                 // ReservationBoardへのPush
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }

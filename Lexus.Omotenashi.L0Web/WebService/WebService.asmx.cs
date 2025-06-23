@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 resultCode = ParseOC9L00301Request(paraXml, out kaisyaCd, out tenpoCd, out tutiCd, out parameters);
                 if (resultCode == NO_ERROR_CODE)
                 {                    
-                    var serviceContext = new L0ServiceContext("OC9L00301");
+                    var serviceContext = new L0ServiceContext("OC9L00301", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     serviceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
                    
                 }
@@ -537,7 +537,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
 
             // サービスコンテキスト
-            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             // トランザクション開始
             l0ServiceContext.Start();
@@ -724,7 +724,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, paraXml);
 
             // サービスコンテキスト
-            var l0ServiceContext = new L0ServiceContext(FunctionId);
+            var l0ServiceContext = new L0ServiceContext(FunctionId, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             // リクエストデータの項目チェック結果を保持
             List<IC9L09902ResponseXmlData.RootResultInformation> resultList = new List<IC9L09902ResponseXmlData.RootResultInformation>();
@@ -830,6 +830,15 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L09911RequestXmlData(reqXml);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaiten);
+                } else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 //ai21時間外判定共通部品のインスタンス生成
                 IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
 
@@ -894,7 +903,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             try
             {
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());

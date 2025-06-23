@@ -236,6 +236,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void InsertActionMaster(CommonParameter cp, L09803_REGIST_ACTION infoc, string kbAction, DateTime now)
         {
             var insertData = new StaffActionMasterDTO(FUNC_ID, UserId);
+            insertData.hanbaitenCd = this.ServiceContext.HanbaitenCd;
             insertData.CdKaisya = cp.cdKaisya;
             insertData.CdTenpo = cp.cdTenpo;
             insertData.KbAction = kbAction;

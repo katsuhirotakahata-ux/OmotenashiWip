@@ -11,6 +11,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
     {
         protected string _programId;
         private Func<string> _userIdFunc;
+        protected Func<string> _hanbaitenCdFunc;
         private Func<string> _cdKaisyaFunc;
         private Func<string> _cdSyozotenFunc;
         private Func<string> _cdDealerFunc;
@@ -48,6 +49,11 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
             this._userIdFunc = func;
         }
 
+        public void SetCdHanbaitenFunc(Func<string> func)
+        {
+            this._hanbaitenCdFunc = func;
+        }
+
         public void SetCdKaisyaFunc(Func<string> func)
         {
             this._cdKaisyaFunc = func;
@@ -82,6 +88,21 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
                 else
                 {
                     return this._userIdFunc();
+                }
+            }
+        }
+
+        public string HanbaitenCd
+        {
+            get
+            {
+                if (_hanbaitenCdFunc == null)
+                {
+                    return "*****";
+                }
+                else
+                {
+                    return this._hanbaitenCdFunc();
                 }
             }
         }

@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
             try
             {
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                 }).ToList();
                 try
                     {
-                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                    , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 

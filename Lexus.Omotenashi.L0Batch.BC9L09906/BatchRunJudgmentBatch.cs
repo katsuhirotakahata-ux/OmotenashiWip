@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             }
 
             //サービスコンテキスト生成
-            BC9L09906ServiceContext context = new BC9L09906ServiceContext(FUNC_ID);
+            BC9L09906ServiceContext context = new BC9L09906ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
 
             try
             {

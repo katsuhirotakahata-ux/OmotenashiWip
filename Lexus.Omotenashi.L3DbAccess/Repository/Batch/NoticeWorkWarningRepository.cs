@@ -841,6 +841,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 sql.AppendLine(" INSERT INTO TVWL307T     ");
                 sql.AppendLine(" (                        ");
+                sql.AppendLine("    CD_HANBAITEN,         ");
                 sql.AppendLine(" 	CD_KAISYA,            ");
                 sql.AppendLine(" 	CD_TENPO,             ");
                 sql.AppendLine(" 	CD_RTT,               ");
@@ -861,6 +862,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sql.AppendLine(" )                        ");
                 sql.AppendLine(" VALUES                   ");
                 sql.AppendLine(" (                        ");
+                sql.AppendLine("    :CD_HANBAITEN,        ");
                 sql.AppendLine(" 	:CD_KAISYA,           ");
                 sql.AppendLine(" 	:CD_TENPO,            ");
                 sql.AppendLine(" 	:CD_RTT,              ");
@@ -883,6 +885,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", insertData.CdKaisya);
                 command.Add(":CD_TENPO", insertData.CdTenpo);
                 command.Add(":CD_RTT", insertData.CdRtt);

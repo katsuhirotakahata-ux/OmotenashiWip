@@ -76,7 +76,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "INSERT INTO TVWL012T( "
-              + "       CD_RYUI "
+              + "       CD_HANBAITEN "
+              + "     , CD_RYUI "
               + "     , CD_KAISYA "
               + "     , CD_TENPO "
               + "     , CD_VCL "
@@ -92,7 +93,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_RYUUI "
               + ") "
               + "VALUES ( "
-              + "       TVWL012S.NEXTVAL "
+              + "       :CD_HANBAITEN "
+              + "     , TVWL012S.NEXTVAL "
               + "     , :CD_KAISYA "
               + "     , :CD_TENPO "
               + "     , :CD_VCL "
@@ -116,6 +118,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_VCL", cdVcl);

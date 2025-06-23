@@ -28,6 +28,10 @@ SC9L40101.MasterMaintenancePath = '/SC9L00251'
  */
 SC9L40101.UpdateWashWaitTimeTutiId = ['2150', '2320', '2340'];
 /**
+ * 販売店コード
+ */
+SC9L40101.cdHanbaiten = '';
+/**
  * 会社コード
  */
 SC9L40101.cdKaisya = '';
@@ -201,6 +205,7 @@ SC9L40101.LoadVehicleList = function () {
             'cdKaisya': SC9L40101.cdKaisya,
             'cdTenpo': SC9L40101.cdTenpo,
             'cdSyain': SC9L40101.cdSyain,
+            'cdHanbaiten': SC9L40101.cdHanbaiten,
         },
         success: function (data) {
             // 全データの読み込みが完了
@@ -260,6 +265,7 @@ SC9L40101.LoadAndon = function () {
             'cdKaisya': SC9L40101.cdKaisya,
             'cdTenpo': SC9L40101.cdTenpo,
             'cdSyain': SC9L40101.cdSyain,
+            'cdHanbaiten': SC9L40101.cdHanbaiten,
         },
         success: function (data) {
             // 全データの読み込みが完了
@@ -300,6 +306,7 @@ SC9L40101.LoadAndon = function () {
                 'cdKaisya': SC9L40101.cdKaisya,
                 'cdTenpo': SC9L40101.cdTenpo,
                 'cdSyain': SC9L40101.cdSyain,
+                'cdHanbaiten': SC9L40101.cdHanbaiten,
             },
             success: function (data) {
                 // 完了車両データの読み込みが完了
@@ -328,6 +335,7 @@ SC9L40101.LoadAndon = function () {
                 'rttId': rttId,
                 'cdStatus': cdStatus,
                 'cdSyain': SC9L40101.cdSyain,
+                'cdHanbaiten': SC9L40101.cdHanbaiten,
             },
             success: function (data) {
                 // 更新していない場合
@@ -381,6 +389,7 @@ SC9L40101.LoadAndon = function () {
             data: {
                 'cdKaisya': SC9L40101.cdKaisya,
                 'cdTenpo': SC9L40101.cdTenpo,
+                'cdHanbaiten': SC9L40101.cdHanbaiten,
             },
             success: function (data) {
                 // 洗車待ち時間セット
@@ -418,6 +427,7 @@ SC9L40101.LoadAndon = function () {
             data: {
                 'cdKaisya': SC9L40101.cdKaisya,
                 'cdTenpo': SC9L40101.cdTenpo,
+                'cdHanbaiten': SC9L40101.cdHanbaiten,
             },
             success: function (data) {
                 // 作業人数セット
@@ -1211,7 +1221,7 @@ SC9L40101.LoadAndon = function () {
     // 作業人数
     $('#worker-num-box').on(SC9L40101.EVENT_TOUCH_END, function () {
         // マスタメンテナンス画面へ遷移
-        location.href = SC9L40101.MasterMaintenancePath + '?cdKaisya=' + SC9L40101.cdKaisya + '&cdTenpo=' + SC9L40101.cdTenpo + '&backUrl=' + encodeURIComponent(location.href);
+        location.href = SC9L40101.MasterMaintenancePath + '?cdKaisya=' + SC9L40101.cdKaisya + '&cdTenpo=' + SC9L40101.cdTenpo + '&cdHanbaiten=' + SC9L40101.cdHanbaiten + '&backUrl=' + encodeURIComponent(location.href);
     });
     // 作業人数定期更新
     SC9L40101.UpdateWorkerNumber();

@@ -91,6 +91,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// RFIDタグ情報
             /// </summary>
             public static readonly string RFIDTag = "010";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "011";
 }
 
         /// <summary>
@@ -102,6 +107,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 送信日付
             /// </summary>
             public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
 
             /// <summary>
             /// 会社コード
@@ -203,7 +213,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 String syainCd = string.Empty;                                  // 社員コード
 
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
                 // 来店通知ID
                 if (tWashFrameInfoList[0].cdRtt == null)
@@ -298,6 +308,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 

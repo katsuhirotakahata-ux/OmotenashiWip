@@ -147,7 +147,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             request.Detail = new IC9L09911RequestXml.RootDetail()
             {
                 ConnectionStatus = model.ai21UnyoRenkei.ConnectionStatus,
-                UpdateDate = model.ai21UnyoRenkei.UpdateDate.ToString("yyyy/MM/dd HH:mm:ss")
+                UpdateDate = model.ai21UnyoRenkei.UpdateDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                CdHanbaiten = this.DbContext.HanbaitenCd
             };
 
             var response = caller.Send("IC9L09911", model.WebApiUrlAi21UnyoRenkei, request);

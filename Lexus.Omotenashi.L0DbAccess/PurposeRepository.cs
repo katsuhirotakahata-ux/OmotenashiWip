@@ -292,6 +292,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "INSERT INTO TVWL101T ( "
+              + "    CD_HANBAITEN, "
               + "    CD_YOYAKU, "
               + "    CD_KAISYA, "
               + "    CD_TENPO, "
@@ -340,6 +341,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    KB_TEMP "
               + "　) "
               + "　SELECT "
+              + "    t101.CD_HANBAITEN, "
               + "    t101.CD_YOYAKU, "
               + "    t101.CD_KAISYA, "
               + "    t101.CD_TENPO, "
@@ -389,6 +391,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "　FROM  "
               + "( "
               + "　　SELECT DISTINCT "
+              + "    :CD_HANBAITEN CD_HANBAITEN, "
               + "    :CD_YOYAKU CD_YOYAKU, "
               + "    :CD_KAISYA CD_KAISYA, "
               + "    :CD_TENPO CD_TENPO, "
@@ -490,6 +493,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
             command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
             command.Add(":CD_TENPO", dto.CdTenpo ?? string.Empty);
@@ -804,6 +808,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             string sql =
                 "INSERT INTO TVWL108T ( "
+              + "CD_HANBAITEN, "
               + "CD_YOYAKU, "
               + "NO_SEQ, "
               + "MJ_SYAMEI, "
@@ -817,6 +822,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_KSNKINO "
               + ") "
               + "VALUES ("
+              + ":CD_HANBAITEN, "
               + ":CD_YOYAKU, "
               + ":NO_SEQ, "
               + ":MJ_SYAMEI, "
@@ -831,6 +837,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
             command.Add(":NO_SEQ", dto.NoSeq);
             command.Add(":MJ_SYAMEI", dto.MjSyamei);

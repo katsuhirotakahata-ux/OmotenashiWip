@@ -351,6 +351,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText =
                     @"-- エリアテーブルマスタ追加
                     INSERT INTO TVWL302M( 
+                        CD_HANBAITEN,
                         CD_KAISYA,
                         CD_TENPO,
                         CD_TAREA,
@@ -367,6 +368,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         CD_KSNKINO
                     ) 
                     VALUES( 
+                        :CD_HANBAITEN,
                         :CD_KAISYA,
                         :CD_TENPO,
                         :CD_TAREA,
@@ -384,6 +386,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     )";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":CD_TAREA", dto.CdTarea);
@@ -461,6 +464,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText =
                     @"-- フロアレイアウトマスタ追加
                     INSERT INTO TVWL312M( 
+                        CD_HANBAITEN,
                         CD_KAISYA,
                         CD_TENPO,
                         CD_TFLOOR,
@@ -475,6 +479,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         CD_KSNKINO
                     ) 
                     VALUES(  
+                        :CD_HANBAITEN,
                         :CD_KAISYA,
                         :CD_TENPO,
                         :CD_TFLOOR,
@@ -489,6 +494,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         :CD_KSNKINO
                     )";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":CD_TFLOOR", dto.CdFloor);
