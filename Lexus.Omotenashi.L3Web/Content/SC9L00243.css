@@ -51,6 +51,7 @@ html, body {
 	background-image: url(../Image/infoicon_ss.png);
 	background-repeat: no-repeat;
 	background-position: 12px 6px;
+	display: flex;
 }
 
 	#reservation-information-details .tit.infoIconMemo {
@@ -74,6 +75,7 @@ html, body {
 	background-image: url(../Image/infoIconShin_ss.png);
 	background-repeat: no-repeat;
 	background-position: 12px 6px;
+	display: flex;
 }
 	#reservation-information-details .tit.infoIconMemo {
 		text-align: left;
