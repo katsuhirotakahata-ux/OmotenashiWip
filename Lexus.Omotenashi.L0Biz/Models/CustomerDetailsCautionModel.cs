@@ -33,6 +33,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdCstmr = dto.CdCstmr;
             CdKotei = dto.CdKotei;
             MjRyuui = UnescapeCanma(ryuui);
+            NoPriority = dto.NoPriority;
         }
 
         /// <summary>
@@ -91,6 +92,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "content")]
         public string MjRyuui { get; set; }
+
+        /// <summary>
+        /// 優先表示NO
+        /// </summary>
+        [JsonProperty(PropertyName = "noPriority")]
+        public string NoPriority { get; set; }
 
         /// <summary>
         /// カンマがエスケープされた留意事項を取得します

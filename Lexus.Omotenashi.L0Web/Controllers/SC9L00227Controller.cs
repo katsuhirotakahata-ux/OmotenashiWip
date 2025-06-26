@@ -54,6 +54,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Model.CdVcl = GetId("CdVcl");
                 Model.DtYoyaku = Request["DtYoyaku"];
                 Model.TmYotei = Request["TmYotei"];
+                // メッセージマスタからメッセージを取得
+                Model.LimitMessage = Message[Msg.MSG00230002];
 
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
