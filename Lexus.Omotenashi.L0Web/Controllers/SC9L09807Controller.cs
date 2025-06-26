@@ -66,9 +66,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         private const string FuncId = "SC9L09807";
 
         /// <summary>
-        /// ご用命登録最大件数(初期値)
+        /// 留意事項登録最大件数(初期値)
         /// </summary>
-        private const string MaxDefaultValue = "16";
+        private const string MaxDefaultValue = "99";
 
         #endregion
 
