@@ -2167,6 +2167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     FROM TVWL101T ");
             sql.AppendLine("     WHERE   ");
             sql.AppendLine("         CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("    AND  CD_TENPO = :CD_TENPO");
             sql.AppendLine("         AND DT_YOYAKU = TO_CHAR(SYSDATE, 'YYYYMMDD')");
             sql.AppendLine("     GROUP BY ");
             sql.AppendLine("         CD_KAISYA, CD_TENPO, ");
@@ -2388,7 +2389,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
             sql.AppendLine("      SELECT  ");
-            sql.AppendLine("        COUNT(*)  ");
+            sql.AppendLine("        COUNT(1)  ");
             sql.AppendLine("      FROM  ");
             sql.AppendLine("        TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */  ");
             sql.AppendLine("        LEFT JOIN TBTEC05G@AI21J T05 /*車両管理ＤＢ*/  ");
