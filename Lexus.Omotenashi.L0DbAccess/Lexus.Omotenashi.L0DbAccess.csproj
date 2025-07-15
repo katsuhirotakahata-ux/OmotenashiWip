@@ -68,6 +68,7 @@
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\SC0L09819DTO.cs" />
     <Compile Include="DTO\SC9L00254DTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\SC9L09813DTO.cs" />
@@ -158,6 +159,7 @@
     <Compile Include="Interface\ISC9L09813Repository.cs" />
     <Compile Include="Interface\ISC9L09818Repository.cs" />
     <Compile Include="Interface\ISC9L09817Repository.cs" />
+    <Compile Include="Interface\ISC9L09819Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
@@ -198,6 +200,7 @@
     <Compile Include="SC9L09813Repository.cs" />
     <Compile Include="SC9L09818Repository.cs" />
     <Compile Include="SC9L09817Repository.cs" />
+    <Compile Include="SC9L09819Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />

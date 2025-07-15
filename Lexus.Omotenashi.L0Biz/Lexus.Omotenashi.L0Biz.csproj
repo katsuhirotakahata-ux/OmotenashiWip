@@ -113,6 +113,8 @@
     <Compile Include="Models\SC9L00254Model.cs" />
     <Compile Include="Models\SC9L09818Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />
+    <Compile Include="Models\SC9L09819Model.cs" />
+    <Compile Include="Models\SC9L09819IncomeMasterList.cs" />
     <Compile Include="Models\ZyuyoMemoListModel.cs" />
     <Compile Include="Models\GoyomeiListModel.cs" />
     <Compile Include="Models\CustomerCarModel.cs" />
@@ -247,9 +249,11 @@
     <Compile Include="Service\Interface\ISC9L00254Service.cs" />
     <Compile Include="Service\Interface\ISC9L09818Service.cs" />
     <Compile Include="Service\Interface\ISC9L09817Service.cs" />
+    <Compile Include="Service\Interface\ISC9L09819Service.cs" />
     <Compile Include="Service\SC9L00254Service.cs" />
     <Compile Include="Service\SC9L09818Service.cs" />
     <Compile Include="Service\SC9L09817Service.cs" />
+    <Compile Include="Service\SC9L09819Service.cs" />
     <Compile Include="Service\ZyuyoMemoService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\IC9L00307Service.cs" />

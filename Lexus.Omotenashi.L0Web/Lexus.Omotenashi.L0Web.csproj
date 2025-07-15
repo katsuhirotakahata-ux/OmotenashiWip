@@ -172,6 +172,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Common\QueryStringHelper.cs" />
+    <Content Include="Content\SC9L09819.css" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
@@ -217,6 +218,7 @@
     <Compile Include="Controllers\SC9L09816Controller.cs" />
     <Compile Include="Controllers\SC9L09818Controller.cs" />
     <Compile Include="Controllers\SC9L09817Controller.cs" />
+    <Compile Include="Controllers\SC9L09819Controller.cs" />
     <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -518,6 +520,7 @@
     <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
+    <Content Include="Scripts\newFile.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
     <Content Include="Scripts\OC9L00205.js" />
@@ -577,6 +580,7 @@
     <Content Include="Scripts\SC9L09813.js" />
     <Content Include="Scripts\SC9L09818.js" />
     <Content Include="Scripts\SC9L09817.js" />
+    <Content Include="Scripts\SC9L09819.js" />
     <Content Include="Scripts\SessionStorage.js" />
     <Content Include="Scripts\SC9L09811.js" />
     <Content Include="Scripts\SC9L09812PopUp.js" />
@@ -584,6 +588,17 @@
     <Content Include="Scripts\SC9L09814.js" />
     <Content Include="Scripts\SC9L09815.js" />
     <Content Include="Scripts\SC9L09816.js" />
+    <Content Include="Sound\Income\chime1.wav" />
+    <Content Include="Sound\Income\chime10.wav" />
+    <Content Include="Sound\Income\chime2.wav" />
+    <Content Include="Sound\Income\chime3.wav" />
+    <Content Include="Sound\Income\chime4.wav" />
+    <Content Include="Sound\Income\chime5.wav" />
+    <Content Include="Sound\Income\chime6.wav" />
+    <Content Include="Sound\Income\chime7.wav" />
+    <Content Include="Sound\Income\chime8.wav" />
+    <Content Include="Sound\Income\chime9.wav" />
+    <Content Include="Sound\Income\initial_trigger.wav" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
@@ -683,6 +698,7 @@
     <Content Include="Views\SC9L09817\Index.cshtml" />
     <Content Include="Views\SC9L00254\Index.cshtml" />
     <Content Include="Views\SC9L09818\Index.cshtml" />
+    <Content Include="Views\SC9L09819\index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -89,6 +89,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // マスタメンテメニュー取得
                 data.MasterMaintMenu = this.Context.SC9L09801.GetMasterMaintMenu(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
+                // 蓋閉め状態の場合、リストからインカム通知設定を削除
+                var l0SvcCon = new L0ServiceContext("SC9L09801", this.Context);
+                var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+
+                if (settingData.SettingValue == "0") {
+                    data.MasterMaintMenu.RemoveAll(x => x.KjMnitem == "インカム通知設定" && x.MjUrl == "SC9L09819");
+                }
+                
                 data.ResultCode = ResultCode.Success;
             }
             catch (Exception e)
