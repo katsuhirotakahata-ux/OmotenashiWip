@@ -696,6 +696,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0054";
                 }
+
+                /// <summary>
+                /// 車番認識端末URL
+                /// </summary>
+                public static class IncomeTutiKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                     public static readonly string CdSetting = "0055";
+                }
             }
 
             /// <summary>

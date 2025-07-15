@@ -110,6 +110,8 @@
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
     <Compile Include="Models\FacilityModel.cs" />
     <Compile Include="Models\FacilityReservationModel.cs" />
+    <Compile Include="Models\IncomeCustomerInfo.cs" />
+    <Compile Include="Models\IncomeInfo.cs" />
     <Compile Include="Models\SC9L00254Model.cs" />
     <Compile Include="Models\SC9L09818Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />

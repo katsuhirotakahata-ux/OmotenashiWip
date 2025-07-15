@@ -55,6 +55,9 @@
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\IC9L00304DTO.cs" />
+    <Compile Include="DTO\IncomeMasterDTO.cs" />
+    <Compile Include="DTO\IncomeNotWelcomeCustomerInfoDTO.cs" />
+    <Compile Include="DTO\IncomeWelcomeCustomerInfoDTO.cs" />
     <Compile Include="DTO\PushAPNsUserDTO.cs" />
     <Compile Include="DTO\CustomerInfoDTO.cs" />
     <Compile Include="DTO\CustomerVisitorDTO.cs" />
