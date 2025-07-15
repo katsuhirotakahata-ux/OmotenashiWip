@@ -1531,7 +1531,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     MjWtanto = customerInfo.MjWtanto,
                     Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
                     NoNoseiri = customerInfo.NoNoseiri,
-                    MjMokua = customerInfo.MjMokua ?? parameters["MOKUTEKI"],
+                    MjMokua = customerInfo.MjMokua ?? parameters["MOKUTEKI"].Replace("/", "　"),
                     MjRyuui = customerInfo.MjRyuui,
                 };
 
