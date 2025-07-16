@@ -789,7 +789,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Info("Notify Incom Post. UserID:" + destId);
 
                     // インカム通知
-                    IncomeNotificationPostAsync(kaisyaCd, tenpoCd, incomParameter).Wait();
+                    IncomeNotificationPostAsync(kaisyaCd, tenpoCd, incomParameter, tutiCd).Wait();
                 }
             }
         }
@@ -1398,7 +1398,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="parameters">パラメータ</param>
         /// <returns></returns>
         /// <exception cref="ApplicationException"></exception>
-        private async Task IncomeNotificationPostAsync(string cdKaisya, string cdTenpo, string parameters)
+        private async Task IncomeNotificationPostAsync(string cdKaisya, string cdTenpo, string parameters, string tutiCd)
         {
             StringContent content = new StringContent(parameters, Encoding.UTF8, "application/json");
             // 設定値マスタから車番認識端末URLを取得
@@ -1411,13 +1411,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
-            string incomeUrl = "http://" + incomeIp.SettingValue + "/income";
+            string incomeUrl = incomeIp.SettingValue + "/income";
 
             Log.Info(string.Format("IncomeUrl:{0}", incomeUrl));
 
             HttpResponseMessage response = await Client.PostAsync(incomeUrl, content).ConfigureAwait(false);
 
             Log.Info(string.Format("会社コード:{0}, 店舗コード:{1}", cdKaisya, cdTenpo));
+            Log.Info(string.Format("通知コード:{0}", tutiCd));
             Log.Info(string.Format("インカム通知パラメータ:{0}", parameters));
 
             // レスポンス200の場合
