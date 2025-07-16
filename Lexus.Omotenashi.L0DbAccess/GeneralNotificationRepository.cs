@@ -729,9 +729,9 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V225.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V225.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V225.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN T101.MJ_MOKUA ");
-                sql.AppendLine("      ELSE V225.MJ_MIRAIYOTEI END MJ_MOKUA");             // 来店目的
-                sql.AppendLine("    , V225.MJ_RYUUI");                         // 留意事項
+                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')"); 
+                sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',' '　') END MJ_MOKUA");             // 来店目的
+                sql.AppendLine("    , REPLACE(V225.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("FROM TVWL225V V225");
                 sql.AppendLine("LEFT JOIN TVWL101T T101 --来店予定リストDB");
                 sql.AppendLine("       ON T101.CD_KAISYA = V225.CD_KAISYA");
@@ -783,8 +783,8 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V240.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V240.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V240.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , V240.MJ_UMOKUTEKI");                 // 来店目的
-                sql.AppendLine("    , V240.MJ_RYUUI");                          // 留意事項
+                sql.AppendLine("    , REPLACE(V240.MJ_UMOKUTEKI, '/', '　') AS MJ_UMOKUTEKI");                 // 来店目的
+                sql.AppendLine("    , REPLACE(V240.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("    , V240.TM_SGYOED");                       // 完了予定時刻
                 sql.AppendLine("    , M301.MJ_TANAME");                       // エリア名
                 sql.AppendLine("    , M302.MJ_TABLENO");                      // テーブル名
