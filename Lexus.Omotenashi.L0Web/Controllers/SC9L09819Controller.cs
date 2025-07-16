@@ -125,8 +125,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             catch (Exception e)
             {
-                // トランザクション終了[ロールバック]
-                this.Context.Abort();
                 // ログの出力
                 Log.Error(e);
                 Log.Error(e.StackTrace);
