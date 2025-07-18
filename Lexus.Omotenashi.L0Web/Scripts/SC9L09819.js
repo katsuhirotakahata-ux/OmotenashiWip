@@ -70,6 +70,7 @@ SC9L09819.setListEvent = function (order) {
             var result = true;
         }
         $("#order-" + order + " .SC9L09819-chime-area select").attr("disabled", result);
+        $("#order-" + order + " .SC9L09819-notice-area .SC9L09819-list-notice-text").attr("disabled", result);
     });
     // エンターキー無効
     $("#order-" + order + " .SC9L09819-notice-area .SC9L09819-list-notice-text").off("keydown");
