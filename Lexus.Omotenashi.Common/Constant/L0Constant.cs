@@ -340,6 +340,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 入庫連携
                 /// </summary>
                 public static readonly string NyuukoRenkei = "01";
+
+                /// <summary>
+                /// 車番認識端末URL
+                /// </summary>
+                public static readonly string ShabanNinshikiTanmatuUrl = "04";
             }
         }
 
@@ -695,17 +700,6 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 設定値コード
                     /// </summary>
                     public static readonly string CdSetting = "0054";
-                }
-
-                /// <summary>
-                /// 車番認識端末URL
-                /// </summary>
-                public static class IncomeTutiKbn
-                {
-                    /// <summary>
-                    /// 設定値コード
-                    /// </summary>
-                     public static readonly string CdSetting = "0055";
                 }
             }
 

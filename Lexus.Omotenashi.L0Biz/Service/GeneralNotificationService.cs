@@ -781,6 +781,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info("Notify APNs Post. UserID:" + destId);
                 PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
 
+                // 設定値マスタからインカム通知設定区分を取得
+                var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+
+                // nullチェックまたはインカムが蓋閉めの場合
+                if (settingData == null)
+                {
+                    return;
+                }
+
+                // 蓋閉めの場合インカム通知を行わない
+                if (settingData.SettingValue == "0")
+                {
+                    return;
+                }
+
                 // インカム通知のパラメータ作成
                 var incomParameter = GetIncomParameter(kaisyaCd, tenpoCd, tutiCd, parameters);
 
@@ -1401,17 +1416,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private async Task IncomeNotificationPostAsync(string cdKaisya, string cdTenpo, string parameters, string tutiCd)
         {
             StringContent content = new StringContent(parameters, Encoding.UTF8, "application/json");
-            // 設定値マスタから車番認識端末URLを取得
-            var incomeIp = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeTutiKbn.CdSetting);
+            
+            // システムURLマスタから車番認識端末URLを取得
+            SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(cdKaisya, cdTenpo,  L0Constant.TVWL037MConst.KB_URL.ShabanNinshikiTanmatuUrl);
+
+            if (url == null)
+            {
+                Log.Error("システムURLマスタに車番認識端末URLがありません");
+                return;
+            }
 
             // 車番認識端末のURLがnullまたはブランクの場合
-            if (string.IsNullOrEmpty(incomeIp.SettingValue))
+            if (string.IsNullOrEmpty(url.MjUrl))
             {
                 Log.Error("車番認識端末のURLが設定されていません");
                 return;
             }
 
-            string incomeUrl = incomeIp.SettingValue + "/income";
+            string incomeUrl = url.MjUrl + "/income";
 
             Log.Info(string.Format("IncomeUrl:{0}", incomeUrl));
 
