@@ -70,6 +70,7 @@ SC9L09819.setListEvent = function (order) {
             var result = true;
         }
         $("#order-" + order + " .SC9L09819-chime-area select").attr("disabled", result);
+        $("#order-" + order + " .SC9L09819-notice-area .SC9L09819-list-notice-text").attr("disabled", result);
     });
     // エンターキー無効
     $("#order-" + order + " .SC9L09819-notice-area .SC9L09819-list-notice-text").off("keydown");
@@ -183,12 +184,12 @@ SC9L09819.commit = function () {
 
         if (Obj.noticeText.length > 86) {
             // テキストが文字数制限を超過している場合
-            errorText += SC9L09819.ErrExChar.replace("{0}", Obj.mjText) + "\n";
+            errorText += Obj.mjText + SC9L09819.ErrExChar + "\n";
         }
 
         if (textResult.every((element) => noticeTypeResult.includes(element)) == false) {
             // 非対応の通知可能項目が入力されている時
-            errorText += SC9L09819.ErrNoRef.replace("{0}", Obj.mjText) + "\n";
+            errorText += Obj.mjText + SC9L09819.ErrNoRef + "\n";
         }
 
         // パラメータとして追加する
