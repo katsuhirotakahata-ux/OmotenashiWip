@@ -1593,7 +1593,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     NoNoseiri = customerInfo.NoNoseiri,
                     MjMokua = customerInfo.MjUmokuteki,
                     MjRyuui = customerInfo.MjRyuui,
-                    TmSgyoed = customerInfo.TmSgyoed,
+                    TmSgyoed = string.IsNullOrEmpty(customerInfo.TmSgyoed) ? "" : customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "ふん",
                     MjTaname = customerInfo.MjTaname + customerInfo.MjTableNo,
                     MjRtmemo = customerInfo.MjRtmemo,
                     DtTeicya = time.TotalMinutes != 0 ? Math.Floor(time.TotalMinutes).ToString() : string.Empty
@@ -1621,8 +1621,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 各顧客情報がnullまたはブランクかつ読上げ音声テキスト置換対象の{i}がある場合
                 if (string.IsNullOrEmpty(values[i]) && noticeText.Contains("{" + i + "}"))
                 {
-                        string pattern = $@"(\w+)\+?\s*\{{{i}\}}\+?(\w+)?|\{{{i}\}}\+?(\w+)|(\w+)\+?\{{{i}\}}";
-                        noticeText = Regex.Replace(noticeText, pattern, "");
+                    string pattern = $@"(\w+)\+?\{{{i}\}}\+?(\w+)?|\{{{i}\}}\+?(\w+)|(\w+)\+?\{{{i}\}}";
+                    noticeText = Regex.Replace(noticeText, pattern, "");
                 }
             }
 
