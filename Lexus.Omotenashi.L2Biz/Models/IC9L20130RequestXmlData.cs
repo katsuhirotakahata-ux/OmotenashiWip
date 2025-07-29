@@ -145,11 +145,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public class RootKaoNinshoInformation
         {
             /// <summary>
-            /// CdHanbaitenタグの定義
+            /// CdHanbaitnタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
-            private string outCdHanbaiten;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaitn", IsNullable = false)]
+            private string outCdHanbaitn;
 
             /// <summary>
             /// CdKaisyaタグの定義
@@ -213,11 +213,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
-            public string CdHanbaiten
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaitn", IsNullable = false)]
+            public string CdHanbaitn
             {
-                get { return outCdHanbaiten; }
-                set { outCdHanbaiten = value; }
+                get { return outCdHanbaitn; }
+                set { outCdHanbaitn = value; }
             }
 
             /// <summary>
