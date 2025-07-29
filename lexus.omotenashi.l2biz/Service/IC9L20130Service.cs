@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 販売店コード
             /// </summary>
-            public static readonly string HanbaitnCode = "010";
+            public static readonly string HanbaitenCode = "010";
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 販売店コード
             /// </summary>
-            public static readonly int HanbaitnCode = 5;
+            public static readonly int HanbaitenCode = 5;
         }
 
         /// <summary>
@@ -601,7 +601,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 try
                 {
                     // 販売店コード
-                    WebServiceUtil.CheckItemValue(info.CdHanbaitn, ItemID.HanbaitnCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitnCode, WebServiceUtil.ValueType.OTHER);
+                    WebServiceUtil.CheckItemValue(info.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
                     // 会社コード
                     WebServiceUtil.CheckItemValue(info.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -632,7 +632,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
 
                     // 販売店コードをコンテキストに設定する
-                    string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaitn) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaitn;
+                    string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaiten) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaiten;
                     this.ServiceContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     this.DbContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     l0ServiceContent.SetCdHanbaitenFunc(() => cdHanbaiten);
