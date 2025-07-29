@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public IC9L20130Service(L2ServiceContext serviceContext)
             : base(serviceContext)
         {
-            l0ServiceContent = new L0ServiceContext("IC9L20130");
+            l0ServiceContent = new L0ServiceContext("IC9L20130", this.ServiceContext);
         }
 
         #endregion
@@ -635,6 +635,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaiten) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaiten;
                     this.ServiceContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     this.DbContext.SetCdHanbaitenFunc(() => cdHanbaiten);
+                    l0ServiceContent.SetCdHanbaitenFunc(() => cdHanbaiten);
 
                     //Push通知用の会社コード
                     kaisyaCd = info.CdKaisya;
