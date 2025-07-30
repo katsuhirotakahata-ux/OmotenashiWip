@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L4Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
@@ -217,6 +218,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
             string msg = SUCCESS_MESSAGE;
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
+            l0Context.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
             try
             {
                 l0Context.Start();

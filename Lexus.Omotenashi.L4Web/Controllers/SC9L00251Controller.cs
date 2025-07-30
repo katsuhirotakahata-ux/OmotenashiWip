@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -102,6 +103,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
+                l0.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam)
                     .OrderBy(r => r.noWPeople).ToList();
                 List<WashTimeMasterInfo> time = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
@@ -153,6 +155,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
+                l0.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 Context.Start();
                 List<WashTimeMasterInfo> before = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 if (before.Single(r => r.flWDefault == "1").dtkoshin == data.Single(r => r.flWDefault == "1").dtkoshin)
