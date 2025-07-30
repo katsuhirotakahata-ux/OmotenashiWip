@@ -106,5 +106,41 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>結果</returns>
         List<PushAPNsUserDTO> GetPushAPNsBeforeCompleteNotifyTargetUserList(string kaisyaCd, string tenpoCd, string notificationTantoCode);
 
+        /// <summary>
+        /// お出迎え用の顧客情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>顧客情報</returns>
+        IncomeWelcomeCustomerInfoDTO GetIncomeWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt);
+
+        /// <summary>
+        /// お出迎え以外の顧客情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>顧客情報</returns>
+        IncomeNotWelcomeCustomerInfoDTO GetIncomeNotWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt);
+
+        /// <summary>
+        /// インカム通知情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">インカム通知コード</param>
+        /// <param name="ltcFlg">LTCフラグ</param>
+        /// <returns>インカム通知</returns>
+        IncomeMasterDTO GetIncomeMaster(string kaisyaCd, string tenpoCd, string tutiCd, string ltcFlg);
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="customerId">顧客ID</param>
+        /// <returns>来店通知ID</returns>
+        string GetCdRtt(string kaisyaCd, string tenpoCd, string customerId);
     }
 }

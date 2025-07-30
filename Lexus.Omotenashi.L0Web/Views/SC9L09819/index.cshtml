@@ -1,0 +1,119 @@
+﻿@*インカム設定画面(SC9L09819)*@
+@using Lexus.Omotenashi.Common.Constant
+@using Lexus.Omotenashi.L0Biz.Models;
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09819Model
+@{
+    ViewBag.Title = "インカム通知設定";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@Html.Css("~/Content/SC9L09819.css")
+@Html.Js("~/Scripts/SC9L09819.js")
+
+<script>
+    SC9L09819.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L09819")';
+    SC9L09819.backUrl = "@Url.Action("", "SC9L09801")";
+    // エラーメッセージ
+    SC9L09819.ErrExChar = '@Model.ErrExChar';
+    SC9L09819.ErrNoRef = '@Model.ErrNoRef';
+    SC9L09819.ErrUpdate = '@Model.ErrUpdate';
+</script>
+
+<!-- Loading -->
+<div id="SC9L09819-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<div class="SC9L09819-main">
+    <div class="SC9L09819-contents-area">
+        <div class="SC9L09819-header-area">
+            <div class="SC9L09819-list-header">
+                <div class="SC9L09819-number">No</div>
+                <div class="SC9L09819-mj-text">通知種別</div>
+                <div class="SC9L09819-mj-siyo">通知</div>
+                <div class="SC9L09819-chime1">チャイム１</div>
+                <div class="SC9L09819-chime2 @(string.IsNullOrEmpty(Model.LtcFlg) ? " LTC-only-text" : "")">チャイム２</div>
+                <div class="SC9L09819-notice-text">読上げ音声</div>
+            </div>
+            <div class="SC9L09819-title">
+                <div class="SC9L09819-title-text title-ltc-note @(string.IsNullOrEmpty(Model.LtcFlg) ? " LTC-only-text" : "")">
+                    LTC以外<p>のお客様
+                </div>
+                <div class="SC9L09819-title-text title-ltc-note title-replace-note-right @(string.IsNullOrEmpty(Model.LtcFlg) ? " LTC-only-text" : "")">
+                    LTC対象<p>のお客様
+                </div>
+                <div class="SC9L09819-title-text title-replace-note">
+                    (置換文字)
+                </div>
+                <div class="SC9L09819-title-text title-replace-note title-replace-explain">
+                    <div class="SC9L09819-title-text">
+                        ＜全通知共有＞ 　{0}…お客様名　{1}…担当SC
+                    </div>
+                    <div class="SC9L09819-title-text title-replace-explain-right">
+                        空白…音声間隔
+                    </div>
+                </div>
+            </div>
+            <div class="SC9L09819-list-body">
+                @if (Model.IncomeMasterList != null)
+                {
+                    for (int i = 0; i < Model.IncomeMasterList.Count; i++)
+                    {
+                        SC9L09819IncomeMasterList incomeList = Model.IncomeMasterList[i];
+
+                        <div class="SC9L09819-list-area" id="order-@incomeList.CdIncome">
+                            <div class="SC9L09819-list-text SC9L09819-number-area">
+                                <div class="SC9L09819-list-number">@incomeList.CdIncome</div>
+                            </div>
+                            <div class="SC9L09819-list-text SC9L09819-mj-text-area">
+                                <div class="SC9L09819-list-mj-text">@incomeList.MjText</div>
+                            </div>
+                            <div class="SC9L09819-list-text SC9L09819-mj-siyo-area">
+                                <input id="L09819_chkID_@incomeList.CdIncome"
+                                       class="L0-chk L0-chk-light"
+                                       type="checkbox"
+                                       @(incomeList.MjSiyo == "1" ? "checked" : "") />
+                                <label class="L0-chk-btn" for="L09819_chkID_@incomeList.CdIncome"></label>
+                            </div>
+                            <div class="SC9L09819-list-text SC9L09819-chime-area">
+                                <select class="SC9L09819-list-chime1 SC9L09819-select"
+                                        name="chimeSe"
+                                        @(incomeList.MjSiyo == "0" ? "disabled" : "")>
+                                    <option></option>
+                                    @for (int j = 1; j <= 10; j++)
+                                    {
+                                        <option value="@j" @(incomeList.Chime == j.ToString() ? "selected" : "")>
+                                            @j
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="SC9L09819-list-text SC9L09819-chime-area">
+                                <select class="SC9L09819-list-chime2 SC9L09819-select
+                                        @(string.IsNullOrEmpty(Model.LtcFlg) ? " LTC-only-text" : "")"
+                                        name="chimeSe"
+                                        @(Model.IncomeMasterList[i].MjSiyo == "0" ? "disabled" : "")>
+                                    <option></option>
+                                    @for (int j = 1; j <= 10; j++)
+                                    {
+                                        <option value="@j" @(incomeList.ChimeLtc == j.ToString() ? "selected" : "")>
+                                            @j
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="SC9L09819-list-text SC9L09819-notice-area">
+                                <textarea class="SC9L09819-list-notice-text" @(Model.IncomeMasterList[i].MjSiyo == "0" ? "disabled" : "")>@incomeList.NoticeText</textarea>
+                                <div class="SC9L09819-list-notice-type">通知可能項目 @(Model.NoticeMasterList[int.Parse(incomeList.CdIncome)])</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <div class="SC9L09819-button-area">
+            <div id="SC9L09819-cancel-button" class="SC9L09819-button">キャンセル</div>
+            <div id="SC9L09819-update-button" class="SC9L09819-button">登録</div>
+        </div>
+    </div>
+</div>

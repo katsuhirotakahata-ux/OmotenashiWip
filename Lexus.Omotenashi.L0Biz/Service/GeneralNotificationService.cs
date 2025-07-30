@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -17,6 +18,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -260,6 +262,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// 作業完了前
             /// </summary>
             BeforeComplete = 4
+        }
+
+        /// <summary>
+        /// インカム用通知コード
+        /// </summary>
+        private enum IncomNotification
+        {
+            /// <summary>
+            /// お出迎え
+            /// </summary>
+            WelcomeInsert = 1,
+
+            /// <summary>
+            /// 店内移動
+            /// </summary>
+            CustomerUpdate = 2,
+
+            /// <summary>
+            /// 作業完了前
+            /// </summary>
+            BeforeCompleteNotify = 3,
+
+            /// <summary>
+            /// 作業遅延
+            /// </summary>
+            Delayed = 4,
+
+            /// <summary>
+            /// 作業完了
+            /// </summary>
+            Complete = 5,
+
+            /// <summary>
+            /// 再呈茶
+            /// </summary>
+            PresentingTea = 6,
+
+            /// <summary>
+            /// お見送り
+            /// </summary>
+            SendOffInsert = 7,
+
         }
 
         /// <summary>
@@ -736,6 +780,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 Log.Info("Notify APNs Post. UserID:" + destId);
                 PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
+
+                // 設定値マスタからインカム通知設定区分を取得
+                var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+
+                // nullチェックまたはインカムが蓋閉めの場合
+                if (settingData == null)
+                {
+                    return;
+                }
+
+                // 蓋閉めの場合インカム通知を行わない
+                if (settingData.SettingValue == "0")
+                {
+                    return;
+                }
+
+                // インカム通知のパラメータ作成
+                var incomParameter = GetIncomParameter(kaisyaCd, tenpoCd, tutiCd, parameters);
+
+                if (!string.IsNullOrEmpty(incomParameter))
+                {
+                    Log.Info("Notify Incom Post. UserID:" + destId);
+
+                    // インカム通知
+                    IncomeNotificationPostAsync(kaisyaCd, tenpoCd, incomParameter, tutiCd).Wait();
+                }
             }
         }
 
@@ -1333,6 +1403,299 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             ZyuyoMemoModel m = list.First();
             return $"{m.MjZyuyoMem?.Replace(",", "&#44;") ?? ""},{m.JymtkyMd}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="parameters">パラメータ</param>
+        /// <returns></returns>
+        /// <exception cref="ApplicationException"></exception>
+        private async Task IncomeNotificationPostAsync(string cdKaisya, string cdTenpo, string parameters, string tutiCd)
+        {
+            StringContent content = new StringContent(parameters, Encoding.UTF8, "application/json");
+            
+            // システムURLマスタから車番認識端末URLを取得
+            SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(cdKaisya, cdTenpo,  L0Constant.TVWL037MConst.KB_URL.ShabanNinshikiTanmatuUrl);
+
+            if (url == null)
+            {
+                Log.Error("システムURLマスタに車番認識端末URLがありません");
+                return;
+            }
+
+            // 車番認識端末のURLがnullまたはブランクの場合
+            if (string.IsNullOrEmpty(url.MjUrl))
+            {
+                Log.Error("車番認識端末のURLが設定されていません");
+                return;
+            }
+
+            string incomeUrl = url.MjUrl + "/income";
+
+            Log.Info(string.Format("IncomeUrl:{0}", incomeUrl));
+
+            HttpResponseMessage response = await Client.PostAsync(incomeUrl, content).ConfigureAwait(false);
+
+            Log.Info(string.Format("会社コード:{0}, 店舗コード:{1}", cdKaisya, cdTenpo));
+            Log.Info(string.Format("通知コード:{0}", tutiCd));
+            Log.Info(string.Format("インカム通知パラメータ:{0}", parameters));
+
+            // レスポンス200の場合
+            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+            {
+                Log.Info("IncomeNotification response .. " + response.StatusCode.ToString());
+            }
+            // レスポンス200以外の場合
+            else
+            {
+                Log.Error("IncomeNotification response .. " + response.StatusCode.ToString());
+                throw new ApplicationException(response.ToString());
+            }
+        }
+
+        /// <summary>
+        /// インカム通知で必要なパラメータ作成後Json形式で返す
+        /// </summary>
+        /// <returns></returns>
+        private string GetIncomParameter(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters)
+        {
+
+            PushAPNsNotificationTypes pushAPNsNotificationType = ConvertPushAPNsNotificationType(tutiCd, parameters);
+            if (pushAPNsNotificationType == PushAPNsNotificationTypes.None)
+            {
+                return string.Empty;
+            }
+
+            // インカム通知情報
+            IncomeInfo incomeTutiInfo;
+
+            // インカムの通知コード
+            string incomNotificationCode = string.Empty;
+
+            // インカム通知マスタから通知情報を取得
+            switch (pushAPNsNotificationType) { 
+                // お出迎え
+                case PushAPNsNotificationTypes.WelcomeInsert:
+                    incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.WelcomeInsert).ToString(), parameters["LTCFLG"]);
+                    incomNotificationCode = IncomNotification.WelcomeInsert.ToString();
+                    break;
+                // お見送り
+                case PushAPNsNotificationTypes.SendOffInsert:
+                    incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.SendOffInsert).ToString(), parameters["LTCFLG"]);
+                    incomNotificationCode = IncomNotification.SendOffInsert.ToString();
+                    break;
+                // 作業通知
+                case PushAPNsNotificationTypes.WorkInsert:
+                    // string型からenum型に変換
+                    if (!TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn))
+                    {
+                        Log.Error("作業通知機能でOTAIKBNが変換できません");
+                        return string.Empty;
+                    }
+
+                    switch (workOtaiKbn)
+                    {
+                        // 作業完了
+                        case WorkNoticeCodes.Complete:
+                            incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.Complete).ToString(), parameters["LTCFLG"]);
+                            incomNotificationCode = IncomNotification.Complete.ToString();
+                            break;
+                        // 作業遅延
+                        case WorkNoticeCodes.Delayed:
+                            incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.Delayed).ToString(), parameters["LTCFLG"]);
+                            incomNotificationCode = IncomNotification.Delayed.ToString();
+                            break;
+                        // 再呈茶
+                        case WorkNoticeCodes.PresentingTea:
+                            incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.PresentingTea).ToString(), parameters["LTCFLG"]);
+                            incomNotificationCode = IncomNotification.PresentingTea.ToString();
+                            break;
+                        default:
+                            return string.Empty;
+                    }
+                    break;
+                // 店内移動通知
+                case PushAPNsNotificationTypes.CustomerUpdate:
+                    incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.CustomerUpdate).ToString(), parameters["LTCFLG"]);
+                    incomNotificationCode = IncomNotification.CustomerUpdate.ToString();
+                    break;
+                // 作業完了前
+                case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                    incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.BeforeCompleteNotify).ToString(), parameters["LTCFLG"]);
+                    incomNotificationCode = IncomNotification.BeforeCompleteNotify.ToString();
+                    break;
+                default:
+                    return string.Empty;
+            }
+
+            // 使用フラグが0の場合
+            if (incomeTutiInfo.MjSiyo == "0")
+            {
+                return string.Empty;
+            }
+
+            // 顧客情報
+            IncomeCustomerInfo incomeCustomerInfo;
+            // インカム通知コードが1：お出迎えの場合
+            if (IncomNotification.WelcomeInsert.Equals(incomNotificationCode))
+            {
+                // 顧客情報を取得
+                var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
+
+                // お客様の名前を作成
+                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume);
+
+                IncomeCustomerInfo incomeWelcomeCustomerInfo = new IncomeCustomerInfo()
+                {
+                    KjOkyakuName = okyakuName,
+                    MjWtanto = customerInfo.MjWtanto,
+                    Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
+                    NoNoseiri = customerInfo.NoNoseiri,
+                    MjMokua = customerInfo.MjMokua ?? parameters["MOKUTEKI"].Replace("/", "　"),
+                    MjRyuui = customerInfo.MjRyuui,
+                };
+
+                incomeCustomerInfo = incomeWelcomeCustomerInfo;
+            }
+            // インカム通知コードが1：お出迎え以外の場合
+            else
+            {
+                // 通知コードがお見送りの場合は来店通知IDを取得する
+                if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert)
+                {
+                    var cdRtt = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    parameters.Add("TUTI", cdRtt);
+                }
+
+                // インカム通知用の顧客情報を取得
+                var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeNotWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
+
+                // お客様の名前を作成
+                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume);
+
+                TimeSpan time = new TimeSpan();
+
+                if (customerInfo.DtTeicya != null)
+                {
+                    // 時間の計算(現時刻から最後の呈茶時間を引いて分表示する)
+                    TimeSpan teicyaTime = new TimeSpan(customerInfo.DtTeicya.Value.Hour, customerInfo.DtTeicya.Value.Minute, 0);
+                    time = DateTime.Now.TimeOfDay - teicyaTime;
+                }
+
+                IncomeCustomerInfo incomeWelcomeCustomerInfo = new IncomeCustomerInfo()
+                {
+                    KjOkyakuName = okyakuName,
+                    MjWtanto = customerInfo.MjWtanto,
+                    Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
+                    NoNoseiri = customerInfo.NoNoseiri,
+                    MjMokua = customerInfo.MjUmokuteki,
+                    MjRyuui = customerInfo.MjRyuui,
+                    TmSgyoed = string.IsNullOrEmpty(customerInfo.TmSgyoed) ? "" : customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "ふん",
+                    MjTaname = customerInfo.MjTaname + customerInfo.MjTableNo,
+                    MjRtmemo = customerInfo.MjRtmemo,
+                    DtTeicya = time.TotalMinutes != 0 ? Math.Floor(time.TotalMinutes).ToString() : string.Empty
+                };
+
+                incomeCustomerInfo = incomeWelcomeCustomerInfo;
+            }
+
+            string noticeText = incomeTutiInfo.NoticeText;
+            string[] values = {
+                incomeCustomerInfo.KjOkyakuName,
+                incomeCustomerInfo.MjWtanto,
+                incomeCustomerInfo.NoNoseiri,
+                incomeCustomerInfo.Syaban,
+                incomeCustomerInfo.MjMokua,
+                incomeCustomerInfo.MjRyuui,
+                incomeCustomerInfo.MjTaname,
+                incomeCustomerInfo.TmSgyoed,
+                incomeCustomerInfo.MjRtmemo,
+                incomeCustomerInfo.DtTeicya
+            };
+
+            for (int i = 0; i < values.Length; i++)
+            {
+                // 各顧客情報がnullまたはブランクかつ読上げ音声テキスト置換対象の{i}がある場合
+                if (string.IsNullOrEmpty(values[i]) && noticeText.Contains("{" + i + "}"))
+                {
+                    string pattern = $@"(\w+)\+?\{{{i}\}}\+?(\w+)?|\{{{i}\}}\+?(\w+)|(\w+)\+?\{{{i}\}}";
+                    noticeText = Regex.Replace(noticeText, pattern, "");
+                }
+            }
+
+            // 残った{i}に顧客情報を設定
+            for (int i = 0; i < values.Length; i++)
+            {
+                string placeholder = "{" + i + "}";
+                string replacement = values[i] ?? string.Empty;
+                noticeText = noticeText.Replace(placeholder, replacement);
+            }
+
+            // +を削除
+            noticeText = noticeText.Replace("+", string.Empty);
+
+            // 末尾の全角スペースをすべて削除
+            noticeText = Regex.Replace(noticeText, "　+$", "");
+
+            // チャイムの情報
+            string chime = string.Empty;
+
+            // チャイムの形式を変更
+            if (!string.IsNullOrEmpty(incomeTutiInfo.Chime))
+            {
+                chime = "chime" + incomeTutiInfo.Chime + ".wav";
+            }
+            else if (!string.IsNullOrEmpty(incomeTutiInfo.LtcChime))
+            {
+                chime = "chime" + incomeTutiInfo.LtcChime + ".wav";
+            }
+
+            var json = new { ChimeFile = chime, VoiceText = noticeText };
+            return JsonConvert.SerializeObject(json);
+        }
+
+        /// <summary>
+        ///  インカムの通知情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="ltcFlg">LTCフラグ</param>
+        /// <returns>インカムの通知情報</returns>
+        private IncomeInfo GetIncomeData(string kaisyaCd, string tenpoCd, string tutiCd, string ltcFlg)
+        {
+            // インカムの通知情報を取得
+            var incomeMaster = DbContext.GeneralPurposeNotification.GetIncomeMaster(kaisyaCd, tenpoCd, tutiCd, ltcFlg);
+        
+            IncomeInfo incomeInfo = new IncomeInfo
+            {
+                MjSiyo = incomeMaster.MjSiyo,
+                Chime = incomeMaster.Chime,
+                LtcChime = incomeMaster.ChimeLtc,
+                NoticeText = incomeMaster.NoticeText,
+            };
+            return incomeInfo;
+        }
+
+        /// <summary>
+        /// 姓と名を合わせる
+        /// </summary>
+        /// <param name="lastName">姓</param>
+        /// <param name="firstName">名</param>
+        /// <returns>名前</returns>
+        private string CreateFullName(string lastName, string firstName)
+        {
+            if (string.IsNullOrEmpty(lastName) && string.IsNullOrEmpty(firstName))
+            {
+                return "しんきおきゃく";
+            }
+            else
+            {
+                return lastName + firstName;
+            }
         }
     }
 }

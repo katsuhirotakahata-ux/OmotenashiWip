@@ -55,6 +55,9 @@
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\IC9L00304DTO.cs" />
+    <Compile Include="DTO\IncomeMasterDTO.cs" />
+    <Compile Include="DTO\IncomeNotWelcomeCustomerInfoDTO.cs" />
+    <Compile Include="DTO\IncomeWelcomeCustomerInfoDTO.cs" />
     <Compile Include="DTO\PushAPNsUserDTO.cs" />
     <Compile Include="DTO\CustomerInfoDTO.cs" />
     <Compile Include="DTO\CustomerVisitorDTO.cs" />
@@ -68,6 +71,7 @@
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\SC0L09819DTO.cs" />
     <Compile Include="DTO\SC9L00254DTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\SC9L09813DTO.cs" />
@@ -158,6 +162,7 @@
     <Compile Include="Interface\ISC9L09813Repository.cs" />
     <Compile Include="Interface\ISC9L09818Repository.cs" />
     <Compile Include="Interface\ISC9L09817Repository.cs" />
+    <Compile Include="Interface\ISC9L09819Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
@@ -198,6 +203,7 @@
     <Compile Include="SC9L09813Repository.cs" />
     <Compile Include="SC9L09818Repository.cs" />
     <Compile Include="SC9L09817Repository.cs" />
+    <Compile Include="SC9L09819Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
