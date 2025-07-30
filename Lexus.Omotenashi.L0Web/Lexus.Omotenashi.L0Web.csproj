@@ -520,7 +520,6 @@
     <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
-    <Content Include="Scripts\newFile.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
     <Content Include="Scripts\OC9L00205.js" />
