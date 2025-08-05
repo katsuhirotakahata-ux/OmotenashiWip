@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -65,6 +66,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             try
             {
+                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 Model.CdHanbaiten = cdHanbaiten;
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
@@ -99,9 +101,10 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
-
+                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
+                l0.SetCdHanbaitenFunc(() =>cdHanbaiten);
                 List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam)
                     .OrderBy(r => r.noWPeople).ToList();
                 List<WashTimeMasterInfo> time = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
@@ -150,9 +153,10 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
-
+                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
+                l0.SetCdHanbaitenFunc(() => cdHanbaiten);
                 Context.Start();
                 List<WashTimeMasterInfo> before = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 if (before.Single(r => r.flWDefault == "1").dtkoshin == data.Single(r => r.flWDefault == "1").dtkoshin)
