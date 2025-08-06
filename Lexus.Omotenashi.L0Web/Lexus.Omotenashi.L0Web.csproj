@@ -218,6 +218,7 @@
     <Compile Include="Controllers\SC9L09818Controller.cs" />
     <Compile Include="Controllers\SC9L09817Controller.cs" />
     <Compile Include="Controllers\SC9L09912Controller.cs" />
+    <Compile Include="Controllers\SC9L09913Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -275,6 +276,8 @@
     <Content Include="Content\SC9L09816.css" />
     <Content Include="Content\SC9L09818.css" />
     <Content Include="Content\SC9L09817.css" />
+    <Content Include="Content\SC9L09913.css" />
+    <Content Include="Content\SC9L09916.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -584,6 +587,8 @@
     <Content Include="Scripts\SC9L09814.js" />
     <Content Include="Scripts\SC9L09815.js" />
     <Content Include="Scripts\SC9L09816.js" />
+    <Content Include="Scripts\SC9L09913.js" />
+    <Content Include="Scripts\SC9L09916.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
@@ -683,6 +688,7 @@
     <Content Include="Views\SC9L09817\Index.cshtml" />
     <Content Include="Views\SC9L00254\Index.cshtml" />
     <Content Include="Views\SC9L09818\Index.cshtml" />
+    <Content Include="Views\SC9L09913\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

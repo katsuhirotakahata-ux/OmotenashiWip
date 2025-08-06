@@ -113,6 +113,7 @@
     <Compile Include="Models\SC9L00254Model.cs" />
     <Compile Include="Models\SC9L09818Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />
+    <Compile Include="Models\SC9L09913Model.cs" />
     <Compile Include="Models\ZyuyoMemoListModel.cs" />
     <Compile Include="Models\GoyomeiListModel.cs" />
     <Compile Include="Models\CustomerCarModel.cs" />

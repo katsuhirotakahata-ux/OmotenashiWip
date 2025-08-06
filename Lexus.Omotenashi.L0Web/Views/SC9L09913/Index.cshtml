@@ -1,0 +1,34 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L09913Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <title>メニュー画面</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09913.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+
+    <!-- JavaScript -->
+    @Html.Js("~/Scripts/jquery-2.2.4.min.js")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09913.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
+</head>
+
+<body>
+    <div class="header">
+        <div class="menu">メニュー</div>
+        <button class="logout" data-message="@Model.LogOutMessage">ログアウト</button>
+    </div>
+    <div class="buttonArea">
+        <button class="buttonNotificationList" onclick="location.href='/L0/SC9L09914'">通知一覧</button>
+        <button class="buttonSetting" onclick="location.href='/L0/SC9L09915'">設定</button>
+    </div>
+</body>
+</html>
