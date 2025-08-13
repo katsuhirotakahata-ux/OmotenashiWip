@@ -860,7 +860,7 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("SELECT");
                 sql.AppendLine("    MJ_SIYO");                      // 使用フラグ
                 // 通常の顧客の場合
-                if (ltcFlg == "0")
+                if (ltcFlg == "0" || string.IsNullOrEmpty(ltcFlg))
                 {
                     sql.AppendLine("    , CHIME");                       // チャイム
                 // LTC顧客の場合

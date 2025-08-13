@@ -1584,15 +1584,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 通知コードがお見送りかつパラメータに来店通知IDがない場合は来店通知IDを取得する
                 if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert && !parameters.ContainsKey("TUTI"))
                 {
-                    Log.Info("お見送りの顧客情報取得");
                     var cdRtt = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
-                    Log.Error("XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
-                    Log.Info("XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
                     parameters.Add("TUTI", cdRtt);
-                    Log.Error("TUTI追加後XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
-                    Log.Info("TUTI追加後XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
                 }
-                Log.Info("インカム通知用XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+
                 // インカム通知用の顧客情報を取得
                 var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeNotWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
 
