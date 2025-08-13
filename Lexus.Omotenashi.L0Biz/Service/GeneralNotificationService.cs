@@ -780,31 +780,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 Log.Info("Notify APNs Post. UserID:" + destId);
                 PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
+            }
 
-                // 設定値マスタからインカム通知設定区分を取得
-                var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+            // 設定値マスタからインカム通知設定区分を取得
+            var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
 
-                // nullチェックまたはインカムが蓋閉めの場合
-                if (settingData == null)
+            // nullチェックまたはインカムが蓋閉めの場合
+            if (settingData == null)
+            {
+                return;
+            }
+
+            // 蓋閉めの場合インカム通知を行わない
+            if (settingData.SettingValue == "0")
+            {
+                return;
+            }
+
+            // インカム通知のパラメータ作成
+            var incomParameter = GetIncomParameter(kaisyaCd, tenpoCd, tutiCd, parameters);
+
+            if (!string.IsNullOrEmpty(incomParameter))
+            {
+                Log.Info("Notify Incom Post");
+
+                try
                 {
-                    return;
-                }
-
-                // 蓋閉めの場合インカム通知を行わない
-                if (settingData.SettingValue == "0")
-                {
-                    return;
-                }
-
-                // インカム通知のパラメータ作成
-                var incomParameter = GetIncomParameter(kaisyaCd, tenpoCd, tutiCd, parameters);
-
-                if (!string.IsNullOrEmpty(incomParameter))
-                {
-                    Log.Info("Notify Incom Post. UserID:" + destId);
-
                     // インカム通知
                     IncomeNotificationPostAsync(kaisyaCd, tenpoCd, incomParameter, tutiCd).Wait();
+                    Log.Info("Notify Income End");
+                }
+                catch (AggregateException ae)
+                {
+                    foreach (var inner in ae.InnerExceptions)
+                    {
+                        Log.Error("Inner exception: " + inner.GetType().Name + ": " + inner.Message);
+                        Log.Error("Stack trace: " + inner.StackTrace);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error("Unhandled Exception: " + ex.Message);
+                    Log.Error("StackTrace: " + ex.StackTrace);
                 }
             }
         }
@@ -1436,12 +1453,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string incomeUrl = url.MjUrl + "/income";
 
             Log.Info(string.Format("IncomeUrl:{0}", incomeUrl));
+            Log.Info(string.Format("インカム通知前パラメータ:{0}", parameters));
 
             HttpResponseMessage response = await Client.PostAsync(incomeUrl, content).ConfigureAwait(false);
 
             Log.Info(string.Format("会社コード:{0}, 店舗コード:{1}", cdKaisya, cdTenpo));
             Log.Info(string.Format("通知コード:{0}", tutiCd));
-            Log.Info(string.Format("インカム通知パラメータ:{0}", parameters));
+            Log.Info(string.Format("インカム通知後パラメータ:{0}", parameters));
 
             // レスポンス200の場合
             if (response.StatusCode == System.Net.HttpStatusCode.OK)
@@ -1540,7 +1558,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顧客情報
             IncomeCustomerInfo incomeCustomerInfo;
             // インカム通知コードが1：お出迎えの場合
-            if (IncomNotification.WelcomeInsert.Equals(incomNotificationCode))
+            if (IncomNotification.WelcomeInsert.ToString() == incomNotificationCode)
             {
                 // 顧客情報を取得
                 var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
@@ -1554,7 +1572,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     MjWtanto = customerInfo.MjWtanto,
                     Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
                     NoNoseiri = customerInfo.NoNoseiri,
-                    MjMokua = customerInfo.MjMokua ?? parameters["MOKUTEKI"].Replace("/", "　"),
+                    MjMokua = parameters.ContainsKey("MOKUTEKI") ? parameters["MOKUTEKI"].Replace("/", "　") : customerInfo.MjMokua,
                     MjRyuui = customerInfo.MjRyuui,
                 };
 
@@ -1563,13 +1581,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // インカム通知コードが1：お出迎え以外の場合
             else
             {
-                // 通知コードがお見送りの場合は来店通知IDを取得する
-                if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert)
+                // 通知コードがお見送りかつパラメータに来店通知IDがない場合は来店通知IDを取得する
+                if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert && !parameters.ContainsKey("TUTI"))
                 {
+                    Log.Info("お見送りの顧客情報取得");
                     var cdRtt = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    Log.Error("XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+                    Log.Info("XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
                     parameters.Add("TUTI", cdRtt);
+                    Log.Error("TUTI追加後XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+                    Log.Info("TUTI追加後XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
                 }
-
+                Log.Info("インカム通知用XMLのパラメータ：" + string.Join(", ", parameters.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
                 // インカム通知用の顧客情報を取得
                 var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeNotWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
 

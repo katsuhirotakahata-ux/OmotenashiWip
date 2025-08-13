@@ -730,7 +730,7 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V225.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V225.NO_NOSEIRI");                      // 登録NO整理番号
                 sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')"); 
-                sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',' '　') END MJ_MOKUA");             // 来店目的
+                sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',',  '　') END MJ_MOKUA");             // 来店目的
                 sql.AppendLine("    , REPLACE(V225.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("FROM TVWL225V V225");
                 sql.AppendLine("LEFT JOIN TVWL101T T101 --来店予定リストDB");
