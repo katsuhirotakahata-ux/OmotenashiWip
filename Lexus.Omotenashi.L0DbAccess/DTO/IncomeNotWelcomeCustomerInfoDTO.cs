@@ -66,6 +66,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string TmSgyoed { get; set; }
 
         /// <summary>
+        /// 引渡予定日時
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmGkyotei { get; set; }
+
+        /// <summary>
         /// エリア名
         /// </summary>
         [Column("MJ_TANAME")]

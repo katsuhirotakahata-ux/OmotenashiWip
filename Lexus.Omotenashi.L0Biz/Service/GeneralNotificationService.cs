@@ -788,22 +788,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // nullチェックまたはインカムが蓋閉めの場合
             if (settingData == null)
             {
-                Log.Error("インカム通知設定がない");
                 return;
             }
 
             // 蓋閉めの場合インカム通知を行わない
             if (settingData.SettingValue == "0")
             {
-                Log.Info("インカムの蓋が閉まっています");
                 return;
             }
-            Log.Info("インカム通知用のパラメータ検索を行います");
             // インカム通知のパラメータ作成
             var incomParameter = GetIncomParameter(kaisyaCd, tenpoCd, tutiCd, parameters);
-
-            Log.Info("通知ID：" + tutiCd);
-            Log.Info("インカムパラメータ" + incomParameter);
 
             if (!string.IsNullOrEmpty(incomParameter))
             {
@@ -828,9 +822,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Error("Unhandled Exception: " + ex.Message);
                     Log.Error("StackTrace: " + ex.StackTrace);
                 }
-            } else
-            {
-                Log.Info("パラメータ作成が動作していません");
             }
         }
 
@@ -1492,7 +1483,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             PushAPNsNotificationTypes pushAPNsNotificationType = ConvertPushAPNsNotificationType(tutiCd, parameters);
             if (pushAPNsNotificationType == PushAPNsNotificationTypes.None)
             {
-                Log.Info("通知IDがインカム通知の種類にありません。");
                 return string.Empty;
             }
 
@@ -1501,8 +1491,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // インカムの通知コード
             string incomNotificationCode = string.Empty;
-
-            Log.Info("pushAPNsNotificationType" + pushAPNsNotificationType);
 
             // インカム通知マスタから通知情報を取得
             switch (pushAPNsNotificationType) { 
@@ -1518,36 +1506,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 // 作業通知
                 case PushAPNsNotificationTypes.WorkInsert:
-                    Log.Info("作業通知系動きました");
                     // string型からenum型に変換
                     if (!TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn))
                     {
                         Log.Error("作業通知機能でOTAIKBNが変換できません");
                         return string.Empty;
                     }
-                    Log.Info("作業報告区分" + workOtaiKbn);
                     switch (workOtaiKbn)
                     {
                         // 作業完了
                         case WorkNoticeCodes.Complete:
                             incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.Complete).ToString(), parameters["LTCFLG"]);
-                            Log.Info("作業完了通知の検索完了");
                             incomNotificationCode = IncomNotification.Complete.ToString();
                             break;
                         // 作業遅延
                         case WorkNoticeCodes.Delayed:
                             incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.Delayed).ToString(), parameters["LTCFLG"]);
-                            Log.Info("作業遅延通知の検索完了");
                             incomNotificationCode = IncomNotification.Delayed.ToString();
                             break;
                         // 再呈茶
                         case WorkNoticeCodes.PresentingTea:
                             incomeTutiInfo = GetIncomeData(kaisyaCd, tenpoCd, ((int)IncomNotification.PresentingTea).ToString(), parameters["LTCFLG"]);
-                            Log.Info("再呈茶通知の検索完了");
                             incomNotificationCode = IncomNotification.PresentingTea.ToString();
                             break;
                         default:
-                            Log.Error("作業報告区分がないです");
                             return string.Empty;
                     }
                     break;
@@ -1562,16 +1544,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     incomNotificationCode = IncomNotification.BeforeCompleteNotify.ToString();
                     break;
                 default:
-                    Log.Error("作業通知系の取得失敗");
                     return string.Empty;
             }
-
-            Log.Info("インカム通知情報を取得");
 
             // 使用フラグが0の場合
             if (incomeTutiInfo.MjSiyo == "0")
             {
-                Log.Info("使用フラグがオフです");
                 return string.Empty;
             }
 
@@ -1623,6 +1601,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     time = DateTime.Now.TimeOfDay - teicyaTime;
                 }
 
+                string sagyoYotei = string.Empty;
+
+                // 通知が作業遅延の場合
+                if (IncomNotification.Delayed.ToString() == incomNotificationCode)
+                {
+                    sagyoYotei = customerInfo.TmSgyoed;
+                }
+
+                // 通知が作業完了前の場合
+                if (IncomNotification.BeforeCompleteNotify.ToString() == incomNotificationCode)
+                {
+                    sagyoYotei = customerInfo.TmGkyotei;
+                }
+
                 IncomeCustomerInfo incomeWelcomeCustomerInfo = new IncomeCustomerInfo()
                 {
                     KjOkyakuName = okyakuName,
@@ -1631,7 +1623,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     NoNoseiri = customerInfo.NoNoseiri,
                     MjMokua = customerInfo.MjUmokuteki,
                     MjRyuui = customerInfo.MjRyuui,
-                    TmSgyoed = string.IsNullOrEmpty(customerInfo.TmSgyoed) ? "" : customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "ふん",
+                    TmSgyoed = string.IsNullOrEmpty(sagyoYotei) ? "" : sagyoYotei.Substring(0, 2) + "じ" + sagyoYotei.Substring(2, 2) + "ふん",
                     MjTaname = customerInfo.MjTaname + customerInfo.MjTableNo,
                     MjRtmemo = customerInfo.MjRtmemo,
                     DtTeicya = time.TotalMinutes != 0 ? Math.Floor(time.TotalMinutes).ToString() : string.Empty
