@@ -28,14 +28,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         CarInfoDTO GetCarInfo(string cdRtt, string cdCstmr, string tutiId);
 
         /// <summary>
-        /// エリア名とテーブル名を取得
+        /// テーブル名を取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdArea">エリアコード</param>
         /// <param name="cdTableNo">テーブルコード</param>
-        /// <returns>エリア名とテーブル名</returns>
-        SC9L09914AreaInfoDTO GetAreaName(string cdKaisya, string cdTenpo, string cdArea, string cdTableNo);
+        /// <returns>テーブル名</returns>
+        string GetTableName(string cdKaisya, string cdTenpo, string cdArea, string cdTableNo);
+
+        /// <summary>
+        /// エリア名を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdArea">エリアコード</param>
+        /// <returns>エリア名</returns>
+        string GetAreaName(string cdKaisya, string cdTenpo, string cdArea);
 
         /// <summary>
         ///  留意事項を取得

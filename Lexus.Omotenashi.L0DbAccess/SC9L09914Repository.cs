@@ -129,14 +129,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// エリア名とテーブル名を取得
+        /// テーブル名を取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdArea">エリアコード</param>
         /// <param name="cdTableNo">テーブルコード</param>
-        /// <returns>エリア名とテーブル名</returns>
-        public SC9L09914AreaInfoDTO GetAreaName(string cdKaisya, string cdTenpo, string cdArea, string cdTableNo)
+        /// <returns>テーブル名</returns>
+        public string GetTableName(string cdKaisya, string cdTenpo, string cdArea, string cdTableNo)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -144,21 +144,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT ");
-                sql.AppendLine("    M302.MJ_TABLENO ");
-                sql.AppendLine("    , M301.MJ_TANAMEA  ");
+                sql.AppendLine("    MJ_TABLENO ");
                 sql.AppendLine(" FROM  ");
-                sql.AppendLine("    TVWL302M  M302 ");
-                sql.AppendLine("    INNER JOIN TVWL301M M301 ");
-                sql.AppendLine("    ON M301.CD_HANBAITEN = M302.CD_HANBAITEN ");
-                sql.AppendLine("    AND M301.CD_KAISYA = M302.CD_KAISYA ");
-                sql.AppendLine("    AND  M301.CD_TENPO = M302.CD_TENPO");
-                sql.AppendLine("    AND  M301.CD_TAREA = M302.CD_TAREA");
+                sql.AppendLine("    TVWL302M ");
                 sql.AppendLine(" WHERE ");
-                sql.AppendLine("    M302.CD_HANBAITEN = :CD_HANBAITEN");
-                sql.AppendLine("    AND M302.CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("    AND M302.CD_TENPO = :CD_TENPO");
-                sql.AppendLine("    AND M302.CD_TAREA = :CD_TAREA ");
-                sql.AppendLine("    AND M302.CD_TABLENO = :CD_TABLENO ");
+                sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("    AND CD_TAREA = :CD_TAREA ");
+                sql.AppendLine("    AND CD_TABLENO = :CD_TABLENO ");
 
                 // パラメータ構築
                 cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
@@ -171,10 +165,59 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 this.Fill(dt, cmd);
 
-                SC9L09914AreaInfoDTO list = new SC9L09914AreaInfoDTO();
-                CommonUtil.SetDTOValueFromDataTable(list, dt);
+                if (dt.Rows.Count == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return dt.Rows[0]["MJ_TABLENO"].ToString();
+                }
+            }
+        }
 
-                return list;
+        /// <summary>
+        /// エリア名を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdArea">エリアコード</param>
+        /// <returns>エリア名</returns>
+        public string GetAreaName(string cdKaisya, string cdTenpo, string cdArea)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("    MJ_TANAMEA ");
+                sql.AppendLine(" FROM  ");
+                sql.AppendLine("    TVWL301M ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("    AND CD_TAREA = :CD_TAREA ");
+
+                // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_TAREA", cdArea);
+
+                cmd.CommandText = sql.ToString();
+
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return dt.Rows[0]["MJ_TANAMEA"].ToString();
+                }
             }
         }
 

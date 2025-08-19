@@ -148,7 +148,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string ttTjisseki = string.Empty;
                 string jissekiTeaName = string.Empty;
                 string dtWorkComp = string.Empty;
-                SC9L09914AreaInfoDTO shozai = new SC9L09914AreaInfoDTO();
+                string areaName = string.Empty;
+                string tableName = string.Empty;
                 TimeSpan teaTime = new TimeSpan();
 
                 // 作業通知の場合
@@ -189,8 +190,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // エリアコードを取得
                     var areaCode = GetKeyValue(nodeList, "AREA");
+
+                    // エリア名称を取得
+                    areaName = this.DbContext.SC9L09914.GetAreaName(cdKaisya, cdTenpo, areaCode);
+
+                    // テーブルコードを取得
                     var tableCode = GetKeyValue(nodeList, "TABLE");
-                    shozai = this.DbContext.SC9L09914.GetAreaName(cdKaisya, cdTenpo, areaCode, tableCode);
+
+                    // テーブルコードが取得できた場合、テーブル名称を取得
+                    if (!string.IsNullOrEmpty(tableCode))
+                    {
+                        tableName = this.DbContext.SC9L09914.GetTableName(cdKaisya, cdTenpo, areaCode, tableCode);
+                    }
 
                     // 留意事項を取得
                     mjRyuui = this.DbContext.SC9L09914.GetRyuui(cdRtt);
@@ -230,7 +241,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     MjTanto = tantoSc, // 担当SC
                     MjRyuui = mjRyuui, // 留意事項
                     DtWorkComp = dtWorkComp == string.Empty ? string.Empty : "完了予定：" + dtWorkComp.Substring(8, 2) + ":" + dtWorkComp.Substring(10, 2), // 完了予定時刻
-                    Shozai = shozai.MjTanamea + shozai.MjTableNo, // 所在
+                    Shozai = areaName + tableName, // 所在
                     DtWipeed = dtWipeed == string.Empty ? string.Empty : "完了時刻：" + dtWipeed.Substring(8, 2) + ":" + dtWipeed.Substring(10, 2), // 作業完了時刻
                     DtTjisseki = ttTjisseki == string.Empty ? string.Empty : "先回呈茶：" + ttTjisseki.Substring(8, 2) + ":" + ttTjisseki.Substring(10, 2), // 先回呈茶時刻
                     JissekiTeaName = jissekiTeaName, // 先回呈茶名
