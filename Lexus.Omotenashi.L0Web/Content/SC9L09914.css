@@ -1,0 +1,149 @@
+html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var, b, i,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    font-size: 100%;
+    vertical-align: baseline;
+    background: transparent;
+}
+
+html, body {
+    height: 100%;
+}
+
+.header {
+    display: flex;
+    position: relative;
+    height: 5%;
+    align-items: center;
+    background-color: #545454;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.backPage {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 25px;
+}
+
+.logout {
+    margin-left: auto;
+    font-size: 15px;
+    background: none;
+    border: none;
+    color: #3399FF;
+}
+
+.notificationAreaOutLine {
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    margin-bottom: 5px;
+    border-radius: 10px;
+}
+
+.notificationArea {
+    margin: 7px;
+}
+
+.tutiTitleName {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tutiTitle {
+    font-weight: bold;
+}
+
+.tutiTime {
+    font-size: 10px;
+}
+
+.name {
+    font-weight: bold;
+}
+
+.carInfo {
+    display: flex;
+    justify-content: space-between;
+}
+
+.syasyuIro {
+    display: flex;
+    min-width: 0;
+}
+
+.syasyu {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iro {
+    flex-shrink: 0;
+    margin:0 1vh 0 1vh;
+}
+
+.carNumber {
+    flex-shrink: 0;
+}
+
+.mokuteki {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tantoSc {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.textEllipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hiddenMjRyuui {
+    display: none;
+}
+
+.showMoreButton {
+    width: -webkit-fill-available;
+    border: none;
+    background-color: royalblue;
+    border-radius: 5px;
+}
+
+.showMoreButtonArrow {
+    display: inline-block;
+    transform: rotate(90deg);
+    color: white;
+    font-size: 20px
+}
+
+.flexBetweenCenter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

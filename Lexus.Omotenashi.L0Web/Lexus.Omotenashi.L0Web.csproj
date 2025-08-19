@@ -219,6 +219,7 @@
     <Compile Include="Controllers\SC9L09817Controller.cs" />
     <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L09913Controller.cs" />
+    <Compile Include="Controllers\SC9L09914Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -277,6 +278,7 @@
     <Content Include="Content\SC9L09818.css" />
     <Content Include="Content\SC9L09817.css" />
     <Content Include="Content\SC9L09913.css" />
+    <Content Include="Content\SC9L09914.css" />
     <Content Include="Content\SC9L09916.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
@@ -580,6 +582,7 @@
     <Content Include="Scripts\SC9L09813.js" />
     <Content Include="Scripts\SC9L09818.js" />
     <Content Include="Scripts\SC9L09817.js" />
+    <Content Include="Scripts\SC9L09914.js" />
     <Content Include="Scripts\SessionStorage.js" />
     <Content Include="Scripts\SC9L09811.js" />
     <Content Include="Scripts\SC9L09812PopUp.js" />
@@ -689,6 +692,7 @@
     <Content Include="Views\SC9L00254\Index.cshtml" />
     <Content Include="Views\SC9L09818\Index.cshtml" />
     <Content Include="Views\SC9L09913\Index.cshtml" />
+    <Content Include="Views\SC9L09914\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
