@@ -778,12 +778,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 xml.AppendLine("  </Detail>");
                 xml.AppendLine("</CommonCommunication>");
 
-                Log.Info("Notify APNs Post. UserID:" + destId);
-                PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
-            }
+            Log.Info("Notify APNs Post. UserID:" + destId);
+            PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
+        }
 
-            // 設定値マスタからインカム通知設定区分を取得
-            var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+        // 設定値マスタからインカム通知設定区分を取得
+        var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
 
             // nullチェックまたはインカムが蓋閉めの場合
             if (settingData == null)
@@ -1606,13 +1606,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 通知が作業遅延の場合
                 if (IncomNotification.Delayed.ToString() == incomNotificationCode)
                 {
-                    sagyoYotei = customerInfo.TmSgyoed;
+                    // 完了予定が当日の場合は時刻を表示
+                    if (customerInfo.DdSgyoed == DateTime.Now.ToString("yyyyMMdd"))
+                    {
+                        sagyoYotei = customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "ふん";
+                    } 
+                    // 完了予定は当日以外の場合は日付を表示
+                    else
+                    {
+                        sagyoYotei = customerInfo.DdSgyoed.Substring(4, 2) + "がつ" + customerInfo.DdSgyoed.Substring(6, 2) + "にち";
+                    }
                 }
 
                 // 通知が作業完了前の場合
                 if (IncomNotification.BeforeCompleteNotify.ToString() == incomNotificationCode)
                 {
-                    sagyoYotei = customerInfo.TmGkyotei;
+                    // 引渡予定時刻が当日の場合は時刻を表示
+                    if (customerInfo.DdHkyotei == DateTime.Now.ToString("yyyyMMdd"))
+                    {
+                        sagyoYotei = customerInfo.TmGkyotei.Substring(0, 2) + "じ" + customerInfo.TmGkyotei.Substring(2, 2) + "ふん";
+                    }
+                    // 引渡予定時刻が当日以外の場合は日付を表示
+                    else
+                    {
+                        sagyoYotei = customerInfo.DdHkyotei.Substring(4, 2) + "がつ" + customerInfo.DdHkyotei.Substring(6, 2) + "にち";
+                    }
                 }
 
                 IncomeCustomerInfo incomeWelcomeCustomerInfo = new IncomeCustomerInfo()
@@ -1623,7 +1641,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     NoNoseiri = customerInfo.NoNoseiri,
                     MjMokua = customerInfo.MjUmokuteki,
                     MjRyuui = customerInfo.MjRyuui,
-                    TmSgyoed = string.IsNullOrEmpty(sagyoYotei) ? "" : sagyoYotei.Substring(0, 2) + "じ" + sagyoYotei.Substring(2, 2) + "ふん",
+                    TmSgyoed = string.IsNullOrEmpty(sagyoYotei) ? string.Empty : sagyoYotei,
                     MjTaname = customerInfo.MjTaname + customerInfo.MjTableNo,
                     MjRtmemo = customerInfo.MjRtmemo,
                     DtTeicya = time.TotalMinutes != 0 ? Math.Floor(time.TotalMinutes).ToString() : string.Empty
@@ -1632,7 +1650,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 incomeCustomerInfo = incomeWelcomeCustomerInfo;
             }
 
-            string noticeText = incomeTutiInfo.NoticeText;
+            string noticeText = incomeTutiInfo.NoticeText ?? string.Empty;
             string[] values = {
                 incomeCustomerInfo.KjOkyakuName,
                 incomeCustomerInfo.MjWtanto,
