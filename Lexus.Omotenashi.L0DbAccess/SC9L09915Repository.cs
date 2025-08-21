@@ -407,7 +407,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , L310T.CD_TAREA
                                     , L310T.CD_TABLENO
                             ) T2 
-                                ON T1.CD_KAISYA = T2.CD_KAISYA 
+                                ON T1.CD_HANBAITEN = T2.CD_HANBAITEN 
+                                AND T1.CD_KAISYA = T2.CD_KAISYA 
                                 AND T1.CD_TENPO = T2.CD_TENPO 
                                 AND T1.CD_TAREA = T2.CD_TAREA 
                                 AND T1.CD_TABLENO = T2.CD_TABLENO 
