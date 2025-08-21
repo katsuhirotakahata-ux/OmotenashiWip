@@ -60,13 +60,25 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string MjRyuui { get; set; }
 
         /// <summary>
+        /// 完了予定日付
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
         /// 完了予定時刻
         /// </summary>
         [Column("TM_SGYOED")]
         public string TmSgyoed { get; set; }
 
         /// <summary>
-        /// 引渡予定日時
+        /// 引渡予定日付
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡予定時刻
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmGkyotei { get; set; }

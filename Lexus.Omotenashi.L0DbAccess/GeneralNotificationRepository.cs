@@ -785,8 +785,10 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V240.NO_NOSEIRI");                      // 登録NO整理番号
                 sql.AppendLine("    , REPLACE(V240.MJ_UMOKUTEKI, '/', '　') AS MJ_UMOKUTEKI");                 // 来店目的
                 sql.AppendLine("    , REPLACE(V240.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
+                sql.AppendLine("    , V240.DD_SGYOED");                       // 完了予定日付
                 sql.AppendLine("    , V240.TM_SGYOED");                       // 完了予定時刻
-                sql.AppendLine("    , V240.TM_HKYOTEI");                      // 引渡予定日時
+                sql.AppendLine("    , V240.DD_HKYOTEI");                      // 引渡予定日付
+                sql.AppendLine("    , V240.TM_HKYOTEI");                      // 引渡予定時間
                 sql.AppendLine("    , M301.MJ_TANAME");                       // エリア名
                 sql.AppendLine("    , M302.MJ_TABLENO");                      // テーブル名
                 sql.AppendLine("    , T010.MJ_RTMEMO");                      // 呈茶お好み
