@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string cdCstmer = GetKeyValue(nodeList, "CUSTOMERID");
 
                 // 車両情報を取得
-                var carInfo = this.DbContext.SC9L09914.GetCarInfo(cdRtt, cdCstmer, tutiId);
+                var carInfo = this.DbContext.SC9L09914.GetCarInfo(cdKaisya, cdTenpo, cdRtt, cdCstmer, tutiId);
 
                 // 来店目的を取得
                 var mjMokuteki = GetKeyValue(nodeList, "MOKUTEKI");

@@ -21,11 +21,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         ///  車両情報を取得
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="tutiId">通知ID</param>
         /// <returns>車両情報</returns>
-        CarInfoDTO GetCarInfo(string cdRtt, string cdCstmr, string tutiId);
+        CarInfoDTO GetCarInfo(string cdKaisya, string cdTenpo, string cdRtt, string cdCstmr, string tutiId);
 
         /// <summary>
         /// テーブル名を取得
