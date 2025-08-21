@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string tutiTitle = GetTutiTitle(tutiId, otaiKbn);
 
                 // お出迎え通知とお見送り通知以外の場合、エリア名と留意事項を取得
-                if (tutiId != WELCOME_INSERT || tutiId != SENDOFF_INSERT)
+                if (tutiId != WELCOME_INSERT && tutiId != SENDOFF_INSERT)
                 {
                     // エリアコードを取得
                     var areaCode = GetKeyValue(nodeList, "AREA");
@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     syasyu = customerInfo.mjSyasyu ?? string.Empty; // 車種
                     iro = customerInfo.mjColor ?? string.Empty; // 色
                     shaban = customerInfo.noNoseiri ?? string.Empty; // 整理番号
-                    mjMokuteki = customerInfo.mjMokUp ?? string.Empty; // 来店目的
+                    mjMokuteki = customerInfo.mjMokUp ?? "予約なし"; // 来店目的
                     tantoSc = customerInfo.MjWtanto ?? string.Empty; // 担当SC
                 }
 
