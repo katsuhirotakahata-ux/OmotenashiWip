@@ -215,6 +215,7 @@
     <Compile Include="Controllers\SC9L09813Controller.cs" />
     <Compile Include="Controllers\SC9L09815Controller.cs" />
     <Compile Include="Controllers\SC9L09816Controller.cs" />
+    <Compile Include="Controllers\SC9L09915Controller.cs" />
     <Compile Include="Controllers\SC9L09818Controller.cs" />
     <Compile Include="Controllers\SC9L09817Controller.cs" />
     <Compile Include="Controllers\SC9L09912Controller.cs" />
@@ -275,6 +276,7 @@
     <Content Include="Content\SC9L09813.css" />
     <Content Include="Content\SC9L09815.css" />
     <Content Include="Content\SC9L09816.css" />
+    <Content Include="Content\SC9L09915.css" />
     <Content Include="Content\SC9L09818.css" />
     <Content Include="Content\SC9L09817.css" />
     <Content Include="Content\SC9L09913.css" />
@@ -580,6 +582,7 @@
     <Content Include="Scripts\SC9L09807.js" />
     <Content Include="Scripts\SC9L09803.js" />
     <Content Include="Scripts\SC9L09813.js" />
+    <Content Include="Scripts\SC9L09915.js" />
     <Content Include="Scripts\SC9L09818.js" />
     <Content Include="Scripts\SC9L09817.js" />
     <Content Include="Scripts\SC9L09914.js" />
@@ -693,6 +696,7 @@
     <Content Include="Views\SC9L09818\Index.cshtml" />
     <Content Include="Views\SC9L09913\Index.cshtml" />
     <Content Include="Views\SC9L09914\Index.cshtml" />
+    <Content Include="Views\SC9L09915\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -1,0 +1,443 @@
+﻿html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var, b, i,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    font-size: 100%;
+    vertical-align: baseline;
+    background: transparent;
+}
+
+html, body {
+    height: 100%;
+}
+
+/*　ヘッダー　*/
+.header {
+    position: sticky; /* 上に固定 */
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: end;
+    justify-content: space-between; /* 左右を端寄せ */
+    background: #F4F4F5;
+    height: 5%;
+    align-items: center;
+}
+
+.return {
+    margin-right: auto;
+    font-size: 15px;
+    background: none;
+    text-decoration: none;
+    color: #3399FF;
+    padding: 1px 6px;
+}
+
+.logout {
+    margin-left: auto;
+    font-size: 15px;
+    background: none;
+    border: none;
+    color: #3399FF;
+}
+
+.username {
+    position: absolute;
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 25px;
+}
+
+details > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem; /*　左右に余白 */
+    flex-wrap: wrap; /* 幅が狭いときは折り返し */
+}
+
+    details > div > div:first-child {
+        flex: 1 1 auto; /* ラベル部を伸縮可に */
+        min-width: 4em; /* 折り返しても最低幅を確保 */
+    }
+
+input[type="text"] {
+    text-align: right;
+    width: 15%;
+    height: 2.2em;
+    border: 1px solid #bbbbbb;
+    border-radius: 5px;
+}
+
+input.is-locked:disabled {
+    background: #e6e6e6 ;
+    cursor: not-allowed;
+}
+
+span, .username {
+    width: 60%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* 項目選択タイトル */
+.display-title {
+    text-align: center;
+    color: white;
+    background: #686868;
+    width: 100%;
+    padding: 3px 0;
+}
+
+.display-title-button {
+    display: flex;
+    position: relative;
+}
+
+.section-button {
+    color: #268DFD;
+    position: absolute;
+    right: 0;
+    width: 18%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 2%;
+}
+
+    .section-button[disabled] {
+        cursor: not-allowed;
+        pointer-events: none;
+        color: #717171;
+    }
+
+
+.section-item {
+    border-bottom: 1px solid #D9D9D9;
+    margin: 0 10px;
+}
+
+.summary-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 4px 0;
+}
+
+.store-item .summary-inner {
+    /* 1ch はおおよそマーカー文字幅、0.5em はその右のギャップ */
+    padding-left: calc(1ch + 0.5em);
+    width: calc(100% - (1ch + 0.5em));
+    background-color:white;
+}
+
+summary {
+    /* マーカーは消えるけど、flex レイアウトは使いたい場合 */
+    display: flex;
+    align-items: center;
+}
+
+    /* ブラウザ組み込みマーカーを隠す */
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    /* Chrome/Safari */
+    summary::marker {
+        color: transparent;
+    }
+    /* Firefox */
+
+    /* 自作マーカーを before で出す */
+    summary::before {
+        content: "+"; /* 後で＋を描画 */
+        display: inline-block;
+        margin-right: 0.5em;
+        transition: transform .2s ease;
+    }
+
+/* open 状態で矢印を反転 */
+details[open] summary::before {
+    content: "-";
+}
+
+/* 選択フラグOFFの行は + を消す */
+details > summary.no-detail::before {
+    content: "";
+    padding-left: calc(0.5em);
+}
+
+/* スクロールするエリア */
+.section-group {
+    height: 35%;
+    overflow-y: auto;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 左右に振り分ける */
+    padding: 0 5%;
+    margin: 4px 0;
+}
+
+.update {
+    text-align: center;
+    width: 100%
+}
+
+.update-button {
+    background: #6BCFAC;
+    border: none;
+    color: white;
+    width: 70%;
+    height: 4%;
+    margin-bottom: 10%;
+}
+
+/********************************
+   チェックボックス
+********************************/
+
+.L0-chk {
+    display: none;
+}
+
+    .L0-chk, .L0-chk:after, .L0-chk:before, .L0-chk *, .L0-chk *:after, .L0-chk *:before, .L0-chk + .L0-chk-btn {
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+        .L0-chk::-moz-selection, .L0-chk:after::-moz-selection, .L0-chk:before::-moz-selection, .L0-chk *::-moz-selection, .L0-chk *:after::-moz-selection, .L0-chk *:before::-moz-selection, .L0-chk + .L0-chk-btn::-moz-selection {
+            background: none;
+        }
+
+        .L0-chk::selection, .L0-chk:after::selection, .L0-chk:before::selection, .L0-chk *::selection, .L0-chk *:after::selection, .L0-chk *:before::selection, .L0-chk + .L0-chk-btn::selection {
+            background: none;
+        }
+
+        .L0-chk + .L0-chk-btn {
+            outline: 0;
+            display: block;
+            width: 3em;
+            height: 1.5em;
+            position: relative;
+            cursor: pointer;
+        }
+
+            .L0-chk + .L0-chk-btn:after, .L0-chk + .L0-chk-btn:before {
+                position: relative;
+                display: block;
+                content: "";
+                width: 50%;
+                height: 100%;
+            }
+
+            .L0-chk + .L0-chk-btn:after {
+                left: 0;
+            }
+
+            .L0-chk + .L0-chk-btn:before {
+                display: none;
+            }
+
+        .L0-chk:checked + .L0-chk-btn:after {
+            left: 50%;
+        }
+
+.L0-chk-light + .L0-chk-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 0.5px;
+    -webkit-transition: all .4s ease;
+    transition: all .4s ease;
+}
+
+    .L0-chk-light + .L0-chk-btn:after {
+        border-radius: 50%;
+        background: #fff;
+        -webkit-transition: all .2s ease;
+        transition: all .2s ease;
+    }
+
+.L0-chk-light:checked + .L0-chk-btn {
+    background: #4cd864;
+}
+
+
+/* 非活性のチェックボックスを灰色にする */
+.L0-chk:disabled + .L0-chk-btn {
+    background: #d3d3d3 !important; /* 灰色 */
+    cursor: not-allowed; /* カーソル変更 */
+    opacity: 0.6; /* 半透明にする */
+}
+
+    /* 非活性のチェックボックスのラベルを灰色に */
+    .L0-chk:disabled + .L0-chk-btn::after {
+        background: #a0a0a0 !important; /* さらに濃い灰色 */
+    }
+
+/* 非活性時のボタンも灰色 */
+.L0-chk:disabled {
+    filter: grayscale(100%);
+}
+
+@media screen and (max-width: 400px) {
+    .switch-container {
+        gap: 0.3rem;
+    }
+
+    .L0-chk + .L0-chk-btn {
+        width: 3em;
+        height: 1.5em;
+    }
+
+        .L0-chk + .L0-chk-btn::after {
+            top: 1px;
+            left: 1px;
+            width: calc(50% - 2px);
+            height: calc(100% - 2px);
+            box-shadow: 0 0px 2px 0 rgba(0,0,0,0.5);
+        }
+}
+
+/********************************
+   ドラムロール
+********************************/
+.drum-trigger {
+    cursor: pointer;
+}
+
+#drumrollOverlay {
+    position: fixed;
+    bottom: -40%;
+    left: 0;
+    width: 100%;
+    height: 28vh;
+    background-color: transparent;
+    transition: bottom 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+    #drumrollOverlay.show {
+        bottom: 0;
+    }
+
+/* ボタン */
+.drumroll-buttons {
+    background-color: rgba(102, 102, 102, 0.9);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75vh 2.5vw;
+}
+
+.end-btn {
+    padding: 0.7vh 4vw;
+    font-size: 1.5vh;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.commit-btn {
+    background: -webkit-linear-gradient(#008BF2, #2A60B8);
+}
+
+.cancel-btn {
+    background: -webkit-linear-gradient(#cc3366, #990000);
+}
+
+/* ドラムロール本体 */
+.drumroll-wrapper {
+    position: relative;
+    flex: 1;
+    overflow: scroll;
+    background-color: #D1D4DA;
+}
+
+.drumroll {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+    .drumroll li {
+        height: 5vh;
+        line-height: 2.5vh;
+        width: 98vw;
+        color: black;
+        scroll-snap-align: center;
+    }
+
+        .drumroll li button {
+            border-color: rgba(0, 0, 0, 0);
+            background-color: rgba(0, 0, 0, 0);
+            height: 100%;
+            width: 100%;
+            font-size: 2.5vh;
+        }
+
+.highlight {
+    position: absolute;
+    top: 50%;
+    left: 3vw;
+    width: 94vw;
+    height: 4vh;
+    border-radius: 10px;
+    background-color: rgba(201, 204, 210, 1);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.drumroll .spacer-top {
+    padding-top: 10vh;
+}
+
+.drumroll .spacer-bottom {
+    padding-bottom: 10vh;
+}
+
+/********************************
+   並び替え
+********************************/
+.sort-handle {
+    display: none;
+    width: 28px;
+    height: 18px;
+    margin-left: auto;
+    opacity: .6;
+}
+
+    .sort-handle::before {
+        content: "\2630";
+        font-size: 20px;
+        line-height: 18px;
+        display: inline-block;
+    }
+
+#detailSortGroup.sortable-edit .sort-handle {
+    display: inline-block;
+}

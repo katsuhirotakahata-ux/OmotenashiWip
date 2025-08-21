@@ -111,6 +111,7 @@
     <Compile Include="Models\FacilityModel.cs" />
     <Compile Include="Models\FacilityReservationModel.cs" />
     <Compile Include="Models\SC9L00254Model.cs" />
+    <Compile Include="Models\SC9L09915Model.cs" />
     <Compile Include="Models\SC9L09914Model.cs" />
     <Compile Include="Models\SC9L09818Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />
@@ -248,10 +249,12 @@
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
     <Compile Include="Service\Interface\ISC9L00254Service.cs" />
+    <Compile Include="Service\Interface\ISC9L09915Service.cs" />
     <Compile Include="Service\Interface\ISC9L09818Service.cs" />
     <Compile Include="Service\Interface\ISC9L09817Service.cs" />
     <Compile Include="Service\Interface\ISC9L09914Service.cs" />
     <Compile Include="Service\SC9L00254Service.cs" />
+    <Compile Include="Service\SC9L09915Service.cs" />
     <Compile Include="Service\SC9L09818Service.cs" />
     <Compile Include="Service\SC9L09817Service.cs" />
     <Compile Include="Service\SC9L09914Service.cs" />
