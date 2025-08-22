@@ -103,39 +103,40 @@
                             <label for="@(idPrefix + "-noti")" class="L0-chk-btn"></label>
                         </div>
 
-                        <!-- 担当顧客のみ表示 -->
-                        <div class="item-row">
-                            <div>担当顧客のみ表示</div>
-                            @Html.Hidden("Process[" + i + "].FlOwnAssignedOnly", "0")
-                            <input type="checkbox"
-                                   id="@(idPrefix + "-own")"
-                                   class="L0-chk L0-chk-light"
-                                   name="@("Process[" + i + "].FlOwnAssignedOnly")"
-                                   value="1"
-                                   @(p.FlOwnAssignedOnly == "1" ? "checked=\"checked\"" : "") />
-                            <label for="@(idPrefix + "-own")" class="L0-chk-btn"></label>
-                        </div>
-
-                        <!-- 参照のみ -->
                         @{
                             var lockRef01 = isFuta && p.CdProcess == "01";
                         }
-                        <div class="item-row">
-                            <div>参照のみ</div>
-                            @Html.Hidden("Process[" + i + "].FlReference", "0")
-                            <input type="checkbox"
-                                   id="@(idPrefix + "-ref")"
-                                   class="L0-chk L0-chk-light"
-                                   name="@("Process[" + i + "].FlReference")"
-                                   value="1"
-                                   @((p.FlReference == "1" || lockRef01) ? "checked=\"checked\"" : "")
-                                   @(lockRef01 ? "disabled=\"disabled\" data-locked=\"true\"" : "") />
-                            <label for="@(idPrefix + "-ref")" class="L0-chk-btn"></label>
-                        </div>
-
                         @* 工程コードごとの数値入力 *@
                         @if (p.CdProcess == "01")
                         {
+                            <!-- 担当顧客のみ表示 -->
+                            <div class="item-row">
+                                <div>担当顧客のみ表示</div>
+                                @Html.Hidden("Process[" + i + "].FlOwnAssignedOnly", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-own")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlOwnAssignedOnly")"
+                                       value="1"
+                                       @(p.FlOwnAssignedOnly == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-own")" class="L0-chk-btn"></label>
+                            </div>
+
+                            <!-- 参照のみ -->
+                            <div class="item-row">
+                                <div>参照のみ</div>
+                                @Html.Hidden("Process[" + i + "].FlReference", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-ref")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlReference")"
+                                       value="1"
+                                       @((p.FlReference == "1" || lockRef01) ? "checked=\"checked\"" : "")
+                                       @(lockRef01 ? "disabled=\"disabled\" data-locked=\"true\"" : "") />
+                                <label for="@(idPrefix + "-ref")" class="L0-chk-btn"></label>
+                            </div>
+
+                            <!-- 表示件数(参照のみ) -->
                             <div class="item-row">
                                 <div>表示件数(参照のみ)</div>
                                 <input type="text"
@@ -145,6 +146,19 @@
                                        value="@(isFuta && p.CdProcess == "01" ? "" : p.NoReference)"
                                        readonly
                                        @(lockRef01 ? "disabled=\"disabled\" aria-disabled=\"true\"" : "") />
+                            </div>
+
+                            <!-- サービスモード -->
+                            <div class="item-row">
+                                <div>サービスモード</div>
+                                @Html.Hidden("Process[" + i + "].FlService", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-service")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlService")"
+                                       value="1"
+                                       @(p.FlService == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-service")" class="L0-chk-btn"></label>
                             </div>
                         }
                         else if (p.CdProcess == "03")
@@ -159,22 +173,6 @@
                                        value="@(isFuta ? "" : p.NoReference)"
                                        readonly
                                        @(lock03 ? "disabled=\"disabled\" aria-disabled=\"true\"" : "") />
-                            </div>
-                        }
-
-                        @* サービスモード（01のみ） *@
-                        @if (p.CdProcess == "01")
-                        {
-                            <div class="item-row">
-                                <div>サービスモード</div>
-                                @Html.Hidden("Process[" + i + "].FlService", "0")
-                                <input type="checkbox"
-                                       id="@(idPrefix + "-service")"
-                                       class="L0-chk L0-chk-light"
-                                       name="@("Process[" + i + "].FlService")"
-                                       value="1"
-                                       @(p.FlService == "1" ? "checked=\"checked\"" : "") />
-                                <label for="@(idPrefix + "-service")" class="L0-chk-btn"></label>
                             </div>
                         }
                     </details>
@@ -265,7 +263,7 @@
     <!-- =========================
          店内管理表示項目選択
          ========================= -->
-    <div class="settings-section">
+    <div class="settings-section" id="inStoreSection">
         <div class="display-title">店内管理表示項目選択</div>
 
         <div class="section-group">

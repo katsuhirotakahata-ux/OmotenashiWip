@@ -571,8 +571,12 @@ var Drum = {
         $('.summary-inner').off("click").on("click", function () { self.close(); });
         $(".end-btn").off("click").on("click", function () { self.close(); });
         $(".commit-btn").off("click").on("click", function () {
-            var txt = self.getCenterItem().textContent.replace(/[^0-9]/g, '');
-            self.numBtn.val(txt); self.close();
+            var txt = Drum.getCenterItem().textContent.replace(/[^0-9]/g, '');
+            var $input = Drum.numBtn;
+            if (!$input || !$input.length) { Drum.close(); return; }
+            $input.val(txt);
+            $input.trigger("change");
+            Drum.close();
         });
         $("#drumrollList").off("touchend").on("touchend", function () {
             var _self = self; setTimeout(function () { _self.scrollToCenter(_self.getCenterItem()); }, 300);
@@ -610,8 +614,8 @@ $(document).ready(function () { Drum.init(); });
 (function () {
     var sortable = null;
     function enable() {
-        if (typeof Sortable === "undefined")
-            if (sortable) { sortable.option("disabled", false); return; }
+        if (typeof Sortable === "undefined") { return; }
+        if (sortable) { sortable.option("disabled", false); return; }
         sortable = Sortable.create(document.getElementById("detailSortGroup"), {
             handle: ".sort-handle", animation: 150, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen"
         });
@@ -635,6 +639,32 @@ $(document).ready(function () { Drum.init(); });
     });
 })();
 
+// 店内管理（CdProcess=02）のON/OFFに応じて店内管理表示項目選択セクション表示/非表示
+(function () {
+    var SECTION_SEL = "#inStoreSection";
+
+    function syncInStoreSection() {
+        // 工程コード=02の行から「選択」チェックボックス状態を取得
+        var $row = $(".section-item[data-kind='process'][data-cd='02']");
+        if (!$row.length) return;
+        var isOn = $row.find("input[type='checkbox'][name$='.FlSelection']").prop("checked");
+
+        // セクションの表示/非表示
+        $(SECTION_SEL).toggle(isOn);
+    }
+
+    // 初期表示で反映
+    $(document).ready(syncInStoreSection);
+
+    // 工程 選択(FlSelection) 変更時に反映
+    $(document).on("change", "input[type='checkbox'][name^='Process'][name$='.FlSelection']", function () {
+        // 変更された行が工程=02かどうかで判定（data-cd 使用）
+        var $row = $(this).closest(".section-item[data-kind='process']");
+        if (String($row.data("cd")) === "02") {
+            syncInStoreSection();
+        }
+    });
+})();
 
 
 /* ---------- 7) 登録 & イベント通知（emit + register） ---------- */
@@ -672,7 +702,7 @@ $(document).on("change", "input[type='checkbox'][name^='Process'][name$='.FlSele
     var i = Util.idxFromName(this.name, "Process", "FlSelection");
     if (i == null) return;
     var cd = $("input[name='Process[" + i + "].CdProcess']").val() || "";
-    emitToApp("09", { CD_PROCESS: cd, FL_SELECT: $(this).prop("checked") ? "1" : "0" });
+    emitToApp("26", { CD_PROCESS: cd, FL_SELECT: $(this).prop("checked") ? "1" : "0" });
 });
 
 // 08: 工程 通知(FlNotification) トグル
