@@ -5,10 +5,12 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
+using System.Diagnostics.Eventing.Reader;
 using System.Globalization;
 using System.Linq;
 using System.Net.Http;
@@ -669,7 +671,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return "";
             }
 
-            return CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters)) ?? "";
+            return CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters), kaisyaCd, tenpoCd) ?? "";
         }
 
         /// <summary>
@@ -700,7 +702,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
-            string apnsPayload = CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters));
+            string apnsPayload = CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters), kaisyaCd, tenpoCd);
             if (apnsPayload == null)
             {
                 return;
@@ -1047,8 +1049,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="notificationType">通知ID</param>
         /// <param name="parameters">パラメータ</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns>通知のAPNsPayload</returns>
-        private string CreateAPNsPayload(PushAPNsNotificationTypes notificationType, Dictionary<string, string> parameters)
+        private string CreateAPNsPayload(PushAPNsNotificationTypes notificationType, Dictionary<string, string> parameters, string kaisyaCd, string tenpoCd)
         {
             string title;
             string body;
@@ -1058,36 +1062,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string carNumber;
             string ltcFlg;
 
+            string kanryo;
+            string teityaDate;
+
+            // 共通箇所
             switch (notificationType)
             {
                 case PushAPNsNotificationTypes.WelcomeInsert:
                     category = "welcome";
                     title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お出迎え";
-
-                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
-                    {
-                        subtitle = "新規お客様";
-                    }
-
-                    if (!TryGetText(parameters, "MOKUTEKI", out order))
-                    {
-                        order = "予約なし";
-                    }
-                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
                     break;
                 case PushAPNsNotificationTypes.SendOffInsert:
                     category = "sendoff";
                     title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お見送り";
-
-                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
-                    {
-                        subtitle = "新規お客様";
-                    }
-
-                    if (!TryGetText(parameters, "SYABAN", out body))
-                    {
-                        body = " ";
-                    }
                     break;
                 case PushAPNsNotificationTypes.WorkInsert:
 
@@ -1095,17 +1082,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         return "";
                     }
-
-                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
-                    {
-                        subtitle = "新規お客様";
-                    }
-
-                    if (!TryGetText(parameters, "MOKUTEKI", out order))
-                    {
-                        order = "予約なし";
-                    }
-                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
 
                     switch (workOtaiKbn)
                     {
@@ -1129,38 +1105,202 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 case PushAPNsNotificationTypes.CustomerUpdate:
                     category = "FloorMove";
                     title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}店内移動（{parameters["AREANAME"]}）";
-
-                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
-                    {
-                        subtitle = "新規お客様";
-                    }
-
-                    if (!TryGetText(parameters, "MOKUTEKI", out order))
-                    {
-                        order = "予約なし";
-                    }
-                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
+                    CdTableDTO cdTareaDTO = DbContext.GeneralPurposeNotification.GetCdTable(kaisyaCd, tenpoCd, parameters["AREA"], parameters["TABLE"]);
+                    parameters["TABLENAME"] = cdTareaDTO != null ? cdTareaDTO.MjTableno : "";
                     break;
                 case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                    // 作業完了前通知のタイトルは蓋開けと蓋閉めで異なる
+                    title = "";
                     category = "beforeNotifyComplete";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業完了前通知";
-
-                    if (!TryGetText(parameters, "KANJIMEI", out subtitle))
-                    {
-                        subtitle = "新規お客様";
-                    }
-
-                    if (GetText(parameters, "FGSAMA") != "1")
-                    {
-                        subtitle += " 様";
-                    }
-
-                    body = $"{GetText(parameters, "KANJIMEI")}\n車番：{GetText(parameters, "SYABAN")}\n引渡：{GetScheduleTime(GetText(parameters, "HIKIWATASHI"))}";
                     break;
                 case PushAPNsNotificationTypes.None:
                     return "";
                 default:
                     return "";
+            }
+            
+            // 蓋開けと蓋閉めで異なる箇所
+            var setValue = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);
+            if (setValue == null || (setValue.SettingValue != "0" && setValue.SettingValue != "1"))
+            {
+                Log.Error("蓋フラグ取得失敗");
+                return null;
+            }
+
+            else if (setValue.SettingValue == "1")
+            {
+                // 通知CDの取得
+                if (!(TryGetText(parameters, "TUTI", out string tuti)))
+                {
+                    // 存在しない場合は顧客IDを使用して取得
+                    tuti = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                }
+
+                // ユーザー情報の取得
+                ApnsCustomerInfoDTO customerInfo = DbContext.GeneralPurposeNotification.GetCustomerInfo(kaisyaCd, tenpoCd, tuti);
+
+                // 名前の取得
+                if (!TryGetText(parameters, "KANAMEI", out string kanaMei) || !TryGetText(parameters, "KANJIMEI", out string kanjiMei))
+                {
+                    subtitle = "新規お客様　／　シンキ";
+                }
+                else
+                {
+                    kanaMei = Strings.StrConv(kanaMei, VbStrConv.Wide);
+                    subtitle = kanjiMei + "　／　" + kanaMei;
+                }
+
+                switch (notificationType)
+                {
+                    case PushAPNsNotificationTypes.WelcomeInsert:
+                        body = CreateRaitenAndTantoSc(parameters);
+                        break;
+                    case PushAPNsNotificationTypes.SendOffInsert:
+                        body = CreateRaitenAndTantoSc(parameters);
+                        break;
+                    case PushAPNsNotificationTypes.WorkInsert:
+
+                        if (!(parameters.ContainsKey("OTAIKBN") && TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn) && new WorkNoticeCodes[] { WorkNoticeCodes.Complete, WorkNoticeCodes.Delayed, WorkNoticeCodes.PresentingTea }.Any(x => x == workOtaiKbn)))
+                        {
+                            return "";
+                        }
+
+                        switch (workOtaiKbn)
+                        {
+                            case WorkNoticeCodes.Complete:
+                            case WorkNoticeCodes.Delayed:
+                                body = CreateRaitenAndTantoSc(parameters);
+                                kanryo = GetDayTime(GetText(parameters, "KANRYO"));
+
+                                if (workOtaiKbn == WorkNoticeCodes.Delayed) 
+                                {
+                                    body += $"\n完了予定：{kanryo}　"; 
+                                }
+                                else if (workOtaiKbn == WorkNoticeCodes.Complete) 
+                                {
+                                    body += $"\n完了時刻：{kanryo}　";
+                                }
+                                break;
+                            case WorkNoticeCodes.PresentingTea:
+                                // 先回呈茶
+                                teityaDate = GetDayTime(GetText(parameters, "TEADATE"));
+                                body = $"先回呈茶：{teityaDate}";
+                                // お好み
+                                body += string.IsNullOrEmpty(parameters["TEANAME"]) ? "" : "　" + parameters["TEANAME"];
+                                // 経過時間
+                                DateTime nowTime = new DateTime(int.Parse(parameters["DATE"].Substring(0, 4)), int.Parse(parameters["DATE"].Substring(5, 2)),
+                                                                    int.Parse(parameters["DATE"].Substring(8, 2)), int.Parse(parameters["DATE"].Substring(11, 2)),
+                                                                    int.Parse(parameters["DATE"].Substring(14, 2)), 0);
+                                DateTime beforeTime = new DateTime(int.Parse(parameters["TEADATE"].Substring(0, 4)), int.Parse(parameters["TEADATE"].Substring(4, 2)),
+                                                                    int.Parse(parameters["TEADATE"].Substring(6, 2)), int.Parse(parameters["TEADATE"].Substring(8, 2)),
+                                                                    int.Parse(parameters["TEADATE"].Substring(10, 2)), 0);
+                                TimeSpan timeRange = nowTime - beforeTime;
+                                string timeMinutes = (timeRange.Minutes + (timeRange.Hours * 60) + (timeRange.Days * 60 * 24)).ToString();
+                                body += $"\n経過時間：{timeMinutes}分　";
+                                break;
+                            default:
+                                return "";
+                        }
+                        body += parameters["AREANAME"] + parameters["TABLENAME"];
+                        break;
+                    case PushAPNsNotificationTypes.CustomerUpdate:
+                        body = CreateRaitenAndTantoSc(parameters);
+                        body += "\n" + parameters["AREANAME"] + parameters["TABLENAME"];
+                        break;
+                    case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業完了前";
+                        body = CreateRaitenAndTantoSc(parameters);
+                        kanryo = GetDayTime(GetText(parameters, "HIKIWATASHI"));
+                        body += $"\n完了予定：{kanryo}　";
+                        string boothName = DbContext.GeneralPurposeNotification.GetBoothName(kaisyaCd, tenpoCd, parameters["AREA"]);
+                        body += string.IsNullOrEmpty(boothName) ? "" : boothName;
+                        body += parameters["TABLENAME"];
+                        break;
+                    case PushAPNsNotificationTypes.None:
+                        return "";
+                    default:
+                        return "";
+                }
+
+                // 車両情報の出力
+                string carInfo = !(string.IsNullOrEmpty(customerInfo.MjSyasyu)) ? $"{customerInfo.MjSyasyu}" : "";
+                carInfo += TryGetText(parameters, "IRO", out string carColor) ? $"（{carColor}）" : "";
+                carInfo += string.IsNullOrEmpty(carInfo) ? "" : "　";
+                carInfo += $"{customerInfo.KjRikusim}{customerInfo.KbNosyasyu}";
+                carInfo += string.IsNullOrEmpty(customerInfo.CdNogyotai) ? "" : "　" + customerInfo.CdNogyotai;
+                carInfo += TryGetText(parameters, "SYABAN", out string syaban) ? "　" + syaban : "";
+                body = string.IsNullOrEmpty(carInfo) ? body : carInfo + "\n" + body;
+                // 留意事項の出力
+                string[] ryuiParts = string.IsNullOrEmpty(customerInfo.MjRyuui)  ? new string[] { "" } : customerInfo.MjRyuui.Split(new[] { "," }, StringSplitOptions.None) ;
+                string ryuiFirst = ryuiParts[0];
+                body += string.IsNullOrEmpty(ryuiFirst) ? "" : "\n" + ryuiFirst;
+            }
+            else
+            {
+                if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                {
+                    subtitle = "新規お客様";
+                }
+                else if (notificationType == PushAPNsNotificationTypes.BeforeCompleteNotify && GetText(parameters, "FGSAMA") != "1")
+                {
+                    subtitle += " 様";
+                }
+
+                switch (notificationType)
+                {
+                    case PushAPNsNotificationTypes.WelcomeInsert:
+                        category = "welcome";
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お出迎え";
+
+                        if (!TryGetText(parameters, "MOKUTEKI", out order))
+                        {
+                            order = "予約なし";
+                        }
+
+                        body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
+                        break;
+                    case PushAPNsNotificationTypes.SendOffInsert:
+                        category = "sendoff";
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お見送り";
+
+                        if (!TryGetText(parameters, "SYABAN", out body))
+                        {
+                            body = " ";
+                        }
+
+                        break;
+                    case PushAPNsNotificationTypes.WorkInsert:
+
+                        if (!(parameters.ContainsKey("OTAIKBN") && TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn) && new WorkNoticeCodes[] { WorkNoticeCodes.Complete, WorkNoticeCodes.Delayed, WorkNoticeCodes.PresentingTea }.Any(x => x == workOtaiKbn)))
+                        {
+                            return "";
+                        }
+
+                        if (!TryGetText(parameters, "MOKUTEKI", out order))
+                        {
+                            order = "予約なし";
+                        }
+
+                        body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
+                        break;
+                    case PushAPNsNotificationTypes.CustomerUpdate:
+
+                        if (!TryGetText(parameters, "MOKUTEKI", out order))
+                        {
+                            order = "予約なし";
+                        }
+
+                        body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
+                        break;
+                    case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業完了前通知";
+                        body = $"{GetText(parameters, "KANJIMEI")}\n車番：{GetText(parameters, "SYABAN")}\n引渡：{GetScheduleTime(GetText(parameters, "HIKIWATASHI"))}";
+                        break;
+                    case PushAPNsNotificationTypes.None:
+                        return "";
+                    default:
+                        return "";
+                }
             }
 
             StringBuilder sb = new StringBuilder();
@@ -1195,6 +1335,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店目的と担当SCの追加
+        /// </summary>
+        /// <param name="parameters">パラメーター</param>
+        /// <returns>来店目的と担当SC</returns>
+        private string CreateRaitenAndTantoSc(Dictionary<string, string> parameters)
+        {
+            string result;
+
+            if (TryGetText(parameters, "MOKUTEKI", out string mokuteki))
+            {
+                result = mokuteki.Replace(",", "/");
+            }
+            else
+            {
+                result = "予約なし";
+            }
+
+            result += TryGetText(parameters, "TANTO", out string tanto) ? $"　{tanto}" : "";
+            return result;
+        }
+
+        /// <summary>
+        /// 予定日時をAppleWatchと同じ形式で確認する
+        /// </summary>
+        /// <param name="time">yyyyMMdd または、yyyyMMddHHmm</param>
+        /// <returns>結果</returns>
+        private string GetDayTime(string time)
+        {
+            if (DateTime.Now.ToString("dd") != time.Substring(6, 2))
+            {
+                return $"{time.Substring(4, 2)}/{time.Substring(6, 2)}";
+            }
+            return $"{time.Substring(8, 2)}:{time.Substring(10, 2)}";
+        }
+
+        /// <summary>
         /// Jsonの値のエスケープ処理を行います。
         /// </summary>
         /// <param name="text">テキスト</param>
@@ -1220,8 +1396,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return "";
             }
-
-            if (DateTime.Now.ToString("yyyyMMdd") != time.Substring(0, 6))
+            if (DateTime.Now.ToString("yyyyMMdd") != time.Substring(0, 8))
             {
                 return $"{time.Substring(4, 2)}/{time.Substring(6, 2)}";
             }

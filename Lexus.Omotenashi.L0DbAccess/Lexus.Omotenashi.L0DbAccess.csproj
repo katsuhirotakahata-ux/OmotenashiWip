@@ -50,11 +50,13 @@
     <Compile Include="CautionRepository.cs" />
     <Compile Include="CreateCopyReservationRepository.cs" />
     <Compile Include="DTO\Ai21OperationInfoDto.cs" />
+    <Compile Include="DTO\ApnsCustomerInfoDTO.cs" />
     <Compile Include="DTO\BatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\CarInfoDTO.cs" />
+    <Compile Include="DTO\CdTableDTO.cs" />
     <Compile Include="DTO\IC9L00304DTO.cs" />
     <Compile Include="DTO\PushAPNsUserDTO.cs" />
     <Compile Include="DTO\CustomerInfoDTO.cs" />

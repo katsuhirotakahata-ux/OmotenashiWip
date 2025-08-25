@@ -106,5 +106,32 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>結果</returns>
         List<PushAPNsUserDTO> GetPushAPNsBeforeCompleteNotifyTargetUserList(string kaisyaCd, string tenpoCd, string notificationTantoCode);
 
+        /// <summary>
+        /// ユーザー情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        ApnsCustomerInfoDTO GetCustomerInfo(string cdKaisya, string cdTenpo, string cdRtt);
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="customerId">顧客ID</param>
+        /// <returns></returns>
+        string GetCdRtt(string kaisyaCd, string tenpoCd, string customerId);
+
+        /// <summary>
+        /// テーブル名を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaId">エリアID</param>
+        /// <param name="tableId">テーブルID</param>
+        /// <returns></returns>
+        CdTableDTO GetCdTable(string kaisyaCd, string tenpoCd, string areaId, string tableId);
     }
 }
