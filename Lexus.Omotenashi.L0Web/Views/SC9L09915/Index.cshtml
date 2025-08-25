@@ -1,0 +1,617 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L09915Model
+@{
+    Layout = null;
+}
+
+<!-- CSS -->
+@Html.Css("~/Content/SC9L09915.css")
+@Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+
+<!-- JavaScript -->
+@Html.Js("~/Scripts/jquery-2.2.4.min.js")
+@Scripts.Render("~/bundles/modernizr")
+@Scripts.Render("~/bundles/jquery")
+@Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09915.js")
+@Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+<!-- Controller エンドポイント -->
+<script type="text/javascript">
+    L09915Model.Setting.Action.RegistMasterTable = '@Url.Action("RegisterProcessList")';
+    L09915Model.Setting.Action.RegisterInStoreAreaWatchDisplaySelection = '@Url.Action("RegisterInStoreAreaWatchDisplaySelection")';
+    L09915Model.Setting.Action.RegisterWorkNotificationWatchDisplaySelection = '@Url.Action("RegisterWorkNotificationWatchDisplaySelection")';
+    L09915Model.Setting.Action.RegisterGateCameraWatchDisplaySelection = '@Url.Action("RegisterGateCameraWatchDisplaySelection")';
+    L09915Model.Setting.Action.RegisterDetailSortSelection = '@Url.Action("RegisterDetailSortSelection")';
+</script>
+
+<!-- 蓋フラグ取得 -->
+@{
+    var isFuta = (@Model.KbFuta == "1");
+}
+<script>window.IS_FUTA = @(isFuta.ToString().ToLower());</script>
+
+<!-- ヘッダー -->
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通知設定画面</title>
+</head>
+
+<div class="header">
+    <a href="@Url.Content("~/SC9L09913")"
+       class="return"
+       style="@(isFuta ? "" : "display:none")">＜</a>
+    <button class="logout" data-message="@Model.LogOutMessage">ログアウト</button>
+    <div class="username">@Model.KjSyainMei</div>
+</div>
+
+<!-- ボディ -->
+<div class="setting-body">
+
+    <!-- =========================
+         表示項目選択（工程）
+         ========================= -->
+    <div class="settings-section">
+        <div class="display-title-button">
+            <div class="display-title">表示項目選択</div>
+            <button class="section-button" id="Processreset" data-message="@Model.ResetMessage">初期化</button>
+        </div>
+
+        <div class="section-group">
+            @for (var i = 0; i < Model.Process.Count; i++)
+            {
+                <!-- 一意のid作成 -->
+                var p = Model.Process[i];
+                var idPrefix = "proc-" + p.CdProcess;
+                if (p.KbNotice == "1")
+                {
+                    <!-- 画面に出さないがデータ送信時に必要なメタデータを作成 -->
+                    <details class="section-item"
+                             data-kind="process"
+                             data-cd="@p.CdProcess"
+                             data-mj="@p.MjProcess"
+                             data-kb="@p.KbNotice"
+                             data-order="@p.NoDispodr">
+                        <summary>
+                            <div class="summary-inner">
+                                <span>@p.MjProcess</span>
+
+                                <!-- フォーム送信に含める隠し項目(Process[i].CdProcess に値を戻す/未チェック時は値送信されないのでその場合は 0 が送られるようにする) -->
+                                @Html.Hidden("Process[" + i + "].CdProcess", p.CdProcess)
+                                @Html.Hidden("Process[" + i + "].FlSelection", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-sel")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlSelection")"
+                                       value="1"
+                                       @(p.FlSelection == "1" ? "checked=\"checked\"" : "") />
+
+                                <!-- idPrefixでチェックボックスとトグルを紐づけさせ一意性を保つ -->
+                                <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                            </div>
+                        </summary>
+
+                        <!-- 通知 -->
+                        <div class="item-row">
+                            <div>通知</div>
+                            @Html.Hidden("Process[" + i + "].FlNotification", "0")
+                            <input type="checkbox"
+                                   id="@(idPrefix + "-noti")"
+                                   class="L0-chk L0-chk-light"
+                                   name="@("Process[" + i + "].FlNotification")"
+                                   value="1"
+                                   @(p.FlNotification == "1" ? "checked=\"checked\"" : "") />
+                            <label for="@(idPrefix + "-noti")" class="L0-chk-btn"></label>
+                        </div>
+
+                        @{
+                            var lockRef01 = isFuta && p.CdProcess == "01";
+                        }
+                        @* 工程コードごとの数値入力 *@
+                        @if (p.CdProcess == "01")
+                        {
+                            <!-- 担当顧客のみ表示 -->
+                            <div class="item-row">
+                                <div>担当顧客のみ表示</div>
+                                @Html.Hidden("Process[" + i + "].FlOwnAssignedOnly", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-own")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlOwnAssignedOnly")"
+                                       value="1"
+                                       @(p.FlOwnAssignedOnly == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-own")" class="L0-chk-btn"></label>
+                            </div>
+
+                            <!-- 参照のみ -->
+                            <div class="item-row">
+                                <div>参照のみ</div>
+                                @Html.Hidden("Process[" + i + "].FlReference", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-ref")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlReference")"
+                                       value="1"
+                                       @((p.FlReference == "1" || lockRef01) ? "checked=\"checked\"" : "")
+                                       @(lockRef01 ? "disabled=\"disabled\" data-locked=\"true\"" : "") />
+                                <label for="@(idPrefix + "-ref")" class="L0-chk-btn"></label>
+                            </div>
+
+                            <!-- 表示件数(参照のみ) -->
+                            <div class="item-row">
+                                <div>表示件数(参照のみ)</div>
+                                <input type="text"
+                                       id="@(idPrefix + "-no-ref")"
+                                       class="drum-trigger num-welcome @(isFuta ? "is-locked" : "")"
+                                       name="@("Process[" + i + "].NoReference")"
+                                       value="@(isFuta && p.CdProcess == "01" ? "" : p.NoReference)"
+                                       readonly
+                                       @(lockRef01 ? "disabled=\"disabled\" aria-disabled=\"true\"" : "") />
+                            </div>
+
+                            <!-- サービスモード -->
+                            <div class="item-row">
+                                <div>サービスモード</div>
+                                @Html.Hidden("Process[" + i + "].FlService", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-service")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("Process[" + i + "].FlService")"
+                                       value="1"
+                                       @(p.FlService == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-service")" class="L0-chk-btn"></label>
+                            </div>
+                        }
+                        else if (p.CdProcess == "03")
+                        {
+                            var lock03 = isFuta && p.CdProcess == "03";
+                            <div class="item-row">
+                                <div>表示件数</div>
+                                <input type="text"
+                                       id="@(idPrefix + "-no-sendoff")"
+                                       class="drum-trigger num-sendoff @(isFuta ? "is-locked" : "")"
+                                       name="@("Process[" + i + "].NoSendoff")"
+                                       value="@(isFuta ? "" : p.NoReference)"
+                                       readonly
+                                       @(lock03 ? "disabled=\"disabled\" aria-disabled=\"true\"" : "") />
+                            </div>
+                        }
+                    </details>
+                }
+                else
+                {
+                    var lockSel10 = isFuta && p.CdProcess == "10";
+                    <div class="section-item store-item"
+                         data-kind="process"
+                         data-cd="@p.CdProcess"
+                         data-mj="@p.MjProcess"
+                         data-kb="@p.KbNotice"
+                         data-order="@p.NoDispodr">
+                        <div class="summary-inner">
+                            <span>@p.MjProcess</span>
+
+                            @Html.Hidden("Process[" + i + "].CdProcess", p.CdProcess)
+                            @Html.Hidden("Process[" + i + "].FlSelection", "0")
+                            <input type="checkbox"
+                                   id="@(idPrefix + "-sel")"
+                                   class="L0-chk L0-chk-light"
+                                   name="@("Process[" + i + "].FlSelection")"
+                                   value="1"
+                                   @(p.FlSelection == "1" && !lockSel10 ? "checked=\"checked\"" : "")
+                                   @(lockSel10 ? "disabled=\"disabled\"" : "") />
+                            <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- ドラムロール -->
+        <div id="drumrollOverlay">
+            <div class="drumroll-buttons drumroll-menu">
+                <button class="end-btn cancel-btn">キャンセル</button>
+                <button class="end-btn commit-btn">完了</button>
+            </div>
+            <div class="drumroll-wrapper">
+                <div class="highlight"></div>
+                <ul class="drumroll" id="drumrollList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         初期表示画面設定
+         ========================= -->
+    <div class="settings-section">
+        <div class="display-title">初期表示画面設定</div>
+
+        <div class="section-group">
+            @for (var j = 0; j < Model.InitialDisplay.Count; j++)
+            {
+                var init = Model.InitialDisplay[j];
+                if (!(init.CdProcess == "01" || init.CdProcess == "02" || init.CdProcess == "03" || init.CdProcess == "10")) { continue; }
+
+                var idPrefix = "init-" + init.CdProcess;
+                var lockDefault = isFuta;
+
+                <div class="section-item store-item"
+                     data-kind="initial"
+                     data-cd="@init.CdProcess"
+                     data-mj="@init.MjProcess"
+                     data-order="@(init.NoDispodr ?? (j + 1).ToString())">
+                    <div class="summary-inner">
+                        <span>@init.MjProcess</span>
+
+                        @Html.Hidden("InitialDisplay[" + j + "].CdProcess", init.CdProcess)
+                        @Html.Hidden("InitialDisplay[" + j + "].FlDefault", "0")
+
+                        <div class="switch-container">
+                            <input type="checkbox"
+                                   id="@(idPrefix + "-default")"
+                                   class="L0-chk L0-chk-light"
+                                   name="@("InitialDisplay[" + j + "].FlDefault")"
+                                   value="1"
+                                   @(!lockDefault && init.FlDefault == "1" ? "checked=\"checked\"" : "")
+                                   @(lockDefault ? "disabled=\"disabled\" data-locked=\"true\"" : "") />
+                            <label for="@(idPrefix + "-default")" class="L0-chk-btn"></label>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- =========================
+         店内管理表示項目選択
+         ========================= -->
+    <div class="settings-section" id="inStoreSection">
+        <div class="display-title">店内管理表示項目選択</div>
+
+        <div class="section-group">
+            @for (var i = 0; i < Model.TAreaInfo.Count; i++)
+            {
+                var a = Model.TAreaInfo[i];
+                var show = (a.KbnTarea == "01" || a.KbnTarea == "02" || a.KbnTarea == "04" || a.KbnTarea == "06");
+                if (!show) { continue; }
+
+                var idPrefix = "tarea-" + a.CdTarea;
+
+                <details class="section-item"
+                         data-kind="tarea"
+                         data-kb="@a.KbnTarea"
+                         data-mj="@a.MjTAName"
+                         data-order="@(i + 1)">
+                    <summary>
+                        <div class="summary-inner">
+                            <span>@a.MjTAName</span>
+
+                            @Html.Hidden("TAreaInfo[" + i + "].CdTarea", a.CdTarea)
+                            @Html.Hidden("TAreaInfo[" + i + "].FlSelection", "0")
+                            <div class="switch-container">
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-sel")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("TAreaInfo[" + i + "].FlSelection")"
+                                       value="1"
+                                       @(a.FlSelection == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                            </div>
+                        </div>
+                    </summary>
+
+                    <div class="item-row">
+                        <div>作業通知</div>
+                        @Html.Hidden("TAreaInfo[" + i + "].FlWorkNotiection", "0")
+                        <input type="checkbox"
+                               id="@(idPrefix + "-work")"
+                               class="L0-chk L0-chk-light"
+                               name="@("TAreaInfo[" + i + "].FlWorkNotiection")"
+                               value="1"
+                               @(a.FlWorkNotiection == "1" ? "checked=\"checked\"" : "") />
+                        <label for="@(idPrefix + "-work")" class="L0-chk-btn"></label>
+                    </div>
+
+                    <div class="item-row">
+                        <div>店内移動通知</div>
+                        @Html.Hidden("TAreaInfo[" + i + "].FlFlorMove", "0")
+                        <input type="checkbox"
+                               id="@(idPrefix + "-move")"
+                               class="L0-chk L0-chk-light"
+                               name="@("TAreaInfo[" + i + "].FlFlorMove")"
+                               value="1"
+                               @(a.FlFlorMove == "1" ? "checked=\"checked\"" : "") />
+                        <label for="@(idPrefix + "-move")" class="L0-chk-btn"></label>
+                    </div>
+                </details>
+            }
+        </div>
+    </div>
+
+    <!-- =========================
+         通知リスト通知項目選択
+         ========================= -->
+    <div class="settings-section">
+        <div class="display-title">通知リスト通知項目選択</div>
+
+        <div class="section-group">
+            @for (var i = 0; i < Model.WorkNotificationWatchDisplaySelection.Count; i++)
+            {
+                var wn = Model.WorkNotificationWatchDisplaySelection[i];
+
+                string title;
+                bool isTeicya = false;
+                bool isSmb = false;
+                bool showWash = false;
+                bool isOwn = false;
+
+                switch (wn.CdWorkNoti)
+                {
+                    case "1": title = "作業完了"; isSmb = true; showWash = true; break;
+                    case "2": title = "作業遅延"; isSmb = true; showWash = true; break;
+                    case "3": title = "再呈茶"; isTeicya = true; break;
+                    case "4": title = "作業完了前"; isOwn = true; break;
+                    default: title = "通知" + wn.CdWorkNoti; showWash = true; break;
+                }
+
+                var idPrefix = "wn-" + wn.CdWorkNoti;
+
+                if (isTeicya)
+                {
+                    <div class="section-item store-item">
+                        <div class="summary-inner">
+                            <span>@title</span>
+
+                            @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].CdWorkNoti", wn.CdWorkNoti)
+                            @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].FlSelect", "0")
+                            <div class="switch-container">
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-sel")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("WorkNotificationWatchDisplaySelection[" + i + "].FlSelect")"
+                                       value="1"
+                                       @(wn.FlSelect == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <details class="section-item">
+                        <summary>
+                            <div class="summary-inner">
+                                <span>@title</span>
+
+                                @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].CdWorkNoti", wn.CdWorkNoti)
+                                @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].FlSelect", "0")
+                                <div class="switch-container">
+                                    <input type="checkbox"
+                                           id="@(idPrefix + "-sel")"
+                                           class="L0-chk L0-chk-light"
+                                           name="@("WorkNotificationWatchDisplaySelection[" + i + "].FlSelect")"
+                                           value="1"
+                                           @(wn.FlSelect == "1" ? "checked=\"checked\"" : "") />
+                                    <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                                </div>
+                            </div>
+                        </summary>
+
+                        @if (isSmb && showWash)
+                        {
+                            <div class="item-row">
+                                <div>サービス(SMB)</div>
+                                @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].FlSmbServ", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-smb")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("WorkNotificationWatchDisplaySelection[" + i + "].FlSmbServ")"
+                                       value="1"
+                                       @(wn.FlSmbServ == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-smb")" class="L0-chk-btn"></label>
+                            </div>
+
+                            <div class="item-row">
+                                <div>洗車のみ</div>
+                                @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].FlWash", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-wash")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("WorkNotificationWatchDisplaySelection[" + i + "].FlWash")"
+                                       value="1"
+                                       @(wn.FlWash == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-wash")" class="L0-chk-btn"></label>
+                            </div>
+                        }
+                        @if (isOwn)
+                        {
+                            <div class="item-row">
+                                <div>担当顧客のみ通知</div>
+                                @Html.Hidden("WorkNotificationWatchDisplaySelection[" + i + "].FlOwnAsgOnly", "0")
+                                <input type="checkbox"
+                                       id="@(idPrefix + "-own")"
+                                       class="L0-chk L0-chk-light"
+                                       name="@("WorkNotificationWatchDisplaySelection[" + i + "].FlOwnAsgOnly")"
+                                       value="1"
+                                       @(wn.FlOwnAsgOnly == "1" ? "checked=\"checked\"" : "") />
+                                <label for="@(idPrefix + "-own")" class="L0-chk-btn"></label>
+                            </div>
+                        }
+                    </details>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- =========================
+         通知受信カメラ選択
+         ========================= -->
+    <div class="settings-section">
+        <div class="display-title-button">
+            <div class="display-title">通知受信カメラ選択</div>
+            <button class="section-button" id="Camerareset" data-message="@Model.ResetCameraMessage">初期化</button>
+        </div>
+
+        <div class="section-group">
+            @for (var j = 0; j < Model.GateCameraData.Count; j++)
+            {
+                var cam = Model.GateCameraData[j];
+                var idPrefix = "gcam-" + cam.CdGcamera;
+
+                <div class="section-item store-item" data-kind="gatecamera" data-order="@(j + 1)">
+                    <div class="summary-inner">
+                        <span>@cam.MjGcameranm</span>
+
+                        @Html.Hidden("GateCameraData[" + j + "].CdGcamera", cam.CdGcamera)
+                        @Html.Hidden("GateCameraData[" + j + "].FlSelection", "0")
+
+                        <div class="switch-container">
+                            <input type="checkbox"
+                                   id="@(idPrefix + "-sel")"
+                                   class="L0-chk L0-chk-light"
+                                   name="@("GateCameraData[" + j + "].FlSelection")"
+                                   value="1"
+                                   @(cam.FlSelection == "1" ? "checked=\"checked\"" : "") />
+                            <label for="@(idPrefix + "-sel")" class="L0-chk-btn"></label>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- =========================
+         詳細並び順選択
+         ========================= -->
+    <div class="settings-section">
+        <div class="display-title-button">
+            <div class="display-title">詳細並び順選択</div>
+            <button class="section-button" id="detailSortEditBtn" data-mode="view" @(isFuta ? "disabled=\"disabled\" aria-disabled=\"true\"" : "")>編集</button>
+        </div>
+
+        <div class="section-group" id="detailSortGroup">
+            @for (var j = 0; j < Model.DetailSortOrder.Count; j++)
+            {
+                var ord = Model.DetailSortOrder[j];
+                <div class="section-item store-item sortable-row" data-cd="@ord.CdDetail">
+                    <div class="summary-inner">
+                        <span>@ord.MjDetail</span>
+                        <span class="sort-handle" aria-hidden="true"></span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- =========================
+         アップデート
+         ========================= -->
+    <div class="update">
+        <button class="update-button">
+            <div class="update-button-text">アップデート</div>
+            <div class="icon-arrow-down-to-line"></div>
+        </button>
+    </div>
+
+</div>
+
+
+
+<!--全件取得(確認用)
+@*<h1>
+        工程情報
+    </h1>
+    <ul>
+        @foreach (var proc in Model.Process)
+        {
+            <li>
+                <div>工程コード：@proc.CdProcess</div>
+                <div>工程名称：@proc.MjProcess</div>
+                <div>表示順：@proc.NoDispodr</div>
+                <div>通知フラグ：@proc.KbNotice</div>
+                <div>選択フラグ：@proc.FlSelection</div>
+                <div>通知選択：@proc.FlNotification</div>
+                <div>担当のみ通知：@proc.FlOwnAssignedOnly</div>
+                <div>サービスモードフラグ：@proc.FlService</div>
+                <div>参照のみフラグ：@proc.FlReference</div>
+                <div>参照のみ件数：@proc.NoReference</div>
+                <div>表示件数：@proc.NoSendoff</div>
+            </li>
+        }
+    </ul>*@
+
+@*<h1>
+        初期表示情報
+    </h1>
+    <ul>
+        @foreach (var Initial in Model.InitialDisplay)
+        {
+            <li>
+                <div>工程コード：@Initial.CdProcess</div>
+                <div>工程名称：@Initial.MjProcess</div>
+                <div>表示順：@Initial.NoDispodr</div>
+                <div>通知フラグ：@Initial.FlDefault</div>
+            </li>
+        }
+    </ul>*@
+
+@*<h1>
+        店内エリア一覧
+    </h1>
+    <ul>
+        @foreach (var Area in Model.TAreaInfo)
+        {
+            <li>
+                <div>エリアコード：@Area.CdTarea</div>
+                <div>店内エリア区分：@Area.KbnTarea</div>
+                <div>店内エリア名称：@Area.MjTAName</div>
+                <div>表示順：@Area.NoDispodr</div>
+                <div>選択フラグ：@Area.FlSelection</div>
+                <div>作業通知選択フラグ：@Area.FlWorkNotiection</div>
+                <div>店内移動通知選択フラグ：@Area.FlFlorMove</div>
+            </li>
+        }
+    </ul>*@
+
+@*<h1>
+        作業工程通知
+    </h1>
+    <ul>
+        @foreach (var WorkNotification in Model.WorkNotificationWatchDisplaySelection)
+        {
+            <li>
+                <div>作業通知コード：@WorkNotification.CdWorkNoti</div>
+                <div>選択フラグ：@WorkNotification.FlSelect</div>
+                <div>SMBサービス通知選択フラグ：@WorkNotification.FlSmbServ</div>
+                <div>洗車通知選択フラグ：@WorkNotification.FlWash</div>
+                <div>担当顧客のみ通知選択フラグ：@WorkNotification.FlOwnAsgOnly</div>
+            </li>
+        }
+    </ul>*@
+
+@*<h1>
+        通知受信カメラ選択
+    </h1>
+    <ul>
+        @foreach (var GateCamera in Model.GateCameraData)
+        {
+            <li>
+                <div>ゲートカメラコードコード：@GateCamera.CdGcamera</div>
+                <div>ゲートカメラ名称：@GateCamera.MjGcameranm</div>
+                <div>選択フラグ：@GateCamera.FlSelection</div>
+            </li>
+        }
+    </ul>*@
+
+@*<h1>
+        詳細並び順
+    </h1>
+    <ul>
+        @foreach (var DetailSort in Model.DetailSortOrder)
+        {
+            <li>
+                <div>詳細ID：@DetailSort.CdDetail</div>
+                <div>詳細名：@DetailSort.MjDetail</div>
+                <div>表示順：@DetailSort.NuDispordr</div>
+            </li>
+        }
+    </ul>*@
+-->

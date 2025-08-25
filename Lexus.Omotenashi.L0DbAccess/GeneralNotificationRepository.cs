@@ -729,7 +729,7 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V225.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V225.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V225.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')"); 
+                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')");
                 sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',',  '　') END MJ_MOKUA");             // 来店目的
                 sql.AppendLine("    , REPLACE(V225.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("FROM TVWL225V V225");
@@ -866,8 +866,9 @@ INNER JOIN TVWL320T WORKT
                 if (ltcFlg == "0" || string.IsNullOrEmpty(ltcFlg))
                 {
                     sql.AppendLine("    , CHIME");                       // チャイム
-                // LTC顧客の場合
-                } else
+                                                                         // LTC顧客の場合
+                }
+                else
                 {
                     sql.AppendLine("    , CHIME_LTC");                       // LTCチャイム
                 }
@@ -894,14 +895,66 @@ INNER JOIN TVWL320T WORKT
 
             return incomeMaster;
         }
+        /// <summary>
+        /// テーブル名を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaId">エリアID</param>
+        /// <param name="tableId">テーブルID</param>
+        /// <returns>来店通知ID</returns>
+        public CdTableDTO GetCdTable(string kaisyaCd, string tenpoCd, string areaId, string tableId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT                                          ");
+                sql.AppendLine("    TRIM(L302M.MJ_TABLENO) AS MJ_TABLENO        ");
+                sql.AppendLine("FROM                                            ");
+                sql.AppendLine("    TVWL302M L302M                              ");
+                sql.AppendLine("WHERE                                           ");
+                sql.AppendLine("    L302M.CD_HANBAITEN = :CD_HANBAITEN          ");
+                sql.AppendLine("    AND L302M.CD_KAISYA = :CD_KAISYA            ");
+                sql.AppendLine("    AND L302M.CD_TENPO = :CD_TENPO              ");
+                sql.AppendLine("    AND L302M.CD_TAREA = :CD_TAREA              ");
+                sql.AppendLine("    AND L302M.CD_TABLENO = :CD_TABLENO          ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_TAREA", areaId);
+                command.Add(":CD_TABLENO", tableId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            List<CdTableDTO> list = new List<CdTableDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            if (list.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
+            // データの領域確保
+            return list[0];
+        }
 
         /// <summary>
         /// 来店通知IDを取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="customerId">顧客ID</param>
-        /// <returns>来店通知ID</returns>
+        /// <param name="customerId">顧客コード</param>
+        /// <returns>結果</returns>
         public string GetCdRtt(string kaisyaCd, string tenpoCd, string customerId)
         {
             DataTable dt = new DataTable();
@@ -911,18 +964,21 @@ INNER JOIN TVWL320T WORKT
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine("SELECT");
-                sql.AppendLine("    CD_RTT");                      // 来店通知ID
-                sql.AppendLine("FROM TVWL225V");
-                sql.AppendLine("WHERE CD_KAISYA   = :CD_KAISYA");
-                sql.AppendLine("  AND CD_TENPO    = :CD_TENPO");
-                sql.AppendLine("  AND CD_CSTMR      = :CD_CSTMR");
-                sql.AppendLine("ORDER BY");
-                sql.AppendLine("DT_SAKUSEI DESC FETCH FIRST 1 ROW ONLY");
+                sql.AppendLine("SELECT                                      ");
+                sql.AppendLine("    CD_RTT                                  ");
+                sql.AppendLine("FROM TVWL225V                               ");
+                sql.AppendLine("WHERE                                       ");
+                sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN            ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA              ");
+                sql.AppendLine("    AND CD_TENPO    = :CD_TENPO             ");
+                sql.AppendLine("    AND CD_CSTMR    = :CD_CSTMR             ");
+                sql.AppendLine(" ORDER BY                                   ");
+                sql.AppendLine("    DT_SAKUSEI DESC FETCH FIRST 1 ROW ONLY  ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_CSTMR", customerId);
@@ -932,7 +988,53 @@ INNER JOIN TVWL320T WORKT
             }
 
             // データの領域確保
-            return dt.Rows[0][0].ToString();
+            return dt.Rows[0]["CD_RTT"].ToString();
+        }
+
+        /// <summary>
+        /// ユーザー情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        public ApnsCustomerInfoDTO GetCustomerInfo(string cdKaisya, string cdTenpo, string cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("SELECT                               ");
+                sb.AppendLine(" MJ_SYASYU                           ");
+                sb.AppendLine(" ,KB_NOSYASYU                        ");
+                sb.AppendLine(" ,CD_NOGYOTAI                        ");
+                sb.AppendLine(" ,KJ_RIKUSIM                         ");
+                sb.AppendLine(" ,MJ_RYUUI                           ");
+                sb.AppendLine("FROM                                 ");
+                sb.AppendLine(" TVWL240V                            ");
+                sb.AppendLine("WHERE                                ");
+                sb.AppendLine(" CD_HANBAITEN    = :CD_HANBAITEN     ");
+                sb.AppendLine(" AND CD_KAISYA   = :CD_KAISYA        ");
+                sb.AppendLine(" AND CD_TENPO    = :CD_TENPO         ");
+                sb.AppendLine(" AND CD_RTT      = :CD_RTT           ");
+
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", cdRtt);
+
+                // 実行
+                this.Fill(dt, cmd);
+            }
+
+            List<ApnsCustomerInfoDTO> list = new List<ApnsCustomerInfoDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            // データの領域確保
+            return list[0];
         }
     }
 }
