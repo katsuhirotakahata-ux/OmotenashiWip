@@ -74,21 +74,26 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
+                Log.Info("★★★★★★★★★" + "蓋フラグ情報取得前" + UserInfo);
                 //蓋フラグ情報
                 Model.KbFuta = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting, "0");
+
+                Log.Info("★★★★★★★★★" + "蓋フラグ情報取得後" + UserInfo);
 
                 //ユーザー情報
                 Model.KjSyainMei = UserInfo.KjSyainMei;
 
-
+                Log.Info("★★★★★★★★★" + "①工程情報取得");
                 //①工程情報取得　表示項目選択
                 var getProcessListDto = SC9L09915Service.GetProcessList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain);
                 Model.Process = getProcessListDto.Select(dto => new SC9L09915Model.SC9L09915ModelProcess(dto)).ToList();
 
+                Log.Info("★★★★★★★★★" + "②初期表示情報");
                 //②初期表示情報、初期表示画面設定
                 var getInitialDisplayListDto = SC9L09915Service.GetInitialDisplayList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain);
                 Model.InitialDisplay = getInitialDisplayListDto.Select(dto => new SC9L09915Model.SC9L09915ModelInitialDisplay(dto)).ToList();
 
+                Log.Info("★★★★★★★★★" + "③エリア情報一覧取得");
                 //③エリア情報一覧取得　店内管理表示項目選択
                 var getTAreaInfoDto = SC9L09915Service.GetTAreaInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain);
                 Model.TAreaInfo = getTAreaInfoDto.Select(dto => new SC9L09915Model.SC9L09915AreaInfoData(dto)).ToList();
