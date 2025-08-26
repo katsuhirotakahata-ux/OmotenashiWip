@@ -752,6 +752,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
+            Log.Info("★★★★★★★" + "apnsPayload作成" + apnsPayload);
+
             string originId = ServiceContext.ProgramId + "@" + kaisyaCd + tenpoCd;
             foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
             {
@@ -781,6 +783,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 xml.AppendLine("</CommonCommunication>");
 
             Log.Info("Notify APNs Post. UserID:" + destId);
+                Log.Info("★★★★★★" + xml.ToString());
             PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
         }
 
@@ -1207,6 +1210,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             
             // 蓋開けと蓋閉めで異なる箇所
             var setValue = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);
+
+            Log.Info("★★★★★★" + "蓋開け閉め" + setValue.SettingValue);
             if (setValue == null || (setValue.SettingValue != "0" && setValue.SettingValue != "1"))
             {
                 Log.Error("蓋フラグ取得失敗");
@@ -1416,6 +1421,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             sb.Append("\"DISPLAYFLG\":\"134217727\"");
             sb.Append("}}");
+
+            Log.Info("★★★★★★" + "CreateAPNsPayload作成" + sb.ToString());
 
             return sb.ToString();
         }
