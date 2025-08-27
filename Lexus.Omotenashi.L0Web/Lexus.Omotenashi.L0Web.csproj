@@ -216,6 +216,7 @@
     <Compile Include="Controllers\SC9L09813Controller.cs" />
     <Compile Include="Controllers\SC9L09815Controller.cs" />
     <Compile Include="Controllers\SC9L09816Controller.cs" />
+    <Compile Include="Controllers\SC9L09917Controller.cs" />
     <Compile Include="Controllers\SC9L09915Controller.cs" />
     <Compile Include="Controllers\SC9L09818Controller.cs" />
     <Compile Include="Controllers\SC9L09817Controller.cs" />

@@ -79,7 +79,15 @@ var Util = (function () {
         return m ? m[1] : null;
     }
 
-    return { toFlag: toFlag, digitsOr: digitsOr, debounce: debounce, forEachIndexedRows: forEachIndexedRows, idxFromName: idxFromName };
+    /**
+    * data-*
+    */
+    function dataOr($el, key, fallback) {
+        var v = $el.data(key);
+        return (v == null || v === "") ? fallback : v;
+    }
+
+    return { toFlag: toFlag, digitsOr: digitsOr, debounce: debounce, forEachIndexedRows: forEachIndexedRows, idxFromName: idxFromName, dataOr: dataOr };
 })();
 
 
@@ -246,12 +254,13 @@ function buildVisitpurposeInfoList() {
         var i = Util.idxFromName(this.name, "TAreaInfo", "CdTarea");
         if (i == null) return;
         var cd = $(this).val();
-        var $row = $(this).closest(".section-item"); // data-kind="tarea" 推奨
+        var $row = $(this).closest(".section-item");
+        var order = Util.dataOr($row, "order", $row.index());
         r.push({
             "CD_TAREA": cd,
             "KB_TAREA": ($row.data("kb") || "").toString(),
             "MJ_TANAME": ($row.data("mj") || $row.find(".summary-inner > span:first").text() || "").toString(),
-            "NU_DSPORDRA": ($row.data("order") || ($row.index() + 1)).toString(),
+            "NU_DSPORDRA": String(order),
             "FL_SELECT": Util.toFlag($("input[type='checkbox'][name='TAreaInfo[" + i + "].FlSelection']").prop("checked")),
             "FL_WORKNOTI": Util.toFlag($("input[type='checkbox'][name='TAreaInfo[" + i + "].FlWorkNotiection']").prop("checked")),
             "FL_FLOORMOVE": Util.toFlag($("input[type='checkbox'][name='TAreaInfo[" + i + "].FlFlorMove']").prop("checked"))

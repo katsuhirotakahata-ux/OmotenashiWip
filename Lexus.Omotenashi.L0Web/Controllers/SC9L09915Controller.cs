@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             // ログ
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
             // サービス初期化
             var l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
@@ -79,7 +79,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 //ユーザー情報
                 Model.KjSyainMei = UserInfo.KjSyainMei;
-
 
                 //①工程情報取得　表示項目選択
                 var getProcessListDto = SC9L09915Service.GetProcessList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain);
@@ -128,14 +127,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info($"{methodName} Begin.");
             int result = SUCCESS;
 
             try
             {
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, Context);
 
-                l0ServiceContext.SC9L09915.RegisterProcessWatchDisplaySelection(UserInfo.CdKaisya, UserInfo.CdSyozoTen,UserInfo.CdSyain, ProcessList);
+                l0ServiceContext.SC9L09915.RegisterProcessWatchDisplaySelection(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, ProcessList);
             }
             catch (Exception e)
             {
@@ -157,7 +156,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info($"{methodName} Begin.");
             int result = SUCCESS;
 
             try
@@ -186,7 +185,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info($"{methodName} Begin.");
             int result = SUCCESS;
 
             try
@@ -215,7 +214,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info($"{methodName} Begin.");
             int result = SUCCESS;
 
             try
@@ -244,7 +243,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Info($"{methodName} WebService Begin.");
+            Log.Info($"{methodName} Begin.");
             int result = SUCCESS;
 
             try

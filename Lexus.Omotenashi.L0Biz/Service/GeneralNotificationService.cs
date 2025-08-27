@@ -752,6 +752,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
+
             string originId = ServiceContext.ProgramId + "@" + kaisyaCd + tenpoCd;
             foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
             {
@@ -1207,6 +1208,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             
             // 蓋開けと蓋閉めで異なる箇所
             var setValue = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);
+
             if (setValue == null || (setValue.SettingValue != "0" && setValue.SettingValue != "1"))
             {
                 Log.Error("蓋フラグ取得失敗");

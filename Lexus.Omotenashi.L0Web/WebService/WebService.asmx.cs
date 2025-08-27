@@ -86,12 +86,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
         private const string FIELD_VALUE_NAME = "value";
 
-        private const string MENU_URL = "/L0/SC9L09913";
-
-        private const string TUTI_LIST_URL = "/L0/SC9L09914";
-
-        private const string TUTI_CONFIG_URL = "/L0/SC9L09915";
-
         #endregion
 
         #region メソッド
@@ -1075,9 +1069,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
                             CdDealer = userInfo.CdDealer,
                             CdHanbaiten = userInfo.CdHanbaiten,
                             FgFuta = FgFuta.SettingValue,
-                            MenuUrl = MENU_URL,
-                            TutiListUrl = TUTI_LIST_URL,
-                            TutiConfigUrl = TUTI_CONFIG_URL
                         };
                     }
                 }

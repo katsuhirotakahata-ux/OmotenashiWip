@@ -25,8 +25,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
+
             // 通知履歴を取得
             this.Model.NotificationHistory = this.Context.SC9L09914.GetNotificationHistoryMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
 
             // メッセージマスタからメッセージを取得
             this.Model.LogOutMessage = Message[Msg.MSG09916001];
