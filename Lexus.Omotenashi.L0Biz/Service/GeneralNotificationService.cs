@@ -1163,7 +1163,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お見送り";
                     break;
                 case PushAPNsNotificationTypes.WorkInsert:
-
                     if (!(parameters.ContainsKey("OTAIKBN") && TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn) && new WorkNoticeCodes[] { WorkNoticeCodes.Complete, WorkNoticeCodes.Delayed, WorkNoticeCodes.PresentingTea }.Any(x => x == workOtaiKbn)))
                     {
                         return "";
@@ -1189,8 +1188,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     break;
                 case PushAPNsNotificationTypes.CustomerUpdate:
+                    // 店内移動通知のタイトルは蓋開けと蓋閉めで異なる
                     category = "FloorMove";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}店内移動（{parameters["AREANAME"]}）";
+                    title = "";
                     CdTableDTO cdTareaDTO = DbContext.GeneralPurposeNotification.GetCdTable(kaisyaCd, tenpoCd, parameters["AREA"], parameters["TABLE"]);
                     parameters["TABLENAME"] = cdTareaDTO != null ? cdTareaDTO.MjTableno : "";
                     break;
@@ -1212,7 +1212,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error("蓋フラグ取得失敗");
                 return null;
             }
-
             else if (setValue.SettingValue == "1")
             {
                 // 通知CDの取得
@@ -1290,6 +1289,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         body += parameters["AREANAME"] + parameters["TABLENAME"];
                         break;
                     case PushAPNsNotificationTypes.CustomerUpdate:
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}店内移動";
                         body = CreateRaitenAndTantoSc(parameters);
                         body += "\n" + parameters["AREANAME"] + parameters["TABLENAME"];
                         break;
@@ -1307,7 +1307,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     default:
                         return "";
                 }
-
                 // 車両情報の出力
                 string carInfo = !(string.IsNullOrEmpty(customerInfo.MjSyasyu)) ? $"{customerInfo.MjSyasyu}" : "";
                 carInfo += TryGetText(parameters, "IRO", out string carColor) ? $"（{carColor}）" : "";
@@ -1331,7 +1330,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     subtitle += " 様";
                 }
-
                 switch (notificationType)
                 {
                     case PushAPNsNotificationTypes.WelcomeInsert:
@@ -1348,7 +1346,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     case PushAPNsNotificationTypes.SendOffInsert:
                         category = "sendoff";
                         title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お見送り";
-
                         if (!TryGetText(parameters, "SYABAN", out body))
                         {
                             body = " ";
@@ -1356,7 +1353,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         break;
                     case PushAPNsNotificationTypes.WorkInsert:
-
                         if (!(parameters.ContainsKey("OTAIKBN") && TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn) && new WorkNoticeCodes[] { WorkNoticeCodes.Complete, WorkNoticeCodes.Delayed, WorkNoticeCodes.PresentingTea }.Any(x => x == workOtaiKbn)))
                         {
                             return "";
@@ -1370,7 +1366,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
                         break;
                     case PushAPNsNotificationTypes.CustomerUpdate:
-
+                        title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}店内移動（{parameters["AREANAME"]}）";
                         if (!TryGetText(parameters, "MOKUTEKI", out order))
                         {
                             order = "予約なし";
