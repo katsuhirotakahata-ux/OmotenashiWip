@@ -152,24 +152,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgFuta", IsNullable = false)]
             public string FgFuta { get; set; }
-
-            /// <summary>
-            /// MenuUrlタグ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MenuUrl", IsNullable = false)]
-            public string MenuUrl { get; set; }
-
-            /// <summary>
-            /// TutiListUrlタグ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TutiListUrl", IsNullable = false)]
-            public string TutiListUrl { get; set; }
-
-            /// <summary>
-            /// TutiConfigUrlタグ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TutiConfigUrl", IsNullable = false)]
-            public string TutiConfigUrl { get; set; }
         }
     }
 }
