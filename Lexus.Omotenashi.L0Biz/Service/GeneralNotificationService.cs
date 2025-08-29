@@ -1314,8 +1314,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carInfo += TryGetText(parameters, "IRO", out string carColor) ? $"（{carColor}）" : "";
                 carInfo += string.IsNullOrEmpty(carInfo) ? "" : "　";
                 carInfo += $"{customerInfo.KjRikusim}{customerInfo.KbNosyasyu}";
-                carInfo += string.IsNullOrEmpty(customerInfo.CdNogyotai) ? "" : "　" + customerInfo.CdNogyotai;
-                carInfo += TryGetText(parameters, "SYABAN", out string syaban) ? "　" + syaban : "";
+                carInfo += string.IsNullOrEmpty(carInfo) ? "" : "　";
+                carInfo += string.IsNullOrEmpty(customerInfo.CdNogyotai) ? "" : customerInfo.CdNogyotai;
+                carInfo += string.IsNullOrEmpty(carInfo) ? "" : "　";
+                carInfo += TryGetText(parameters, "SYABAN", out string syaban) ? syaban : "";
                 body = string.IsNullOrEmpty(carInfo) ? body : carInfo + "\n" + body;
                 // 留意事項の出力
                 string[] ryuiParts = string.IsNullOrEmpty(customerInfo.MjRyuui)  ? new string[] { "" } : customerInfo.MjRyuui.Split(new[] { "," }, StringSplitOptions.None) ;

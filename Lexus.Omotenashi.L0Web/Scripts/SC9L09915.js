@@ -134,14 +134,21 @@ function collectInitProcessList() {
     return list;
 }
 
-/* 店内管理表示項目選択 */
+/* 表示項目選択 */
 function collectCurrentProcessList() {
     var list = [], def = buildInitialDefaultMap();
     Util.forEachIndexedRows("Process", "CdProcess", function (i, cd) {
+        if ($("input[type='checkbox'][name='Process[" + i + "].FlNotification']").length) {
+            // 小項目が存在するなら小項目で識別を行う
+            var flNotification = Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlNotification']").prop("checked"));
+        } else {
+            // 存在しないなら大項目で識別を行う
+            var flNotification = Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlSelection']").prop("checked"));
+        }
         list.push({
             CdProcess: cd,
             FlSelection: Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlSelection']").prop("checked")),
-            FlNotification: Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlNotification']").prop("checked")),
+            FlNotification: flNotification,
             FlOwnAssignedOnly: Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlOwnAssignedOnly']").prop("checked")),
             FlReference: Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlReference']").prop("checked")),
             FlService: Util.toFlag($("input[type='checkbox'][name='Process[" + i + "].FlService']").prop("checked")),
@@ -153,7 +160,7 @@ function collectCurrentProcessList() {
     return list;
 }
 
-/* 通知リスト通知項目選択 */
+/* 店内管理表示項目選択 */
 function collectCurrentAreaList() {
     var list = [];
     Util.forEachIndexedRows("TAreaInfo", "CdTarea", function (i, cd) {
@@ -167,7 +174,7 @@ function collectCurrentAreaList() {
     return list;
 }
 
-/* 通知受信カメラ選択 */
+/* 通知リスト通知項目選択 */
 function collectCurrentWorkNotiList() {
     var list = [];
     Util.forEachIndexedRows("WorkNotificationWatchDisplaySelection", "CdWorkNoti", function (i, cd) {
@@ -705,13 +712,15 @@ $(document).on("click", "#Camerareset", function () {
     });
 });
 
-// 09: 工程 選択(FlSelection) トグル
+// 26: 工程 選択(FlSelection) トグル
 $(document).on("change", "input[type='checkbox'][name^='Process'][name$='.FlSelection']", function () {
     if (this.disabled) return;
     var i = Util.idxFromName(this.name, "Process", "FlSelection");
     if (i == null) return;
+    $("input[type='checkbox'][name='Process[" + i + "].FlNotification']").prop("checked", $(this).prop("checked"));
     var cd = $("input[name='Process[" + i + "].CdProcess']").val() || "";
     emitToApp("26", { CD_PROCESS: cd, FL_SELECT: $(this).prop("checked") ? "1" : "0" });
+    emitToApp("08", { CD_PROCESS: cd, FL_NOTI: $("input[type='checkbox'][name='Process[" + i + "].FlNotification']").prop("checked") ? "1" : "0" });
 });
 
 // 08: 工程 通知(FlNotification) トグル
@@ -772,9 +781,12 @@ $(document).on(
         if (this.disabled) return;
         var i = Util.idxFromName(this.name, "TAreaInfo", "FlSelection");
         if (i == null) return;
+        $("input[type='checkbox'][name='TAreaInfo[" + i + "].FlWorkNotiection']").prop("checked", $(this).prop("checked"));
         var cd = $("input[name='TAreaInfo[" + i + "].CdTarea']").val() || "";
         var fl = $(this).prop("checked") ? "1" : "0";
+        var flw = $("input[type='checkbox'][name='TAreaInfo[" + i + "].FlWorkNotiection']").prop("checked") ? "1" : "0";
         emitToApp("15", { CD_TAREA: cd, FL_SELECT: fl });
+        emitToApp("16", { CD_TAREA: cd, FL_WORKNOTI: flw });
     }
 );
 
