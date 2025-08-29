@@ -376,7 +376,6 @@ details > summary.no-detail::before {
     transform-style: preserve-3d;
     transform-origin: center center;
     height: 100%;
-    display: flex;
     flex-direction: column;
     align-items: center;
     perspective: 1000px;
@@ -385,27 +384,27 @@ details > summary.no-detail::before {
 }
 
     .drumroll li {
-        height: 5vh;
-        line-height: 2.5vh;
-        width: 98vw;
+        height: 20%;
+        line-height: 10%;
+        width: 98%;
         color: black;
         scroll-snap-align: center;
     }
 
-        .drumroll li button {
-            border-color: rgba(0, 0, 0, 0);
-            background-color: rgba(0, 0, 0, 0);
-            height: 100%;
-            width: 100%;
-            font-size: 2.5vh;
-        }
+      .drumroll li button {
+        border-color: rgba(0, 0, 0, 0);
+        background-color: rgba(0, 0, 0, 0);
+        height: 100%;
+        width: 100%;
+        font-size: 3vh;
+      }
 
 .highlight {
     position: absolute;
     top: 50%;
-    left: 3vw;
-    width: 94vw;
-    height: 4vh;
+    left: 3%;
+    width: 94%;
+    height: 16%;
     border-radius: 10px;
     background-color: rgba(201, 204, 210, 1);
     pointer-events: none;
@@ -413,11 +412,11 @@ details > summary.no-detail::before {
 }
 
 .drumroll .spacer-top {
-    padding-top: 10vh;
+  padding-top: 20vh;
 }
 
 .drumroll .spacer-bottom {
-    padding-bottom: 10vh;
+  padding-bottom: 20vh;
 }
 
 /********************************

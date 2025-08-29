@@ -111,7 +111,7 @@ function buildInitialDefaultMap() {
     return map;
 }
 
-/* 表示項目/初期表示登録 */
+/* 表示項目/初期表示項目（初期化時） */
 function collectInitProcessList() {
     var list = [], def = buildInitialDefaultMap();
     Util.forEachIndexedRows("Process", "CdProcess", function (i, cd) {
@@ -134,7 +134,7 @@ function collectInitProcessList() {
     return list;
 }
 
-/* 表示項目選択 */
+/* 表示項目/初期表示項目 */
 function collectCurrentProcessList() {
     var list = [], def = buildInitialDefaultMap();
     Util.forEachIndexedRows("Process", "CdProcess", function (i, cd) {
@@ -594,23 +594,20 @@ var Drum = {
             $input.trigger("change");
             Drum.close();
         });
-        $("#drumrollList").off("touchend").on("touchend", function () {
-            var _self = self; setTimeout(function () { _self.scrollToCenter(_self.getCenterItem()); }, 300);
-        });
     },
     openMenu: function (input) {
         var list = $(input).hasClass("num-welcome") ? this.welcomeList.slice()
             : $(input).hasClass("num-sendoff") ? this.sendOffList.slice() : null;
         if (!list) return;
         var $list = $("#drumrollOverlay #drumrollList");
-        $list.empty().append('<li class="spacer-top"></li>');
+        $list.empty().append('<ul class="spacer-top"></ul>');
         for (var i = 0; i < list.length; i++) $list.append('<li><button>' + list[i] + '</button></li>');
-        $list.append('<li class="spacer-bottom"></li>');
+        $list.append('<ul class="spacer-bottom"></ul>');
         $("#drumrollList li button").off("click").on("click", this.scrollToCenter.bind(this));
     },
     close: function () { $("#drumrollOverlay").removeClass("show"); },
     scrollToCenter: function (btn) {
-        var item = btn.tagName ? btn : btn[0];
+        var item = btn.target;
         $("#drumrollList")[0].scrollTo({ top: item.offsetTop - $("#drumrollList")[0].clientHeight / 2 + item.offsetHeight / 2, behavior: "smooth" });
     },
     getCenterItem: function () {
@@ -698,6 +695,11 @@ $(document).on("click", "#Processreset", function () {
         $("input[name^='Process'][name$='.FlSelection']").prop("checked", true);
         $("input[name^='Process'][name$='.FlNotification']").prop("checked", true);
         $("input[name^='Process'][name$='.FlOwnAssignedOnly']").prop("checked", false);
+        if (IS_FUTA == true) {
+            $("input[type='checkbox'][name='Process[5].FlSelection']").prop("checked", false);
+            $("input[type='checkbox'][name='Process[5].FlNotification']").prop("checked", false);
+        }
+        $("input[name^='Process'][name$='.FlSelection']").trigger("change");
         L09915Biz._setRegisterProcessList(collectInitProcessList());
     });
 });
