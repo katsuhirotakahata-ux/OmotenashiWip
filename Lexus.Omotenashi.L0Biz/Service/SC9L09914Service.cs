@@ -91,6 +91,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             List<SC9L09914NotificationHistory> infoList = new List<SC9L09914NotificationHistory>();
 
+            int deleteCount = 0;
+
             // DBから取得した通知履歴をXML形式の通知履歴に変換する
             foreach (SC9L09914DTO tutiXml in historyMasterXml)
             {
@@ -224,6 +226,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (tutiId == BEFORE_COMPLETE_NOTIFY)
                 {
                     dtWorkComp = GetKeyValue(nodeList, "HIKIWATASHI");
+                }
+
+                // 通知IDがお見送り通知の場合、// 顧客IDが同じかつ、最新の店内移動通知を削除する
+                if (tutiId == SENDOFF_INSERT)
+                {
+                    for (int dlist = infoList.Count - 1; 0 <= dlist; dlist--)
+                    {
+                        XDocument deleteXml = XDocument.Parse(historyMasterXml[dlist + deleteCount].MjTuti);
+                        IEnumerable<XElement> deleteList = WebServiceUtil.TrackList(deleteXml, "Request", "Parameters", "item");
+                        if (GetKeyValue(deleteList, "CUSTOMER") == cdCstmer && infoList[dlist].TutiId == CUSTOMER_UPDATE)
+                        {
+                            infoList.RemoveAt(dlist);
+                            deleteCount++;
+                            break;
+                        }
+                    }
                 }
 
                 // 各通知の情報を格納
