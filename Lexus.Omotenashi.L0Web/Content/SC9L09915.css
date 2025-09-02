@@ -80,7 +80,7 @@ input[type="text"] {
 }
 
 input.is-locked:disabled {
-    background: #e6e6e6 ;
+    background: #e6e6e6;
     cursor: not-allowed;
 }
 
@@ -139,7 +139,7 @@ span, .username {
     /* 1ch はおおよそマーカー文字幅、0.5em はその右のギャップ */
     padding-left: calc(1ch + 0.5em);
     width: calc(100% - (1ch + 0.5em));
-    background-color:white;
+    background-color: white;
 }
 
 summary {
@@ -363,7 +363,7 @@ details > summary.no-detail::before {
 /* ドラムロール本体 */
 .drumroll-wrapper {
     position: relative;
-    flex: 1;
+    display: grid;
     overflow: scroll;
     background-color: #D1D4DA;
 }
@@ -375,7 +375,6 @@ details > summary.no-detail::before {
     text-align: center;
     transform-style: preserve-3d;
     transform-origin: center center;
-    height: 100%;
     flex-direction: column;
     align-items: center;
     perspective: 1000px;
@@ -391,13 +390,14 @@ details > summary.no-detail::before {
         scroll-snap-align: center;
     }
 
-      .drumroll li button {
-        border-color: rgba(0, 0, 0, 0);
-        background-color: rgba(0, 0, 0, 0);
-        height: 100%;
-        width: 100%;
-        font-size: 3vh;
-      }
+        .drumroll li button {
+            border-color: rgba(0, 0, 0, 0);
+            background-color: rgba(0, 0, 0, 0);
+            height: 100%;
+            width: 100%;
+            font-size: 3vh;
+            color: black;
+        }
 
 .highlight {
     position: absolute;
@@ -412,11 +412,11 @@ details > summary.no-detail::before {
 }
 
 .drumroll .spacer-top {
-  padding-top: 20vh;
+    padding-top: 20vh;
 }
 
 .drumroll .spacer-bottom {
-  padding-bottom: 20vh;
+    padding-bottom: 20vh;
 }
 
 /********************************
