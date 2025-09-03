@@ -1,0 +1,603 @@
+﻿using System;
+using System.IO;
+using System.Text;
+using System.Reflection;
+using System.Configuration;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.BC9L09916Common.MVCUtil;
+using Lexus.Omotenashi.BC9L09916Common.Constant;
+using Lexus.Omotenashi.BC9L09916Common.Util;
+using Lexus.Omotenashi.BC9L09916Biz.Models;
+using Lexus.Omotenashi.BC9L09916Biz.Interface;
+using Lexus.Omotenashi.BC9L09916Biz.Service;
+using Lexus.Omotenashi.BC9L09916DBAccess;
+using Lexus.Omotenashi.BC9L09916Common.BatchException;
+using static Lexus.Omotenashi.Common.Constant.L0Constant;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
+using Newtonsoft.Json.Linq;
+using Lexus.Omotenashi.L0Biz.Util.Interface;
+using System.Net.Http;
+
+namespace Lexus.Omotenashi.BC9L09916Biz
+{
+	#region サービスコンテキスト
+	public partial class BC9L09916ServiceContext : BaseServiceContext
+	{
+		private IBC9L09916Service _BC9L09916Service = null;
+		public IBC9L09916Service BC9L09916Service
+		{
+			get { return _BC9L09916Service ?? (_BC9L09916Service = new BC9L09916Service(this)); }
+		}
+	}
+	#endregion
+}
+
+namespace Lexus.Omotenashi.BC9L09916Biz.Service
+{
+	public class BC9L09916Service : BaseService<BC9L09916ServiceContext, BC9L09916DbAccessContext>, IBC9L09916Service
+	{
+		#region コンストラクタ
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		/// <param name="context"></param>
+		public BC9L09916Service(BC9L09916ServiceContext context)
+			: base(context)
+		{
+		}
+		#endregion
+
+		// 取込機能ID(ふりわけくん：2)
+		const string IMPORT_FUNC_ID = "2";
+		const int FURIWAKE_RESPONSE_SUCCESS = 200;
+
+		/// <summary>
+		/// オプションの重複エラーチェック
+		/// </summary>
+		public void ValidateExeOptions(BC9L09916ImportOptions options)
+		{
+			if (options == null) throw new ArgumentNullException("options");
+
+			// 販売店コードと販売店グループ
+			if (options.Dlr != null && options.Dlr.Length > 0 &&
+				options.Dlrg != null && options.Dlrg.Length > 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.DUP_DLR_ERR, "販売店パラメータ重複エラー");
+			}
+
+			// テーブルとテーブルグループ
+			if (options.Tbl != null && options.Tbl.Length > 0 &&
+				options.Tblg != null && options.Tblg.Length > 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.DUP_TBL_ERR, "テーブルパラメータ重複エラー");
+			}
+
+			// 絶対時間と相対時間
+			if (options.Abs.HasValue && options.Rel != null)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.DUP_TIME_ERR, "時間パラメータ重複エラー");
+			}
+		}
+
+		/// <summary>
+		/// 取得対象販売店情報の取得
+		/// </summary>
+		public List<string> getTargetCdHanbaiten(BC9L09916ImportOptions options)
+		{
+			List<string> targetCdHanbaiten;
+
+			if (options.Dlr.Length > 0)
+			{
+				targetCdHanbaiten = options.Dlr.ToList();
+			}
+			else if (options.Dlrg.Length > 0)
+			{
+				string[] dlrGroupCode = options.Dlrg;
+				targetCdHanbaiten = getDlrGroupFromConfig(dlrGroupCode);
+			}
+			else
+			{
+				targetCdHanbaiten = this.DbContext.BC9L09916Repository.SelectTargetDlrFromTVWL049M();
+			}
+
+
+			if (targetCdHanbaiten == null || targetCdHanbaiten.Count == 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, "定期取込対象販売店登録なし");
+			}
+
+			return targetCdHanbaiten;
+		}
+
+		/// <summary>
+		/// 販売店グループ定義の取得
+		/// </summary>
+		private static List<string> getDlrGroupFromConfig(string[] dlrGroupCode)
+		{
+			const string KeyPrefix = "HANBAITEN_GROUP_";
+			List<string> result = new List<string>();
+			HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+			for (int i = 0; i < dlrGroupCode.Length; i++)
+			{
+				string code = dlrGroupCode[i];
+				string trimmed = code == null ? string.Empty : code.Trim();
+				if (trimmed.Length == 0) continue;
+
+				string key = KeyPrefix + trimmed;
+				string raw = ConfigurationManager.AppSettings[key];
+
+				if (string.IsNullOrWhiteSpace(raw))
+				{
+					throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_DIRG_ERR, "販売店グループConfig定義なし");
+				}
+
+
+				string[] tokens = raw.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+				int before = result.Count;
+
+				for (int j = 0; j < tokens.Length; j++)
+				{
+					string t = tokens[j].Trim();
+					if (t.Length == 0) continue;
+					if (seen.Add(t)) result.Add(t);
+				}
+			}
+
+			if (result.Count == 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_DIRG_ERR, "販売店グループConfig定義なし");
+			}
+
+			return result;
+		}
+
+		/// <summary>
+		/// 多重度の取得
+		/// </summary>
+		public int getMaxTask()
+		{
+			string configMaxTask = ConfigurationManager.AppSettings["MaxTask"];
+
+			if (string.IsNullOrWhiteSpace(configMaxTask))
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_MAX_TASK_ERR, "多重度未定義");
+			}
+
+			int maxTask;
+			int.TryParse(configMaxTask, out maxTask);
+			return maxTask;
+		}
+
+		/// <summary>
+		/// 取得対象テーブル情報の取得
+		/// </summary>
+		public List<string> getTargetTbl(BC9L09916ImportOptions options)
+		{
+			List<string> targetTbl;
+
+			if (options.Tbl != null && options.Tbl.Length > 0)
+			{
+				targetTbl = options.Tbl.ToList();
+			}
+			else if (options.Tblg != null && options.Tblg.Length > 0)
+			{
+				string[] tblGroupCode = options.Tblg;
+				targetTbl = getTblGroupFromConfig(tblGroupCode);
+			}
+			else
+			{
+				string[] tblGroupCode = { "ALL" };
+				targetTbl = getTblGroupFromConfig(tblGroupCode);
+			}
+
+			if (targetTbl == null || targetTbl.Count == 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_TBL_ERR, "取込対象テーブル定義なし");
+			}
+
+			return targetTbl;
+		}
+
+		/// <summary>
+		/// テーブルグループ定義の取得
+		/// </summary>
+		private static List<string> getTblGroupFromConfig(string[] tblGroupCode)
+		{
+			const string KeyPrefix = "TBL_GROUP_";
+			List<string> result = new List<string>();
+			HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+			for (int i = 0; i < tblGroupCode.Length; i++)
+			{
+				string code = tblGroupCode[i];
+				string trimmed = code == null ? string.Empty : code.Trim();
+				if (trimmed.Length == 0) continue;
+
+				string key = KeyPrefix + trimmed;
+				string raw = ConfigurationManager.AppSettings[key];
+
+				if (string.IsNullOrWhiteSpace(raw))
+				{
+					if (key == "TBL_GROUP_ALL")
+					{
+						throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_TBL_ERR, "定期取込対象テーブル登録なし");
+					}
+					throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_TBLG_ERR, "テーブルグループConfig定義なし");
+				}
+
+				string[] tokens = raw.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+				int before = result.Count;
+
+				for (int j = 0; j < tokens.Length; j++)
+				{
+					string t = tokens[j] == null ? string.Empty : tokens[j].Trim();
+					if (t.Length == 0) continue;
+					if (seen.Add(t)) result.Add(t);
+				}
+			}
+
+			if (result.Count == 0)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_TBLG_ERR, "テーブルグループConfig定義なし");
+			}
+
+			return result;
+		}
+
+		/// <summary>
+		/// 取得対象時間の取得
+		/// </summary>
+		public string getTargetTime(string dealerCode, string tableId, BC9L09916ImportOptions options, DateTime nowJst)
+		{
+			if (options.Abs.HasValue)
+			{
+				return options.Abs.ToString();
+			}
+			else if (!string.IsNullOrWhiteSpace(options.Rel))
+			{
+				int days;
+				int.TryParse(options.Rel.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out days);
+				DateTime dateTime = nowJst.AddDays(-days);
+				return dateTime.ToString();
+			}
+			string lastImport = DbContext.BC9L09916Repository.SelectTargetTimeFromTVWL048M(dealerCode, IMPORT_FUNC_ID, tableId);
+
+			return lastImport;
+		}
+
+		/// <summary>
+		/// 会社コードの取得
+		/// </summary>
+		public string getCdKaisya(string dealerCode)
+		{
+			string kaisyaCode = DbContext.BC9L09916Repository.SelectCdKaisyaFromTVWL049M(dealerCode);
+
+			if (string.IsNullOrWhiteSpace(kaisyaCode))
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_CD_KAISYA, dealerCode + ": 会社コード登録なし");
+			}
+
+			return kaisyaCode;
+		}
+
+		/// <summary>
+		/// ワークテーブルの削除
+		/// </summary>
+		public void deleteWkTable(string wkTable, string dealerCode)
+		{
+			DbContext.BC9L09916Repository.deleteWorkTable(dealerCode, wkTable);
+		}
+
+		/// <summary>
+		/// 抽出SQLの取得
+		/// </summary>
+		public string getSelectSQL(string tableId, string targetTime, string kaisyaCd)
+		{
+			string sqlConfig = tableId + ".SQL";
+			StringBuilder requestSql = new StringBuilder();
+
+			string configSql = ConfigurationManager.AppSettings[sqlConfig];
+			if (string.IsNullOrWhiteSpace(configSql))
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_SQL_ERR, tableId + ": 抽出SQL未定義");
+			}
+
+			requestSql.Append(configSql);
+
+			requestSql.Append(" WHERE ");
+			requestSql.Append(" CD_KAISYA ");
+			requestSql.Append(" = ");
+			requestSql.Append(kaisyaCd);
+
+			if (string.IsNullOrWhiteSpace(targetTime))
+			{
+				return requestSql.ToString();
+			}
+			string updateDateConfig = tableId + ".KOSIN";
+			string updateDateColumn = ConfigurationManager.AppSettings[updateDateConfig];
+			if (string.IsNullOrWhiteSpace(updateDateColumn))
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_KOSIN, tableId + ": 更新日カラム未定義");
+			}
+			requestSql.Append(" AND ");
+			requestSql.Append(updateDateColumn);
+			requestSql.Append(" > ");
+			requestSql.Append(" TO_TIMESTAMP( '");
+			requestSql.Append(targetTime);
+			requestSql.Append("' , ");
+			requestSql.Append(" 'YYYY/MM/DD HH24:MI:SS' )");
+
+			return requestSql.ToString();
+		}
+
+		/// <summary>
+		/// ふりわけくんAPI呼び出し
+		/// </summary>
+		public async Task<string> furiwakeApi(string selectSql, string dealerCode, HttpClient httpClient, IAppSettingsProvider settings)
+		{
+
+			IC9L09914Service furiwakeService = new IC9L09914Service(settings, httpClient);
+			IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+			{
+				Sql = selectSql,
+				CdHanbaiten = dealerCode
+			};
+
+			IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+
+			if (!(furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_SUCCESS))
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, "ふりわけくんデータ取得API失敗");
+			}
+			return furiwakeResponse.Data;
+		}
+
+		/// <summary>
+		/// APIレスポンスからColumn名を抽出
+		/// </summary>
+		private List<string> getColumnNames(string furiwakeResData)
+		{
+			JArray rows = JArray.Parse(furiwakeResData);
+			JObject first = rows[0] as JObject;
+
+			List<string> columnNames = new List<string>();
+			HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+			foreach (JProperty p in first.Properties())
+			{
+				string name = p.Name == null ? string.Empty : p.Name.Trim();
+				if (name.Length == 0) continue;
+				if (seen.Add(name)) columnNames.Add(name);
+			}
+
+			return columnNames;
+		}
+
+		/// <summary>
+		/// SQL(INSERT)文動的生成
+		/// </summary>
+		public string createInsertSql(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst)
+		{
+			// 列名は先頭行から取得
+			List<string> columnNames = getColumnNames(furiwakeResData);
+
+			columnNames.Add("CD_HANBAITEN");
+			columnNames.Add("TM_JIKKOU");
+			columnNames.Add("TM_TORIKOMI");
+
+			// データ本体
+			JArray rows = JArray.Parse(furiwakeResData);
+
+			StringBuilder sql = new StringBuilder();
+			sql.Append("INSERT ALL ");
+
+			for (int r = 0; r < rows.Count; r++)
+			{
+				JObject row = (JObject)rows[r];
+
+				// INTO 句（列名）
+				sql.Append("INTO ").Append(wkTable).Append(" (");
+				for (int i = 0; i < columnNames.Count; i++)
+				{
+					if (i > 0) sql.Append(", ");
+					sql.Append(columnNames[i]);
+				}
+				sql.Append(") VALUES (");
+
+				// VALUES 句
+				for (int i = 0; i < columnNames.Count; i++)
+				{
+					if (i > 0) sql.Append(", ");
+					string col = columnNames[i];
+
+					if (col.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
+					{
+						sql.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("'");
+						continue;
+					}
+
+					if (col.Equals("TM_JIKKOU", StringComparison.OrdinalIgnoreCase))
+					{
+						string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss");
+						sql.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS')");
+						continue;
+					}
+
+					if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
+					{
+						sql.Append("SYSDATE");
+						continue;
+					}
+
+					if (row.TryGetValue(col, StringComparison.OrdinalIgnoreCase, out JToken token)
+						&& token != null && token.Type != JTokenType.Null)
+					{
+						if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
+						{
+							sql.Append(token.ToString());
+						}
+						else
+						{
+							string raw = token.ToString();
+							string escaped = EscapeSqlLiteral(raw);
+							sql.Append("'").Append(escaped).Append("'");
+						}
+					}
+				}
+
+				sql.Append(") ");
+			}
+
+			sql.Append("SELECT * FROM dual");
+			return sql.ToString();
+		}
+
+		private static string EscapeSqlLiteral(string value)
+		{
+			return value == null ? null : value.Replace("'", "''");
+		}
+
+		/// <summary>
+		/// ワークテーブルデータ登録
+		/// </summary>
+		public void InsertWkTable(string insertSql)
+		{
+			try
+			{
+				DbContext.BC9L09916Repository.insertWorkTable(insertSql);
+			}
+			catch (Exception)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.WORK_TBL_INSERT_ERR, "ワークテーブルINSERTエラー");
+			}
+		}
+
+		/// <summary>
+		/// 主キー情報の取得
+		/// </summary>
+		public string getTablePk(string tableId)
+		{
+			string pkConfig = tableId + ".PK";
+			string pk = ConfigurationManager.AppSettings[pkConfig];
+			if (pk == null)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_PK_ERR, tableId + ": 主キー情報未定義");
+			}
+			return pk;
+		}
+
+		/// <summary>
+		/// SQL(MERGE)文動的生成
+		/// </summary>
+		public string createMergeSql(string tableId, string wkTable, string furiwakeResData, string tablePk)
+		{
+			List<string> columnNames = getColumnNames(furiwakeResData);
+
+			if (!columnNames.Contains("CD_HANBAITEN", StringComparer.OrdinalIgnoreCase))
+			{
+				columnNames.Insert(0, "CD_HANBAITEN");
+			}
+
+			if (!columnNames.Contains("TM_JIKKOU", StringComparer.OrdinalIgnoreCase))
+			{
+				columnNames.Add("TM_JIKKOU");
+			}
+			if (!columnNames.Contains("TM_TORIKOMI", StringComparer.OrdinalIgnoreCase))
+			{
+				columnNames.Add("TM_TORIKOMI");
+			}
+
+			List<string> pkList = new List<string>();
+			HashSet<string> pkSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+			string[] tokens = tablePk.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+			for (int i = 0; i < tokens.Length; i++)
+			{
+				string t = tokens[i] == null ? string.Empty : tokens[i].Trim();
+				if (t.Length == 0) continue;
+				if (pkSeen.Add(t)) pkList.Add(t);
+			}
+
+			// ON 句
+			StringBuilder on = new StringBuilder();
+			for (int i = 0; i < pkList.Count; i++)
+			{
+				if (i > 0) on.Append(" AND ");
+				on.Append("main.").Append(pkList[i]).Append(" = wk.").Append(pkList[i]);
+			}
+
+			// SET句
+			StringBuilder set = new StringBuilder();
+			bool firstSet = true;
+			for (int i = 0; i < columnNames.Count; i++)
+			{
+				string col = columnNames[i];
+				if (IsPrimaryKey(pkList, col)) continue;
+				if (!firstSet) set.Append(", ");
+				set.Append("main.").Append(col).Append(" = wk.").Append(col);
+				firstSet = false;
+			}
+
+			// INSERT / VALUES 句
+			StringBuilder insertCols = new StringBuilder();
+			StringBuilder insertVals = new StringBuilder();
+			for (int i = 0; i < columnNames.Count; i++)
+			{
+				if (i > 0) { insertCols.Append(", "); insertVals.Append(", "); }
+				insertCols.Append(columnNames[i]);
+				insertVals.Append("wk.").Append(columnNames[i]);
+			}
+
+			StringBuilder sql = new StringBuilder();
+			sql.Append("MERGE INTO ").Append(tableId).AppendLine(" main");
+			sql.Append(" USING ").Append(tableId).AppendLine("_WK wk");
+			sql.Append(" ON (").Append(on.ToString()).AppendLine(")");
+			sql.AppendLine(" WHEN MATCHED THEN");
+			sql.Append(" UPDATE SET").AppendLine();
+			sql.Append("  ").AppendLine(set.ToString());
+			sql.AppendLine(" WHEN NOT MATCHED THEN");
+			sql.Append(" INSERT (").Append(insertCols.ToString()).AppendLine(")");
+			sql.Append(" VALUES (").Append(insertVals.ToString()).AppendLine(")");
+
+			return sql.ToString();
+		}
+
+		private bool IsPrimaryKey(IList<string> pkList, string columnName)
+		{
+			for (int i = 0; i < pkList.Count; i++)
+			{
+				if (string.Equals(pkList[i], columnName, StringComparison.OrdinalIgnoreCase))
+					return true;
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// 腹持ちテーブル更新
+		/// </summary>
+		public void mergeWkTable(string mergeSql)
+		{
+			try
+			{
+				DbContext.BC9L09916Repository.mergeWorkTable(mergeSql);
+			}
+			catch (Exception)
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.HARAMOTI_TBL_INSERT_ERR, "腹持ちテーブル取込エラー");
+			}
+		}
+
+		/// <summary>
+		/// ai21定期取込管理マスタの更新、新規追加
+		/// </summary>
+		public void updateLastImport(string dealerCode, string tableId, DateTime nowJst)
+		{
+			DbContext.BC9L09916Repository.updateTVWL048M(dealerCode, tableId, IMPORT_FUNC_ID, nowJst);
+		}
+	}
+}

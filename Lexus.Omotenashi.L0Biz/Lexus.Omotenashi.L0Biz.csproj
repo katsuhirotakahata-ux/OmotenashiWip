@@ -112,6 +112,8 @@
     <Compile Include="Models\FacilityReservationModel.cs" />
     <Compile Include="Models\IncomeCustomerInfo.cs" />
     <Compile Include="Models\IncomeInfo.cs" />
+    <Compile Include="Models\IC9L09914ResponseModel.cs" />
+    <Compile Include="Models\IC9L09914RequestModel.cs" />
     <Compile Include="Models\SC9L00254Model.cs" />
     <Compile Include="Models\SC9L09818Model.cs" />
     <Compile Include="Models\SC9L09817Model.cs" />
@@ -248,6 +250,8 @@
     <Compile Include="Service\GetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
+    <Compile Include="Service\IC9L09914Service.cs" />
+    <Compile Include="Service\Interface\IIC9L09914Service.cs" />
     <Compile Include="Service\Interface\ISC9L00254Service.cs" />
     <Compile Include="Service\Interface\ISC9L09818Service.cs" />
     <Compile Include="Service\Interface\ISC9L09817Service.cs" />
@@ -416,9 +420,11 @@
     <Compile Include="Service\BC9L09907Service.cs" />
     <Compile Include="Service\SC9L09816Service.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="Util\AppSettingsProvider.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\DBUtil.cs" />
+    <Compile Include="Util\Interface\IAppSettingsProvider.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
     <Compile Include="Web References\SMB\Reference.cs">
       <AutoGen>True</AutoGen>
