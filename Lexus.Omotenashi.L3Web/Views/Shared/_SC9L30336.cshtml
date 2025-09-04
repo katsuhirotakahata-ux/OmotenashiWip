@@ -1,7 +1,7 @@
 ﻿@*
-お客様タブ画面
+    お客様タブ画面
 
-レイアウトとして利用する想定
+    レイアウトとして利用する想定
 *@
 
 @{
@@ -18,12 +18,20 @@
     .L30336-rfid {
         background-image: url("@Url.Content("~/Image/SC9L30336/btn_blue.png")");
     }
-</style>
+    </style>
 }
 
 @section scripts {
     @Html.Js("~/Scripts/SC9L30336.js")
     @RenderSection("scripts", false)
+}
+
+@if (ViewBag.isEnableCalendar != null && ViewBag.isEnableCalendar)
+{
+    <script>
+      // カレンダー過去日付選択不可期間を設定
+      OC9L00203_CalendarNotSelectDate = '@Model.CalendarNotSelectDate';
+    </script>
 }
 
 <div class="L30336-tab-base">
@@ -35,12 +43,29 @@
                 <img src="@Url.Content("~/Image/SC9L30336/memo1.png")" />
             </div>
         }
-        
+
         @* RFID紐づけアイコン *@
         @if (ViewBag.isEnableRfid != null && ViewBag.isEnableRfid)
         {
             <div class="L30336-rfid" data-rfid-disp="@ViewBag.isEnableRfid" style="display:none;">
                 <img src="@Url.Content("~/Image/SC9L30336/sensya1.png")" />
+            </div>
+        }
+
+        @if (ViewBag.isEnableCalendar != null && ViewBag.isEnableCalendar)
+        {
+            <div id="calendar-button">
+                <div class="calendar-button-left">
+                    <div class="calendar-button-title"> </div>
+                    <div class="calendar-control">
+                        <input type="hidden" id="SC9L30336-datepicker-from" name="date" class="day-picker-noyear-min-fourteen-days" value="@Model.DtDisplay" />
+                    </div>
+                    <div class="calendar-button-title"><span class="from-sign">～</span></div>
+                    <div class="calendar-control">
+                        <input type="hidden" id="SC9L30336-datepicker-to" name="date" class="day-picker-noyear-min-fourteen-days" value="@Model.DtDisplay" />
+                    </div>
+                </div>
+                <div class="calendar-button-right" onclick="search('@Model.GyakutenMessage')"></div>
             </div>
         }
 
@@ -71,5 +96,20 @@
     <div class="L30336-content">
         @RenderBody()
     </div>
+    @if (ViewBag.isEnableCalendar != null && ViewBag.isEnableCalendar)
+    {
+        <div class="error-overlay"></div>
+        <div class="error-popup">
+            <div class="error-popup-header">日付選択エラー</div>
+            <div class="error-popup-content">
+                <p id="error-popup-message">@Model.GyakutenMessage</p>
+                <div class="error-popup-btn-container">
+                    <div class="error-popup-btn">
+                        <p>閉じる</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 </div>
 

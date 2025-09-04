@@ -5362,6 +5362,39 @@ $(function() {
     });
 
     /**
+    * 年月と週の選択機能の無いカレンダーを表示する。
+    * 表示する形式を○○月○○日に変更したもの
+    * 過去日付は14日前(14日前の同日-１日)まで選択可能
+    *
+    * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showTodayButton
+    * 「今日」ボタンを表示するかを判断する真偽値です。
+    * @param {boolean} showCancelButton
+    * 「キャンセル」ボタンを表示するかを判断する真偽値です。
+    * @param {string} dateFormat 日付の表示方法を指定します。
+    * @param {Date} minDate 選択可能な最小日付です。
+    */
+    $('.day-picker-noyear-min-fourteen-days').datepicker({
+        showWeek: false,
+        showMonth: false,
+        showTodayButton: true,
+        showCancelButton: true,
+        showOn: 'input-button',
+        altFormat: 'mm月dd日',
+        // 過去日付は14日前前(14日前前の同日ー１日)まで
+        minDate: (function () {
+            let today = new Date();
+            let fourteenDaysAgo = new Date(today);
+            fourteenDaysAgo.setDate(today.getDate() - OC9L00203_CalendarNotSelectDate);
+            return fourteenDaysAgo;
+        })(),
+        maxDate: (function () {
+            return new Date();
+        })
+    });
+
+    /**
     * 週の部分にマウスオーバーすると、同じ行の日付を選択状態にする。
     */
     $(document).on('mouseenter', '.ui-datepicker-week-col',

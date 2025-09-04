@@ -44,14 +44,14 @@
     cursor: pointer;
 }
 
-/* 区切り */
-.L30336-tab-item-normal + .L30336-tab-item-normal {
-    border-style: solid;
-    border-left-width: 1px;
-    border-color: rgba(255, 255, 255, 0.6);
-    margin-top: 5px;
-    margin-bottom: 5px;
-}
+    /* 区切り */
+    .L30336-tab-item-normal + .L30336-tab-item-normal {
+        border-style: solid;
+        border-left-width: 1px;
+        border-color: rgba(255, 255, 255, 0.6);
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
 
 .L30336-tab > .L30336-tab-item-normal:first-child {
     border-style: solid;
@@ -72,7 +72,7 @@
 /* 選択タブ */
 .L30336-tab-item-active {
     color: white;
-    cursor:default;
+    cursor: default;
 }
 
 /* コンテンツ */
@@ -128,19 +128,19 @@
     cursor: pointer;
 }
 
-.L30336-memo > div {
-    color: white;
-    flex: 0 0 auto;
-    height: auto;
-    vertical-align: middle;
-    margin: 4px;
-}
+    .L30336-memo > div {
+        color: white;
+        flex: 0 0 auto;
+        height: auto;
+        vertical-align: middle;
+        margin: 4px;
+    }
 
-.L30336-memo > img {
-    flex: 0 0 auto;
-    height: 100%;
-    background-size: auto 100%;
-}
+    .L30336-memo > img {
+        flex: 0 0 auto;
+        height: 100%;
+        background-size: auto 100%;
+    }
 
 /* RFID */
 .L30336-rfid {
@@ -158,19 +158,19 @@
     cursor: pointer;
 }
 
-.L30336-rfid > div {
-    color: white;
-    flex: 0 0 auto;
-    height: auto;
-    vertical-align: middle;
-    margin: 4px;
-}
+    .L30336-rfid > div {
+        color: white;
+        flex: 0 0 auto;
+        height: auto;
+        vertical-align: middle;
+        margin: 4px;
+    }
 
-.L30336-rfid > img {
-    flex: 0 0 auto;
-    height: 100%;
-    background-size: auto 100%;
-}
+    .L30336-rfid > img {
+        flex: 0 0 auto;
+        height: 100%;
+        background-size: auto 100%;
+    }
 
 /* 検索 */
 .L30336-search {
@@ -183,75 +183,76 @@
     text-align: center;
     align-items: center;
     justify-content: center;
-    width:100%;
-    position:relative;  
+    width: 100%;
+    position: relative;
 }
 
 .L30336-search-tag {
-    height:100%;
-    position:absolute;
-    right:0px;
-    padding-top:5px;
+    height: 100%;
+    position: absolute;
+    right: 0px;
+    padding-top: 5px;
 }
 
 .L30336-search-target-btn {
     display: inline-block;
-    height:40px;
-    width:80px;
-    padding:0px;
-    margin:0px;
-    background-size:contain;
-    background-repeat:no-repeat;
+    height: 40px;
+    width: 80px;
+    padding: 0px;
+    margin: 0px;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-image: url(../Image/button_gray.png);
     cursor: pointer;
 }
 
 .L30336-search-target-btn-enable {
-    background-size:contain;
-    background-repeat:no-repeat;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-image: url(../Image/button_blue.png);
 }
 
 .L30336-search-target-btn > img {
     flex: 0 0 auto;
 }
+
 .L30336-search-target-btn > p {
-    display:inline-block;
+    display: inline-block;
     flex: 0 0 auto;
-    font-size:11pt;
-    vertical-align:middle;
+    font-size: 11pt;
+    vertical-align: middle;
 }
 
 .L30336-search-text {
     display: inline-block;
-}   
+}
 
 input[type="search"] {
-  -webkit-appearance: searchfield;
-  padding-left:2px;
+    -webkit-appearance: searchfield;
+    padding-left: 2px;
 }
 
-input[type="search"]::-webkit-search-cancel-button {   
-   height: 22px;   /* キャンセルボタンのサイズ */
-   width: 22px;    /*  キャンセルボタンのサイズ */
-  -webkit-appearance: none;
-  cursor:pointer;
-  background-image: url(../Image/SC9L30336/text_clear_button.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  padding-right: 0px;
-  margin-right:8px;
-}
+    input[type="search"]::-webkit-search-cancel-button {
+        height: 22px; /* キャンセルボタンのサイズ */
+        width: 22px; /*  キャンセルボタンのサイズ */
+        -webkit-appearance: none;
+        cursor: pointer;
+        background-image: url(../Image/SC9L30336/text_clear_button.png);
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding-right: 0px;
+        margin-right: 8px;
+    }
 
 
     input[type="search"]:focus {
-        background-color:#00ffff;
+        background-color: #00ffff;
     }
 
-.L30336-search-text > input{
-    height:40px;
-    width:170px;
-    padding:0px;
+.L30336-search-text > input {
+    height: 40px;
+    width: 170px;
+    padding: 0px;
     border-style: solid;
     border-width: 1px;
     border-color: rgb(0, 0, 0);
@@ -259,29 +260,29 @@ input[type="search"]::-webkit-search-cancel-button {
     opacity: 0.6;
     box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
     font-size: 18px;
-    vertical-align : middle;
-    padding-top:2px;
-    padding-left:4px;
+    vertical-align: middle;
+    padding-top: 2px;
+    padding-left: 4px;
 }
 
-.L30336-search-text > input:disabled{
-    background-color: #f5f5f5;
-}
+    .L30336-search-text > input:disabled {
+        background-color: #f5f5f5;
+    }
 
 .L30336-search-btn {
     display: inline-block;
-    height:40px;
-    width:40px;
-    background-size:contain;
-    background-repeat:no-repeat;
+    height: 40px;
+    width: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-image: url(../Image/SC9L30336/button_black1.png);
     cursor: pointer;
 }
 
-.L30336-search-btn > img {
-    flex: 0 0 auto;
-    height:16px;
-}
+    .L30336-search-btn > img {
+        flex: 0 0 auto;
+        height: 16px;
+    }
 
 
 /* RFID */
@@ -300,16 +301,146 @@ input[type="search"]::-webkit-search-cancel-button {
     cursor: pointer;
 }
 
-.L30336-RFID > div {
-    color: white;
-    flex: 0 0 auto;
-    height: auto;
-    vertical-align: middle;
-    margin: 4px;
+    .L30336-RFID > div {
+        color: white;
+        flex: 0 0 auto;
+        height: auto;
+        vertical-align: middle;
+        margin: 4px;
+    }
+
+    .L30336-RFID > img {
+        flex: 0 0 auto;
+        height: 100%;
+        background-size: auto 100%;
+    }
+
+/* 日付範囲選択 */
+#calendar-button {
+    top: 15px;
+    left: 580px;
+    width: 150px;
+    background: black;
+    border-radius: 6px;
+    background-size: 100% 100%;
+    line-height: 24px;
+    cursor: pointer;
+    display: flex;
+    padding: 2px;
+    margin: 0 0 3px 50px;
 }
 
-.L30336-RFID > img {
-    flex: 0 0 auto;
+.calendar-button-left {
     height: 100%;
-    background-size: auto 100%;
+    width: 107px;
+}
+
+.calendar-button-right {
+    height: 100%;
+    flex-grow: 1;
+}
+
+.calendar-button-title {
+    font-size: 14px;
+    text-align: center;
+    width: 105px;
+}
+
+.from-sign {
+    line-height: 12px;
+    width: 12px;
+    transform: rotate(90deg);
+    display: flex;
+    margin: 0 auto;
+}
+
+.calendar-control {
+    float: left;
+    width: 100%;
+    text-align: center;
+}
+
+    .calendar-control input {
+        background: rgb(255, 255, 255);
+        color: rgb(0, 0, 0);
+        background-size: 100% 100%;
+        border: none;
+        width: 89px;
+        height: 20px;
+        border-radius: 2px;
+        font-size: 14px;
+        font-weight: bold;
+        margin-left: 2px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+/* エラー表示ポップアップ */
+.error-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.error-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 100;
+}
+
+.error-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.error-popup-content {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 32px;
+    color: black;
+}
+
+.error-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.error-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

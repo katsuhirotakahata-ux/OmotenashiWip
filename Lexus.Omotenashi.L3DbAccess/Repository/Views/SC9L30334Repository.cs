@@ -44,10 +44,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="tenpoCd"></param>
         /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public List<SC9L30334_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order)
+        public List<SC9L30334_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, DateTime dateFrom, DateTime dateTo)
         {
-            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, null, null, null, null, null);
+            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, null, null, null, null, null, dateFrom, dateTo);
         }
 
         /// <summary>
@@ -60,10 +62,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="target">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
         /// <param name="isKanji">漢字フラグ</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool? isKanji)
+        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool? isKanji, DateTime dateFrom, DateTime dateTo)
         {
-            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, null, null, isKanji);
+            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, null, null, isKanji, dateFrom, dateTo);
         }
 
         /// <summary>
@@ -78,10 +82,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
         /// <param name="isKanji">漢字フラグ</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool? isKanji)
+        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool? isKanji, DateTime dateFrom, DateTime dateTo)
         {
-            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo ,isKanji);
+            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo ,isKanji, dateFrom, dateTo);
         }
 
         /// <summary>
@@ -96,8 +102,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
         /// <param name="isKanji">漢字フラグ</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        private List<SC9L30334_Visitor_DTO> ExcuteClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int? searchTarget, string word, decimal? rttId, decimal? chipNo, bool? isKanji)
+        private List<SC9L30334_Visitor_DTO> ExcuteClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int? searchTarget, string word, decimal? rttId, decimal? chipNo, bool? isKanji, DateTime dateFrom, DateTime dateTo)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -439,7 +447,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     AND L310T.CD_TENPO  = :CD_TENPO
                     AND L310T.KB_DELETE = :KB_DELETE
                     AND L310T.KB_RCHIP  = :KB_PARENT_CHIP
-                    AND L310T.DD_TAITEN >= :DD_TAITEN_DAY
+                    AND L310T.DD_TAITEN BETWEEN :START_DATE AND :END_DATE
                   " + condition + @"
                   " + orderStr;
 
@@ -475,7 +483,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     //チップ番号を持っている場合
                     cmd.Add(":NO_RCHIP", chipNo);
                 }
-                cmd.Add(":DD_TAITEN_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
+                cmd.Add(":START_DATE", dateFrom);
+                cmd.Add(":END_DATE", dateTo);
 
                 this.Fill(dt, cmd);
 
