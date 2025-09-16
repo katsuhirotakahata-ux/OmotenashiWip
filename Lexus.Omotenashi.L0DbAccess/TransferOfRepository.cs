@@ -46,16 +46,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_RTUKE");
             sql.AppendLine("     , CD_MOUSI");
             sql.AppendLine("  FROM TVWL022T");
+            sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
             if (cdRtt != 0)
             {
                 // 来店通知IDが存在する場合、来店通知IDを検索条件とする
-                sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
+                sql.AppendLine("   AND CD_RTT = :CD_RTT");
                 command.Add(":CD_RTT", cdRtt);
             }
             else
             {
                 // 来店通知IDが存在しない場合、予約IDを検索条件とする
-                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+                sql.AppendLine("   AND CD_YOYAKU = :CD_YOYAKU");
                 command.Add(":CD_YOYAKU", cdYoyaku);
             }
 
@@ -64,6 +65,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("          ((KB_TUTI = :KB_THIS_TIME OR KB_TUTI = :KB_EVERY_TIME) AND CD_STATUS = :CD_STATUS)");
             sql.AppendLine("       OR (KB_TUTI = :KB_PERIOD_DESIGNATION AND (DD_TUTIED IS NULL OR DD_TUTIED >= :DD_TUTIED))");
 
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_STATUS1", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
             command.Add(":CD_STATUS2", L0Constant.TVWL022TConst.CD_STATUS.Complete);
             command.Add(":KB_THIS_TIME", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
@@ -210,7 +212,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_KSNSYA = :CD_KSNSYA "
               + "     , CD_KSNKINO = :CD_KSNKINO "
               + "     , MJ_VALUE = :MJ_VALUE "
-              + " WHERE CD_MSOKLIST = :CD_MSOKLIST ";
+              + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "   AND CD_MSOKLIST = :CD_MSOKLIST ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -228,6 +231,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_KOSIN", dtKosin);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_MSOKLIST", cdMsoklist);
 
             this.ExecuteNonQuery(command);
@@ -242,10 +246,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "DELETE "
               + "  FROM TVWL022T "
-              + " WHERE CD_MSOKLIST = :CD_MSOKLIST ";
+              + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "   AND CD_MSOKLIST = :CD_MSOKLIST ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_MSOKLIST", cdMsoklist);
 
             this.ExecuteNonQuery(command);
@@ -261,10 +267,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             String sql =
                 "SELECT DT_TAITEN "
               + "FROM TVWL225T "
-              + "WHERE CD_RTT = :CD_RTT "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND CD_RTT = :CD_RTT "
               + "AND DT_TAITEN IS NOT NULL ";
 
             DbCommand command = this.Connection.CreateCommand();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", cdRtt);
 
             command.CommandText = sql;
@@ -331,7 +339,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_KSNSYA = :CD_KSNSYA
                                     , CD_KSNKINO = :CD_KSNKINO 
                                 WHERE
-                                    CD_MSOKLIST IN (
+                                    CD_HANBAITEN = :CD_HANBAITEN 
+                                AND CD_MSOKLIST IN (
                                 ";
 
                     StringBuilder sb = new StringBuilder();
@@ -355,6 +364,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_RTT", cdRtt);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
                     this.ExecuteNonQuery(command);
                 }
@@ -385,12 +395,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_KSNSYA = :CD_KSNSYA
                                     , CD_KSNKINO = :CD_KSNKINO 
                                 WHERE
-                                    CD_YOYAKU = :CD_YOYAKU_OLD
+                                    CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_YOYAKU = :CD_YOYAKU_OLD
                                 ";
 
                     command.CommandText = sql;
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_YOYAKU_OLD", cdYoyakuOld);
                     command.Add(":CD_YOYAKU_NEW", cdYoyakuNew);
                     command.Add(":CD_KSNSYA", this.UserId);
@@ -442,7 +454,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_RTT
                                 ) 
                                 SELECT
-                                      :CD_HANBAITEN
+                                      CD_HANBAITEN
                                     , TVWL022S.NEXTVAL
                                     , CD_KAISYA
                                     , CD_TENPO
@@ -465,7 +477,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 FROM
                                     TVWL022T 
                                 WHERE
-                                    CD_YOYAKU = :CD_YOYAKU_SOURCE                                ";
+                                    CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_YOYAKU = :CD_YOYAKU_SOURCE
+                                ";
 
                     command.CommandText = sql;
 
@@ -538,7 +552,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 FROM
                                     TVWL022T 
                                 WHERE
-                                    CD_MSOKLIST IN (                                ";
+                                    CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_MSOKLIST IN (
+                                ";
 
                     for (var i = 0; i < deleteList.Count; i++)
                     {
@@ -556,6 +572,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
 
                     command.CommandText = sql;
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
                     this.ExecuteNonQuery(command);
                 }

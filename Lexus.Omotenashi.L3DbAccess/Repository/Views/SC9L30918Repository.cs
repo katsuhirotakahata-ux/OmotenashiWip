@@ -43,7 +43,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sql.AppendLine("  (                                                  ");
             sql.AppendLine("    --除外する(使用中)RFIDリストを取得               ");
             sql.AppendLine("    SELECT                                           ");
-            sql.AppendLine("      L315T.CD_KAISYA AS CD_KAISYA                   ");
+            sql.AppendLine("      L315T.CD_HANBAITEN AS CD_HANBAITEN             ");
+            sql.AppendLine("     ,L315T.CD_KAISYA AS CD_KAISYA                   ");
             sql.AppendLine("     ,L315T.CD_TENPO AS CD_TENPO                     ");
             sql.AppendLine("     ,L315T.MJ_TAGINFO AS MJ_TAGINFO                 ");
             sql.AppendLine("    FROM                                             ");
@@ -56,7 +57,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             //sql.AppendLine("      AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN      ");
             //sql.AppendLine("      AND L313T.NO_WASH = L315T.NO_WASH              ");
             sql.AppendLine("    WHERE                                            ");
-            sql.AppendLine("      L315T.CD_KAISYA = :CD_KAISYA                   ");
+            sql.AppendLine("      L315T.CD_HANBAITEN = :CD_HANBAITEN             ");
+            sql.AppendLine("      AND L315T.CD_KAISYA = :CD_KAISYA               ");
             sql.AppendLine("      AND L315T.CD_TENPO = :CD_TENPO                 ");
             sql.AppendLine("      AND L315T.DD_WASHPLAN = :DT_TODAY              ");
             sql.AppendLine("      AND L315T.KB_DELETE = :KB_DELETE               ");
@@ -64,10 +66,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sql.AppendLine("      AND L315T.MJ_TAGINFO IS NOT NULL               ");
             sql.AppendLine("  ) T1                                               ");
             sql.AppendLine("ON                                                   ");
-            sql.AppendLine("  T1.CD_KAISYA = M323M.CD_KAISYA                     ");
+            sql.AppendLine("  T1.CD_HANBAITEN = M323M.CD_HANBAITEN               ");
+            sql.AppendLine("  AND T1.CD_KAISYA = M323M.CD_KAISYA                 ");
             sql.AppendLine("  AND T1.CD_TENPO = M323M.CD_TENPO                   ");
             sql.AppendLine("  AND T1.MJ_TAGINFO = M323M.MJ_TAGINFO               ");
-            sql.AppendLine("WHERE M323M.CD_KAISYA = :CD_KAISYA                   ");
+            sql.AppendLine("WHERE M323M.CD_HANBAITEN = :CD_HANBAITEN             ");
+            sql.AppendLine("  AND M323M.CD_KAISYA = :CD_KAISYA                   ");
             sql.AppendLine("  AND M323M.CD_TENPO = :CD_TENPO                     ");
             sql.AppendLine("  AND M323M.KB_ENABLE = :KB_RFID_ENABLE              ");
             sql.AppendLine("  AND T1.MJ_TAGINFO IS NULL                          ");
@@ -77,6 +81,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":DT_TODAY", DateTime.Now.ToString("yyyyMMdd"));

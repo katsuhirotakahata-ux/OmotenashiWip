@@ -44,10 +44,12 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, MJ_SSKAOIMG, "
               + "MJ_RTMEMO, KB_TEMP "
               + "FROM TVWL010T "
-              + "WHERE CD_CSTMR = :CD_CSTMR ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_CSTMR", cdCstmr);
 
             var dt = new DataTable();
@@ -264,13 +266,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_KANRENCSTMR "
               + "FROM TVWL013T "
-              + "WHERE CD_VCL = :CD_VCL "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_VCL = :CD_VCL "
               + "  AND CD_CSTMR = :CD_CSTMR "
               + "  AND CD_CSTMR <> CD_KANRENCSTMR "
               + "  AND KB_ZOKUGARA = 0 ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
 
@@ -332,13 +336,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT KJ_MEKA "
               + "FROM TVWL101T "
-              + "WHERE DT_YOYAKU = :DT_YOYAKU "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND DT_YOYAKU = :DT_YOYAKU "
               + "  AND CD_VCL = :CD_VCL "
               + "  AND CD_CSTMR = :CD_CSTMR "
               + "  AND KJ_MEKA IS NOT NULL ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
@@ -369,13 +375,16 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " t2.CD_SYAIN CD_PEASYAIN, t2.KJ_SYAINMEI KJ_PEASYAINMEI "
               + "FROM TVWL224V t1 "
               + "LEFT JOIN TVWL224V t2 "
-              + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
+              + "   ON t2.CD_HANBAITEN = t1.CD_HANBAITEN "
+              + "  AND t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
               + "JOIN TVWL003M t3 "
-              + "   ON t3.CD_KAISYA = t1.CD_KAISYA "
+              + "   ON t3.CD_HANBAITEN = t1.CD_HANBAITEN "
+              + "  AND t3.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t3.CD_TENPO = t1.CD_TENPO "
               + "  AND t3.MJ_SETVALUE = t1.CD_YAKUSYOKU "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) "
               + "  AND t3.CD_GMBLOCK = :CD_GMBLOCK "
               + "  AND t3.CD_SETTING = :CD_SETTING ";
@@ -388,6 +397,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_GMBLOCK", "L00");
             command.Add(":CD_SETTING", "0007");
@@ -418,14 +428,17 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " t2.CD_SYAIN CD_PEASYAIN, t2.KJ_SYAINMEI KJ_PEASYAINMEI "
               + "FROM TVWL224V t1 "
               + "LEFT JOIN TVWL224V t2 "
-              + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
+              + "   ON t2.CD_HANBAITEN = t1.CD_HANBAITEN "
+              + "  AND t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_SYAIN = :CD_SYAIN "
               + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_SYAIN", cdSyain.PadRight(6));
 
@@ -571,7 +584,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
               + "FROM TVWL221M "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
               + "  AND MJ_SRSIYO = '1' "
               + "  AND MJ_SIYO = '1' "
@@ -579,6 +593,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_TENPO", cdTenpo.PadRight(3));
 
@@ -601,11 +616,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_NYUSYUKKO, MJ_NYUSYUKKO "
               + "FROM TVWL105M "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_TENPO", cdTenpo.PadRight(3));
 
@@ -643,10 +660,12 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.DD_SGYOED, t101.TM_SGYOED, "
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL101T t101 "
-              + "WHERE t101.CD_YOYAKU = :CD_YOYAKU ";
+              + "WHERE t101.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t101.CD_YOYAKU = :CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku);
 
             var dt = new DataTable();
@@ -681,16 +700,19 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL225T t225 "
               + "JOIN TVWL101T t101 "
-              + "  ON t101.CD_VCL = t225.CD_VCL "
+              + "  ON t101.CD_HANBAITEN = t225.CD_HANBAITEN "
+              + " AND t101.CD_VCL = t225.CD_VCL "
               + " AND t101.CD_CSTMR = t225.CD_CSTMR "
               + " AND (t101.CD_RTT IS NULL OR t101.CD_RTT = t225.CD_RTT) "
               + " AND t101.DT_YOYAKU = :DT_YOYAKU "
               + " AND (t101.KB_DELETE IS NULL OR t101.KB_DELETE = '0') "
-              + "WHERE t225.CD_RTT = :CD_RTT "
+              + "WHERE t225.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t225.CD_RTT = :CD_RTT "
               + "ORDER BY t101.TM_YOTEI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":DT_YOYAKU", DateTime.Now.ToString("yyyyMMdd"));
             command.Add(":CD_RTT", cdRtt);
 
@@ -712,10 +734,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_UKEST "
               + "FROM TVWL225T "
-              + "WHERE CD_RTT = :CD_RTT ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", cdRtt);
 
             var dt = new DataTable();
@@ -738,10 +762,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP, MJ_MEM "
               + "FROM TVWL225T "
-              + "WHERE CD_RTT = :CD_RTT ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", cdRtt);
 
             var dt = new DataTable();
@@ -949,10 +975,12 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  DT_KOSIN = SYSDATE, "
               + "  CD_KSNSYA = :CD_KSNSYA, "
               + "  CD_KSNKINO = :CD_KSNKINO "
-              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND CD_YOYAKU = :CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":DT_YOYAKU", reserve.DtYoyaku);
             command.Add(":TM_YOTEI", reserve.TmYotei);
             command.Add(":CD_MOKUTEKI", reserve.CdMokuteki);
@@ -995,27 +1023,34 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t010.NO_TEL "
               + "FROM TVWL101T t101 "
               + "LEFT JOIN TVWL010T t010 "
-              + "ON t010.CD_CSTMR = t101.CD_CSTMR "
+              + "ON t010.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND t010.CD_CSTMR = t101.CD_CSTMR "
               + "LEFT JOIN TVWL013T t013 "
-              + "ON t013.CD_VCL = t101.CD_VCL "
+              + "ON t013.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND t013.CD_VCL = t101.CD_VCL "
               + "AND t013.CD_CSTMR = t101.CD_CSTMR "
               + "AND t013.CD_KANRENCSTMR <> t101.CD_CSTMR "
               + "AND t013.KB_ZOKUGARA = '0' "
               + "LEFT JOIN TVWL010T u010 "
-              + "ON u010.CD_CSTMR = t013.CD_KANRENCSTMR "
+              + "ON u010.CD_HANBAITEN = t013.CD_HANBAITEN "
+              + "AND u010.CD_CSTMR = t013.CD_KANRENCSTMR "
               + "LEFT JOIN TVWL224V v224 "
-              + "ON v224.CD_KAISYA = t101.CD_KAISYA "
+              + "ON v224.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND v224.CD_KAISYA = t101.CD_KAISYA "
               + "AND v224.CD_SYAIN = t010.CD_STAFF "
-              + "WHERE t101.DT_YOYAKU = upt.DT_YOYAKU "
+              + "WHERE t101.CD_HANBAITEN = upt.CD_HANBAITEN "
+              + "AND t101.DT_YOYAKU = upt.DT_YOYAKU "
               + "AND t101.CD_VCL = upt.CD_VCL "
               + "AND t101.CD_CSTMR = upt.CD_CSTMR "
               + ") "
-              + "WHERE upt.DT_YOYAKU >= :DT_YOYAKU "
+              + "WHERE upt.CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND upt.DT_YOYAKU >= :DT_YOYAKU "
               + "AND upt.CD_VCL = :CD_VCL "
               + "AND upt.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
@@ -1052,15 +1087,18 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t011.MJ_SYAMEI, "
               + "t011.MJ_COLOR "
               + "FROM TVWL011T t011 "
-              + "WHERE t011.CD_VCL = upt.CD_VCL "
+              + "WHERE t011.CD_HANBAITEN = upt.CD_HANBAITEN "
+              + "AND t011.CD_VCL = upt.CD_VCL "
               + "AND t011.CD_CSTMR = upt.CD_CSTMR "
               + ") "
-              + "WHERE upt.DT_YOYAKU >= :DT_YOYAKU "
+              + "WHERE upt.CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND upt.DT_YOYAKU >= :DT_YOYAKU "
               + "AND upt.CD_VCL = :CD_VCL "
               + "AND upt.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
@@ -1082,7 +1120,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "TM_HKYOTEI = :TM_HKYOTEI, "
               + "DD_SGYOED = :DD_SGYOED, "
               + "TM_SGYOED = :TM_SGYOED "
-              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND CD_YOYAKU = :CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -1090,6 +1129,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":TM_HKYOTEI", time);
             command.Add(":DD_SGYOED", date);
             command.Add(":TM_SGYOED", time);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku);
 
             this.ExecuteNonQuery(command);
@@ -1106,11 +1146,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_TODOID, CD_KOTEI, CD_RNBAN, MJ_NAIYO, MJ_TUTI, CD_SYAIN, "
               + "DT_SAKUSEI, DT_KOSIN, CD_SKSISYA, CD_KSNSYA, CD_SKSIKINO, CD_KSNKINO "
               + "FROM TVWL014T "
-              + "WHERE CD_TODOID = :CD_TODOID "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_TODOID = :CD_TODOID "
               + "ORDER BY CD_KOTEI, CD_RNBAN ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_TODOID", cdTodoId);
 
             var dt = new DataTable();
@@ -1132,11 +1174,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_YOYAKU "
               + "FROM TVWL101T "
-              + "WHERE CD_YOYAKU = :CD_YOYAKU "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_YOYAKU = :CD_YOYAKU "
               + "  AND CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":CD_RTT", cdRtt);
 
@@ -1169,10 +1213,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTodoId">ToDoリストID</param>
         public void DeleteTodoList(decimal cdTodoId)
         {
-            string sql = "DELETE TVWL014T WHERE CD_TODOID = :CD_TODOID ";
+            string sql = "DELETE TVWL014T "
+                + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                + "AND CD_TODOID = :CD_TODOID ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_TODOID", cdTodoId);
 
             this.ExecuteNonQuery(command);
@@ -1187,13 +1234,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         public void DeleteUnnecessaryTodoList(decimal cdTodoId, string cdKotei, string cdRnban)
         {
             string sql =
-                "DELETE TVWL014T " 
-              + "WHERE CD_TODOID = :CD_TODOID "
+                "DELETE TVWL014T "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_TODOID = :CD_TODOID "
               + "  AND CD_KOTEI = :CD_KOTEI "
               + "  AND CD_RNBAN > :CD_RNBAN ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_TODOID", cdTodoId);
             command.Add(":CD_KOTEI", cdKotei);
             command.Add(":CD_RNBAN", cdRnban);
@@ -1285,7 +1334,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " DT_KOSIN = SYSDATE, "
               + " CD_KSNSYA = :CD_KSNSYA, "
               + " CD_KSNKINO = :CD_KSNKINO "
-              + " WHERE CD_YOYAKU = :CD_YOYAKU ";
+              + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + " AND CD_YOYAKU = :CD_YOYAKU ";
             if (cdTodoId.HasValue)
             {
                 sql = sql + "AND (CD_TODOID IS NULL OR CD_TODOID <> :CD_TODOID2)";
@@ -1300,6 +1350,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TODOID", cdTodoId.HasValue ? (object)cdTodoId : DBNull.Value);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", cdYoyaku);
             if (cdTodoId.HasValue)
             {
@@ -1322,7 +1373,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " DT_KOSIN = SYSDATE, "
               + " CD_KSNSYA = :CD_KSNSYA, "
               + " CD_KSNKINO = :CD_KSNKINO "
-              + " WHERE CD_RTT = :CD_RTT ";
+              + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + " AND CD_RTT = :CD_RTT ";
             if (cdTodoId.HasValue)
             {
                 sql = sql + "AND (CD_TODOID IS NULL OR CD_TODOID <> :CD_TODOID2)";
@@ -1337,6 +1389,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TODOID", cdTodoId.HasValue ? (object)cdTodoId : DBNull.Value);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", cdRtt);
             if (cdTodoId.HasValue)
             {
@@ -1375,11 +1428,13 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "      , KB_SYUTOKU "
               + "      , KB_TEMP "
               + "   FROM TVWL011T "
-              + "  WHERE CD_VCL = :CD_VCL "
+              + "  WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "    AND CD_VCL = :CD_VCL "
               + "    AND CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
             
@@ -1409,7 +1464,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_RYUI, CD_KAISYA, CD_TENPO, "
               + "CD_VCL, CD_CSTMR, CD_KOTEI, MJ_RYUUI "
               + "FROM TVWL012T "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_KAISYA = :CD_KAISYA "
               + "  AND (CD_TENPO IS NULL";
             if (!string.IsNullOrEmpty(cdTenpo))
             {
@@ -1422,6 +1478,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             if (!string.IsNullOrEmpty(cdTenpo))
             {
@@ -1539,7 +1596,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "DELETE TVWL012T "
-              + "WHERE CD_KAISYA = :CD_KAISYA ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND CD_KAISYA = :CD_KAISYA ";
             if (string.IsNullOrEmpty(caution.CdTenpo))
             {
                 sql = sql + "AND CD_TENPO IS NULL ";
@@ -1555,6 +1613,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", caution.CdKaisya.PadRight(2));
             if (!string.IsNullOrEmpty(caution.CdTenpo))
             {
@@ -1583,7 +1642,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  DT_KOSIN = SYSDATE, "
               + "  CD_KSNSYA = :CD_SYA, "
               + "  CD_KSNKINO = :CD_KINO "
-              + "WHERE CD_KAISYA = :CD_KAISYA ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_KAISYA = :CD_KAISYA ";
             if (string.IsNullOrEmpty(caution.CdTenpo))
             {
                 updateSql += "AND CD_TENPO IS NULL ";
@@ -1599,6 +1659,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand updateCommand = this.Connection.CreateCommand();
             updateCommand.CommandText = updateSql;
+            updateCommand.Add(":CD_HANBAITEN", this.HanbaitenCd);
             updateCommand.Add(":MJ_RYUUI", caution.MjRyuui);
             updateCommand.Add(":CD_SYA", this.UserId);
             updateCommand.Add(":CD_KINO", this.ProgramId);
@@ -1677,10 +1738,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      ,DT_KOSIN = SYSDATE");
                     sql.AppendLine("     ,CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("     ,CD_KSNKINO = :CD_KSNKINO");
-                    sql.AppendLine("  WHERE CD_CSTMR   = :CD_CSTMR ");
+                    sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                    sql.AppendLine("    AND CD_CSTMR   = :CD_CSTMR ");
                     command.CommandText = sql.ToString();
                     // パラメータ構築
                     command.Add(":KB_LTC", ltcFlag ?? string.Empty);
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
@@ -1712,10 +1775,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" SELECT    KB_LTC");
                     sql.AppendLine("      FROM  TVWL010T");
-                    sql.AppendLine("     WHERE CD_CSTMR   = :CD_CSTMR ");
+                    sql.AppendLine("     WHERE CD_HANBAITEN   = :CD_HANBAITEN ");
+                    sql.AppendLine("     AND CD_CSTMR   = :CD_CSTMR ");
                     sql.AppendLine("     AND CD_KAISYA   = :CD_KAISYA");
                     command.CommandText = sql.ToString();
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_KAISYA", kaisyaCd);
                     var dt = new DataTable();
@@ -1752,7 +1817,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine(" , CD_DCSTMR");
                     sql.AppendLine(" , KB_LTC");
                     sql.AppendLine("      FROM  TVWL010T");
-                    sql.AppendLine("     WHERE CD_CSTMR IN (");
+                    sql.AppendLine("     WHERE CD_HANBAITEN = :CD_HANBAITEN");
+                    sql.AppendLine("     AND CD_CSTMR IN (");
                     for (int i = 0; i < cdCstmr.Count; i++)
                     {
                         sql.Append(cdCstmr[i].ToString());
@@ -1764,6 +1830,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  )    AND CD_KAISYA   = :CD_KAISYA");
                     command.CommandText = sql.ToString();
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_KAISYA", kaisyaCd);
                     var dt = new DataTable();
                     this.Fill(dt, command);

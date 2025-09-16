@@ -44,12 +44,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("LEFT JOIN                                             ");
             sql.AppendLine("  TVWL313T L313T                                      ");
             sql.AppendLine("ON                                                    ");
-            sql.AppendLine("  L313T.CD_KAISYA = L315T.CD_KAISYA                   ");
+            sql.AppendLine("  L313T.CD_HANBAITEN = L315T.CD_HANBAITEN             ");
+            sql.AppendLine("  AND L313T.CD_KAISYA = L315T.CD_KAISYA               ");
             sql.AppendLine("  AND L313T.CD_TENPO = L315T.CD_TENPO                 ");
             sql.AppendLine("  AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN           ");
             sql.AppendLine("  AND L313T.NO_WASH = L315T.NO_WASH                   ");
             sql.AppendLine("WHERE                                                 ");
-            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA                        ");
+            sql.AppendLine("  L315T.CD_HANBAITEN = :CD_HANBAITEN                  ");
+            sql.AppendLine("  AND L315T.CD_KAISYA = :CD_KAISYA                    ");
             sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO                      ");
             sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO                  ");
             sql.AppendLine("  AND (L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT          ");
@@ -58,6 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
@@ -94,7 +97,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA    ");
             sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO   ");
             sql.AppendLine("WHERE                                ");
-            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA       ");
+            sql.AppendLine("  L315T.CD_HANBAITEN = :CD_HANBAITEN       ");
+            sql.AppendLine("  AND L315T.CD_KAISYA = :CD_KAISYA       ");
             sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO     ");
             sql.AppendLine("  AND L315T.CD_RTT = :CD_RTT         ");
             sql.AppendLine("  AND L315T.KB_DELETE = :KB_DELETE   ");
@@ -103,6 +107,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", cdRtt);

@@ -51,9 +51,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                       FROM
                         TVWL316M L316M
                       WHERE
-                            L316M.CD_KAISYA = :kaisya
+                            L316M.CD_HANBAITEN = :hanbaiten
+                        AND L316M.CD_KAISYA = :kaisya
                         AND L316M.CD_TENPO  = :tenpo
                         AND L316M.CD_TFLOOR = :floor";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -85,9 +87,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                                , L241V.CD_CSTMR
                                , L241V.MJ_SKAOIMG
                             FROM TVWL241V L241V
-                           WHERE L241V.CD_KAISYA = :kaisya
+                           WHERE L241V.CD_HANBAITEN = :hanbaiten
+                             AND L241V.CD_KAISYA = :kaisya
                              AND L241V.CD_TENPO  = :tenpo
                              AND L241V.CD_RTT    = :rtt";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":rtt", rttId);
@@ -122,12 +126,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                       FROM
                         TVWL310T L310T
                       WHERE
-                            L310T.CD_KAISYA = :kaisyaCd
+                            L310T.CD_HANBAITEN = :hanbaiten
+                        AND L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.CD_RTT    = :rttId
                         AND L310T.NO_RCHIP  = :chipNo
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDel";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisyaCd", kaisyaCd);
                 cmd.Add(":tenpoCd", tenpoCd);
                 cmd.Add(":rttId", rttId);
@@ -258,18 +264,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("        FROM ");
                 sql.AppendLine("            TVWL321T T321 ");
                 sql.AppendLine("            INNER JOIN TVWL302M M302 ");
-                sql.AppendLine("                ON T321.CD_KAISYA = M302.CD_KAISYA ");
+                sql.AppendLine("                ON T321.CD_HANBAITEN = M302.CD_HANBAITEN ");
+                sql.AppendLine("                AND T321.CD_KAISYA = M302.CD_KAISYA ");
                 sql.AppendLine("                AND T321.CD_TENPO = M302.CD_TENPO ");
                 sql.AppendLine("                AND T321.CD_TAREA = M302.CD_TAREA ");
                 sql.AppendLine("                AND T321.CD_TABLENO = M302.CD_TABLENO ");
                 sql.AppendLine("            INNER JOIN TVWL301M M301 ");
-                sql.AppendLine("                ON M301.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("                AND M301.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("                ON M302.CD_HANBAITEN = M301.CD_HANBAITEN ");
                 sql.AppendLine("                AND M302.CD_KAISYA = M301.CD_KAISYA ");
                 sql.AppendLine("                AND M302.CD_TENPO = M301.CD_TENPO ");
                 sql.AppendLine("                AND M302.CD_TAREA = M301.CD_TAREA ");
                 sql.AppendLine("            WHERE ");
-                sql.AppendLine("                T321.KB_TFLOOR = :KB_TFLOOR  ");
+                sql.AppendLine("                T321.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("                AND T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("                AND T321.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("                AND T321.KB_TFLOOR = :KB_TFLOOR  ");
                 sql.AppendLine("                AND T321.CD_TFLOOR = :CD_TFLOOR ");
                 sql.AppendLine("                AND T321.CD_TAREA IN (" + string.Join(",", cdTarea) + ")");
                 sql.AppendLine("                AND TRUNC(T321.DT_MOVE) = TRUNC(SYSDATE) ");
@@ -284,11 +293,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("         FROM  ");
                 sql.AppendLine("            TVWL321T T321 ");
                 sql.AppendLine("            INNER JOIN TVWL301M M301 ");
-                sql.AppendLine("                ON M301.CD_KAISYA = T321.CD_KAISYA ");
+                sql.AppendLine("                ON M301.CD_HANBAITEN = T321.CD_HANBAITEN ");
+                sql.AppendLine("                AND M301.CD_KAISYA = T321.CD_KAISYA ");
                 sql.AppendLine("                AND M301.CD_TENPO = T321.CD_TENPO ");
                 sql.AppendLine("                AND M301.CD_TAREA = T321.CD_TAREA ");
                 sql.AppendLine("        WHERE ");
-                sql.AppendLine("            T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("            T321.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("            AND T321.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("            AND T321.CD_TENPO = :CD_TENPO  ");
                 sql.AppendLine("            AND T321.KB_TFLOOR = :KB_TFLOOR ");
                 sql.AppendLine("            AND T321.CD_TFLOOR = :CD_TFLOOR ");
@@ -304,6 +315,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("    , CD_TABLENO");
 
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":KB_TFLOOR", kbTfloor);
@@ -352,11 +364,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine(" FROM ");
                 sql.AppendLine("  TVWL321T T321 ");
                 sql.AppendLine("  INNER JOIN TVWL225T T225 ");
-                sql.AppendLine("   ON T321.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("   ON T321.CD_HANBAITEN = T225.CD_HANBAITEN ");
+                sql.AppendLine("   AND T321.CD_KAISYA = T225.CD_KAISYA ");
                 sql.AppendLine("   AND T321.CD_TENPO = T225.CD_TENPO ");
                 sql.AppendLine("   AND T321.CD_RTT = T225.CD_RTT ");
                 sql.AppendLine(" WHERE ");
-                sql.AppendLine("  T321.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  T321.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("  AND T321.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("  AND T321.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("  AND T321.KB_TFLOOR = :KB_TFLOOR ");
                 sql.AppendLine("  AND T321.CD_TFLOOR = :CD_TFLOOR ");
@@ -372,6 +386,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("  T321.DT_MOVE DESC, T321.CD_LOG DESC ");
 
                 // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":KB_TFLOOR", kbTfloor);

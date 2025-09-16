@@ -67,7 +67,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("FROM");
                     sb.AppendLine("  TVWL226T");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                    sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                    sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
                     sb.AppendLine("  and CD_TENPO = :CD_TENPO");
                     sb.AppendLine("  and DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
                     sb.AppendLine("  AND KB_ZYOUTAI = '" + L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete + "'");
@@ -75,6 +76,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("  DT_KOSIN desc");
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_KAISYA", kaisyaCd);
                     command.Add(":CD_TENPO", tenpoCd);
                     command.Add(":DT_KAOTUTI1", DateTime.Today);
@@ -100,14 +102,17 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("      , T2.CD_KSNKINO ");
                     sb.AppendLine("   FROM TVWL229T T1 ");
                     sb.AppendLine("   LEFT JOIN TVWL226T T2 ");
-                    sb.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
-                    sb.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                    sb.AppendLine("     ON T1.CD_HANBAITEN = T2.CD_HANBAITEN ");
+                    sb.AppendLine("     AND T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                    sb.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                    sb.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                     sb.AppendLine("    AND T2.CD_TENPO = :CD_TENPO ");
                     sb.AppendLine("  ORDER BY ");
                     sb.AppendLine("        T1.CD_KAOHTT DESC ");
                     sb.AppendLine("      , T1.CD_KAOTUTI DESC ");
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_KAISYA", kaisyaCd);
                     command.Add(":CD_TENPO", tenpoCd);
                 }
@@ -157,7 +162,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("FROM");
                     sb.AppendLine("  TVWL226T");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("   CD_KAOTUTI = :ID");
+                    sb.AppendLine("   CD_HANBAITEN = :CD_HANBAITEN");
+                    sb.AppendLine("  AND CD_KAOTUTI = :ID");
                     sb.AppendLine("  AND KB_ZYOUTAI = '9'");
                 }
                 else
@@ -177,12 +183,14 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("FROM");
                     sb.AppendLine("  TVWL229T");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("  CD_KAOHTT = :ID");
+                    sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                    sb.AppendLine("  AND CD_KAOHTT = :ID");
                 }
 
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":ID", id);
 
                 // 実行
@@ -215,11 +223,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                 sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
 
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOTUTI", CdKaotuti);
                 command.Add(":KB_ZYOUTAI", KbZyoutai);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -257,13 +267,15 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                 sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
                 sb.AppendLine("  AND KB_ZYOUTAI = '8'");
                 sb.AppendLine("  AND TVWL226T.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
 
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOTUTI", CdKaotuti);
                 command.Add(":KB_ZYOUTAI", "4");
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
@@ -299,10 +311,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL229T");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_KAOHTT = :CD_KAOHTT");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAOHTT = :CD_KAOHTT");
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOHTT", KaoTouHttId);
 
                 ret = this.ExecuteNonQuery(command);
@@ -326,9 +340,11 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 sb.AppendLine(" SELECT * ");
                 sb.AppendLine("   FROM TVWL010T ");
-                sb.AppendLine("  WHERE CD_KAOTOROKU = :CD_KAOTOROKU ");
+                sb.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sb.AppendLine("    AND CD_KAOTOROKU = :CD_KAOTOROKU ");
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOTOROKU", CdKaotouroku);
 
                 command.CommandText = sb.ToString();

@@ -83,7 +83,8 @@ namespace Lexus.Omotenashi.BC9L09914DBAccess.Repository
                 sql.AppendLine("    AND ( T101.CD_RTT = T225.CD_RTT OR ");
                 sql.AppendLine("        T101.CD_YOYAKU = T225.CD_YOYAKU )");
                 sql.AppendLine("  WHERE ");
-                sql.AppendLine("   ( (T101.DT_KOSIN >= TRUNC(SYSDATE-1)");
+                sql.AppendLine("        T101.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("   AND  ( (T101.DT_KOSIN >= TRUNC(SYSDATE-1)");
                 sql.AppendLine("      AND T101.DT_KOSIN < TRUNC(SYSDATE))");
                 sql.AppendLine("   OR (T225.DT_KOSIN >= TRUNC(SYSDATE-1)");
                 sql.AppendLine("      AND T225.DT_KOSIN < TRUNC(SYSDATE)))");

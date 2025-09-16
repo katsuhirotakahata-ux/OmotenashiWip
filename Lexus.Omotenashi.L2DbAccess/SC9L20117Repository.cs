@@ -131,33 +131,41 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    ");
             sb.AppendLine("    TVWL315T L315T  ");
             sb.AppendLine("  LEFT JOIN TVWL313T L313T  ");
-            sb.AppendLine("    ON L315T.CD_VCL = L313T.CD_VCL  ");
+            sb.AppendLine("    ON  L315T.CD_HANBAITEN = L313T.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L315T.CD_VCL = L313T.CD_VCL  ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN  ");
             sb.AppendLine("    AND L315T.NO_WASH = L313T.NO_WASH  ");
             sb.AppendLine("  LEFT JOIN TVWL225T L225T  ");
-            sb.AppendLine("    ON L315T.CD_KAISYA  = L225T.CD_KAISYA  ");
+            sb.AppendLine("    ON  L315T.CD_HANBAITEN  = L225T.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L315T.CD_KAISYA  = L225T.CD_KAISYA  ");
             sb.AppendLine("    AND L315T.CD_RTT     = L225T.CD_RTT  ");
             sb.AppendLine("    AND L315T.CD_RTT     = L225T.CD_RTT  ");
             sb.AppendLine("  LEFT JOIN TVWL306T L306T  ");
-            sb.AppendLine("    ON L306T.CD_KAISYA  = L225T.CD_KAISYA  ");
+            sb.AppendLine("    ON  L306T.CD_HANBAITEN  = L225T.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L306T.CD_KAISYA  = L225T.CD_KAISYA  ");
             sb.AppendLine("    AND L306T.CD_RTT     = L225T.CD_RTT  ");
             sb.AppendLine("  LEFT JOIN TVWL224V L224VWIPE  ");
-            sb.AppendLine("    ON L313T.CD_KAISYA = L224VWIPE.CD_KAISYA  ");
+            sb.AppendLine("    ON  L313T.CD_HANBAITEN = L224VWIPE.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L313T.CD_KAISYA = L224VWIPE.CD_KAISYA  ");
             sb.AppendLine("    AND L313T.CD_WIPESYAIN = L224VWIPE.CD_SYAIN  ");
             sb.AppendLine("  LEFT JOIN TVWL224V L224VAWASH  ");
-            sb.AppendLine("    ON L313T.CD_KAISYA = L224VAWASH.CD_KAISYA  ");
+            sb.AppendLine("    ON  L313T.CD_HANBAITEN = L224VAWASH.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L313T.CD_KAISYA = L224VAWASH.CD_KAISYA  ");
             sb.AppendLine("    AND L313T.CD_WASHSYAIN = L224VAWASH.CD_SYAIN  ");
             sb.AppendLine("  LEFT JOIN TVWL011T L011T  ");
-            sb.AppendLine("    ON L315T.CD_VCL = L011T.CD_VCL  ");
+            sb.AppendLine("    ON  L315T.CD_HANBAITEN = L011T.CD_HANBAITEN  ");
+            sb.AppendLine("    AND L315T.CD_VCL = L011T.CD_VCL  ");
             sb.AppendLine("  WHERE  ");
-            sb.AppendLine("    L315T.DD_WASHPLAN = TO_CHAR(SYSDATE, 'yyyyMMdd')  ");
+            sb.AppendLine("    L315T.CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine("    AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE, 'yyyyMMdd')  ");
             sb.AppendLine("    AND L315T.KB_DELETE = '0'  ");
             sb.AppendLine("    AND (L313T.CD_WIPESTAT in('01','10') or L313T.CD_WIPESTAT IS NULL)  ");
             sb.AppendLine("  ORDER BY  ");
-            sb.AppendLine("    L315T.DT_WORKCOMP ASC  "); 
+            sb.AppendLine("    L315T.CD_HANBAITEN, L315T.DT_WORKCOMP ASC  "); 
 
             command.CommandText = sb.ToString();
-            
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
             // 実行
             DataTable dt = new DataTable();
             this.Fill(dt, command);

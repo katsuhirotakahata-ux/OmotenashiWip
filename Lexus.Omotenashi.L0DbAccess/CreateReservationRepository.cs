@@ -216,7 +216,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 string sql = "SELECT COUNT(*) "
                            + "FROM TVWL101T "
-                           + "WHERE CD_KAISYA = :CD_KAISYA "
+                           + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                           + "AND CD_KAISYA = :CD_KAISYA "
                            + "AND CD_TENPO = :CD_TENPO "
                            + "AND DT_YOYAKU = :DT_YOYAKU "
                            + "AND TM_YOTEI = :TM_YOTEI "
@@ -235,6 +236,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql;
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);
@@ -266,11 +268,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 string sql = "SELECT COUNT(*) "
                            + "FROM TVWL010T "
-                           + "WHERE CD_CSTMR = :CD_CSTMR ";
+                           + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                           + "  AND CD_CSTMR = :CD_CSTMR ";
 
                 command.CommandText = sql;
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行

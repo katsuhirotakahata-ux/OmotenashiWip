@@ -60,10 +60,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM");
             sb.AppendLine("    TVWL120M ");
             sb.AppendLine("WHERE");
-            sb.AppendLine("    KB_ENABLE = :KB_ENABLE");
+            sb.AppendLine("      CD_FROMHANBAITEN = :CD_FROMHANBAITEN");
+            sb.AppendLine("  AND CD_TOHANBAITEN = :CD_TOHANBAITEN");
+            sb.AppendLine("  AND KB_ENABLE = :KB_ENABLE");
           
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_FROMHANBAITEN", this.HanbaitenCd);
+            command.Add(":CD_TOHANBAITEN", this.HanbaitenCd);
             command.Add(":KB_ENABLE", L0Constant.TVWL120MConst.FL_ENABLE.ENABLE);
 
             DataTable dt = new DataTable();

@@ -40,7 +40,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" LISTAGG(CD_TENPO, ',') WITHIN GROUP(ORDER BY CD_TENPO) CD_TENPO");
                 sb.AppendLine(" FROM TVWL034M");
                 sb.AppendLine(" WHERE");
-                sb.AppendLine(" CD_PROGRAM = :CD_PROGRAM");
+                sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine(" AND CD_PROGRAM = :CD_PROGRAM");
                 sb.AppendLine(" AND KB_ENABLE = :KB_ENABLE");
                 sb.AppendLine(" GROUP BY CD_KAISYA");
             }
@@ -53,12 +54,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" KB_ENABLE");
                 sb.AppendLine(" FROM TVWL034M");
                 sb.AppendLine(" WHERE");
-                sb.AppendLine(" CD_PROGRAM = :CD_PROGRAM");
+                sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine(" AND CD_PROGRAM = :CD_PROGRAM");
                 sb.AppendLine(" AND KB_ENABLE = :KB_ENABLE");
             }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_PROGRAM", cdProgram);
             command.Add(":KB_ENABLE", L0Constant.TVWL034MConst.FL_ENABLE.ENABLE);
 
