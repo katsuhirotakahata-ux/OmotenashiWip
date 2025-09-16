@@ -546,7 +546,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return createResponse;
         }
- 
+
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックし、
         /// データをDBに登録する
@@ -572,7 +572,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // チェックの結果を保持
             List<IC9L20130ResultData> resultList = new List<IC9L20130ResultData>();
-            
+
             // 送信日付をDateTime型に変換して変数に格納
             DateTime tutiDt = DateTime.Parse(xmlData.Head.TransmissionDate);
             //リクエストXMLの会社コード
@@ -715,12 +715,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //}
                                 //else
                                 //{
-                                    // 未削除の場合
-                                    // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
-                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                // 未削除の場合
+                                // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
+                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
 
-                                    //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                                    sinkiOrNolinkingPushFlg = true;
+                                //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                sinkiOrNolinkingPushFlg = true;
                                 //}
                             }
                         }
@@ -872,14 +872,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 var dtKokyakuKnarenseifiltered = dtKokyakuKnarensei.AsEnumerable()
                                     .Where(row => row["CD_CSTMR"].Equals(dtKokyakukihonRow["CD_CSTMR"]));
 
-                                if (dtKokyakuKnarenseifiltered.Any()) 
+                                if (dtKokyakuKnarenseifiltered.Any())
                                 {
                                     dtKokyakuKnarensei = dtKokyakuKnarenseifiltered.CopyToDataTable();
                                 }
                                 else
                                 {
                                     // 空のテーブルにする
-                                    dtKokyakuKnarensei.Clear(); 
+                                    dtKokyakuKnarensei.Clear();
                                 }
 
                                 // 該当顧客以外の予約リストを除外
@@ -890,7 +890,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                                 //該当データの顧客IDを保持
                                 decimal kokyakuId = Convert.ToDecimal(dtKokyakukihonRow["CD_CSTMR"]);
-                                
+
                                 //顧客関連性に紐付くデータが存在する場合
                                 if (dtKokyakuKnarensei.Rows.Count > 0)
                                 {
@@ -1088,7 +1088,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                     try
                                                     {
                                                         //来店通知の該当データの行を取得
-                                                            DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
+                                                        DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
                                                         //来店_客リストの登録
                                                         this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
                                                             tx,
@@ -1228,7 +1228,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //顧客関連顔情報に紐付くデータが存在する場合
                                 if (dtKokyakuKanrenKao.Rows.Count > 0)
                                 {
-                                        //顧客関連顔情報の該当データの行を取得
+                                    //顧客関連顔情報の該当データの行を取得
                                     DataRow dtKokyakuKanrenKaoRow = dtKokyakuKanrenKao.Rows[ItemSelect.numLineIndex];
 
                                     // 顧客関連性
@@ -1345,10 +1345,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             else
                                             {
                                                 var latestUpdateKokyakukihonRow = GetLatestUpdateRow(dtKokyakukihonList);
-                                                    dtKokyakuKanrenKaoRow = dtKokyakuKanrenKao
-                                                        .AsEnumerable()
-                                                        .FirstOrDefault(row => row["CD_CSTMR"].ToString() == latestUpdateKokyakukihonRow["CD_CSTMR"].ToString());
-                                            }   
+                                                dtKokyakuKanrenKaoRow = dtKokyakuKanrenKao
+                                                    .AsEnumerable()
+                                                    .FirstOrDefault(row => row["CD_CSTMR"].ToString() == latestUpdateKokyakukihonRow["CD_CSTMR"].ToString());
+                                            }
                                         }
                                     }
 
@@ -1356,16 +1356,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     var dtKokyakuKnarenseifiltered = dtKokyakuKnarensei.AsEnumerable()
                                         .Where(row => row["CD_CSTMR"].Equals(dtKokyakuKanrenKaoRow["CD_CSTMR"]));
 
-                                    if (dtKokyakuKnarenseifiltered.Any()) 
+                                    if (dtKokyakuKnarenseifiltered.Any())
                                     {
                                         dtKokyakuKnarensei = dtKokyakuKnarenseifiltered.CopyToDataTable();
                                     }
                                     else
                                     {
                                         // 空のテーブルにする
-                                        dtKokyakuKnarensei.Clear(); 
+                                        dtKokyakuKnarensei.Clear();
                                     }
-                                    
+
                                     // 該当顧客以外の予約リストを除外
                                     resInfoList = resInfoList
                                         .Where(resInfo => resInfo.CdCstmr == dtKokyakuKanrenKaoRow["CD_CSTMR"].ToString())
@@ -1377,12 +1377,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     string zokugaraKb = Convert.ToString(dtKokyakuKanrenKaoRow["KB_ZOKUGARA"]);
 
                                     //顧客関連性に紐付くデータが存在する場合
-                                        if (dtKokyakuKnarensei.Rows.Count > 0)
+                                    if (dtKokyakuKnarensei.Rows.Count > 0)
                                     {
                                         //顧客関連の該当データの行を取得
-                                            DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
+                                        DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
                                         //該当データの車両IDを保持
-                                            decimal syaryoId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_VCL"]);
+                                        decimal syaryoId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_VCL"]);
                                         //該当データの顧客IDを保持する
                                         decimal KokyakuId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_CSTMR"]);
                                         //来店通知に紐付くデータが存在する場合
@@ -1488,7 +1488,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                             {
                                                                 this.DbContext.Connection.Close();
                                                             }
-                                                            
+
                                                         }
                                                         else
                                                         {
@@ -1906,9 +1906,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private void CreateFaceHistoryInfo(DateTime tutiDt, IC9L20130RequestXmlData.RootKaoNinshoInformation info, decimal kaotutiCd, decimal kaoTourokuId, string zyotaiKb, decimal GroupId, decimal VerifyScore)
         {
             // 顔通知履歴を作成する
-            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+            var MjKaoImageSPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+            var MjKaoImageLPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+            var MjKaoImageSSPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
             this.DbContext.IC9L20130Repository.SaveKaoTuti(kaotutiCd, info.CdKaisya, info.CdTenpo, tutiDt, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath, zyotaiKb, info.CameraCode, GroupId, VerifyScore);
         }
 
