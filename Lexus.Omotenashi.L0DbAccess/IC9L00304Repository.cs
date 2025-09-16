@@ -34,13 +34,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "     , NO_DISPODR "
                        + "     , KB_NOTICE "
                        + "  FROM TVWL019M "
-                       + " WHERE CD_KAISYA = :CD_KAISYA "
+                       + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                       + "   AND CD_KAISYA = :CD_KAISYA "
                        + "   AND CD_TENPO = :CD_TENPO "
                        + " ORDER BY NO_DISPODR "
                        + "     , CD_PROCESS ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
 

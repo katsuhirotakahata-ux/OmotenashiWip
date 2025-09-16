@@ -109,6 +109,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("MERGE INTO TVWL101T");
                         sb.AppendLine(" USING");
                         sb.AppendLine(" (SELECT");
+                        sb.AppendLine(" :CD_HANBAITEN AS CD_HANBAITEN,");
                         sb.AppendLine(" :CD_KAISYA AS CD_KAISYA,");
                         sb.AppendLine(" :CD_TENPO AS CD_TENPO,");
                         sb.AppendLine(" :CD_OKYAKU AS CD_OKYAKU,");
@@ -179,7 +180,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :KB_SENSHA AS KB_SENSHA,");
                         sb.AppendLine(" :KB_TOROKMOT AS KB_TOROKMOT");
                         sb.AppendLine("  FROM DUAL) SMB ");
-                        sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
+                        sb.AppendLine("  ON (TVWL101T.CD_HANBAITEN = SMB.CD_HANBAITEN ");
+                        sb.AppendLine("  and TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");                     
                         sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU ");
                         sb.AppendLine("  and TVWL101T.CD_YOYKMSAI = SMB.CD_YOYKMSAI ");
@@ -851,10 +853,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("    , DT_KOSIN = SYSDATE");
             sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
-            sb.AppendLine("WHERE CD_RTT = :CD_RTT");
+            sb.AppendLine("WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("AND CD_RTT = :CD_RTT");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
             command.Add(":CD_UMOKUTEKI", dto.CdMokuteki);
             command.Add(":MJ_UMOKUTEKI", dto.MjMokup);
@@ -878,10 +882,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("    , DT_KOSIN = SYSDATE");
             sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
-            sb.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
+            sb.AppendLine("WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("AND CD_YOYAKU = :CD_YOYAKU");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_STATUS", dto.CdStatus);
             command.Add(":CD_RTT", dto.CdRtt);
             command.Add(":CD_KSNSYA", this.ProgramId);
@@ -902,11 +908,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" UPDATE TVWL101T ");
             sb.AppendLine("   SET ");
             sb.AppendLine("       KB_DELETE = :KB_DELETE");
-            sb.AppendLine(" WHERE CD_RTT = :CD_RTT");
+            sb.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND CD_RTT = :CD_RTT");
             sb.AppendLine(" AND   CD_MOKUTEKI = :CD_MOKUTEKI");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
             command.Add(":CD_RTT", cdRtt);
             command.Add(":CD_MOKUTEKI", cdMokuteki);
@@ -933,10 +941,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("     , DT_KOSIN = SYSDATE ");
             sb.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
             sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
-            sb.AppendLine(" WHERE CD_RTT = :CD_RTT ");
+            sb.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine(" AND CD_RTT = :CD_RTT ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":FG_YOTEI", L2Constant.TVWL225TConst.FG_YOTEI.On);
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":CD_KSNSYA", this.ProgramId);

@@ -145,20 +145,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       FROM  TVWL101T L101T		
                       INNER JOIN 		
                           TVWL225T L225T		
-                         ON L101T.CD_RTT       = L225T.CD_RTT		
+                         ON L101T.CD_HANBAITEN       = L225T.CD_HANBAITEN		
+                         AND L101T.CD_RTT       = L225T.CD_RTT		
                       INNER JOIN 		
                           TVWL306T L306T		
-                          ON L306T.CD_RTT = L225T.CD_RTT		
+                          ON L306T.CD_HANBAITEN = L225T.CD_HANBAITEN		
+                          AND L306T.CD_RTT = L225T.CD_RTT		
                           AND L306T.CD_KAISYA = :CD_KAISYA		
                           AND L306T.CD_TENPO = :CD_TENPO		
                           AND L306T.DT_DELIVERY IS NULL		
                       INNER JOIN 		
                           TVWL313T L313T		
-                           ON L225T.CD_KAISYA    = L313T.CD_KAISYA		
+                           ON L225T.CD_HANBAITEN    = L313T.CD_HANBAITEN		
+                          AND L225T.CD_KAISYA    = L313T.CD_KAISYA		
                           AND L225T.CD_TENPO     = L313T.CD_TENPO		
                           AND L225T.CD_RTT = L313T.CD_RTT		
-                      WHERE 		
-                          L225T.CD_UKEST <> :CD_UKEST_TAITEN		
+                      WHERE 	
+                          L101T.CD_HANBAITEN = :CD_HANBAITEN
+                          AND L225T.CD_UKEST <> :CD_UKEST_TAITEN		
                           AND L101T.CD_SMBYOYAKU > 0 		
                           AND L101T.CD_MOKUTEKI = :SERVICE		
                           AND L101T.DT_YOYAKU >= :FROM_DATE		
@@ -167,6 +171,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                     ";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
@@ -315,7 +320,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                             FROM TVWL313T L313T
                            INNER JOIN TVWL306T L306T
-                              ON L313T.CD_KAISYA = L306T.CD_KAISYA
+                              ON L313T.CD_HANBAITEN = L306T.CD_HANBAITEN
+                             AND L313T.CD_KAISYA = L306T.CD_KAISYA
                              AND L313T.CD_VCL = L306T.CD_VCL
                              AND L313T.NO_WORKACT = L306T.NO_WORKACT
                              AND L313T.CD_KAISYA = :CD_KAISYA
@@ -366,12 +372,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         SELECT DT_LASTUPDATE
                           FROM TVWL316T 
-                         WHERE CD_KAISYA=:CD_KAISYA
+                         WHERE CD_HANBAITEN=:CD_HANBAITEN
+                           AND CD_KAISYA=:CD_KAISYA
                            AND CD_TENPO=:CD_TENPO
                            AND CD_SRCSYS = :CD_SRCSYS
                     ";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_SRCSYS", CdSrcSys);
@@ -411,12 +419,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                  DT_KOSIN = SYSDATE,
                                  CD_KSNSYA = :CD_KSNSYA,
                                  CD_KSNKINO = :CD_KSNKINO
-                         WHERE CD_KAISYA = :CD_KAISYA
+                         WHERE CD_HANBAITEN = :CD_HANBAITEN
+                           AND CD_KAISYA = :CD_KAISYA
                            AND CD_TENPO  = :CD_TENPO
                            AND CD_SRCSYS = :CD_SRCSYS
                     ";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_SRCSYS", CdSrcSys);
@@ -462,7 +472,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("          + EXTRACT(HOUR   FROM (SYSTIMESTAMP - L313T.DT_WASHST)) * 60");
                 sb.AppendLine("          + EXTRACT(MINUTE FROM (SYSTIMESTAMP - L313T.DT_WASHST))) AS TOTAL_LAPSETIME");
                 sb.AppendLine(" FROM     TVWL313T L313T");
-                sb.AppendLine(" WHERE    L313T.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" WHERE    L313T.CD_HANBAITEN  = :CD_HANBAITEN");
+                sb.AppendLine(" AND      L313T.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine(" AND      L313T.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine(" AND      L313T.DT_WASHST IS NOT NULL");
                 sb.AppendLine(" AND      L313T.DT_WASHED IS NULL");
@@ -470,6 +481,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
 
@@ -508,13 +520,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("          L314M.NO_HOURSPEC");
                 sb.AppendLine(" ,        CEIL(60 / L314M.NO_HOURSPEC) AS WASHMINUTE");
                 sb.AppendLine(" FROM     TVWL314M L314M");
-                sb.AppendLine(" WHERE    L314M.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" WHERE    L314M.CD_HANBAITEN  = :CD_HANBAITEN");
+                sb.AppendLine(" AND      L314M.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine(" AND      L314M.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine(" AND      '*' = TRIM(L314M.DD_WASHPLAN)");
                 sb.AppendLine(" AND      L314M.TM_WASHHOUR = :TM_WASHHOUR");
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":TM_WASHHOUR", washminute);

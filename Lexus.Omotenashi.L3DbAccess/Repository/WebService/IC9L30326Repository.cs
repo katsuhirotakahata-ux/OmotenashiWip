@@ -61,6 +61,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("FROM                                                                                          ");
                 sql.AppendLine("  (                                                                                           ");
                 sql.AppendLine("    SELECT                                                                                    ");
+                sql.AppendLine("      L301M.CD_HANBAITEN,                                                                        ");
                 sql.AppendLine("      L301M.CD_KAISYA,                                                                        ");
                 sql.AppendLine("      L301M.CD_TENPO,                                                                         ");
                 sql.AppendLine("      L301M.CD_TAREA,                                                                         ");
@@ -73,14 +74,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    FROM                                                                                      ");
                 sql.AppendLine("      TVWL301M L301M                                                                          ");
                 sql.AppendLine("    LEFT JOIN TVWL302M L302M                                                                  ");
-                sql.AppendLine("      ON  L301M.CD_KAISYA   = L302M.CD_KAISYA                                                 ");
+                sql.AppendLine("      ON  L301M.CD_HANBAITEN   = L302M.CD_HANBAITEN                                           ");
+                sql.AppendLine("      AND  L301M.CD_KAISYA   = L302M.CD_KAISYA                                                 ");
                 sql.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO                                                  ");
                 sql.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA                                                  ");
                 sql.AppendLine("    WHERE                                                                                     ");
-                sql.AppendLine("        L301M.CD_KAISYA     = :CD_KAISYA                                                      ");
+                sql.AppendLine("        L301M.CD_HANBAITEN = :CD_HANBAITEN                                                        ");
+                sql.AppendLine("    AND L301M.CD_KAISYA     = :CD_KAISYA                                                      ");
                 sql.AppendLine("    AND L301M.CD_TENPO      = :CD_TENPO                                                       ");
                 sql.AppendLine("  ) T1                                                                                        ");
                 sql.AppendLine("  LEFT JOIN ( SELECT                                                                          ");
+                sql.AppendLine("                L310T.CD_HANBAITEN,                                                              ");
                 sql.AppendLine("                L310T.CD_KAISYA,                                                              ");
                 sql.AppendLine("                L310T.CD_TENPO,                                                               ");
                 sql.AppendLine("                L310T.CD_TAREA,                                                               ");
@@ -88,16 +92,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              FROM                                                                            ");
                 sql.AppendLine("                TVWL310T L310T                                                                ");
                 sql.AppendLine("              WHERE                                                                           ");
-                sql.AppendLine("                  L310T.CD_KAISYA   = :CD_KAISYA                                              ");
+                sql.AppendLine("                  L310T.CD_HANBAITEN   = :CD_HANBAITEN                                              ");
+                sql.AppendLine("              AND L310T.CD_KAISYA   = :CD_KAISYA                                              ");
                 sql.AppendLine("              AND L310T.CD_TENPO    = :CD_TENPO                                               ");
                 sql.AppendLine("              AND L310T.KB_DELETE   = :KB_DELETE                                              ");
                 sql.AppendLine("              AND L310T.DD_TAITEN IS NULL                                                     ");
                 sql.AppendLine("              AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD') ");
                 sql.AppendLine("              AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD') ");
-                sql.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO      ");
+                sql.AppendLine("              GROUP BY L310T.CD_HANBAITEN, L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO      ");
                 sql.AppendLine("  ) T2                                                                                        ");
                 sql.AppendLine("  ON                                                                                          ");
-                sql.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA                                                            ");
+                sql.AppendLine("      T1.CD_HANBAITEN  = T2.CD_HANBAITEN                                                           ");
+                sql.AppendLine("  AND T1.CD_KAISYA  = T2.CD_KAISYA                                                            ");
                 sql.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO                                                             ");
                 sql.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA                                                             ");
                 sql.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO                                                           ");
@@ -109,6 +115,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);

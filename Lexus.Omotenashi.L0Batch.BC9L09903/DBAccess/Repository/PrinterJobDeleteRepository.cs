@@ -54,10 +54,11 @@ namespace Lexus.Omotenashi.BC9L09903.Repository
             sql.AppendLine("SELECT CD_GETO                                     ");
             sql.AppendLine("     , MJ_PRINTER                                  ");
             sql.AppendLine("  FROM TVWL030M                                    ");
-            sql.AppendLine(" WHERE CD_KAISYA  =  :CD_KAISYA                    ");
+            sql.AppendLine(" WHERE CD_HANBAITEN  =  :CD_HANBAITEN              ");
+            sql.AppendLine("   AND CD_KAISYA  =  :CD_KAISYA                    ");
             sql.AppendLine("   AND CD_TENPO   =  :CD_TENPO                     ");
             cmd.CommandText = sql.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
 

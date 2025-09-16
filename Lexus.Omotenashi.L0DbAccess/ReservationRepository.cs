@@ -225,7 +225,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL101T 
                             WHERE
-                                CD_KAISYA = :CD_KAISYA 
+                                CD_HANBAITEN = :CD_HANBAITEN 
+                                AND CD_KAISYA = :CD_KAISYA 
                                 AND CD_TENPO = :CD_TENPO 
                                 AND CD_VCL = :CD_VCL 
                                 AND CD_CSTMR = :CD_CSTMR 
@@ -236,6 +237,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                             ";
 
                 command.CommandText = sql;
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_VCL", cdVcl);
@@ -275,7 +277,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 TVWL101T T1 
                                 INNER JOIN ( 
                                     SELECT
-                                        CD_KAISYA
+                                        CD_HANBAITEN
+                                        , CD_KAISYA
                                         , CD_TENPO
                                         , CD_VCL
                                         , CD_CSTMR
@@ -284,20 +287,24 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     FROM
                                         TVWL101T 
                                     WHERE
-                                        CD_YOYAKU = :CD_YOYAKU
+                                        CD_HANBAITEN = :CD_HANBAITEN
+                                        AND CD_YOYAKU = :CD_YOYAKU
                                 ) T2 
-                                    ON T2.CD_KAISYA = T1.CD_KAISYA 
+                                    ON T2.CD_HANBAITEN = T1.CD_HANBAITEN
+                                    AND T2.CD_KAISYA = T1.CD_KAISYA 
                                     AND T2.CD_TENPO = T1.CD_TENPO 
                                     AND T2.CD_VCL = T1.CD_VCL 
                                     AND T2.CD_CSTMR = T1.CD_CSTMR 
                                     AND T2.DT_YOYAKU = T1.DT_YOYAKU 
                                     AND T2.TM_YOTEI = T1.TM_YOTEI 
                             WHERE
-                                T1.CD_STATUS <> :CD_STATUS_DELETE 
+                                T1.CD_HANBAITEN = :CD_HANBAITEN
+                                AND T1.CD_STATUS <> :CD_STATUS_DELETE 
                                 AND T1.KB_DELETE <> :KB_DELETE_DELETE
                             ";
 
                 command.CommandText = sql;
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_YOYAKU", cdYoyaku);
                 command.Add(":CD_STATUS_DELETE", L1Constant.TVWL101TConst.CD_STATUS.Delete);
                 command.Add(":KB_DELETE_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);

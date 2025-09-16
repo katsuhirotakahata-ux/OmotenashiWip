@@ -1290,7 +1290,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     sb.AppendLine("MERGE INTO TVWL246T");
                     sb.AppendLine("USING DUAL");
-                    sb.AppendLine("ON (TVWL246T.CD_KAOTUTI = :CD_KAOTUTI)");
+                    sb.AppendLine("ON (TVWL246T.CD_HANBAITEN = :CD_HANBAITEN");
+                    sb.AppendLine("AND TVWL246T.CD_KAOTUTI = :CD_KAOTUTI)");
                     sb.AppendLine("WHEN MATCHED THEN");
                     sb.AppendLine("  UPDATE");
                     sb.AppendLine("  SET");

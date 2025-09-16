@@ -43,13 +43,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                         FROM
                             TVWL313M
                         WHERE
-                                CD_KAISYA = :CD_KAISYA
+                                CD_HANBAITEN = :CD_HANBAITEN
+                            AND CD_KAISYA = :CD_KAISYA
                             AND CD_TENPO  = :CD_TENPO
                         ORDER BY
                             NO_ORDER
                     ";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 

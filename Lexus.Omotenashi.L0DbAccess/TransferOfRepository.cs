@@ -297,10 +297,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL022T 
                             WHERE
-                                CD_YOYAKU = :CD_YOYAKU
+                                CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_YOYAKU = :CD_YOYAKU
                             ";
 
                 command.CommandText = sql;
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_YOYAKU", cdYoyaku);
 
                 this.Fill(dt, command);
@@ -503,13 +505,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL022T 
                             WHERE
-                                CD_YOYAKU = :CD_YOYAKU 
+                                CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_YOYAKU = :CD_YOYAKU 
                             ORDER BY
                                 CD_MOUSI
                                 , MJ_VALUE
                                 , CD_MSOKLIST
                             ";
-
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.CommandText = sql;
                 command.Add(":CD_YOYAKU", cdYoyaku);
 

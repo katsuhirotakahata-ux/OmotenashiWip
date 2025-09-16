@@ -105,7 +105,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                     , DT_KOSIN        = SYSTIMESTAMP
                     , CD_KSNSYA       = :CD_KSNKINO
                     , CD_KSNKINO      = :CD_KSNKINO
-                WHERE KB_SYSTEM = :KB_SYSTEM
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                AND   KB_SYSTEM = :KB_SYSTEM
             ";
 
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -113,6 +114,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                 cmd.CommandText = sql;
                 cmd.Add(":FL_ONLN_FAIL", flOnlnFail);
                 cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":KB_SYSTEM", TVWL041TConst.KB_SYSTEM_AI21);
 
                 this.ExecuteNonQuery(cmd);

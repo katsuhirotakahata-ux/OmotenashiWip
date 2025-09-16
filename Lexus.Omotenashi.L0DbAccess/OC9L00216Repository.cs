@@ -37,7 +37,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM");
             sb.AppendLine("	TVWL303M");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("      CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND KB_DISP   = :KB_DISP");
             sb.AppendLine("  AND KB_DELETE = :KB_DELETE");
@@ -46,7 +47,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":KB_DISP", L3Constant.DB.KB_DISP.DISP);
@@ -78,22 +79,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM ");
             sb.AppendLine("  TVWL225T L225T ");
             sb.AppendLine("LEFT JOIN TVWL227T L227T ");
-            sb.AppendLine("       ON L225T.CD_RTT     = L227T.CD_RTT ");
+            sb.AppendLine("       ON L225T.CD_HANBAITEN    = L227T.CD_HANBAITEN ");
+            sb.AppendLine("      AND L225T.CD_RTT     = L227T.CD_RTT ");
             sb.AppendLine("LEFT JOIN TVWL226T L226T ");
-            sb.AppendLine("       ON L226T.CD_KAOTUTI = L227T.CD_KAOTUTI ");
+            sb.AppendLine("       ON L226T.CD_HANBAITEN = L227T.CD_HANBAITEN ");
+            sb.AppendLine("      AND L226T.CD_KAOTUTI = L227T.CD_KAOTUTI ");
             sb.AppendLine("LEFT JOIN TVWL301T L301T ");
-            sb.AppendLine("       ON L301T.CD_KAISYA  = L226T.CD_KAISYA ");
+            sb.AppendLine("       ON L301T.CD_HANBAITEN  = L226T.CD_HANBAITEN ");
+            sb.AppendLine("      AND L301T.CD_KAISYA  = L226T.CD_KAISYA ");
             sb.AppendLine("      AND L301T.CD_TENPO   = L226T.CD_TENPO ");
             sb.AppendLine("      AND L301T.CD_CSTMR   = L227T.CD_CSTMR ");
             sb.AppendLine("      AND L301T.DD_RAITEN  = :NOW_DATE      ");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      L227T.CD_RTT         = :CD_RTT");
+            sb.AppendLine("      L227T.CD_HANBAITEN        = :CD_HANBAITEN");
+            sb.AppendLine("      AND L227T.CD_RTT         = :CD_RTT");
             sb.AppendLine("ORDER BY");
             sb.AppendLine("  L227T.KB_ZOKUGARA , L227T.CD_CSTMR");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
@@ -124,18 +129,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM ");
             sb.AppendLine("  TVWL301M L301M");
             sb.AppendLine("INNER JOIN TVWL310T L310T");
-            sb.AppendLine("  ON  L301M.CD_KAISYA = L310T.CD_KAISYA");
+            sb.AppendLine("  ON  L301M.CD_HANBAITEN = L310T.CD_HANBAITEN");
+            sb.AppendLine("  AND L301M.CD_KAISYA = L310T.CD_KAISYA");
             sb.AppendLine("  AND L301M.CD_TENPO  = L310T.CD_TENPO");
             sb.AppendLine("  AND L301M.CD_TAREA  = L310T.CD_TAREA");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      L310T.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("      L310T.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("  AND L310T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND L310T.CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND L310T.CD_RTT    = :CD_RTT");
             sb.AppendLine("  AND L310T.NO_RCHIP  = :NO_RCHIP");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
@@ -164,11 +171,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL302M L302M ");
             sb.AppendLine("INNER JOIN TVWL310T L310T");
-            sb.AppendLine("  ON  L302M.CD_KAISYA = L310T.CD_KAISYA");
+            sb.AppendLine("  ON  L302M.CD_HANBAITEN = L310T.CD_HANBAITEN");
+            sb.AppendLine("  AND L302M.CD_KAISYA = L310T.CD_KAISYA");
             sb.AppendLine("  AND L302M.CD_TENPO  = L310T.CD_TENPO");
             sb.AppendLine("  AND L302M.CD_TAREA  = L310T.CD_TAREA");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      L310T.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("      L310T.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("  AND L310T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND L310T.CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND L310T.CD_RTT    = :CD_RTT");
             sb.AppendLine("  AND L310T.NO_RCHIP  = :NO_RCHIP");
@@ -176,7 +185,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CD_TABLENO");
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
@@ -206,24 +215,28 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     , NVL ( L301T.KB_THUYO , '0')  AS THUYO  ");
             sb.AppendLine("  FROM TVWL310T L310T                         ");
             sb.AppendLine("LEFT JOIN TVWL301T L301T                      ");
-            sb.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA      ");
+            sb.AppendLine("    ON L310T.CD_HANBAITEN = L301T.CD_HANBAITEN");
+            sb.AppendLine("   AND L310T.CD_KAISYA = L301T.CD_KAISYA      ");
             sb.AppendLine("   AND L310T.CD_TENPO  = L301T.CD_TENPO       ");
             sb.AppendLine("   AND L310T.CD_CSTMR  = L301T.CD_CSTMR       ");
             sb.AppendLine("   AND L301T.DD_RAITEN = :NOW_DATE            ");
             sb.AppendLine("LEFT JOIN TVWL225T L225T                      ");
-            sb.AppendLine("    ON L310T.CD_RTT    = L225T.CD_RTT         ");
+            sb.AppendLine("    ON L310T.CD_HANBAITEN    = L225T.CD_HANBAITEN ");
+            sb.AppendLine("   AND L310T.CD_RTT    = L225T.CD_RTT         ");
             sb.AppendLine("LEFT JOIN TVWL013T L013T                      ");
-            sb.AppendLine("    ON L225T.CD_VCL    = L013T.CD_VCL         ");
+            sb.AppendLine("    ON L225T.CD_HANBAITEN   = L013T.CD_HANBAITEN  ");
+            sb.AppendLine("   AND L225T.CD_VCL    = L013T.CD_VCL         ");
             sb.AppendLine("   AND L225T.CD_CSTMR  = L013T.CD_CSTMR       ");
             sb.AppendLine("   AND L310T.CD_CSTMR  = L013T.CD_KANRENCSTMR ");
-            sb.AppendLine(" WHERE L310T.CD_KAISYA = :CD_KAISYA           ");
+            sb.AppendLine(" WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN     ");
+            sb.AppendLine("   AND L310T.CD_KAISYA = :CD_KAISYA           ");
             sb.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO            ");
             sb.AppendLine("   AND L310T.CD_RTT    = :CD_RTT              ");
             sb.AppendLine("   AND L310T.KB_RCHIP  = :KB_RCHIP            ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);

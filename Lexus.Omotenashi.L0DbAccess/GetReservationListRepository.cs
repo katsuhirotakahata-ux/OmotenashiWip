@@ -105,7 +105,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (rikusiMe != "" && syasyuKb != "" && gyotaiCd != "" && seiriNo != "")
             {
                 sb.AppendLine(" WHERE");
-                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
                 sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
                 sb.AppendLine(" AND TRIM(KJ_RIKUSIM) = :KJ_RIKUSIM");
@@ -120,6 +121,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
 
                 command.CommandText = sb.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);
@@ -132,7 +134,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
                 sb.AppendLine(" WHERE");
-                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
                 sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
                 sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
@@ -143,6 +146,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",TO_NUMBER(CD_MOKUTEKI)");
 
                 command.CommandText = sb.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);
@@ -169,7 +173,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
             sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
             sb.AppendLine(" AND CD_VCL = :CD_VCL");
@@ -182,6 +187,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(",TM_YOTEI");
 
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":DT_YOYAKU", yoyakuDt);

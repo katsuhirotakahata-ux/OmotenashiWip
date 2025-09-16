@@ -43,23 +43,28 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "     , TRIM(TVWL302M.CD_TABLENO) AS CD_TABLENO "
                        + "  FROM TVWL018M "
                        + "  LEFT JOIN TVWL301M "
-                       + "    ON TVWL018M.CD_KAISYA = TVWL301M.CD_KAISYA "
+                       + "    ON TVWL018M.CD_HANBAITEN = TVWL301M.CD_HANBAITEN "
+                       + "   AND TVWL018M.CD_KAISYA = TVWL301M.CD_KAISYA "
                        + "   AND TVWL018M.CD_TENPO = TVWL301M.CD_TENPO "
                        + "   AND TVWL018M.NU_BEACOMA = TVWL301M.NU_BEACOMA "
                        + "  LEFT JOIN TVWL302M "
-                       + "    ON TVWL018M.CD_KAISYA = TVWL302M.CD_KAISYA "
+                       + "    ON TVWL018M.CD_HANBAITEN = TVWL301M.CD_HANBAITEN "
+                       + "   AND TVWL018M.CD_KAISYA = TVWL301M.CD_KAISYA "
                        + "   AND TVWL018M.CD_TENPO = TVWL302M.CD_TENPO "
                        + "   AND TVWL301M.CD_TAREA = TVWL302M.CD_TAREA "
                        + "   AND TVWL018M.NU_BEACOMI = TVWL302M.NU_BEACOMI "
-                       + " WHERE TVWL018M.CD_KAISYA = :CD_KAISYA "
+                       + " WHERE TVWL018M.CD_HANBAITEN = :CD_HANBAITEN "
+                       + "   AND TVWL018M.CD_KAISYA = :CD_KAISYA "
                        + "   AND TVWL018M.CD_TENPO = :CD_TENPO "
                        + "   AND TVWL302M.CD_TABLENO IS NOT NULL "
-                       + " ORDER BY TVWL301M.CD_TAREA "
+                       + " ORDER BY TVWL301M.CD_HANBAITEN "
+                       + "     , TVWL301M.CD_TAREA "
                        + "     , TVWL302M.CD_TABLENO "
                        + "     , TVWL018M.CD_UUID ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
 
@@ -81,13 +86,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql = "SELECT TRIM(MJ_SETVALUE) "
                        + "  FROM TVWL003M "
-                       + " WHERE CD_KAISYA = :CD_KAISYA "
+                       + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                       + "   AND CD_KAISYA = :CD_KAISYA "
                        + "   AND CD_TENPO = :CD_TENPO "
                        + "   AND CD_GMBLOCK = 'L00' "
                        + "   AND CD_SETTING = '0008' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
 

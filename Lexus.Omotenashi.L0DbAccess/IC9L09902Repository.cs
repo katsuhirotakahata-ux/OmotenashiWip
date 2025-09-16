@@ -79,7 +79,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.NO_YOUKYU ");
                 sql.AppendLine("      , T1.DT_TUTI ");
                 sql.AppendLine("   FROM TVWL036T T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.NO_YOUKYU = :NO_YOUKYU ");
                 sql.AppendLine("    AND T1.DT_TUTI > TO_DATE(:DT_TUTI, 'YYYY/MM/DD HH24:MI:SS') ");
@@ -87,6 +88,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya.PadRight(2, ' '));
                 command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
                 command.Add(":NO_YOUKYU", cdYoukyu.PadRight(12, ' '));

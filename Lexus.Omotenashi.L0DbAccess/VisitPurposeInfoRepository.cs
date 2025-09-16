@@ -1249,10 +1249,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL101T 
                             WHERE
-                                CD_YOYAKU = :CD_YOYAKU
+                                CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_YOYAKU = :CD_YOYAKU
                             ";
 
                 command.CommandText = sql;
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_YOYAKU", cdYoyaku);
 
                 this.Fill(dt, command);

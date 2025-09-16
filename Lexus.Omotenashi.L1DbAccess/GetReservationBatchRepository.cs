@@ -2394,13 +2394,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" MERGE INTO TVWL013T T1 ");
                 sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT :CD_VCL AS CD_VCL ");
+                sql.AppendLine("       SELECT :CD_HANBAITEN AS CD_HANBAITEN ");
+                sql.AppendLine("            , :CD_VCL AS CD_VCL ");
                 sql.AppendLine("            , :CD_CSTMR AS CD_CSTMR ");
                 sql.AppendLine("            , :KB_ZOKUGARA AS KB_ZOKUGARA ");
                 sql.AppendLine("         FROM DUAL  ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
-                sql.AppendLine("             T1.CD_VCL = T2.CD_VCL ");
+                sql.AppendLine("             T1.CD_HANBAITEN = T2.CD_HANBAITEN ");
+                sql.AppendLine("         AND T1.CD_VCL = T2.CD_VCL ");
                 sql.AppendLine("         AND T1.CD_CSTMR = T2.CD_CSTMR ");
                 sql.AppendLine("         AND T1.KB_ZOKUGARA = T2.KB_ZOKUGARA ");
                 sql.AppendLine("       ) ");

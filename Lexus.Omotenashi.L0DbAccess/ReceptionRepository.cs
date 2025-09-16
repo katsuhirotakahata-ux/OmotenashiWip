@@ -373,12 +373,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL221M");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
                 sb.AppendLine("  AND CD_MOKUTEKI = :CD_MOKUTEKI");
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_MOKUTEKI", cdRaitenMokuteki);

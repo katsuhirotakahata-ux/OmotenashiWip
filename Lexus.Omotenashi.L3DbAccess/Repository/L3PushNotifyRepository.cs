@@ -33,8 +33,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     @"-- 通知処理(GetGateCameraCode) 
                        SELECT CD_GCAMERA
                          FROM TVWL240V L240V
-                        WHERE CD_RTT = :CD_RTT";
+                        WHERE CD_HANBAITEN = :CD_HANBAITEN
+                        AND  CD_RTT = :CD_RTT";
 
+                cmd.Parameters.Add(new OracleParameter(":CD_HANBAITEN", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttID));
 
                 var dt = new DataTable();
@@ -92,22 +94,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       TVWL310T L310T
                     LEFT JOIN 
                       TVWL240V L240V
-                      ON L310T.CD_RTT  = L240V.CD_RTT
+                      ON L310T.CD_HANBAITEN  = L240V.CD_HANBAITEN
+                      AND L310T.CD_RTT  = L240V.CD_RTT
                     LEFT JOIN
                       TVWL241V L241V
-                      ON L310T.CD_RTT   = L241V.CD_RTT
+                      ON L310T.CD_HANBAITEN   = L241V.CD_HANBAITEN
+                      AND L310T.CD_RTT   = L241V.CD_RTT
                       AND L310T.CD_CSTMR = L241V.CD_CSTMR
                     LEFT JOIN
                       TVWL225T L225T
-                      ON L310T.CD_RTT = L225T.CD_RTT
+                      ON L310T.CD_HANBAITEN = L225T.CD_HANBAITEN
+                      AND L310T.CD_RTT = L225T.CD_RTT
                     LEFT JOIN 
                       TVWL302M L302M 
-                      ON  L310T.CD_KAISYA   = L302M.CD_KAISYA
+                      ON  L310T.CD_HANBAITEN   = L302M.CD_HANBAITEN
+                      AND  L310T.CD_KAISYA   = L302M.CD_KAISYA
                       AND L310T.CD_TENPO    = L302M.CD_TENPO 
                       AND L310T.CD_TAREA    = L302M.CD_TAREA 
                       AND L310T.CD_TABLENO  = L302M.CD_TABLENO
                     LEFT JOIN ( 
                     SELECT
+                      CD_HANBAITEN,
                       CD_RTT,
                       CD_TFLOOR,
                       CD_TENPO,
@@ -118,29 +125,35 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                        FROM TVWL321T 
                        WHERE KB_RCHIP = '1' 
                        AND KB_TFLOOR = '01' 
-                       ORDER BY DT_SAKUSEI DESC
+                       ORDER BY CD_HANBAITEN, DT_SAKUSEI DESC
                      ) L321T 
-                       ON L310T.CD_RTT = L321T.CD_RTT 
+                       ON L310T.CD_HANBAITEN = L321T.CD_HANBAITEN
+                       AND L310T.CD_RTT = L321T.CD_RTT 
                        AND L321T.RN = 1      
                     LEFT JOIN TVWL316M L316M
-                      ON L310T.CD_KAISYA = L316M.CD_KAISYA
+                      ON L310T.CD_HANBAITEN = L316M.CD_HANBAITEN
+                      AND L310T.CD_KAISYA = L316M.CD_KAISYA
                       AND L310T.CD_TENPO = L316M.CD_TENPO
                       AND L321T.CD_TFLOOR = L316M.CD_TFLOOR
                     LEFT JOIN TVWL301M L301M
-                      ON L310T.CD_KAISYA = L301M.CD_KAISYA
+                      ON L310T.CD_HANBAITEN = L301M.CD_HANBAITEN
+                      AND L310T.CD_KAISYA = L301M.CD_KAISYA
                       AND L310T.CD_TENPO = L301M.CD_TENPO
                       AND L321T.CD_TAREA = L301M.CD_TAREA
                     LEFT JOIN TVWL302M L302MA
-                      ON L310T.CD_KAISYA = L302MA.CD_KAISYA
+                      ON L310T.CD_HANBAITEN = L302MA.CD_HANBAITEN
+                      AND L310T.CD_KAISYA = L302MA.CD_KAISYA
                       AND L310T.CD_TENPO = L302MA.CD_TENPO
                       AND L321T.CD_TAREA = L302MA.CD_TAREA
                       AND L321T.CD_TABLENO = L302MA.CD_TABLENO
                     WHERE 
-                           L310T.CD_KAISYA    = :kaisyaCd
+                           L310T.CD_HANBAITEN    = :hanbaitenCd
+                       AND L310T.CD_KAISYA    = :kaisyaCd
                        AND L310T.CD_TENPO = :tenpoCd
                        AND L310T.CD_RTT   = :rttId
                        AND L310T.NO_RCHIP = :noChip";
 
+                cmd.Parameters.Add(new OracleParameter(":hanbaitenCd", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -194,8 +207,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       FROM
                         TVWL310T L310T
                       WHERE
-                            L310T.CD_RTT = :rttId
+                            L310T.CD_HANBAITEN = :hanbaiten
+                        AND L310T.CD_RTT = :rttId
                         AND L310T.CD_CSTMR = :cstmrId";
+                cmd.Parameters.Add(new OracleParameter(":hanbaiten", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":cstmrId", cstmrId));
 
@@ -228,11 +243,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                        , KB_TSIJI
                        , DT_NTEICYA
                       FROM TVWL310T L310T
-                      WHERE L310T.CD_KAISYA = :CD_KAISYA
+                      WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN
+                      AND L310T.CD_KAISYA = :CD_KAISYA
                       AND L310T.CD_TENPO    = :CD_TENPO
                       AND L310T.CD_RTT      = :CD_RTT
                       AND L310T.NO_RCHIP    = :NO_RCHIP ";
 
+                cmd.Parameters.Add(new OracleParameter(":CD_HANBAITEN", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
@@ -258,13 +275,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       FROM
                         TVWL310T L310T
                       WHERE
-                            L310T.CD_KAISYA = :kaisyaCd
+                            L310T.CD_HANBAITEN = :hanbaiten
+                        AND L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.CD_RTT    = :rttId
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDelete";
                 // AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
                 // AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                cmd.Parameters.Add(new OracleParameter(":hanbaiten", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -298,9 +317,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                          , LISTAGG(CD_SYAIN, '/') WITHIN GROUP (ORDER BY NO_SEQ)     AS CD_SYAIN
                          , LISTAGG(MJ_SYAINYAKU, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS KJ_SYAINMEI
                       FROM TVWL318T 
-                     WHERE CD_RTT      = :CD_RTT 
-                     GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT";
+                     WHERE CD_HANBAITEN     = :CD_HANBAITEN
+                     AND CD_RTT      = :CD_RTT 
+                     GROUP BY CD_HANBAITEN, CD_KAISYA , CD_TENPO ,CD_RTT";
 
+                cmd.Parameters.Add(new OracleParameter(":CD_HANBAITEN", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
 
                 var dt = new DataTable();

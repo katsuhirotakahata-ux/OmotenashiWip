@@ -39,7 +39,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        DT_KOSIN = SYSDATE,                 ");
             sb.AppendLine("        CD_KSNSYA = :CD_KSNSYA,             ");
             sb.AppendLine("        CD_KSNKINO = :CD_KSNKINO            ");
-            sb.AppendLine("  WHERE CD_RTT = :CD_RTT              ");
+            sb.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN              ");
+            sb.AppendLine("    AND CD_RTT = :CD_RTT              ");
             sb.AppendLine("    AND CD_STATUS = :CD_STATUS              ");
 
             using (DbCommand cmd = Connection.CreateCommand())
@@ -48,6 +49,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":NEW_CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Done);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_RTT", rttId);
                 cmd.Add(":CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
 

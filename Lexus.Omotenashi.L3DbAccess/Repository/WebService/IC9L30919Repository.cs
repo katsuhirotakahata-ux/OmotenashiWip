@@ -49,12 +49,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("     L313T.DT_WASHST    --洗車開始実績日時                                         ");
             sb.AppendLine("     FROM TVWL315T L315T                                                          ");
             sb.AppendLine("     LEFT JOIN TVWL313T L313T                                                     ");
-            sb.AppendLine("       ON L315T.CD_KAISYA = L313T.CD_KAISYA                                       ");
+            sb.AppendLine("       ON L315T.CD_HANBAITEN = L313T.CD_HANBAITEN                                      ");
+            sb.AppendLine("       AND L315T.CD_KAISYA = L313T.CD_KAISYA                                       ");
             sb.AppendLine("       AND L315T.CD_TENPO = L313T.CD_TENPO                                        ");
             sb.AppendLine("       AND L315T.NO_WASH = L313T.NO_WASH                                          ");
             sb.AppendLine("       AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN                                  ");
             sb.AppendLine("     WHERE                                                                        ");
-            sb.AppendLine("     L315T.CD_KAISYA = :CD_KAISYA                                                 ");
+            sb.AppendLine("     L315T.CD_HANBAITEN = :CD_HANBAITEN                                              ");
+            sb.AppendLine("     AND L315T.CD_KAISYA = :CD_KAISYA                                                 ");
             sb.AppendLine("     AND L315T.CD_TENPO = :CD_TENPO                                               ");
             sb.AppendLine("     AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                       ");
             sb.AppendLine("     AND L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT  --10:作業中                            ");
@@ -73,7 +75,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
 
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WORKING);
@@ -109,12 +111,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine(" SELECT");
             sb.AppendLine("          L314M.NO_HOURSPEC");
             sb.AppendLine(" FROM     TVWL314M L314M");
-            sb.AppendLine(" WHERE    L314M.CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine(" WHERE    L314M.CD_HANBAITEN  = :CD_HANBAITEN");
+            sb.AppendLine(" AND    L314M.CD_KAISYA  = :CD_KAISYA");
             sb.AppendLine(" AND      L314M.CD_TENPO   = :CD_TENPO");
             sb.AppendLine(" AND      '*' = TRIM(L314M.DD_WASHPLAN)");
             sb.AppendLine(" AND      L314M.TM_WASHHOUR = :TM_WASHHOUR");
             cmd.CommandText = sb.ToString();
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":TM_WASHHOUR", washMinute);

@@ -34,10 +34,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_KAISYA, CD_TENPO, CD_DISPLAY, KB_DISPLAY "
               + "FROM TVWL040M "
-              + "WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN AND CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
 
