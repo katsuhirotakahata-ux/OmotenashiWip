@@ -1361,7 +1361,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 if (dto.cdYoyaku == null || dto.cdYoyaku == 0)
                 {
                     cmd.Add(":CD_YOYAKU", DBNull.Value);
