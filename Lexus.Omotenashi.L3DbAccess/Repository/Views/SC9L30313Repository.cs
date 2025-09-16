@@ -44,7 +44,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 FROM
                   TVWL303M
                 WHERE
-                      CD_KAISYA = :CD_KAISYA
+                      CD_HANBAITEN = :CD_HANBAITEN
+                  AND CD_KAISYA = :CD_KAISYA
                   AND CD_TENPO  = :CD_TENPO";
 
                 // 削除済みを絞り込むか
@@ -60,6 +61,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                   NU_DISPORDR ASC";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -88,10 +90,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 FROM
                   TVWL303M
                 WHERE
-                      CD_KAISYA = :CD_KAISYA
+                      CD_HANBAITEN = :CD_HANBAITEN
+                  AND CD_KAISYA = :CD_KAISYA
                   AND CD_TENPO  = :CD_TENPO";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -113,10 +117,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 FROM
                   TVWL303M L303M
                 WHERE
-                      L303M.CD_KAISYA = :CD_KAISYA
+                      L303M.CD_HANBAITEN = :CD_HANBAITEN
+                  AND L303M.CD_KAISYA = :CD_KAISYA
                   AND L303M.CD_TENPO  = :CD_TENPO
                 ";
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 

@@ -50,7 +50,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.KJ_MNITEM ");
                 sql.AppendLine("      , T1.MJ_URL ");
                 sql.AppendLine("   FROM TVWL035M T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.MJ_SIYO = :MJ_SIYO ");
                 sql.AppendLine("  ORDER BY ");
@@ -59,6 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":MJ_SIYO", L0Constant.TVWL035MConst.MJ_SIYO.Use);
@@ -93,8 +95,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T2.MJ_URL POTAL_URL ");
                 sql.AppendLine("   FROM TVWL035M T1 ");
                 sql.AppendLine("   INNER JOIN TVWL037M T2 ");
-                sql.AppendLine("   ON T1.CD_MNITEM = T2.KB_URL ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   ON T1.CD_HANBAITEN = T2.CD_HANBAITEN ");
+                sql.AppendLine("   AND T1.CD_MNITEM = T2.KB_URL ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.MJ_URL is null ");
                 sql.AppendLine("    AND T1.MJ_SIYO = :MJ_SIYO ");
@@ -104,6 +108,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":MJ_SIYO", L0Constant.TVWL035MConst.MJ_SIYO.Use);

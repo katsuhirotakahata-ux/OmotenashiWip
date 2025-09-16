@@ -87,7 +87,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    CD_KSNSYA = :CD_KSNSYA,");
             sql.AppendLine("    CD_KSNKINO = :CD_KSNKINO");
             sql.AppendLine("WHERE");
-            sql.AppendLine("      CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("      CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sql.AppendLine("  AND KB_ACTION IN");
             sql.AppendLine("      (");
@@ -109,6 +110,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sql.ToString();
 
             // パラメータ設定
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
             cmd.Add(":DEFAULT_KB_ACTION", L3Constant.DB.KB_ACTION.OFFICE_IN);
@@ -138,10 +140,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 FROM
                   TVWL313M
                 WHERE
-                      CD_KAISYA = :CD_KAISYA
+                      CD_HANBAITEN = :CD_HANBAITEN
+                  AND CD_KAISYA = :CD_KAISYA
                   AND CD_TENPO  = :CD_TENPO";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 

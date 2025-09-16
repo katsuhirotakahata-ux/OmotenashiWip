@@ -45,17 +45,20 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT * ");
                 sql.AppendLine("   FROM TVWL003M T1 ");
                 sql.AppendLine("  INNER JOIN TVWL032M T2 ");
-                sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("     ON T1.CD_HANBAITEN = T2.CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_GMBLOCK = T2.CD_GMBLOCK ");
                 sql.AppendLine("    AND T1.CD_SETTING = T2.CD_SETTING ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("  ORDER BY T2.NO_DISPODR ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -93,7 +96,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("   , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("   , T1.CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine(" WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine(" WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("   AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND T1.CD_GMBLOCK = :CD_GMBLOCK ");
                 sql.AppendLine("   AND T1.CD_SETTING = :CD_SETTING ");
@@ -101,6 +105,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_GMBLOCK", cdGmblock);
