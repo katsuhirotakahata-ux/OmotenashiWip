@@ -24,14 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>trueまたはfalse</returns>
         public string CheckHanbaitenCode(string[] args)
         {
-
-            // 引数の存在チェック
-            if (args == null || !args.Any())
-            {
-                return string.Empty;
-            }
-
-            // --dirを探す処理
+            // 引数のargsから販売店コードを取得
             string hanbaitenCd = args.FirstOrDefault(value => value.StartsWith("--dir="))?.Substring("--dir=".Length);
 
             if (string.IsNullOrEmpty(hanbaitenCd))
