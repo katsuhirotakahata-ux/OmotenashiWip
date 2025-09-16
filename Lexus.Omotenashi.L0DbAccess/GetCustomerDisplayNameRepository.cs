@@ -36,16 +36,19 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , TVWL010T.KJ_OKYAKUM "
               + "     , (SELECT TVWL101T.CD_YOYAKU "
               + "          FROM TVWL101T "
-              + "         WHERE TVWL101T.CD_CSTMR = TVWL010T.CD_CSTMR "
+              + "         WHERE TVWL101T.CD_HANBAITEN = TVWL010T.CD_HANBAITEN "
+              + "           AND TVWL101T.CD_CSTMR = TVWL010T.CD_CSTMR "
               + "           AND (KB_DELETE IS NULL "
               + "            OR KB_DELETE = '0') "
               + "           AND ROWNUM = '1') "
               + "            AS CD_YOYAKU "
               + "  FROM TVWL010T "
-              + " WHERE TVWL010T.CD_CSTMR = :CD_CSTMR ";
+              + " WHERE TVWL010T.CD_HANBAITEN = :CD_HANBAITEN "
+              + "   AND TVWL010T.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_CSTMR", cstmrCd);
 
             var dt = new DataTable();

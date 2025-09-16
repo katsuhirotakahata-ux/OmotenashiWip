@@ -45,8 +45,10 @@ namespace Lexus.Omotenashi.BC9L09909DBAccess.Repository
             sql.AppendLine("SELECT FL_ONLN_FAIL        ");
             sql.AppendLine("     , TO_CHAR(DT_KEKKA_KOSIN, 'yyyy/MM/dd HH24:MI:SS') AS DT_KEKKA_KOSIN ");
             sql.AppendLine("  FROM TVWL041T               ");
-            sql.AppendLine(" WHERE KB_SYSTEM = :KB_SYSTEM ");
+            sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("   AND KB_SYSTEM = :KB_SYSTEM ");
             cmd.CommandText = sql.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":KB_SYSTEM", Constant.TVWL041TConst.KB_SYSTEM_AI21);
 
             DataTable dt = new DataTable();
@@ -79,13 +81,15 @@ namespace Lexus.Omotenashi.BC9L09909DBAccess.Repository
             sb.AppendLine("     , MJ_SETTING   ");
             sb.AppendLine("     , MJ_SETVALUE  ");
             sb.AppendLine("  FROM TVWL003M     ");
-            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA  ");
+            sb.AppendLine(" WHERE CD_HANBAITEN  = :CD_HANBAITEN  ");
+            sb.AppendLine("   AND CD_KAISYA  = :CD_KAISYA  ");
             sb.AppendLine("   AND CD_TENPO   = :CD_TENPO   ");
             sb.AppendLine("   AND CD_GMBLOCK = :CD_GMBLOCK ");
             sb.AppendLine("   AND CD_SETTING = :CD_SETTING ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_GMBLOCK", gmblockCd);

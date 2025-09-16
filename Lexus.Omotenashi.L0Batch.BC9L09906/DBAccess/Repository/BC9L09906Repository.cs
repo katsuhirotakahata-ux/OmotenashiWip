@@ -67,7 +67,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                       FL_ONLN_FAIL
                     , DT_KEKKA_KOSIN
                 FROM TVWL041T
-                WHERE KB_SYSTEM = :KB_SYSTEM
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                AND KB_SYSTEM = :KB_SYSTEM
             ";
 
             DataTable dt = new DataTable();
@@ -75,6 +76,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             {
                 cmd.CommandText = sql;
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":KB_SYSTEM", TVWL041TConst.KB_SYSTEM_AI21);
 
                 this.Fill(dt, cmd);

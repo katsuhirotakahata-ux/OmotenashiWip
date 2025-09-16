@@ -45,7 +45,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(",DT_KOSIN = :DT_KOSIN ");
                         sb.AppendLine(",CD_KSNKINO = :CD_KSNKINO ");
                         sb.AppendLine(" WHERE");
-                        sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                        sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+                        sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
                         sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
                         sb.AppendLine(" AND CD_SRCSYS = :CD_SRCSYS");
                         command.CommandText = sb.ToString();
@@ -54,6 +55,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":DT_LASTUPDATE_FROM", DateTime.Parse(dto.DtLastUpdatefrom));
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                         command.Add(":CD_KAISYA", dto.CdKaisya);
                         command.Add(":CD_TENPO", dto.CdTenpo);
                         command.Add(":CD_SRCSYS", dto.CdSrcsys);

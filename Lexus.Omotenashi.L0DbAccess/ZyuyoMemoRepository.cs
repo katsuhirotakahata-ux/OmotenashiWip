@@ -43,10 +43,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , T1.KB_NOSYASYU");
                 sql.AppendLine("  FROM TVWL010T T0");
                 sql.AppendLine("  LEFT JOIN TVWL011T T1");
-                sql.AppendLine("  ON T0.CD_CSTMR=T1.CD_CSTMR");
-                sql.AppendLine(" WHERE T0.CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("  ON  T0.CD_HANBAITEN = T1.CD_HANBAITEN");
+                sql.AppendLine("  AND T0.CD_CSTMR = T1.CD_CSTMR");
+                sql.AppendLine(" WHERE T0.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("   AND T0.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND T0.CD_CSTMR = :CD_CSTMR");
                 command.CommandText = sql.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_CSTMR", cdCstmr);
                 var dt = new DataTable();
@@ -85,9 +88,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , T1.KB_NOSYASYU");
                 sql.AppendLine("  FROM TVWL010T T0");
                 sql.AppendLine("  LEFT JOIN TVWL011T T1");
-                sql.AppendLine("  ON T0.CD_CSTMR=T1.CD_CSTMR");
-                sql.AppendLine(" WHERE T0.CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND T0.CD_CSTMR  IN 　(");
+                sql.AppendLine("  ON  T0.CD_HANBAITEN = T1.CD_HANBAITEN");
+                sql.AppendLine("  AND T0.CD_CSTMR = T1.CD_CSTMR");
+                sql.AppendLine(" WHERE T0.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("   AND T0.CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND T0.CD_CSTMR  IN (");
                 for (int i = 0; i < cdCstmr.Count; i++)
                 {
                     sql.Append(cdCstmr[i].ToString());
@@ -98,6 +103,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
                 sql.AppendLine("   ) ");
                 command.CommandText = sql.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 var dt = new DataTable();
                 this.Fill(dt, command);

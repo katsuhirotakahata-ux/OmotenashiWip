@@ -42,8 +42,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",MJ_MOKUA");
             sb.AppendLine(",MJ_MOKUP");
             sb.AppendLine(" FROM TVWL103M ");
-            sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
-            sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" WHERE CD_HANBAITEN=:CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA=:CD_KAISYA");
+            sb.AppendLine(" AND CD_TENPO=:CD_TENPO");
 
             // 表示用の来店目的名称の取り方はサービスカテゴリマスタＤＢのカテゴリ名称の取り方と同じにする
             if (isLexus || (!isLexus && CD_Teitensb == L1Constant.TVWL103MConst.CD_TEITENSB.NotSet))
@@ -58,6 +59,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             

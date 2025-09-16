@@ -44,10 +44,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",DT_LASTUPDATE_FROM");
             sb.AppendLine(",DT_LASTUPDATE_TO");
             sb.AppendLine(" FROM TVWL102T ");
-            sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
-            sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" WHERE CD_HANBAITEN=:CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA=:CD_KAISYA");
+            sb.AppendLine(" AND CD_TENPO=:CD_TENPO");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             DataTable dt = new DataTable();
@@ -77,18 +79,20 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",DT_LASTUPDATE_FROM");
             sb.AppendLine(",DT_LASTUPDATE_TO");
             sb.AppendLine(" FROM TVWL102T ");
+            sb.AppendLine(" WHERE CD_HANBAITEN=:CD_HANBAITEN");
             if (searchCondition.Count > 0)
             {
-                sb.AppendLine(" WHERE (CD_KAISYA, CD_TENPO) IN ((:CD_KAISYA, :CD_TENPO)," + string.Join(",", searchCondition) + ")");
+                sb.AppendLine(" AND (CD_KAISYA, CD_TENPO) IN ((:CD_KAISYA, :CD_TENPO)," + string.Join(",", searchCondition) + ")");
             }
             else
             {
-                sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
-                sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
+                sb.AppendLine(" AND CD_KAISYA=:CD_KAISYA");
+                sb.AppendLine(" AND CD_TENPO=:CD_TENPO");
             }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", COMMON_CD_KAISYA_TENPO.PadRight(2));
             command.Add(":CD_TENPO", COMMON_CD_KAISYA_TENPO.PadRight(3));
             DataTable dt = new DataTable();

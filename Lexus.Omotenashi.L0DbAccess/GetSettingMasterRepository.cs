@@ -34,12 +34,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
             sb.AppendLine(" FROM TVWL003M");
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
             sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_GMBLOCK", gmblockCd);
@@ -66,13 +68,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
             sb.AppendLine(" FROM TVWL003M");
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
             sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
             sb.AppendLine(" AND CD_SETTING = :CD_SETTING");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_GMBLOCK", gmblockCd);
@@ -113,12 +117,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      , DT_KOSIN     = SYSTIMESTAMP ");
                 sb.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA   ");
                 sb.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO  ");
-                sb.AppendLine("  WHERE CD_KAISYA    = :CD_KAISYA   ");
+                sb.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN   ");
+                sb.AppendLine("    AND CD_KAISYA    = :CD_KAISYA   ");
                 sb.AppendLine("    AND CD_TENPO     = :CD_TENPO    ");
                 sb.AppendLine("    AND CD_GMBLOCK   = :CD_GMBLOCK  ");
                 sb.AppendLine("    AND CD_SETTING   = :CD_SETTING  ");
 
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_GMBLOCK", gmblockCd);
