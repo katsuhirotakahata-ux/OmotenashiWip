@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L3Batch
         static MC9L30343ServiceContext ServiceContext = new MC9L30343ServiceContext("MC9L30343");
 
         // 販売店コード
-        static string _hanbaitenCd;
+        private static string _hanbaitenCd;
 
         static void Main(string[] args)
         {
