@@ -124,16 +124,19 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(" C2.DD_SEINEN");                 //顧客付加DB.生年月日
 
-            sb.AppendLine(" FROM TBAZ000M@ai21j C1");
-            sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
+            sb.AppendLine(" FROM TBAZ000M C1");
+            sb.AppendLine(" LEFT JOIN TBAZ001M C2 ON C2.CD_HANBAITEN=C1.CD_HANBAITEN ");
+            sb.AppendLine("      AND C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
 
             sb.AppendLine(" WHERE ");
-            sb.AppendLine("   C1.CD_KAISYA = :CD_Kaisya");
+            sb.AppendLine("   C1.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND C1.CD_KAISYA = :CD_Kaisya");
             sb.AppendLine(" AND C1.CD_OKYAKU = :CD_OKYAKU");
             sb.AppendLine(" AND C1.KB_KYAMASYO != '1'");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Okyaku", CD_Okyaku);
 
@@ -176,16 +179,19 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" SELECT");
             sb.AppendLine(" C2.DD_SEINEN");                 //顧客付加DB.生年月日
 
-            sb.AppendLine(" FROM TBTEC04G@ai21j C1");
-            sb.AppendLine(" LEFT JOIN TBTEC08G@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
+            sb.AppendLine(" FROM TBTEC04G C1");
+            sb.AppendLine(" LEFT JOIN TBTEC08G C2 ON C2.CD_HANBAITEN=C1.CD_HANBAITEN ");
+            sb.AppendLine("      AND C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
 
             sb.AppendLine(" WHERE ");
-            sb.AppendLine("   C1.CD_KAISYA=:CD_Kaisya");
+            sb.AppendLine("   C1.CD_HANBAITEN=:CD_HANBAITEN");
+            sb.AppendLine(" AND C1.CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND C1.CD_OKYAKU = :CD_Okyaku");
             sb.AppendLine(" AND C1.KB_KYAMASYO != '1'");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Okyaku", CD_Okyaku);
 
@@ -244,12 +250,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             string sql =
                 "SELECT t1.DD_SEINEN DD_SEINEN "
-              + "FROM TBAZ016M@ai21j t1 "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "FROM TBAZ016M t1 "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
@@ -259,13 +267,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             foreach (DataRow field in dt.Rows)
             {
                 string birthday = field[0].ToString();
-                if (birthday != "00000000") 
+                if (birthday != "00000000")
                 {
                     lstFamilyBirthday.Add(birthday);
                 }
             }
             return lstFamilyBirthday;
-            
+
         }
         
         /// <summary>
@@ -282,12 +290,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             string sql =
                 "SELECT t1.DD_SEINEN DD_SEINEN "
-              + "FROM TBTEC10G@ai21j t1 "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "FROM TBTEC10G t1 "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
