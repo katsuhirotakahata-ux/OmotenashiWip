@@ -2525,8 +2525,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
             sql.AppendLine("          ON T13.CD_HANBAITEN = T10_2.CD_HANBAITEN AND T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sql.AppendLine("    WHERE");
-            sql.AppendLine("      T11.CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("　    AND T10.CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("      T10.CD_HANBAITEN = :CD_HANBAITEN");
             sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
 
