@@ -24,8 +24,11 @@ namespace Lexus.Omotenashi.L3Batch
 {
     class NoticeWorkWarningBatch
     {
+        // 販売店コード
+        static private string _hanbaitenCd;
+
         //サービスコンテキスト生成
-        static L3ServiceContext l3ServiceContext = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+        static L3ServiceContext l3ServiceContext = new L3ServiceContext("MC9L30340");
 
         private const string FUNC_ID = "MC9L30340";
 
@@ -41,7 +44,15 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+                l3ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+                _hanbaitenCd = hanbaitenCd;
 
                 List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
@@ -192,7 +203,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model data)
         {
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340", _hanbaitenCd);
 
             try
             {
@@ -251,7 +262,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeWorkTien(CommonParameter commonParam, MC9L30340Model data)
         {
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340", _hanbaitenCd);
 
             try
             {
@@ -314,7 +325,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeWorkCompbrf(CommonParameter commonParam, MC9L30340Model data)
         {
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340", _hanbaitenCd);
 
             try
             {
@@ -380,7 +391,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeTeitya(CommonParameter commonParam, MC9L30340Model data)
         {
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340", _hanbaitenCd);
 
             try
             {
@@ -448,7 +459,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeFirstTeitya(CommonParameter commonParam, MC9L30340Model data)
         {
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340", _hanbaitenCd);
 
             try
             {
