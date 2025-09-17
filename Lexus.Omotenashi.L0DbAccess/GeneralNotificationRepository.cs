@@ -788,8 +788,6 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("LEFT JOIN TVWL101T T101 --来店予定リストDB");
                 sql.AppendLine("       ON T101.CD_HANBAITEN = V225.CD_HANBAITEN");
                 sql.AppendLine("       AND T101.CD_KAISYA = V225.CD_KAISYA");
-                sql.AppendLine("       ON T101.CD_HANBAITEN = V225.CD_HANBAITEN");
-                sql.AppendLine("       AND T101.CD_KAISYA = V225.CD_KAISYA");
                 sql.AppendLine("       AND T101.CD_TENPO = V225.CD_TENPO");
                 sql.AppendLine("       AND T101.CD_RTT = V225.CD_RTT");
                 sql.AppendLine("WHERE V225.CD_HANBAITEN   = :CD_HANBAITEN");
@@ -857,8 +855,6 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("                WHERE");
                 sql.AppendLine("                    T303.CD_HANBAITEN = T310.CD_HANBAITEN");
                 sql.AppendLine("                    AND T303.CD_KAISYA = T310.CD_KAISYA");
-                sql.AppendLine("                    T303.CD_HANBAITEN = T310.CD_HANBAITEN");
-                sql.AppendLine("                    AND T303.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("                    AND T303.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("                    AND T303.CD_RTT = T310.CD_RTT");
                 sql.AppendLine("                    AND T303.CD_CSTMR = T303.CD_CSTMR");
@@ -869,8 +865,6 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("LEFT JOIN TVWL240V V240 --来店リストView");
                 sql.AppendLine("       ON V240.CD_HANBAITEN = T310.CD_HANBAITEN");
                 sql.AppendLine("       AND V240.CD_KAISYA = T310.CD_KAISYA");
-                sql.AppendLine("       ON V240.CD_HANBAITEN = T310.CD_HANBAITEN");
-                sql.AppendLine("       AND V240.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND V240.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND V240.CD_RTT = T310.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL301M M301 --店内エリアマスタ");
@@ -879,8 +873,6 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("       AND M301.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND M301.CD_TAREA = T310.CD_TAREA");
                 sql.AppendLine("LEFT JOIN TVWL302M M302 --店内エリアテーブルマスタ");
-                sql.AppendLine("       ON M302.CD_HANBAITEN = T310.CD_HANBAITEN");
-                sql.AppendLine("       AND M302.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       ON M302.CD_HANBAITEN = T310.CD_HANBAITEN");
                 sql.AppendLine("       AND M302.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND M302.CD_TENPO = T310.CD_TENPO");
@@ -897,7 +889,6 @@ INNER JOIN TVWL320T WORKT
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
@@ -953,7 +944,6 @@ INNER JOIN TVWL320T WORKT
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
@@ -1052,7 +1042,6 @@ INNER JOIN TVWL320T WORKT
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
