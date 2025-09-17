@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string CheckHanbaitenCode(string[] args)
         {
             // 引数のargsから販売店コードを取得
-            string hanbaitenCd = args.FirstOrDefault(value => value.StartsWith("--dir="))?.Substring("--dir=".Length);
+            string hanbaitenCd = args.FirstOrDefault(value => value.StartsWith("--dlr="))?.Substring("--dlr=".Length);
 
             if (string.IsNullOrEmpty(hanbaitenCd))
             {
