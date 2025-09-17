@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 			try
 			{
 				//ディレクトリ一覧を取得
-				directories = Directory.GetDirectories(Path.Combine(gCameraPicturePath, kaisyaCd, tenpoCd), "*");
+				directories = Directory.GetDirectories(Path.Combine(gCameraPicturePath, this.ServiceContext.HanbaitenCd , kaisyaCd, tenpoCd), "*");
 				foreach (var directory in directories)
 				{
 					//保存基準日付と比較。同じor古い:true
