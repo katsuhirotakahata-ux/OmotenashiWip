@@ -35,6 +35,13 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                 //サービスコンテキスト生成
                 L0ServiceContext context = new L0ServiceContext(FUNC_ID);
 
+                // 販売店コード存在チェック
+                var hanbaitenCd = context.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+                // 販売店コードを取得
+                context.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+
                 try
                 {
                     //処理対象の会社コード、店鋪コードのリストを取得
