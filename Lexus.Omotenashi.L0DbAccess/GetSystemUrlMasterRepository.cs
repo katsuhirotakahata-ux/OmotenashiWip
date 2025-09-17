@@ -44,7 +44,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" KB_URL, MJ_URL");
             sb.AppendLine(" FROM TVWL037M");
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine(" AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND CD_TENPO IN(:CD_TENPO, :CD_TENPO_COMMON) ");
             sb.AppendLine(" AND KB_URL = :KB_URL");
             sb.AppendLine(" ORDER BY CD_TENPO desc");
@@ -52,6 +53,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //取得条件
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             command.Add(":CD_TENPO_COMMON", L0Constant.TVWL037MConst.CommonTenpoCode);

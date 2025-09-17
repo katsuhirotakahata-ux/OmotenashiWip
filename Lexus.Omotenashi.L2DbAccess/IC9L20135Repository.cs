@@ -48,29 +48,34 @@ SELECT TRIM(MAIN.CD_GETO)         AS CD_GCAMERA
      , MAIN.CD_PAREA
      , CAMERA.FL_SELECT
   FROM (
-           SELECT CAMERAM.CD_KAISYA
+           SELECT CAMERAM.CD_HANBAITEN
+                , CAMERAM.CD_KAISYA
                 , CAMERAM.CD_TENPO
                 , CAMERAM.CD_GETO
                 , CAMERAM.MJ_GCAMERANM 
                 , MIN(CAMERAM.NO_DISPODR) AS NO_DISPODR 
                 , CAMERAM.CD_PAREA 
              FROM TVWL201M CAMERAM
-            WHERE CAMERAM.CD_KAISYA = :CD_KAISYA  
+            WHERE CAMERAM.CD_HANBAITEN = :CD_HANBAITEN  
+              AND CAMERAM.CD_KAISYA = :CD_KAISYA  
               AND CAMERAM.CD_TENPO  = :CD_TENPO 
-         GROUP BY CAMERAM.CD_KAISYA
+         GROUP BY CAMERAM.CD_HANBAITEN
+                , CAMERAM.CD_KAISYA
                 , CAMERAM.CD_TENPO
                 , CAMERAM.CD_GETO 
                 , CAMERAM.MJ_GCAMERANM 
                 , CAMERAM.CD_PAREA 
      ) MAIN
    LEFT JOIN TVWL230T CAMERA
-          ON CAMERA.CD_KAISYA  = MAIN.CD_KAISYA
+          ON CAMERA.CD_HANBAITEN  = MAIN.CD_HANBAITEN
+         AND CAMERA.CD_KAISYA  = MAIN.CD_KAISYA
          AND CAMERA.CD_TENPO   = MAIN.CD_TENPO
          AND CAMERA.CD_GCAMERA = MAIN.CD_GETO
          AND CAMERA.CD_SYAIN   = :CD_SYAIN
     ORDER BY NO_DISPODR
 ";
 
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_SYAIN", shainCd);

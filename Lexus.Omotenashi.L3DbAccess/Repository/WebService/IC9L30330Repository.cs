@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             var sb = new StringBuilder();
             sb.AppendLine("-- 近辺エリア顧客情報一覧取得(IC9L30330)                                                    ");
             sb.AppendLine("SELECT                                                                                      ");
+            sb.AppendLine("  L310T.CD_HANBAITEN,                                                                           ");
             sb.AppendLine("  L310T.CD_TAREA,                                                                           ");
             sb.AppendLine("  L301M.MJ_TANAMEA,                                                                         ");
             sb.AppendLine("  L310T.CD_TABLENO,                                                                         ");
@@ -57,16 +58,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("FROM                                                                                        ");
             sb.AppendLine("  TVWL310T L310T                                                                            ");
             sb.AppendLine("INNER JOIN TVWL301M L301M                                                                   ");
-            sb.AppendLine("        ON L310T.CD_KAISYA = L301M.CD_KAISYA                                                ");
+            sb.AppendLine("        ON L310T.CD_HANBAITEN = L301M.CD_HANBAITEN                                                ");
+            sb.AppendLine("       AND L310T.CD_KAISYA = L301M.CD_KAISYA                                                ");
             sb.AppendLine("       AND L310T.CD_TENPO  = L301M.CD_TENPO                                                 ");
             sb.AppendLine("       AND L310T.CD_TAREA  = L301M.CD_TAREA                                                 ");
             sb.AppendLine("LEFT JOIN TVWL240V L240V                                                                    ");
-            sb.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT                                                       ");
+            sb.AppendLine("       ON L310T.CD_HANBAITEN = L240V.CD_HANBAITEN                                                       ");
+            sb.AppendLine("       AND L310T.CD_RTT = L240V.CD_RTT                                                       ");
             sb.AppendLine("LEFT JOIN TVWL241V L241V                                                                    ");
-            sb.AppendLine("       ON L240V.CD_RTT   = L241V.CD_RTT                                                     ");
+            sb.AppendLine("       ON L240V.CD_HANBAITEN   = L241V.CD_HANBAITEN                                                     ");
+            sb.AppendLine("      AND L240V.CD_RTT   = L241V.CD_RTT                                                     ");
             sb.AppendLine("      AND L310T.CD_CSTMR = L241V.CD_CSTMR                                                   ");
             sb.AppendLine("WHERE                                                                                       ");
-            sb.AppendLine("      L310T.CD_KAISYA = :CD_KAISYA                                                          ");
+            sb.AppendLine("      L310T.CD_HANBAITEN = :CD_HANBAITEN                                                          ");
+            sb.AppendLine("  AND L310T.CD_KAISYA = :CD_KAISYA                                                          ");
             sb.AppendLine("  AND L310T.CD_TENPO  = :CD_TENPO                                                           ");
             if (!string.IsNullOrEmpty(tAreaCd))
             {
@@ -83,6 +88,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
             cmd.CommandText = sb.ToString();
 
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);            
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);

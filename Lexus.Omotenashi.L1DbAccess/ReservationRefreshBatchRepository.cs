@@ -63,13 +63,16 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",C.KJ_KYAYOBI1 KB_KYAYOBI1");                                    //おもてなし_顧客基本.顧客予備区分値1
             sb.AppendLine(",C.KJ_KYAYOBI2 KB_KYAYOBI2");                                    //おもてなし_顧客基本.顧客予備区分値2
             sb.AppendLine(" FROM TVWL101T S ");
-            sb.AppendLine(" JOIN TVWL010T C ON C.CD_CSTMR = S.CD_CSTMR");
+            sb.AppendLine(" JOIN TVWL010T C ON C.CD_HANBAITEN = S.CD_HANBAITEN");
+            sb.AppendLine(" AND C.CD_CSTMR = S.CD_CSTMR");
 
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" WHERE S.CD_HANBAITEN=:CD_hanbaiten");
+            sb.AppendLine(" AND S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
             sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_hanbaiten", this.HanbaitenCd);
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_NowDate1", DD_CurrentDate);

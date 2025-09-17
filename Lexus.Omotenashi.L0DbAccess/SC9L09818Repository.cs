@@ -34,13 +34,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 FROM
                   TVWL221M
                 WHERE
-                      CD_KAISYA = :CD_KAISYA
+                      CD_HANBAITEN = :CD_HANBAITEN
+                  AND CD_KAISYA = :CD_KAISYA
                   AND CD_TENPO  = :CD_TENPO
                   AND NO_DISPODR IS NOT NULL
                 ORDER BY
                       NO_DISPODR ASC";
 
-
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -71,7 +72,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         + "      ,CD_KSNKINO      = :CD_KSNKINO "
                         + "      ,NO_DISPODR      = :NO_DISPODR "
                         + "WHERE "
-                        + "       CD_KAISYA       = :CD_KAISYA "
+                        + "       CD_HANBAITEN    = :CD_HANBAITEN "
+                        + "AND    CD_KAISYA       = :CD_KAISYA "
                         + "AND    CD_TENPO        = :CD_TENPO "
                         + "AND    CD_MOKUTEKI     = :CD_MOKUTEKI "
                         + "AND    CD_MOKUTEKI     < 100 ";
@@ -80,6 +82,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Transaction = tx;
             command.CommandText = sql;
 
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_MOKUTEKI", cdMokuteki);
@@ -100,7 +103,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public void DeleteMokutekiMaster(string cdKaisya, string cdTenpo, DbTransaction tx)
         {
             string sql = "DELETE FROM TVWL221M "
-                + "WHERE CD_KAISYA    = :CD_KAISYA "
+                + "WHERE CD_HANBAITEN    = :CD_HANBAITEN "
+                + "AND CD_KAISYA    = :CD_KAISYA "
                 + "AND CD_TENPO       = :CD_TENPO "
                 + "AND CD_MOKUTEKI    > 99 ";
 
@@ -108,6 +112,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Transaction = tx;
             command.CommandText = sql;
 
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             this.ExecuteNonQuery(command);

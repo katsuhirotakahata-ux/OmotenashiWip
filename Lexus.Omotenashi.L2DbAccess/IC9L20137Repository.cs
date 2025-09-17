@@ -51,11 +51,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                sql.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -98,11 +100,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                             sql1.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
                             sql1.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
                             sql1.AppendLine("WHERE");
-                            sql1.AppendLine("  CD_CSTMR = :CD_CSTMR");
+                            sql1.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                            sql1.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
 
                             command.CommandText = sql1.ToString();
                             
                             // パラメータ構築
+                            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                             command.Add(":NO_KAOTUTI", IdKaoTouroku);
                             command.Add(":CD_CSTMR", IdCustomer);
                             command.Add(":CD_KSNSYA", this.UserId);
@@ -128,12 +132,14 @@ namespace Lexus.Omotenashi.L2DbAccess
                                 sql2.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
                                 sql2.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
                                 sql2.AppendLine("WHERE");
-                                sql2.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                                sql2.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                                sql2.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
 
                                 command.CommandText = sql2.ToString();
 
                                 // パラメータ構築
                                 command.Parameters.Clear();
+                                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                                 command.Add(":CD_KAOTOROKU", IdKaoTouroku);
                                 command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete);
                                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
@@ -195,11 +201,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                sql.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
                 command.Add(":CD_KAOTOROKU", IdKaoTouroku);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -232,11 +240,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  CD_KAOHTT = :CD_KAOHTT");
+                sql.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND CD_KAOHTT = :CD_KAOHTT");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAOHTT", IdNonNotification);
                 command.Add(":CD_KAOTOROKU", IdKaoTouroku);
                 command.Add(":CD_KSNSYA", this.UserId);

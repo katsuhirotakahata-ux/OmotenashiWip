@@ -214,12 +214,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO   ");
                     sql.AppendLine("      , KB_SYUTOKU   = :KB_SYUTOKU   ");
                     sql.AppendLine("      , KB_SYRYSKBT  = :KB_SYRYSKBT   ");
-                    sql.AppendLine("  WHERE CD_VCL = :CD_VCL  ");
+                    sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN  ");
+                    sql.AppendLine("    AND CD_VCL = :CD_VCL  ");
                     sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
                     command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
                     command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
@@ -309,7 +311,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL011T");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
                 sb.AppendLine("  AND KJ_RIKUSIM  = :KJ_RIKUSIM ");
                 sb.AppendLine("  AND KB_NOSYASYU = :KB_NOSYASYU");
                 sb.AppendLine("  AND CD_NOGYOTAID = :CD_NOGYOTAID");
@@ -320,6 +323,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 
 
                 command.CommandText = sb.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_CSTMR", dto.CdCstmr);
                 string keyRikusimKj = (dto.KjRikusim ?? string.Empty).Trim();
                 keyRikusimKj = ChangeValue(keyRikusimKj,8);

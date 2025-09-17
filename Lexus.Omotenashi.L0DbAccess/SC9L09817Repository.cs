@@ -54,7 +54,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT * ");
                 sql.AppendLine(" FROM TVWL046T ");
                 sql.AppendLine(" WHERE ");
-                sql.AppendLine("   CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND DT_SYUTURYOKU BETWEEN :DD_SYUTURYOKUST AND :DD_SYUTURYOKUED ");
                 sql.AppendLine("   AND CD_SYUTURYOKU LIKE :CD_SYUTURYOKU ");
@@ -92,6 +93,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":DD_SYUTURYOKUST", startDate.ToString());

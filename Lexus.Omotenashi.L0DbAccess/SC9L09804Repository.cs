@@ -45,7 +45,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
                 sql.AppendLine("   FROM TVWL231M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("  ORDER BY ");
                 sql.AppendLine("        NU_DISPORDR ");
@@ -53,6 +54,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -79,16 +81,19 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.* ");
                 sql.AppendLine("   FROM TVWL224V T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_YAKUSYOKU IS NOT NULL ");
                 sql.AppendLine("  ORDER BY ");
-                sql.AppendLine("        T1.NO_GROUP ");
+                sql.AppendLine("        T1.CD_HANBAITEN ");
+                sql.AppendLine("      , T1.NO_GROUP ");
                 sql.AppendLine("      , T1.NO_DISPODR ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -116,13 +121,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.* ");
                 sql.AppendLine("   FROM TVWL224V T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain.PadRight(6));
@@ -151,13 +158,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
                 sql.AppendLine("   FROM TVWL224V T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_SYAIN = :CD_SYAIN ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_SYAIN", cdSyain);
                 command.Add(":CD_TENPO", cdTenpo);
@@ -186,12 +195,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine(" SELECT *  ");
                 sql.AppendLine("   FROM TVWL001M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_SYAIN", cdSyain);
 
@@ -210,11 +221,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT CD_SYAIN, KJ_SYAINMEI,MJ_YAKUSYOKU,SYAINSEIYAKU ");
                 sql.AppendLine("   FROM TVWL224V  ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -252,12 +265,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" MERGE INTO TVWL001M T1 ");
                 sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
+                sql.AppendLine("       SELECT :CD_HANBAITEN AS CD_HANBAITEN ");
+                sql.AppendLine("            , :CD_KAISYA AS CD_KAISYA ");
                 sql.AppendLine("            , :CD_SYAIN AS CD_SYAIN ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
-                sql.AppendLine("              T1.CD_KAISYA = T2.CD_KAISYA  ");
+                sql.AppendLine("              T1.CD_HANBAITEN = T2.CD_HANBAITEN  ");
+                sql.AppendLine("          AND T1.CD_KAISYA = T2.CD_KAISYA  ");
                 sql.AppendLine("          AND T1.CD_SYAIN = T2.CD_SYAIN ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
@@ -328,12 +343,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" MERGE INTO TVWL223M T1 ");
                 sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
+                sql.AppendLine("       SELECT :CD_HANBAITEN AS CD_HANBAITEN ");
+                sql.AppendLine("            , :CD_KAISYA AS CD_KAISYA ");
                 sql.AppendLine("            , :CD_SYAIN AS CD_SYAIN ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
-                sql.AppendLine("              T1.CD_KAISYA = T2.CD_KAISYA  ");
+                sql.AppendLine("              T1.CD_HANBAITEN = T2.CD_HANBAITEN  ");
+                sql.AppendLine("          AND T1.CD_KAISYA = T2.CD_KAISYA  ");
                 sql.AppendLine("          AND T1.CD_SYAIN = T2.CD_SYAIN ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
@@ -419,12 +436,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" MERGE INTO TVWL222M T1 ");
                 sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
+                sql.AppendLine("       SELECT :CD_HANBAITEN AS CD_HANBAITEN ");
+                sql.AppendLine("            , :CD_KAISYA AS CD_KAISYA ");
                 sql.AppendLine("            , :CD_SYAIN AS CD_SYAIN ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
-                sql.AppendLine("              T1.CD_KAISYA = T2.CD_KAISYA  ");
+                sql.AppendLine("              T1.CD_HANBAITEN = T2.CD_HANBAITEN  ");
+                sql.AppendLine("          AND T1.CD_KAISYA = T2.CD_KAISYA  ");
                 sql.AppendLine("          AND T1.CD_SYAIN = T2.CD_SYAIN ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
@@ -595,13 +614,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL001M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_SYOZOTEN = :CD_SYOZOTEN ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_SYOZOTEN", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);
@@ -629,13 +650,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL222M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);
@@ -663,13 +686,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL223M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);

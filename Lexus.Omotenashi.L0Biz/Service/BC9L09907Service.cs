@@ -18,6 +18,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
     class BC9L09907Service : BaseService<L0ServiceContext, L0DbAccessContext>, IBC9L09907Service
     {
         /// <summary>
+        /// 販売店コード置換キーワード
+        /// </summary>
+        private const string CD_HANBAITEN = ":CD_HANBAITEN";
+
+        /// <summary>
         /// 会社コード置換キーワード
         /// </summary>
         private const string CD_KAISYA = ":CD_KAISYA";
@@ -39,13 +44,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// SQL文実行処理
         /// </summary>
+		/// <param name="cdHanbaiten">販売店コード</param>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="sqlStr">SQL文</param>
-        public void SQLImplement(string cdKaisya, string cdTenpo, string sqlStr)
+        public void SQLImplement(string cdHanbaiten, string cdKaisya, string cdTenpo, string sqlStr)
         {
             //実行件数
             int ret = 0;
+            //販売店コード置換
+            sqlStr = sqlStr.Replace(CD_HANBAITEN, "'" + cdHanbaiten + "'");
             //会社コード置換
             sqlStr = sqlStr.Replace(CD_KAISYA, "'" + cdKaisya + "'");
             //店舗コード置換

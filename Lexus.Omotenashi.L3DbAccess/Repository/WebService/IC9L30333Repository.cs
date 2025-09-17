@@ -46,7 +46,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             {
                 command.CommandText = @"
     -- エリア情報一覧取得(IC9L30333)
-    SELECT MAIN.CD_TAREA
+    SELECT MAIN.CD_HANBAITEN
+         , MAIN.CD_TAREA
          , MAIN.KB_TAREA
          , MAIN.MJ_TANAME
          , MAIN.NU_DSPORDRA
@@ -57,21 +58,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
          , AREA.FL_WORKNOTI
          , AREA.FL_FLOORMOVE
       FROM (
-                    SELECT T1.CD_KAISYA
+                    SELECT T1.CD_HANBAITEN
+                         , T1.CD_KAISYA
                          , T1.CD_TENPO
                          , T1.CD_TAREA
                          , T1.KB_TAREA
                          , T1.MJ_TANAME
                          , T1.NU_DSPORDRA
-                         , CASE WHEN T1.KB_DISPCAPA = '0' THEN ''
+                         , CASE WHEN T1.KB_DISPCAPA = '0' THEN '' 
                                 ELSE TO_CHAR(COUNT(T1.CD_TAREA)) 
                                  END CAPACITY_TABLE
-                         , CASE WHEN T1.KB_DISPCAPA = '0' THEN ''
+                         , CASE WHEN T1.KB_DISPCAPA = '0' THEN '' 
                                 ELSE TO_CHAR(SUM(CASE WHEN T2.CD_KAISYA IS NULL THEN '1' ELSE '0' END)) 
                                  END EMPTY_TABLE
                          , T1.KB_MANSEKI
                       FROM (
-                                     SELECT L301M.CD_KAISYA
+                                     SELECT L301M.CD_HANBAITEN
+                                          , L301M.CD_KAISYA
                                           , L301M.CD_TENPO
                                           , L301M.CD_TAREA
                                           , L301M.KB_TAREA
@@ -79,37 +82,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                                           , L301M.KB_DISPCAPA
                                           , L301M.KB_MANSEKI
                                           , L301M.NU_DSPORDRA
-                                          , L302M.CD_TABLENO
+                                          , L302M.CD_TABLENO 
                                        FROM TVWL301M L301M
-                                  LEFT JOIN TVWL302M L302M
-                                         ON L301M.CD_KAISYA   = L302M.CD_KAISYA
-                                        AND L301M.CD_TENPO    = L302M.CD_TENPO
-                                        AND L301M.CD_TAREA    = L302M.CD_TAREA
-                                      WHERE L301M.CD_KAISYA   = :CD_KAISYA
-                                        AND L301M.CD_TENPO    = :CD_TENPO
+                                  LEFT JOIN TVWL302M L302M 
+                                         ON L301M.CD_HANBAITEN = L302M.CD_HANBAITEN 
+                                        AND L301M.CD_KAISYA = L302M.CD_KAISYA 
+                                        AND L301M.CD_TENPO = L302M.CD_TENPO 
+                                        AND L301M.CD_TAREA = L302M.CD_TAREA 
+                                      WHERE L301M.CD_HANBAITEN = :CD_HANBAITEN 
+                                        AND L301M.CD_KAISYA = :CD_KAISYA 
+                                        AND L301M.CD_TENPO = :CD_TENPO
                             ) T1
                  LEFT JOIN ( 
-                                     SELECT L310T.CD_KAISYA
+                                     SELECT L310T.CD_HANBAITEN
+                                          , L310T.CD_KAISYA
                                           , L310T.CD_TENPO
                                           , L310T.CD_TAREA
-                                          , L310T.CD_TABLENO
+                                          , L310T.CD_TABLENO 
                                        FROM TVWL310T L310T
-                                      WHERE L310T.CD_KAISYA   = :CD_KAISYA
-                                        AND L310T.CD_TENPO    = :CD_TENPO
-                                        AND L310T.KB_DELETE   = :KB_DELETE
-                                        AND L310T.DD_TAITEN IS NULL
+                                      WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN 
+                                        AND L310T.CD_KAISYA = :CD_KAISYA 
+                                        AND L310T.CD_TENPO = :CD_TENPO 
+                                        AND L310T.KB_DELETE = :KB_DELETE 
+                                        AND L310T.DD_TAITEN IS NULL 
                                         AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
                                         AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
-                                   GROUP BY L310T.CD_KAISYA
+                                   GROUP BY L310T.CD_HANBAITEN
+                                          , L310T.CD_KAISYA
                                           , L310T.CD_TENPO
                                           , L310T.CD_TAREA
                                           , L310T.CD_TABLENO
                             ) T2
-                        ON T1.CD_KAISYA  = T2.CD_KAISYA
-                       AND T1.CD_TENPO   = T2.CD_TENPO
-                       AND T1.CD_TAREA   = T2.CD_TAREA
-                       AND T1.CD_TABLENO = T2.CD_TABLENO
-                  GROUP BY T1.CD_KAISYA
+                        ON T1.CD_HANBAITEN = T2.CD_HANBAITEN 
+                       AND T1.CD_KAISYA = T2.CD_KAISYA 
+                       AND T1.CD_TENPO = T2.CD_TENPO 
+                       AND T1.CD_TAREA = T2.CD_TAREA 
+                       AND T1.CD_TABLENO = T2.CD_TABLENO 
+                  GROUP BY T1.CD_HANBAITEN
+                         , T1.CD_KAISYA
                          , T1.CD_TENPO
                          , T1.CD_TAREA
                          , T1.KB_TAREA
@@ -118,14 +128,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                          , T1.KB_MANSEKI
                          , T1.NU_DSPORDRA
          ) MAIN
- LEFT JOIN TVWL319T AREA
-        ON AREA.CD_KAISYA  = MAIN.CD_KAISYA
-       AND AREA.CD_TENPO   = MAIN.CD_TENPO
-       AND AREA.CD_TAREA   = MAIN.CD_TAREA
-       AND AREA.CD_SYAIN   = :CD_SYAIN
-  ORDER BY NU_DSPORDRA  
+ LEFT JOIN TVWL319T AREA 
+        ON AREA.CD_HANBAITEN = MAIN.CD_HANBAITEN
+       AND AREA.CD_KAISYA = MAIN.CD_KAISYA 
+       AND AREA.CD_TENPO = MAIN.CD_TENPO 
+       AND AREA.CD_TAREA = MAIN.CD_TAREA 
+       AND AREA.CD_SYAIN = :CD_SYAIN 
+  ORDER BY NU_DSPORDRA
 ";
-
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_SYAIN", shainCd);

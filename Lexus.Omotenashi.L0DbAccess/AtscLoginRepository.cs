@@ -48,12 +48,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_KAISYA, CD_TENPO CD_SYOZOTEN, CD_SYAIN, KJ_SYAINMEI "
                 + "FROM TVWL224V "
-                + "WHERE CD_KAISYA = :CD_KAISYA "
+                + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                + "  AND CD_KAISYA = :CD_KAISYA "
                 + "  AND CD_SYAIN = :CD_SYAIN "
                 + "  AND (DD_TAISYOKU IS NULL OR DD_TAISYOKU > SYSDATE) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd.PadRight(2));
             command.Add(":CD_SYAIN", syainCd.PadRight(6));
 

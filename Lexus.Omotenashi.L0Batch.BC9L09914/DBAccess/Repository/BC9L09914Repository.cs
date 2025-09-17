@@ -77,21 +77,25 @@ namespace Lexus.Omotenashi.BC9L09914DBAccess.Repository
                 sql.AppendLine("  LEFT JOIN");
                 sql.AppendLine("     TVWL225T T225");
                 sql.AppendLine("  ON ");
-                sql.AppendLine("    T101.CD_KAISYA = T225.CD_KAISYA");
+                sql.AppendLine("    T101.CD_HANBAITEN = T225.CD_HANBAITEN");
+                sql.AppendLine("    AND T101.CD_KAISYA = T225.CD_KAISYA");
                 sql.AppendLine("    AND T101.CD_TENPO = T225.CD_TENPO");
                 sql.AppendLine("    AND ( T101.CD_RTT = T225.CD_RTT OR ");
                 sql.AppendLine("        T101.CD_YOYAKU = T225.CD_YOYAKU )");
                 sql.AppendLine("  WHERE ");
-                sql.AppendLine("   ( (T101.DT_KOSIN >= TRUNC(SYSDATE-1)");
+                sql.AppendLine("        T101.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("   AND  ( (T101.DT_KOSIN >= TRUNC(SYSDATE-1)");
                 sql.AppendLine("      AND T101.DT_KOSIN < TRUNC(SYSDATE))");
                 sql.AppendLine("   OR (T225.DT_KOSIN >= TRUNC(SYSDATE-1)");
                 sql.AppendLine("      AND T225.DT_KOSIN < TRUNC(SYSDATE)))");
                 sql.AppendLine("   AND  ( T101.CD_RTT IS NOT NULL");
                 sql.AppendLine("   OR T225.CD_YOYAKU  IS NOT NULL )");
+                sql.AppendLine("   AND T101.CD_HANBAITEN = :CD_HANBAITEN");
                 sql.AppendLine("    ORDER BY  T101.DT_KOSIN,");
                 sql.AppendLine("    T101.CD_KAISYA,");
                 sql.AppendLine("    T101.CD_TENPO");
                 command.CommandText = sql.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 // 実行
                 this.Fill(dt, command);
             }

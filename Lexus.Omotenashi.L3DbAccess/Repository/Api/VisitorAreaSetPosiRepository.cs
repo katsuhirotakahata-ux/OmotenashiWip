@@ -38,7 +38,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         L310T.CD_KSNKINO = :ksnkinoCd,
                         L310T.CD_KSNSYA  = :ksnsyaCd
                       WHERE
-                            L310T.CD_KAISYA = :kaisyaCd
+                            L310T.CD_HANBAITEN = :hanbaitenCd
+                        AND L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.CD_RTT    = :rttCd
                         AND L310T.NO_RCHIP  = :chipNo";
@@ -50,6 +51,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.Parameters.Add(new OracleParameter(":ksnkinoCd", dto.CdKsnkino));
                 cmd.Parameters.Add(new OracleParameter(":ksnsyaCd", dto.CdKsnsya));
 
+                cmd.Parameters.Add(new OracleParameter(":hanbaitenCd", this.HanbaitenCd));
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", dto.CdKaisya));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", dto.CdTenpo));
                 cmd.Parameters.Add(new OracleParameter(":rttCd", dto.CdRtt));

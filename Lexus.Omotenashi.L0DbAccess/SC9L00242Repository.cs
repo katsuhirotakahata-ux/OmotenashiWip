@@ -45,7 +45,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT *");
+            sql.AppendLine("SELECT ");
+            sql.AppendLine("   *");
             sql.AppendLine("FROM(");
             sql.AppendLine("  (");
             sql.AppendLine("    SELECT ");
@@ -58,7 +59,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_GROUP");
             sql.AppendLine("      , CD_KCAMERA");
             sql.AppendLine("    FROM TVWL226T");
-            sql.AppendLine("    WHERE NOT EXISTS(");
+            sql.AppendLine("    WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("      AND NOT EXISTS(");
             sql.AppendLine("      SELECT ");
             sql.AppendLine("        CD_KAOTUTI");
             sql.AppendLine("        , 0");
@@ -69,7 +71,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , 0");
             sql.AppendLine("        , '00' ");
             sql.AppendLine("      FROM TVWL233M ");
-            sql.AppendLine("      WHERE TVWL226T.CD_KAOTUTI = TVWL233M.CD_KAOTUTI");
+            sql.AppendLine("      WHERE TVWL226T.CD_HANBAITEN = TVWL233M.CD_HANBAITEN");
+            sql.AppendLine("        AND TVWL226T.CD_KAOTUTI = TVWL233M.CD_KAOTUTI");
             sql.AppendLine("    )");
             sql.AppendLine("    UNION");
             sql.AppendLine("    (");
@@ -83,6 +86,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , 0");
             sql.AppendLine("        , '00'");
             sql.AppendLine("      FROM TVWL233M");
+            sql.AppendLine("      WHERE TVWL233M.CD_HANBAITEN = :CD_HANBAITEN");
             sql.AppendLine("    )");
             sql.AppendLine("  )");
             sql.AppendLine(") T1");
@@ -104,6 +108,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             command.CommandText = sql.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
             // 実行
             DataTable dt = new DataTable();
@@ -135,7 +140,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T1.CD_KCAMERA");
             sql.AppendLine("FROM");
             sql.AppendLine("  TVWL226T T1");
-            sql.AppendLine("WHERE");
+            sql.AppendLine("WHERE T1.CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("  AND");
 
             if (GroupId != null && GroupId.Count() >= 0)
             {
@@ -147,6 +153,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("ORDER BY T1.DT_KAOTUTI DESC");
 
             command.CommandText = sql.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
             // 実行
             DataTable dt = new DataTable();
@@ -177,7 +184,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , T1.CD_GROUP ");
             sql.AppendLine("      , T1.CD_KCAMERA ");
             sql.AppendLine("   FROM TVWL226T T1 ");
-            sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
             sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
             sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
@@ -187,6 +195,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  )  WHERE ROWNUM <= 5 ");
 
             command.CommandText = sql.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
@@ -214,14 +223,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("SELECT NVL(T25.CD_TAREA,M23.CD_TAREA) CD_TAREA ");
             sql.AppendLine("  FROM TVWL225T T25 ");
             sql.AppendLine("         LEFT JOIN TVWL010T T10 ");
-            sql.AppendLine("           ON T25.CD_CSTMR = T10.CD_CSTMR ");
+            sql.AppendLine("           ON  T25.CD_HANBAITEN = T10.CD_HANBAITEN ");
+            sql.AppendLine("           AND T25.CD_CSTMR = T10.CD_CSTMR ");
             sql.AppendLine("           LEFT JOIN TVWL023M M23 ");
-            sql.AppendLine("             ON  M23.CD_KAISYA = T25.CD_KAISYA ");
+            sql.AppendLine("             ON  M23.CD_HANBAITEN = T25.CD_HANBAITEN ");
+            sql.AppendLine("             AND M23.CD_KAISYA = T25.CD_KAISYA ");
             sql.AppendLine("             AND M23.CD_TENPO = T25.CD_TENPO ");
-            sql.AppendLine("             AND T10.KB_KYAKUZOKUSEI = M23.KB_KYAKUZOKUSEI ");
-            sql.AppendLine(" WHERE T25.CD_RTT = :CD_RTT ");
+            sql.AppendLine("             AND M23.KB_KYAKUZOKUSEI = T10.KB_KYAKUZOKUSEI ");
+            sql.AppendLine(" WHERE T25.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("   AND T25.CD_RTT = :CD_RTT ");
 
             // パラメータ構築
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", cdRtt);
             command.CommandText = sql.ToString();
 
@@ -254,11 +267,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                    sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                    sql.AppendLine("    AND CD_RTT = :CD_RTT ");
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_TFLOOR", tFloorCd);
                     command.Add(":CD_TAREA", tAreaCd);
                     command.Add(":CD_KSNSYA", this.UserId);

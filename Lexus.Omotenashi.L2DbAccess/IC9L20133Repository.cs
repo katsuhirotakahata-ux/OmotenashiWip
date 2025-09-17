@@ -33,11 +33,13 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 cmd.CommandText = @"
     DELETE FROM TVWL230T
-     WHERE CD_KAISYA  = :CD_KAISYA
+     WHERE CD_HANBAITEN  = :CD_HANBAITEN
+       AND CD_KAISYA  = :CD_KAISYA
        AND CD_TENPO   = :CD_TENPO
        AND CD_SYAIN   = :CD_SYAIN
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_SYAIN", shainCd);

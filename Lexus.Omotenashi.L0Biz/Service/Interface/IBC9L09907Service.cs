@@ -17,6 +17,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="sqlStr">SQL文</param>
-        void SQLImplement(string cdKaisya, string cdTenpo, string sqlStr);
+        void SQLImplement(string cdHanbaiten, string cdKaisya, string cdTenpo, string sqlStr);
     }
 }

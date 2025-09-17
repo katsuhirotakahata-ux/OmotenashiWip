@@ -53,11 +53,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , L240V.CD_VCL      AS CD_VCL      -- 車両ID              ");
                 sql.AppendLine("  FROM TVWL310T L310T                                          ");
                 sql.AppendLine(" INNER JOIN TVWL240V L240V -- 来店リストView                   ");
-                sql.AppendLine("    ON L310T.CD_RTT     = L240V.CD_RTT                         ");
+                sql.AppendLine("    ON L310T.CD_HANBAITEN = L240V.CD_HANBAITEN                 ");
+                sql.AppendLine("   AND L310T.CD_RTT     = L240V.CD_RTT                         ");
                 sql.AppendLine(" INNER JOIN TVWL241V L241V -- 来店客リストView                 ");
-                sql.AppendLine("    ON L240V.CD_RTT     = L241V.CD_RTT                         ");
+                sql.AppendLine("    ON L240V.CD_HANBAITEN = L241V.CD_HANBAITEN                 ");
+                sql.AppendLine("   AND L240V.CD_RTT     = L241V.CD_RTT                         ");
                 sql.AppendLine("   AND L310T.CD_CSTMR   = L241V.CD_CSTMR                       ");
-                sql.AppendLine(" WHERE L310T.CD_KAISYA  = :CD_KAISYA                           ");
+                sql.AppendLine(" WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN                      ");
+                sql.AppendLine("   AND L310T.CD_KAISYA  = :CD_KAISYA                           ");
                 sql.AppendLine("   AND L310T.CD_TENPO   = :CD_TENPO                            ");
                 sql.AppendLine("   AND L310T.CD_RTT     = :CD_RTT                              ");
                 sql.AppendLine("   AND L310T.NO_RCHIP   = :NO_RCHIP                            ");
@@ -65,6 +68,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
@@ -112,13 +116,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , L240V.CD_VCL   AS CD_VCL      -- 車両ID           ");
                 sql.AppendLine("  FROM TVWL310T L310T                                    ");
                 sql.AppendLine(" INNER JOIN TVWL301T L301T -- 来店者/同伴者              ");
-                sql.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA                 ");
+                sql.AppendLine("    ON L310T.CD_HANBAITEN = L301T.CD_HANBAITEN           ");
+                sql.AppendLine("   AND L310T.CD_KAISYA = L301T.CD_KAISYA                 ");
                 sql.AppendLine("   AND L310T.CD_TENPO  = L301T.CD_TENPO                  ");
                 sql.AppendLine("   AND L310T.CD_CSTMR  = L301T.CD_CSTMR                  ");
                 sql.AppendLine("   AND L301T.DD_RAITEN = :NOW_DATE                       ");
                 sql.AppendLine("  LEFT JOIN TVWL240V L240V -- 来店リストView             ");
-                sql.AppendLine("    ON L310T.CD_RTT    = L240V.CD_RTT                    ");
-                sql.AppendLine(" WHERE L310T.CD_KAISYA = :CD_KAISYA                      ");
+                sql.AppendLine("    ON L310T.CD_HANBAITEN = L240V.CD_HANBAITEN           ");
+                sql.AppendLine("   AND L310T.CD_RTT    = L240V.CD_RTT                    ");
+                sql.AppendLine(" WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN                ");
+                sql.AppendLine("   AND L310T.CD_KAISYA = :CD_KAISYA                      ");
                 sql.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO                       ");
                 sql.AppendLine("   AND L310T.CD_RTT    = :CD_RTT                         ");
                 sql.AppendLine("   AND L310T.NO_RCHIP  = :NO_RCHIP                       ");
@@ -126,6 +133,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
@@ -168,12 +176,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("FROM                            ");
                 sql.AppendLine("  TVWL310T L310T                ");
                 sql.AppendLine("WHERE                           ");
-                sql.AppendLine("      L310T.CD_KAISYA = :kaisya ");
+                sql.AppendLine("      L310T.CD_HANBAITEN = :hanbaiten ");
+                sql.AppendLine("  AND L310T.CD_KAISYA = :kaisya ");
                 sql.AppendLine("  AND L310T.CD_TENPO  = :tenpo  ");
                 sql.AppendLine("  AND L310T.CD_RTT    = :rtt    ");
                 sql.AppendLine("  AND L310T.NO_RCHIP  = :chipNo ");
                 command.CommandText = sql.ToString();
 
+                command.Add(":hanbaiten", this.HanbaitenCd);
                 command.Add(":kaisya", kaisyaCd);
                 command.Add(":tenpo", tenpoCd);
                 command.Add(":rtt", rttId);
@@ -214,12 +224,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("FROM                            ");
                 sql.AppendLine("  TVWL310T L310T                ");
                 sql.AppendLine("WHERE                           ");
-                sql.AppendLine("      L310T.CD_KAISYA = :kaisya ");
+                sql.AppendLine("      L310T.CD_HANBAITEN = :hanbaiten ");
+                sql.AppendLine("  AND L310T.CD_KAISYA = :kaisya ");
                 sql.AppendLine("  AND L310T.CD_TENPO  = :tenpo  ");
                 sql.AppendLine("  AND L310T.CD_RTT    = :rtt    ");
                 sql.AppendLine("  AND L310T.KB_RCHIP  = :chip   ");
                 command.CommandText = sql.ToString();
 
+                command.Add(":hanbaiten", this.HanbaitenCd);
                 command.Add(":kaisya", kaisyaCd);
                 command.Add(":tenpo", tenpoCd);
                 command.Add(":rtt", rttId);
@@ -259,11 +271,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("LEFT JOIN                               ");
                 sql.AppendLine("  TVWL225T L225T                        ");
                 sql.AppendLine("ON                                      ");
-                sql.AppendLine("      L310T.CD_KAISYA = L225T.CD_KAISYA ");
+                sql.AppendLine("      L310T.CD_HANBAITEN = L225T.CD_HANBAITEN ");
+                sql.AppendLine("  AND L310T.CD_KAISYA = L225T.CD_KAISYA ");
                 sql.AppendLine("  AND L310T.CD_TENPO  = L225T.CD_TENPO  ");
                 sql.AppendLine("  AND L310T.CD_RTT    = L225T.CD_RTT    ");
                 sql.AppendLine("WHERE                                   ");
-                sql.AppendLine("      L310T.CD_KAISYA     = :kaisya     ");
+                sql.AppendLine("      L310T.CD_HANBAITEN  = :hanbaiten  ");
+                sql.AppendLine("  AND L310T.CD_KAISYA     = :kaisya     ");
                 sql.AppendLine("  AND L310T.CD_TENPO      = :tenpo      ");
                 sql.AppendLine("  AND L310T.CD_RTT        = :rtt        ");
                 sql.AppendLine("  AND (   L310T.KB_DELETE = :del        ");
@@ -271,6 +285,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("       OR L310T.DD_TAITEN IS NOT NULL)  ");
                 command.CommandText = sql.ToString();
 
+                command.Add(":hanbaiten", this.HanbaitenCd);
                 command.Add(":kaisya", kaisyaCd);
                 command.Add(":tenpo", tenpoCd);
                 command.Add(":rtt", rttId);

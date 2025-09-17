@@ -166,7 +166,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sql = new StringBuilder();
             sql.AppendLine("SELECT MJ_TUTI");
             sql.AppendLine("  FROM TVWL020T");
-            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND DD_TUTI = :DD_TUTI");
             sql.AppendLine("   AND CD_TUTI IN (");
@@ -176,6 +177,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":DD_TUTI", acquisitionDate.ToString(DD_FORMAT));

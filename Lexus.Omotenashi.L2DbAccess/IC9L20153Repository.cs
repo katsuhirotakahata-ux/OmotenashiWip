@@ -58,7 +58,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL220M");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  AND TRIM(CD_TENPO) = TRIM(:CD_TENPO)");
                 sb.AppendLine("  AND MJ_SIYOU = '1'/*1：使用する*/");
                 sb.AppendLine("ORDER BY");
@@ -66,6 +67,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
 

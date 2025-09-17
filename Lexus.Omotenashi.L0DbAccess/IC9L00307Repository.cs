@@ -44,16 +44,19 @@ namespace Lexus.Omotenashi.L0DbAccess
          , PROC.FL_OWNASGONLY
       FROM TVWL019M PROCM 
  LEFT JOIN TVWL045T PROC
-        ON PROC.CD_KAISYA  = PROCM.CD_KAISYA
+        ON PROC.CD_HANBAITEN  = PROCM.CD_HANBAITEN
+       AND PROC.CD_KAISYA  = PROCM.CD_KAISYA
        AND PROC.CD_TENPO   = PROCM.CD_TENPO
        AND PROC.CD_PROCESS = PROCM.CD_PROCESS
        AND PROC.CD_SYAIN   = :CD_SYAIN
-     WHERE PROCM.CD_KAISYA = :CD_KAISYA
+     WHERE PROCM.CD_HANBAITEN = :CD_HANBAITEN
+       AND PROCM.CD_KAISYA = :CD_KAISYA
        AND PROCM.CD_TENPO  = :CD_TENPO
   ORDER BY PROCM.NO_DISPODR 
          , PROCM.CD_PROCESS
 ";
 
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_SYAIN", shainCd);
