@@ -898,7 +898,6 @@ INNER JOIN TVWL320T WORKT
 
                 // パラメータ構築
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdRtt);
@@ -953,7 +952,6 @@ INNER JOIN TVWL320T WORKT
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
@@ -1052,7 +1050,6 @@ INNER JOIN TVWL320T WORKT
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
