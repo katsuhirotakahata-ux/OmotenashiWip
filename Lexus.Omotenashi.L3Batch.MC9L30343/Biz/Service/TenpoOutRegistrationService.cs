@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
 
 
             // 退店処理開始
-            for (int i = 0; i < target.Count; i++) 
+            for (int i = 0; i < target.Count; i++)
             {
                 MC9L30343Cstmr cstmr = new MC9L30343Cstmr();
                 cstmr.cdRtt = target[i].cdRtt;
@@ -92,6 +92,54 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
         {
             // 退店登録
             return this.DbContext.TenpoOut.SetTaiten(cdKaisya, cdTenpo, cstmr.cdRtt, cstmr.kbChip, cstmr.noChip);
+        }
+
+        /// <summary>
+        /// TVWL307Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL307T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL307T();
+        }
+
+        /// <summary>
+        /// TVWL313Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL313T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL313T();
+        }
+
+        /// <summary>
+        /// TVWL318Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL318T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL318T();
+        }
+
+        /// <summary>
+        /// TVWL021Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL021T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL021T();
+        }
+
+        /// <summary>
+        /// TVWL022Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL022T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL022T();
+        }
+
+        /// <summary>
+        /// TVWL310Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL310T()
+        {
+            this.DbContext.TenpoOut.DeleteTVWL310T();
         }
     }
 }

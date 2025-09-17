@@ -28,5 +28,35 @@ namespace Lexus.Omotenashi.MC9L30343
         /// <param name="chipNo"></param>
         /// <returns></returns>
         int SetTaiten(string cdKaisya, string cdTenpo, decimal rttId, string kbRChip, decimal chipNo);
+
+        /// <summary>
+        /// TVWL307Tのデータを削除
+        /// </summary>
+        void DeleteTVWL307T();
+
+        /// <summary>
+        /// TVWL313Tのデータを削除
+        /// </summary>
+        void DeleteTVWL313T();
+
+        /// <summary>
+        /// TVWL318Tのデータを削除
+        /// </summary>
+        void DeleteTVWL318T();
+
+        /// <summary>
+        /// TVWL021Tのデータを削除
+        /// </summary>
+        void DeleteTVWL021T();
+
+        /// <summary>
+        /// TVWL022Tのデータを削除
+        /// </summary>
+        void DeleteTVWL022T();
+
+        /// <summary>
+        /// TVWL310Tのデータを削除
+        /// </summary>
+        void DeleteTVWL310T();
     }
 }

@@ -135,7 +135,209 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             }
         }
 
+        /// <summary>
+        /// TVWL307Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL307T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL307T ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND CD_RTT IN (  ");
+            sql.AppendLine("        SELECT ");
+            sql.AppendLine("            T310.CD_RTT ");
+            sql.AppendLine("        FROM ");
+            sql.AppendLine("            TVWL310T T310 ");
+            sql.AppendLine("        WHERE ");
+            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("                SELECT ");
+            sql.AppendLine("                    * ");
+            sql.AppendLine("                FROM ");
+            sql.AppendLine("                    TVWL225T T225 ");
+            sql.AppendLine("                WHERE ");
+            sql.AppendLine("                    T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("                    AND T310.CD_RTT = T225.CD_RTT ");
+            sql.AppendLine("            ) ");
+            sql.AppendLine("    ) ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// TVWL313Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL313T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL313T ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND CD_RTT IN (  ");
+            sql.AppendLine("        SELECT ");
+            sql.AppendLine("            T310.CD_RTT ");
+            sql.AppendLine("        FROM ");
+            sql.AppendLine("            TVWL310T T310 ");
+            sql.AppendLine("        WHERE ");
+            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("                SELECT ");
+            sql.AppendLine("                    * ");
+            sql.AppendLine("                FROM ");
+            sql.AppendLine("                    TVWL225T T225 ");
+            sql.AppendLine("                WHERE ");
+            sql.AppendLine("                    T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("                    AND T310.CD_RTT = T225.CD_RTT ");
+            sql.AppendLine("            ) ");
+            sql.AppendLine("    ) ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// TVWL318Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL318T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL318T ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND CD_RTT IN (  ");
+            sql.AppendLine("        SELECT ");
+            sql.AppendLine("            T310.CD_RTT ");
+            sql.AppendLine("        FROM ");
+            sql.AppendLine("            TVWL310T T310 ");
+            sql.AppendLine("        WHERE ");
+            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("                SELECT ");
+            sql.AppendLine("                    * ");
+            sql.AppendLine("                FROM ");
+            sql.AppendLine("                    TVWL225T T225 ");
+            sql.AppendLine("                WHERE ");
+            sql.AppendLine("                    T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("                    AND T310.CD_RTT = T225.CD_RTT ");
+            sql.AppendLine("            ) ");
+            sql.AppendLine("    ) ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// TVWL021Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL021T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL021T ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND ( ");
+            sql.AppendLine("        CD_RTUKE IN ( ");
+            sql.AppendLine("            SELECT ");
+            sql.AppendLine("                T310.CD_RTT ");
+            sql.AppendLine("            FROM ");
+            sql.AppendLine("                TVWL310T T310 ");
+            sql.AppendLine("            WHERE ");
+            sql.AppendLine("                NOT EXISTS ( ");
+            sql.AppendLine("                    SELECT ");
+            sql.AppendLine("                        * ");
+            sql.AppendLine("                    FROM ");
+            sql.AppendLine("                        TVWL225T T225 ");
+            sql.AppendLine("                    WHERE ");
+            sql.AppendLine("                        T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("                        AND T310.CD_RTT = T225.CD_RTT ");
+            sql.AppendLine("                ) ");
+            sql.AppendLine("        ) ");
+            sql.AppendLine("    ) ");
+            sql.AppendLine("    AND CD_YOYAKU IS NULL ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// TVWL022Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL022T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL022T ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND ( ");
+            sql.AppendLine("        CD_RTUKE IN ( ");
+            sql.AppendLine("            SELECT ");
+            sql.AppendLine("                T310.CD_RTT ");
+            sql.AppendLine("            FROM ");
+            sql.AppendLine("                TVWL310T T310 ");
+            sql.AppendLine("            WHERE ");
+            sql.AppendLine("                NOT EXISTS ( ");
+            sql.AppendLine("                    SELECT ");
+            sql.AppendLine("                        * ");
+            sql.AppendLine("                    FROM ");
+            sql.AppendLine("                        TVWL225T T225 ");
+            sql.AppendLine("                    WHERE ");
+            sql.AppendLine("                        T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("                        AND T310.CD_RTT = T225.CD_RTT ");
+            sql.AppendLine("                ) ");
+            sql.AppendLine("        ) ");
+            sql.AppendLine("    ) ");
+            sql.AppendLine("    AND CD_YOYAKU IS NULL ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// TVWL310Tのデータを削除
+        /// </summary>
+        public void DeleteTVWL310T()
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine(" DELETE FROM TVWL310T T310 ");
+            sql.AppendLine(" WHERE ");
+            sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("    AND NOT EXISTS ( ");
+            sql.AppendLine("        SELECT ");
+            sql.AppendLine("            * ");
+            sql.AppendLine("        FROM ");
+            sql.AppendLine("           TVWL225T T225  ");
+            sql.AppendLine("        WHERE ");
+            sql.AppendLine("           T310.CD_RTT = T225.CD_RTT  ");
+            sql.AppendLine("    ) ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+            this.ExecuteNonQuery(cmd);
+        }
+
         #endregion
-    
+
     }
 }
