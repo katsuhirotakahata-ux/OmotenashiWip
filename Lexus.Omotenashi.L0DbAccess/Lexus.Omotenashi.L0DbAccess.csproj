@@ -46,6 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BC9L09904Repository.cs" />
+    <Compile Include="BC9L09913Repository.cs" />
     <Compile Include="BC9L09908Repository.cs" />
     <Compile Include="CautionRepository.cs" />
     <Compile Include="CreateCopyReservationRepository.cs" />
@@ -126,6 +127,7 @@
     <Compile Include="IC9L09902Repository.cs" />
     <Compile Include="DTO\InformationMarkDTO.cs" />
     <Compile Include="InformationMarkRepository.cs" />
+    <Compile Include="Interface\IBC9L09913Repository.cs" />
     <Compile Include="Interface\IBC9L09908Repository.cs" />
     <Compile Include="Interface\IBC9L09904Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />

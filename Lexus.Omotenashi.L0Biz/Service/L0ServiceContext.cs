@@ -98,6 +98,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private IBC9L09908Service _BC9L09908Service;
 
+        private IBC9L09913Service _BC9L09913Service;
+
         private IInformationMarkService _InformationMarkService;
 
         // おもてなし-1004 y.abe 2019/06/04 START
@@ -697,6 +699,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IBC9L09908Service BC9L09908
         {
             get { return _BC9L09908Service ?? (_BC9L09908Service = new BC9L09908Service(this)); }
+        }
+
+        /// 夜間１回にLTCフラグを更新する（TM東京のみ）
+        /// </summary>
+        public IBC9L09913Service BC9L09913
+        {
+            get { return _BC9L09913Service ?? (_BC9L09913Service = new BC9L09913Service(this)); }
         }
 
         /// <summary>
