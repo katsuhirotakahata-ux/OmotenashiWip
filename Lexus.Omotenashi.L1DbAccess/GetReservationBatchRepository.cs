@@ -2,6 +2,9 @@
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 using Lexus.Omotenashi.L1DbAccess.SfApi;
@@ -11,6 +14,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 using System.ServiceModel;
 using System.Text;
@@ -2664,6 +2668,60 @@ namespace Lexus.Omotenashi.L1DbAccess
                 }
             }
             return parameter;
+        }
+
+        /// <summary>
+        /// ふりわけくんAPIの実行
+        /// </summary>
+        /// <param name="sqlText">SQLテキスト</param>
+        /// <returns>データテーブル</returns>
+        private async Task<DataTable> GetFuriwakeData(string sqlText)
+        {
+            // サービス処理を呼び出し
+            IC9L09914Service furiwakeService = new IC9L09914Service(new AppSettingsProvider(), new HttpClient());
+            // リクエスト内容を作成
+            IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.HanbaitenCd
+            };
+            // レスポンス用の値を作成
+            IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+            // 失敗時はエラーを出力
+            if (!(furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_SUCCESS))
+            {
+                throw new Exception("ふりわけくんデータ取得API失敗");
+            }
+            // データテーブル準備
+            DataTable table = new DataTable();
+            // リスト（[]）ごとにデータを分ける
+            var objectMatches = Regex.Matches(furiwakeResponse.Data, @"\{([^}]*)\}");
+            // 最初の１件目の判別用
+            bool columnsCreated = false;
+            // データテーブル作成処理
+            foreach (Match obj in objectMatches)
+            {
+                // "key":"value" をすべて抽出
+                var kvMatches = Regex.Matches(obj.Value, @"""([^""]+)""\s*:\s*""([^""]*)""");
+                if (!columnsCreated)
+                {
+                    // 最初の1件目で列を作る
+                    foreach (Match kv in kvMatches)
+                    {
+                        table.Columns.Add(kv.Groups[1].Value);
+                    }
+                    columnsCreated = true;
+                }
+                // 行を作成
+                var row = table.NewRow();
+                foreach (Match kv in kvMatches)
+                {
+                    row[kv.Groups[1].Value] = kv.Groups[2].Value;
+                }
+                table.Rows.Add(row);
+            }
+            // テーブルを返却
+            return table;
         }
     } 
 }
