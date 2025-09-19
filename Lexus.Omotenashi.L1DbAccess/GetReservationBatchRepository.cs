@@ -2692,36 +2692,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 throw new Exception("ふりわけくんデータ取得API失敗");
             }
-            // データテーブル準備
-            DataTable table = new DataTable();
-            // リスト（[]）ごとにデータを分ける
-            var objectMatches = Regex.Matches(furiwakeResponse.Data, @"\{([^}]*)\}");
-            // 最初の１件目の判別用
-            bool columnsCreated = false;
-            // データテーブル作成処理
-            foreach (Match obj in objectMatches)
-            {
-                // "key":"value" をすべて抽出
-                var kvMatches = Regex.Matches(obj.Value, @"""([^""]+)""\s*:\s*""([^""]*)""");
-                if (!columnsCreated)
-                {
-                    // 最初の1件目で列を作る
-                    foreach (Match kv in kvMatches)
-                    {
-                        table.Columns.Add(kv.Groups[1].Value);
-                    }
-                    columnsCreated = true;
-                }
-                // 行を作成
-                var row = table.NewRow();
-                foreach (Match kv in kvMatches)
-                {
-                    row[kv.Groups[1].Value] = kv.Groups[2].Value;
-                }
-                table.Rows.Add(row);
-            }
+            // 配列の準備
+            DataTable list = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
             // テーブルを返却
-            return table;
+            return list;
         }
-    } 
+    }
 }
