@@ -2796,11 +2796,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    AND T11.CD_CSTMR = T13.CD_CSTMR");
             // sql.AppendLine("LEFT JOIN TVWL010T T10_2");
             // sql.AppendLine("    ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
-            sql.AppendLine(" LEFT JOIN TVWL244S M2141");
+            sql.AppendLine(" LEFT JOIN TBV0214M M2141");
             sql.AppendLine("    ON T10.CD_HANBAITEN = M2141.CD_HANBAITEN");
             sql.AppendLine("    AND T10.CD_KAISYA = M2141.CD_KAISYA");
             sql.AppendLine("    AND T10.CD_STAFF = M2141.CD_SYAIN");
-            sql.AppendLine(" LEFT JOIN TVWL243S M201");
+            sql.AppendLine(" LEFT JOIN TBV0201M M201");
             sql.AppendLine("    ON T10.CD_HANBAITEN = M201.CD_HANBAITEN");
             sql.AppendLine("    AND T10.CD_KAISYA = M201.CD_KAISYA");
             sql.AppendLine("    AND T10.CD_STAFFTEN = M201.CD_TENPO");
