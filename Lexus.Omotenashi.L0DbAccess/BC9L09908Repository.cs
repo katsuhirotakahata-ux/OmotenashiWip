@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("FROM");
                 sql.AppendLine("    TVWL222M M222");
                 sql.AppendLine("INNER JOIN");
-                sql.AppendLine("    TVWL244S AJ214");
+                sql.AppendLine("    TBV0214M AJ214");
                 sql.AppendLine("ON M222.CD_HANBAITEN = AJ214.CD_HANBAITEN");
                 sql.AppendLine("AND M222.CD_KAISYA = AJ214.CD_KAISYA");
                 sql.AppendLine("    AND M222.CD_TENPO = AJ214.CD_SYOZOTEN");

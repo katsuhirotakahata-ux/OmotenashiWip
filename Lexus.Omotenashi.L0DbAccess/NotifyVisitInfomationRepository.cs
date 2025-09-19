@@ -498,11 +498,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
 
                 sql.AppendLine(" SELECT T1.KJ_TENTANMS  ");
-                sql.AppendLine("   FROM TBV0201M@AI21J T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   FROM TBV0201M T1 ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO "); 
 
                 command.CommandText = sql.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", CdKaisya);
                 command.Add(":CD_TENPO", CdTenpo);
 

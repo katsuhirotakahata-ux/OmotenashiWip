@@ -1747,20 +1747,23 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  ,          TBSA001G.CD_TENPO");
             sb.AppendLine("  ,          LPAD(TBSA001G.NO_YOYAKUID, 9, '0') AS NO_YOYAKUID");
             sb.AppendLine("  ,          TBSA005G.CD_JISEKIST");
-            sb.AppendLine("  FROM       TBSA001G@ai21j TBSA001G");
-            sb.AppendLine("  INNER JOIN TBSA005G@ai21j TBSA005G");
+            sb.AppendLine("  FROM       TBSA001G TBSA001G");
+            sb.AppendLine("  INNER JOIN TBSA005G TBSA005G");
             sb.AppendLine("  ON         TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+            sb.AppendLine("  AND        TBSA001G.CD_HANBAITEN = TBSA005G.CD_HANBAITEN");
             sb.AppendLine("  AND        TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
             sb.AppendLine("  AND        TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
             sb.AppendLine("  AND        TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
             sb.AppendLine("  AND        TBSA005G.NO_SAGYJUN = '1'");
             sb.AppendLine("  WHERE      TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  AND        TBSA001G.CD_HANBAITEN  = :CD_HANBAITEN");
             sb.AppendLine("  AND        TBSA001G.CD_KAISYA  = :CD_KAISYA");
             sb.AppendLine("  AND        TBSA001G.CD_TENPO   = :CD_TENPO");
             sb.AppendLine("  AND        TBSA001G.NO_YOYAKUID IN (" + cdSmbYoYaKu.Substring(1) + ")");
             sb.AppendLine("  ORDER BY   TBSA005G.NO_YOYAKUID");
             cmd.CommandText = sb.ToString();
 
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
