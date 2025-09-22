@@ -64,9 +64,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("              ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("           END DT_RAITEN_YOTEI,");
                 sb.AppendLine("           TBSA005G.KB_KOUTEI");
-                sb.AppendLine("      FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("     INNER JOIN TBSA005G@ai21j TBSA005G");
-                sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+                sb.AppendLine("      FROM TBSA001G TBSA001G");
+                sb.AppendLine("     INNER JOIN TBSA005G TBSA005G");
+                sb.AppendLine("        ON TBSA001G.CD_HANBAITEN = TBSA005G.CD_HANBAITEN");
+                sb.AppendLine("       AND TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
@@ -83,12 +84,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("           )");
+                sb.AppendLine("       AND TBSA001G.CD_HANBAITEN  = :CD_HANBAITEN");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
@@ -224,23 +227,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("            ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("         END DT_RAITEN_YOTEI, ");
                 sb.AppendLine("         TBSA010G.DT_SAKUSEI as DT_CHUDAN ");
-                sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("   INNER JOIN TBSA005G@ai21j TBSA005G");
-                sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+                sb.AppendLine("    FROM TBSA001G TBSA001G");
+                sb.AppendLine("   INNER JOIN TBSA005G TBSA005G");
+                sb.AppendLine("      ON TBSA001G.CD_HANBAITEN = TBSA005G.CD_HANBAITEN");
+                sb.AppendLine("     AND TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
                 sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
-                sb.AppendLine("   LEFT JOIN TBSA009G@ai21j TBSA009G ");
-                sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
+                sb.AppendLine("   LEFT JOIN TBSA009G TBSA009G ");
+                sb.AppendLine("      ON TBSA005G.CD_HANBAITEN = TBSA009G.CD_HANBAITEN ");
+                sb.AppendLine("     AND TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA009G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA009G.NO_YOYAKUID ");
                 sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA009G.CD_YOYKMSAI ");
                 sb.AppendLine("     AND TBSA009G.MJ_SAKUJYO = :NOT_DELETE ");
                 sb.AppendLine("     AND TBSA009G.KB_JISEKI = :SAGYO ");
-                sb.AppendLine("   LEFT JOIN TBSA010G@ai21j TBSA010G ");
-                sb.AppendLine("      ON TBSA009G.CD_KAISYA = TBSA010G.CD_KAISYA ");
+                sb.AppendLine("   LEFT JOIN TBSA010G TBSA010G ");
+                sb.AppendLine("      ON TBSA009G.CD_HANBAITEN = TBSA010G.CD_HANBAITEN ");
+                sb.AppendLine("     AND TBSA009G.CD_KAISYA = TBSA010G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA009G.CD_TENPO = TBSA010G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA009G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID ");
                 sb.AppendLine("     AND TBSA009G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI ");
@@ -258,6 +264,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("         )");
+                sb.AppendLine("     AND TBSA001G.CD_HANBAITEN  = :CD_HANBAITEN");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
@@ -265,6 +272,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);

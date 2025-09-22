@@ -228,7 +228,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine(" ON T25.CD_HANBAITEN = T10.CD_HANBAITEN");
                 sql.AppendLine(" AND T25.CD_CSTMR = T10.CD_CSTMR");
                 sql.AppendLine(" LEFT JOIN   --共通店舗");
-                sql.AppendLine("  TVWL243S M0201");
+                sql.AppendLine("  TBV0201M M0201");
                 sql.AppendLine(" ON   M0201.CD_HANBAITEN = T10.CD_HANBAITEN");
                 sql.AppendLine(" AND  M0201.CD_KAISYA = T10.CD_KAISYA");
                 sql.AppendLine(" AND  M0201.CD_TENPO  = T10.CD_STAFFTEN");
@@ -254,7 +254,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         , S244.DD_TAISYOKU");
                 sql.AppendLine("         , '0' KB_SAKUSEISYS");
                 sql.AppendLine("      FROM TVWL010T T10");
-                sql.AppendLine("     INNER JOIN TVWL244S S244");
+                sql.AppendLine("     INNER JOIN TBV0214M S244");
                 sql.AppendLine("             ON T10.CD_HANBAITEN = S244.CD_HANBAITEN");
                 sql.AppendLine("             AND T10.CD_STAFF = S244.CD_SYAIN");
                 sql.AppendLine("     WHERE T10.CD_HANBAITEN = :CD_HANBAITEN");
@@ -276,7 +276,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       AND NOT EXISTS (");
                 sql.AppendLine("           SELECT 1");
                 sql.AppendLine("             FROM TVWL010T T10");
-                sql.AppendLine("            INNER JOIN TVWL244S S244");
+                sql.AppendLine("            INNER JOIN TBV0214M S244");
                 sql.AppendLine("                    ON T10.CD_HANBAITEN = S244.CD_HANBAITEN");
                 sql.AppendLine("                    AND T10.CD_STAFF = S244.CD_SYAIN");
                 sql.AppendLine("            WHERE T10.CD_HANBAITEN = :CD_HANBAITEN");
