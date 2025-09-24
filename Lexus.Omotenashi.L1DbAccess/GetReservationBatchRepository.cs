@@ -21,6 +21,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
@@ -85,6 +86,11 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 共通設定：会社コード、店舗コード：*
         /// </summary>
         public const string COMMON_CD_KAISYA_TENPO = "*";
+
+        /// <summary>
+        /// ふりわけくんAPI正常終了：200
+        /// </summary>
+        const int FURIWAKE_RESPONSE_SUCCESS = 200;
 
         #endregion
 
