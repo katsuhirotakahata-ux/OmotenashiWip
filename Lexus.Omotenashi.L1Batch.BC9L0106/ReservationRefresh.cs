@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -15,20 +16,43 @@ namespace Lexus.Omotenashi.L1Batch
 	{
 		private const string FUNC_ID = "BC9L10106";
 
-		/// <summary>
-		/// 来店予定DBの洗い替え、バッチスタート
-		/// </summary>
-		/// <param name="args"></param>
-		static void Main(string[] args)
+        /// <summary>
+        /// DB更新対象テーブル名
+        /// </summary>
+        private const string UPDATE_DB = "TBTEC04G,TBTEC08G,TBTEC10G";
+
+        /// <summary>
+        /// 来店予定DBの洗い替え、バッチスタート
+        /// </summary>
+        /// <param name="args"></param>
+        static void Main(string[] args)
 		{
 			//バッチ処理開始時間をログ出力
 			Log.Info("ReservationRefreshStart. ");
 
-			//サービスコンテキスト生成
-			//L0コンテキスト取得
-			L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            //サービスコンテキスト生成
+            //L0コンテキスト取得
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-			L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+            // 販売店コード存在チェック
+            var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+			// コンテキストに販売店コードを設定
+            l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+            // 腹持ちDBの更新を行う
+            string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
+
+            Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
+            Process proc = new Process();
+            proc.StartInfo.FileName = furiwakeKunPath;
+            proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
+            proc.Start();
+            proc.WaitForExit();
+            Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
+
+            // 販売店コードはL0コンテキスト取得時のものを使用する
+            L1ServiceContext cont = new L1ServiceContext(FUNC_ID, hanbaitenCd);
 
 			//処理対象の会社コード、店鋪コードのリストを取得
 			List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);

@@ -121,8 +121,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(" C2.DD_SEINEN");                 //顧客付加DB.生年月日
 
-            sb.AppendLine(" FROM TBAZ000M@ai21j C1");
-            sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
+            sb.AppendLine(" FROM TBAZ000M C1");
+            sb.AppendLine(" LEFT JOIN TBAZ001M C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   C1.CD_KAISYA = :CD_Kaisya");
@@ -173,8 +173,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" SELECT");
             sb.AppendLine(" C2.DD_SEINEN");                 //顧客付加DB.生年月日
 
-            sb.AppendLine(" FROM TBTEC04G@ai21j C1");
-            sb.AppendLine(" LEFT JOIN TBTEC08G@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
+            sb.AppendLine(" FROM TBTEC04G C1");
+            sb.AppendLine(" LEFT JOIN TBTEC08G C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   C1.CD_KAISYA=:CD_Kaisya");
@@ -241,7 +241,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             string sql =
                 "SELECT t1.DD_SEINEN DD_SEINEN "
-              + "FROM TBAZ016M@ai21j t1 "
+              + "FROM TBAZ016M t1 "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
 
@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             string sql =
                 "SELECT t1.DD_SEINEN DD_SEINEN "
-              + "FROM TBTEC10G@ai21j t1 "
+              + "FROM TBTEC10G t1 "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
 

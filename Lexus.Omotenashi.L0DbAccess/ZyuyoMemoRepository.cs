@@ -363,7 +363,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM  (");
                 sql.AppendLine("SELECT MJ_ZYUYOMEM  ");
-                sql.AppendLine("  FROM TBTLC41G@ai21j");
+                sql.AppendLine("  FROM TBTLC41G");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
                 sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");

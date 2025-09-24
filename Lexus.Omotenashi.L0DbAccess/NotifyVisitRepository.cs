@@ -998,8 +998,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T1.CD_HANBAITN");
             sb.AppendLine("  , T2.CD_LEXHAN");
             sb.AppendLine("FROM");
-            sb.AppendLine("  TBV0200M@ai21j T1");
-            sb.AppendLine("  LEFT JOIN TBV0201M@ai21j T2");
+            sb.AppendLine("  TBV0200M T1");
+            sb.AppendLine("  LEFT JOIN TBV0201M T2");
             sb.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("    AND T2.CD_TENPO = :CD_TENPO");
             sb.AppendLine("WHERE");

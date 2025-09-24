@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Net;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L1Batch.BC9L10109
 {
@@ -43,6 +44,11 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
         /// 共通設定：会社コード、店舗コード：*
         /// </summary>
         private const string COMMON_CD_KAISYA_TENPO = "*";
+
+        /// <summary>
+        /// DB更新対象テーブル名
+        /// </summary>
+        private const string UPDATE_DB = "TBSA001G,TBSA005G,TBTEC04G,TBTEC08G,TBTEC13G,TBTEC05G,TBTEC12G,TBTEC10G";
 
         #endregion
 
@@ -90,7 +96,24 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 lr = client.login(null, null, username, password);
 
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+                
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+                // 腹持ちDBの更新を行う
+                string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
+
+                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
+                Process proc = new Process();
+                proc.StartInfo.FileName = furiwakeKunPath;
+                proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
+                proc.Start();
+                proc.WaitForExit();
+                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
@@ -142,7 +165,8 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 }
                     try
                     {
-                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                        // 販売店コードはL0コンテキスト取得時のものを使用する
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, hanbaitenCd);
                          Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                         , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
                         GetReservationBatchParamModel param = new GetReservationBatchParamModel();
@@ -192,7 +216,8 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     }
 
                 // 次期J予約削除
-                L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                // 販売店コードはL0コンテキスト取得時のものを使用する
+                L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID, hanbaitenCd);
                 bool isSuccess = cont2.GetReservationBatch.DeleteReservationJikiJ();                //バッチ処理で発生したSQLログを同期書き込み
                 LogManager.GetInstance().LogsWriteSync();                // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10109", DateTime.Now);
