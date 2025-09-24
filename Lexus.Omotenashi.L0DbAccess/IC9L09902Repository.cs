@@ -120,23 +120,20 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T2.CD_HANSTAFF ");
                 sql.AppendLine("      , T3.KJ_SYAINMEI ");
-                sql.AppendLine("   FROM TBAZ017M T1 ");
+                sql.AppendLine("   FROM TBAZ017M@AI21J T1 ");
                 sql.AppendLine("  INNER JOIN ");
-                sql.AppendLine("        TBAZ018M T2 ");
-                sql.AppendLine("     ON T2.CD_HANBAITEN = T1.CD_HANBAITEN ");
-                sql.AppendLine("    AND T2.CD_KAISYA = T1.CD_KAISYA ");
+                sql.AppendLine("        TBAZ018M@AI21J T2 ");
+                sql.AppendLine("     ON T2.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("    AND T2.CD_OKYAKU = T1.CD_OKYAKU ");
                 sql.AppendLine("    AND T2.CD_NORIKUSI = T1.CD_NORIKUSI ");
                 sql.AppendLine("    AND T2.KB_NOSYASYU = T1.KB_NOSYASYU ");
                 sql.AppendLine("    AND T2.CD_NOGYOTAI = T1.CD_NOGYOTAI ");
                 sql.AppendLine("    AND T2.NO_NOSEIRI = T1.NO_NOSEIRI ");
                 sql.AppendLine("  INNER JOIN ");
-                sql.AppendLine("        TBV0214M T3 ");
-                sql.AppendLine("     ON T3.CD_HANBAITEN = T2.CD_HANBAITEN ");
-                sql.AppendLine("    AND T3.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("        TBV0214M@AI21J T3 ");
+                sql.AppendLine("     ON T3.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("    AND T3.CD_SYAIN = T2.CD_HANSTAFF ");
-                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
-                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_NORIKUSI = :CD_NORIKUSI ");
                 sql.AppendLine("    AND T1.KB_NOSYASYU = :KB_NOSYASYU ");
                 sql.AppendLine("    AND T1.CD_NOGYOTAI = :CD_NOGYOTAI ");
@@ -145,9 +142,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
-                    
+
+
                 // 登録NO陸支名称(右全角スペース埋め)
                 string keyRikusimKj = cdNoRikusi.PadRight(5);
                 command.Add(":CD_NORIKUSI", keyRikusimKj);
