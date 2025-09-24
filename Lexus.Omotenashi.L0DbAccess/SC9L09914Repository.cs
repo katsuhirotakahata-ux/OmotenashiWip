@@ -44,27 +44,44 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText =
                 @"
                     SELECT
-                        DD_TUTI
-                        , TM_TUTI
-                        , MJ_TUTI 
+                        t1.DD_TUTI
+                        , t1.TM_TUTI
+                        , t1.MJ_TUTI 
                     FROM
-                        TVWL020T 
+                        TVWL020T t1 
+                        CROSS JOIN XMLTABLE( 
+                            '/Request' PASSING XMLTYPE(t1.MJ_TUTI) COLUMNS TUTI VARCHAR2(4000) PATH 'Parameters/item[key=""TUTI""]/value/text()'
+                            , CUSTOMER VARCHAR2(4000) PATH 'Parameters/item[key=""CUSTOMER""]/value/text()'
+                        ) x 
+                        INNER JOIN LATERAL ( 
+                            SELECT
+                                t2.* 
+                            FROM
+                                TVWL310T t2 
+                            WHERE
+                                t2.CD_KAISYA = t1.CD_KAISYA 
+                                AND t2.CD_TENPO = t1.CD_TENPO 
+                                AND t2.NO_RCHIP = '1' 
+                                AND (t2.CD_RTT = x.TUTI OR x.TUTI IS NULL) 
+                                AND (t2.CD_CSTMR = x.CUSTOMER OR x.CUSTOMER IS NULL) FETCH FIRST 1 ROWS ONLY
+                        ) t2 
+                            ON 1 = 1 
                     WHERE
-                        CD_HANBAITEN = :CD_HANBAITEN
-                        AND CD_KAISYA = :CD_KAISYA
-                        AND CD_TENPO = :CD_TENPO
-                        AND DD_TUTI = TO_CHAR(SYSDATE, 'YYYYMMDD') 
+                        t1.CD_HANBAITEN = :CD_HANBAITEN 
+                        AND t1.CD_KAISYA = :CD_KAISYA
+                        AND t1.CD_TENPO = :CD_TENPO
+                        AND t1.DD_TUTI = TO_CHAR(SYSDATE, 'YYYYMMDD') 
                         AND ( 
-                            CD_TUTI IN ('2090', '4410', '4310', '3200') 
+                            t1.CD_TUTI IN ('2090', '4410', '4310', '3200') 
                             OR ( 
-                                CD_TUTI = '4260' 
+                                t1.CD_TUTI = '4260' 
                                 AND ( 
-                                    CD_SKSIKINO IN ('SC9L30332', 'SC9L30333' , 'SC9L30334')
+                                    t1.CD_SKSIKINO IN ('SC9L30332', 'SC9L30333', 'SC9L30334')
                                 )
                             )
                         ) 
                     ORDER BY
-                        TM_TUTI DESC";
+                        t1.TM_TUTI DESC";
 
             cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
