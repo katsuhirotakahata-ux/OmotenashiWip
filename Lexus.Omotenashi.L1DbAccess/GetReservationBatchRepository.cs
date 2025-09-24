@@ -1261,7 +1261,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE("+ "'" + DD_LastupdateFrom + "'" + ",'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(" + "'" + DD_LastupdateTo + "'" + ",'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND S.DD_YOTEI >= " + "'" + DD_CurrentDate + "'");
-            sb.AppendLine(" AND S.DD_YOTEI >=");
             sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
             sb.AppendLine(" AND S.KB_SNYUUKO = ' '");
 
