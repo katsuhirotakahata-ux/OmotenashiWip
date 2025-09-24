@@ -14,6 +14,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -34,6 +35,11 @@ namespace Lexus.Omotenashi.L1Batch
         /// </summary>
         private const string COMMON_CD_KAISYA_TENPO = "*";
 
+        /// <summary>	
+        /// DB更新対象テーブル名	
+        /// </summary>	
+        private const string UPDATE_DB = "TBSA001G,TBSA005G,TBTEC04G,TBTEC08G,TBTEC13G,TBTEC05G,TBTEC12G,TBTEC10G";
+
         #endregion
 
         #region 公開関数
@@ -52,10 +58,24 @@ namespace Lexus.Omotenashi.L1Batch
             try
             {
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
+                string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
+
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
+                Process proc = new Process();
+                proc.StartInfo.FileName = furiwakeKunPath;
+                proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
+                proc.Start();
+                proc.WaitForExit();
+                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
 
                 //処理対象の会社コード、店鋪コードのリストを取得
                 List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
@@ -79,7 +99,7 @@ namespace Lexus.Omotenashi.L1Batch
 
                 try
                 {
-                    L1ServiceContext cont = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                    L1ServiceContext cont = new L1ServiceContext(FUNC_ID, hanbaitenCd);
                     Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                         , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 
