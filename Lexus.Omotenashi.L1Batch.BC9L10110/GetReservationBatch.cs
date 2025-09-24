@@ -53,10 +53,16 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
             try
             {
                 // サービスコンテキスト生成
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
+
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
 
                 //処理対象の会社コード、店鋪コードのリストを取得
                 List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
@@ -129,7 +135,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                 }).ToList();
                 try
                     {
-                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID, hanbaitenCd);
                     Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                    , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 

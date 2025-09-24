@@ -328,7 +328,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("        FROM ");
             sql.AppendLine("           TVWL225T T225  ");
             sql.AppendLine("        WHERE ");
-            sql.AppendLine("           T310.CD_RTT = T225.CD_RTT  ");
+            sql.AppendLine("           T310.CD_HANBAITEN = T225.CD_HANBAITEN ");
+            sql.AppendLine("           AND T310.CD_RTT = T225.CD_RTT  ");
             sql.AppendLine("    ) ");
             cmd.CommandText = sql.ToString();
 
