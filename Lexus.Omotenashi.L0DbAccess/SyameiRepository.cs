@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.CD_LEXHAN ");
                 sql.AppendLine("      , T1.KB_DUOTENPO ");
-                sql.AppendLine("   FROM TBV0201M@AI21J T1 ");
+                sql.AppendLine("   FROM TBV0201M T1 ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
 

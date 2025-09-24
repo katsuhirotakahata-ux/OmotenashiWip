@@ -995,7 +995,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  T1.CD_HANBAITN");
+            sb.AppendLine("  T1.CD_HANBAITEN");
             sb.AppendLine("  , T2.CD_LEXHAN");
             sb.AppendLine("FROM");
             sb.AppendLine("  TBV0200M T1");
@@ -1003,13 +1003,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("    AND T2.CD_TENPO = :CD_TENPO");
             sb.AppendLine("WHERE");
-            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  T1.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
             // 実行
             DataTable dt = new DataTable();
@@ -1017,7 +1019,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (dt.Rows.Count != 0)
             {
-                hanbaitnCd = dt.Rows[0]["CD_HANBAITN"].ToString();
+                hanbaitnCd = dt.Rows[0]["CD_HANBAITEN"].ToString();
                 lexhanCd = dt.Rows[0]["CD_LEXHAN"].ToString();
             }
         }
