@@ -1221,6 +1221,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 存在しない場合は顧客IDを使用して取得
                     tuti = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    if (String.IsNullOrEmpty(tuti))
+                    {
+                        return null;
+                    }
                 }
 
                 // ユーザー情報の取得
@@ -1758,6 +1762,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert && !parameters.ContainsKey("TUTI"))
                 {
                     var cdRtt = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    if (String.IsNullOrEmpty(cdRtt))
+                    {
+                        return string.Empty;
+                    }
                     parameters.Add("TUTI", cdRtt);
                 }
 

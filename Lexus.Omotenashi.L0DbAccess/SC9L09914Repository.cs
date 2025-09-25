@@ -52,6 +52,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         CROSS JOIN XMLTABLE( 
                             '/Request' PASSING XMLTYPE(t1.MJ_TUTI) COLUMNS TUTI VARCHAR2(4000) PATH 'Parameters/item[key=""TUTI""]/value/text()'
                             , CUSTOMER VARCHAR2(4000) PATH 'Parameters/item[key=""CUSTOMER""]/value/text()'
+                            , CUSTOMERID VARCHAR2(4000) PATH 'Parameters/item[key=""CUSTOMERID""]/value/text()'
                         ) x 
                         INNER JOIN LATERAL ( 
                             SELECT
@@ -59,11 +60,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL310T t2 
                             WHERE
-                                t2.CD_KAISYA = t1.CD_KAISYA 
+                                t2.CD_HANBAITEN = t1.CD_HANBAITEN 
+                                AND t2.CD_KAISYA = t1.CD_KAISYA 
                                 AND t2.CD_TENPO = t1.CD_TENPO 
                                 AND t2.NO_RCHIP = '1' 
                                 AND (t2.CD_RTT = x.TUTI OR x.TUTI IS NULL) 
-                                AND (t2.CD_CSTMR = x.CUSTOMER OR x.CUSTOMER IS NULL) FETCH FIRST 1 ROWS ONLY
+                                AND (t2.CD_CSTMR = x.CUSTOMER OR t2.CD_CSTMR = x.CUSTOMERID) FETCH FIRST 1 ROWS ONLY
                         ) t2 
                             ON 1 = 1 
                     WHERE
