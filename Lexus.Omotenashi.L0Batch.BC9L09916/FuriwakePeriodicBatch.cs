@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using Lexus.Omotenashi.BC9L09916Common.Constant;
 using Lexus.Omotenashi.BC9L09916Common.Util;
 using Lexus.Omotenashi.BC9L09916Common.BatchException;
@@ -23,7 +22,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09916
 		static void Main(string[] args)
 		{
 			// ログ出力
-			Log.Info(string.Format("Start."));
+			Log.Info(string.Format("{0} Start.", FUNC_ID));
 
 			Int32 code = Constant.EXIT_CODE.SYSTEM_ERR;
 			string errMessage = string.Empty;

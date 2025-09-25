@@ -1,7 +1,5 @@
 ﻿using System;
-using System.IO;
 using System.Text;
-using System.Reflection;
 using System.Configuration;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,13 +7,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.BC9L09916Common.MVCUtil;
 using Lexus.Omotenashi.BC9L09916Common.Constant;
-using Lexus.Omotenashi.BC9L09916Common.Util;
 using Lexus.Omotenashi.BC9L09916Biz.Models;
 using Lexus.Omotenashi.BC9L09916Biz.Interface;
 using Lexus.Omotenashi.BC9L09916Biz.Service;
 using Lexus.Omotenashi.BC9L09916DBAccess;
 using Lexus.Omotenashi.BC9L09916Common.BatchException;
-using static Lexus.Omotenashi.Common.Constant.L0Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 using Newtonsoft.Json.Linq;
@@ -90,11 +86,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		{
 			List<string> targetCdHanbaiten;
 
-			if (options.Dlr.Length > 0)
+			if (options.Dlr != null && options.Dlr.Length > 0)
 			{
 				targetCdHanbaiten = options.Dlr.ToList();
 			}
-			else if (options.Dlrg.Length > 0)
+			else if (options.Dlrg != null && options.Dlrg.Length > 0)
 			{
 				string[] dlrGroupCode = options.Dlrg;
 				targetCdHanbaiten = getDlrGroupFromConfig(dlrGroupCode);
@@ -340,7 +336,6 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		/// </summary>
 		public async Task<string> furiwakeApi(string selectSql, string dealerCode, HttpClient httpClient, IAppSettingsProvider settings)
 		{
-
 			IC9L09914Service furiwakeService = new IC9L09914Service(settings, httpClient);
 			IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
 			{
@@ -352,9 +347,31 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 			if (!(furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_SUCCESS))
 			{
-				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, "ふりわけくんデータ取得API失敗");
+				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, furiwakeResponse.StatusCode + ":ふりわけくんデータ取得API失敗" + furiwakeResponse.Data);
 			}
 			return furiwakeResponse.Data;
+		}
+
+		/// <summary>
+		/// ふりわけくんレスポンスデータ存在確認
+		/// </summary>
+		public bool isNoData(string furiwakeResData)
+		{
+			if (string.IsNullOrWhiteSpace(furiwakeResData)) return true;
+
+			try
+			{
+				var token = JToken.Parse(furiwakeResData);
+				JArray arr = token as JArray;
+				if (arr == null) return true;
+
+				return arr.Count == 0;
+			}
+			catch
+			{
+
+				return true;
+			}
 		}
 
 		/// <summary>
@@ -385,6 +402,14 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		{
 			// 列名は先頭行から取得
 			List<string> columnNames = getColumnNames(furiwakeResData);
+
+			var dateCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			var csv = ConfigurationManager.AppSettings["DATE_COLUMN"] ?? "";
+			foreach (var s in csv.Split(new[] { ',', '、' }, StringSplitOptions.RemoveEmptyEntries))
+			{
+				var name = s.Trim();
+				if (name.Length > 0) dateCols.Add(name);
+			}
 
 			columnNames.Add("CD_HANBAITEN");
 			columnNames.Add("TM_JIKKOU");
@@ -437,7 +462,17 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 					if (row.TryGetValue(col, StringComparison.OrdinalIgnoreCase, out JToken token)
 						&& token != null && token.Type != JTokenType.Null)
 					{
-						if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
+						if (dateCols.Contains(col))
+						{
+							string raw = (token.Type == JTokenType.Date)
+								? ((DateTime)token).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+								: token.ToString();
+
+							sql.Append("TO_DATE('")
+							   .Append(raw.Replace("'", "''"))
+							   .Append("','").Append("YYYY-MM-DD HH24:MI:SS").Append("')");
+						}
+						else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
 						{
 							sql.Append(token.ToString());
 						}
@@ -447,6 +482,10 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 							string escaped = EscapeSqlLiteral(raw);
 							sql.Append("'").Append(escaped).Append("'");
 						}
+					}
+					else
+					{
+						sql.Append("NULL");
 					}
 				}
 
@@ -484,7 +523,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		{
 			string pkConfig = tableId + ".PK";
 			string pk = ConfigurationManager.AppSettings[pkConfig];
-			if (pk == null)
+			if (string.IsNullOrWhiteSpace(pk))
 			{
 				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_PK_ERR, tableId + ": 主キー情報未定義");
 			}
@@ -555,7 +594,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 			StringBuilder sql = new StringBuilder();
 			sql.Append("MERGE INTO ").Append(tableId).AppendLine(" main");
-			sql.Append(" USING ").Append(tableId).AppendLine("_WK wk");
+			sql.Append(" USING ").Append(wkTable).AppendLine(" wk");
 			sql.Append(" ON (").Append(on.ToString()).AppendLine(")");
 			sql.AppendLine(" WHEN MATCHED THEN");
 			sql.Append(" UPDATE SET").AppendLine();
