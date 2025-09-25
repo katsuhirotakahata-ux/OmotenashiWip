@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Linq;
 using System.Net.Http;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -10,6 +11,8 @@ using Lexus.Omotenashi.L0Biz.Util.Interface;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Lexus.Omotenashi.Common.Util;
+using System.Collections.Generic;
+using System.Net.Http.Headers;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -45,6 +48,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 		// インスタンスの初期化
 		public IC9L09914Service(IAppSettingsProvider settings, HttpClient http = null)
 		{
+			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
 			_settings = settings ?? throw new ArgumentException(nameof(settings));
 			_http = http ?? new HttpClient();
 		}
@@ -52,25 +56,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
 		// メイン処理
 		public async Task<IC9L09914ResponseModel> ExecuteAsync(IC9L09914RequestModel request)
 		{
-			Log.Info(string.Format("Start."));
 			try
 			{
 				ValidateRequest(request);
 
+				Log.Info(string.Format("ふりわけくんデータ取得API：Start"));
 				var cfg = LoadSettings();
-
-				var reqBodyJson = JsonConvert.SerializeObject(new
-				{
-					furiwakekun_dest = request.CdHanbaiten,
-					furiwakekun_user = cfg.User,
-					furiwakekun_pw = cfg.Password,
-					sql = request.Sql,
-				});
+				var content = CreateRequestContent(request,cfg);
+				var req = new HttpRequestMessage(HttpMethod.Post, cfg.ApiUrl) { Content = content };
+				req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
 				for (int attempt = 0; ; attempt++)
 				{
-					var content = CreateRequestContent(reqBodyJson);
-					var res = await _http.PostAsync(cfg.ApiUrl, content);
+					var res = await _http.SendAsync(req);
 					var result = await HandleResponse(res);
 
 					if (result.StatusCode == StatusCodes.OK)
@@ -102,16 +100,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 						continue;
 					}
 					Log.Error("ふりわけくんAPIサーバーエラー：" + result.Data);
+					Log.Info(string.Format("ふりわけくんデータ取得API：End."));
 					return result;
 				}
 			}
 			catch (Exception ex)
 			{
 				Log.Error(ex.ToString());
+				Log.Info(string.Format("ふりわけくんデータ取得API：End."));
 				return new IC9L09914ResponseModel
 				{
 					StatusCode = StatusCodes.InternalServerError,
-					Data = null
+					Data = ex.GetType().FullName + ":" + ex.Message				
 				};
 			}
 		}
@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 				string.IsNullOrWhiteSpace(retryInterval) ||
 				retryCodes == null || retryCodes.Length == 0)
 			{
-				throw new Exception("Config不正");
+				throw new Exception("ふりわけくんデータ取得API：Config不正");
 			}
 
 			int maxRetry = int.TryParse(retryMaxCount, out var m) && m > 0 ? m : 0;
@@ -166,9 +166,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 		}
 
 		// リクエスト作成
-		private StringContent CreateRequestContent(string json)
+		private HttpContent CreateRequestContent(IC9L09914RequestModel request,ServiceConfig cfg)
 		{
-			return new StringContent(json, Encoding.UTF8, "application/json");
+			var form = new Dictionary<string, string>
+			{
+				["furiwakekun_dest"] = request.CdHanbaiten,
+				["furiwakekun_user"] = cfg.User,
+				["furiwakekun_pw"] = cfg.Password,
+				["sql"] = request.Sql,
+			};
+
+			return new FormUrlEncodedContent(form);
 		}
 
 		// レスポンス作成

@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
 using Lexus.Omotenashi.BC9L09916Biz.Models;
-using Lexus.Omotenashi.BC9L09916Common.DbUtil;
+using Lexus.Omotenashi.BC9L09916Common.Util;
 using Lexus.Omotenashi.BC9L09916DBAccess;
 using Lexus.Omotenashi.BC9L09916Biz.Service;
 using System.Net.Http;
@@ -76,6 +74,14 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
 								// ふりわけくんデータ取得API実行
 								string furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
+
+								// ふりわけくんのレスポンスデータが空で更新対象がない場合、取込日時だけ更新してスキップ
+								if (servicePerTask.isNoData(furiwakeResData))
+								{
+									Log.Info(string.Format("{0},{1}：取込対象データなし", dealerCode, tableId));
+									servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
+									continue;
+								}
 
 								// SQL(INSERT)文動的生成
 								string insertSql = servicePerTask.createInsertSql(wkTable, furiwakeResData, dealerCode, nowJst);
