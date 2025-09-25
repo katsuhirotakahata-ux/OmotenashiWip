@@ -30,6 +30,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="Oracle.ManagedDataAccess, Version=4.121.2.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Oracle.ManagedDataAccess.19.20.0\lib\net40\Oracle.ManagedDataAccess.dll</HintPath>
@@ -37,6 +40,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -164,12 +168,18 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
+      <Project>{3D0E5475-E01C-4F9D-82EE-2AE26665C19D}</Project>
+      <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
       <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
       <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

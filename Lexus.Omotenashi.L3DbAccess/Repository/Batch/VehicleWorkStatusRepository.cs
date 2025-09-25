@@ -3,12 +3,18 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
+using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.Api;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -30,6 +36,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
     public class VehicleWorkStatusRepository : L3BaseRepository, IVehicleWorkStatusRepository
     {
         private const int CHUNK = 1000;
+
+        /// <summary>
+        /// ふりわけくんAPI正常終了：200
+        /// </summary>
+        const int FURIWAKE_RESPONSE_SUCCESS = 200;
 
         /// <summary>
         /// コンストラクタ
@@ -64,8 +75,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("              ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("           END DT_RAITEN_YOTEI,");
                 sb.AppendLine("           TBSA005G.KB_KOUTEI");
-                sb.AppendLine("      FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("     INNER JOIN TBSA005G@ai21j TBSA005G");
+                sb.AppendLine("      FROM TBSA001G TBSA001G");
+                sb.AppendLine("     INNER JOIN TBSA005G TBSA005G");
                 sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
@@ -219,28 +230,28 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("            ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("         END DT_RAITEN_YOTEI, ");
                 sb.AppendLine("         TBSA010G.DT_SAKUSEI as DT_CHUDAN ");
-                sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("   INNER JOIN TBSA005G@ai21j TBSA005G");
+                sb.AppendLine("    FROM TBSA001G TBSA001G");
+                sb.AppendLine("   INNER JOIN TBSA005G TBSA005G");
                 sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
-                sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
+                sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
+                sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (" + "'" + L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO + "'" + ", " + "'" + L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO + "'" + ")");
                 sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
-                sb.AppendLine("   LEFT JOIN TBSA009G@ai21j TBSA009G ");
+                sb.AppendLine("   LEFT JOIN TBSA009G TBSA009G ");
                 sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA009G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA009G.NO_YOYAKUID ");
                 sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA009G.CD_YOYKMSAI ");
-                sb.AppendLine("     AND TBSA009G.MJ_SAKUJYO = :NOT_DELETE ");
-                sb.AppendLine("     AND TBSA009G.KB_JISEKI = :SAGYO ");
-                sb.AppendLine("   LEFT JOIN TBSA010G@ai21j TBSA010G ");
+                sb.AppendLine("     AND TBSA009G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
+                sb.AppendLine("     AND TBSA009G.KB_JISEKI = " + "'" + L3Constant.DB_SMB.KBN_JISEKI.SAGYO + "'");
+                sb.AppendLine("   LEFT JOIN TBSA010G TBSA010G ");
                 sb.AppendLine("      ON TBSA009G.CD_KAISYA = TBSA010G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA009G.CD_TENPO = TBSA010G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA009G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID ");
                 sb.AppendLine("     AND TBSA009G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI ");
                 sb.AppendLine("     AND TBSA009G.NO_JISEKI = TBSA010G.NO_JISEKI ");
-                sb.AppendLine("     AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE ");
+                sb.AppendLine("     AND TBSA010G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
                 sb.AppendLine("   WHERE (");
                 var list = new List<string>(cdSMBYoyakuList);
                 var lines = new List<string>();
@@ -253,23 +264,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("         )");
-                sb.AppendLine("     AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
-                sb.AppendLine("     AND TBSA001G.CD_TENPO   = :CD_TENPO");
-                sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("     AND TBSA001G.CD_KAISYA  = " + "'" + kaisyaCd + "'");
+                sb.AppendLine("     AND TBSA001G.CD_TENPO   = " + "'" + tenpoCd + "'");
+                sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
                 sb.AppendLine("   ORDER BY TBSA005G.DT_KOSIN");
-                cmd.CommandText = sb.ToString();
-
-                // パラメータ設定
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
-                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
-                cmd.Add(":SAGYO", L3Constant.DB_SMB.KBN_JISEKI.SAGYO);
 
                 // コマンド実行
                 var dt = new DataTable();
-                this.Fill(dt, cmd);
+
+                dt = GetFuriwakeData(sb.ToString()).GetAwaiter().GetResult();
 
                 if (dt.Rows.Count == 0)
                 {
@@ -532,5 +535,34 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
         #endregion
+
+
+        /// <summary>
+        /// ふりわけくんAPIの実行
+        /// </summary>
+        /// <param name="sqlText">SQLテキスト</param>
+        /// <returns>データテーブル</returns>
+        private async Task<DataTable> GetFuriwakeData(string sqlText)
+        {
+            // サービス処理を呼び出し
+            IC9L09914Service furiwakeService = new IC9L09914Service(new AppSettingsProvider(), new HttpClient());
+            // リクエスト内容を作成
+            IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.HanbaitenCd
+            };
+            // レスポンス用の値を作成
+            IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+            // 失敗時はエラーを出力
+            if (!(furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_SUCCESS))
+            {
+                throw new Exception("ふりわけくんデータ取得API失敗");
+            }
+            // 配列の準備
+            DataTable list = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
+            // テーブルを返却
+            return list;
+        }
     }
 }

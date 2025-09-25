@@ -1,24 +1,21 @@
 ﻿//using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using System.Text;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.Common.Util;
-
-using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
-using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L3Batch
 {
@@ -26,9 +23,16 @@ namespace Lexus.Omotenashi.L3Batch
     {
 
         //サービスコンテキスト生成
-        static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+        static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501");
 
         private const string FUNC_ID = "MC9L30501";
+
+        private static string _hanbaiten;
+
+        /// <summary>
+        /// DB更新対象テーブル
+        /// </summary>
+        private const string UPDATE_DB = "TBSA001G,TBSA005G";
 
         #region メイン処理
         static void Main(string[] args)
@@ -42,7 +46,25 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+                L3ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+                _hanbaiten = hanbaitenCd;
+
+                string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
+
+                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
+                Process proc = new Process();
+                proc.StartInfo.FileName = furiwakeKunPath;
+                proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
+                proc.Start();
+                proc.WaitForExit();
+                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
 
                 List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
@@ -158,7 +180,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateLastUpdateDate(CommonKey ck)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", _hanbaiten);
 
             try
             {
@@ -264,7 +286,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateChangedWorkEnd(WorkEndDateModel info)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", _hanbaiten);
 
             try
             {
@@ -345,7 +367,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void UpdateWorkStatus(CommonKey ck, WorkStatusModel info)
         {
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501", _hanbaiten);
 
             try
             {
@@ -419,7 +441,7 @@ namespace Lexus.Omotenashi.L3Batch
             string WashManagementKbn = "0";
 
             // 基準サービスコンテキスト生成
-            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, _hanbaiten);
 
             try
             {
