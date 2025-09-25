@@ -167,7 +167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      AND T25.CD_CSTMR=T10.CD_CSTMR");
                 sql.AppendLine("      AND T10.CD_STAFFTEN IS NOT NULL --※NULL値の結合があると速度がでないので重要");
                 sql.AppendLine("      LEFT JOIN --共通店舗");
-                sql.AppendLine("      TVWL243S M0201");
+                sql.AppendLine("      TBV0201M M0201");
                 sql.AppendLine("      ON M0201.CD_HANBAITEN = T10.CD_HANBAITEN");
                 sql.AppendLine("      AND M0201.CD_KAISYA=T10.CD_KAISYA");
                 sql.AppendLine("      AND M0201.CD_TENPO=T10.CD_STAFFTEN");
@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          ,S244.DD_TAISYOKU");
                 sql.AppendLine("          ,'0' KB_SAKUSEISYS");
                 sql.AppendLine("          FROM");
-                sql.AppendLine("            TVWL244S S244");
+                sql.AppendLine("            TBV0214M S244");
                 sql.AppendLine("          UNION");
                 sql.AppendLine("          SELECT");
                 sql.AppendLine("           M222.CD_HANBAITEN");
@@ -221,7 +221,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          (");
                 sql.AppendLine("            SELECT *");
                 sql.AppendLine("            FROM");
-                sql.AppendLine("              TVWL244S S244");
+                sql.AppendLine("              TBV0214M S244");
                 sql.AppendLine("            WHERE");
                 sql.AppendLine("              S244.CD_HANBAITEN = M222.CD_HANBAITEN");
                 sql.AppendLine("              AND S244.CD_KAISYA=M222.CD_KAISYA");

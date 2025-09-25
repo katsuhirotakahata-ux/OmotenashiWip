@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                                             ELSE REGEXP_REPLACE(AJ214.KJ_SYAINMEI, '[ 　].*$', '') || NVL(M231.MJ_YAKUSYOKU, '') 
                                             END SYAINSEIYAKU 
                                     FROM
-                                        TVWL244S AJ214 
+                                        TBV0214M AJ214 
                                         LEFT JOIN TVWL223M M223 
                                             ON  AJ214.CD_HANBAITEN = M223.CD_HANBAITEN 
                                             AND AJ214.CD_KAISYA = M223.CD_KAISYA 
@@ -282,7 +282,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         TVWL010T L010T 
                             ON  L225T.CD_HANBAITEN = L010T.CD_HANBAITEN 
                             AND L225T.CD_CSTMR = L010T.CD_CSTMR 
-                        LEFT JOIN TVWL243S M0201 
+                        LEFT JOIN TBV0201M M0201 
                             ON  M0201.CD_HANBAITEN = L010T.CD_HANBAITEN 
                             AND M0201.CD_KAISYA = L010T.CD_KAISYA 
                             AND M0201.CD_TENPO = L010T.CD_STAFFTEN 
