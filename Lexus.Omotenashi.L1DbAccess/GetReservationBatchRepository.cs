@@ -1515,8 +1515,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             string sql =
                 " SELECT t1.CD_KAISYA, t1.CD_OKYAKU, t1.KB_TANTOBUN, t1.CD_STAFFTEN, t1.CD_STAFF, SYND.KJ_SYAINMEI"
-              + " FROM TBAZ006M@ai21j t1 "
-              + " LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=t1.CD_KAISYA AND SYND.CD_SYAIN=t1.CD_STAFF"
+              + " FROM TBAZ006M t1 "
+              + " LEFT JOIN TBV0214M SYND ON SYND.CD_KAISYA=t1.CD_KAISYA AND SYND.CD_SYAIN=t1.CD_STAFF"
               + " WHERE t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
 
