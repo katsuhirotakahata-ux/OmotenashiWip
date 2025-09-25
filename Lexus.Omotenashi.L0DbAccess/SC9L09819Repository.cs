@@ -45,7 +45,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM                                        ");
                 sb.AppendLine("     TVWL041M L041M                          ");
                 sb.AppendLine(" WHERE                                       ");
-                sb.AppendLine("     L041M.CD_KAISYA = :CD_KAISYA            ");
+                sb.AppendLine("     L041M.CD_HANBAITEN = :CD_HANBAITEN            ");
+                sb.AppendLine("     AND L041M.CD_KAISYA = :CD_KAISYA            ");
                 sb.AppendLine("     AND L041M.CD_TENPO = :CD_TENPO          ");
                 sb.AppendLine(" ORDER BY                                    ");
                 sb.AppendLine("     L041M.CD_INCOME                         ");
