@@ -913,7 +913,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             //sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
             //sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
             //sb.AppendLine("     UNION ALL ");
-            sb.AppendLine("     SELECT T1.CD_KAISYA ");
+            sb.AppendLine("     SELECT T1.CD_HANBAITEN ");
+            sb.AppendLine("          , T1.CD_KAISYA ");
             sb.AppendLine("          , T1.DD_SEINEN ");
             sb.AppendLine("       FROM TBAZ001M T1 ");
             sb.AppendLine("      WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
@@ -922,7 +923,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
             sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
             sb.AppendLine("     UNION ALL ");
-            sb.AppendLine("     SELECT T1.CD_KAISYA ");
+            sb.AppendLine("     SELECT T1.CD_HANBAITEN ");
+            sb.AppendLine("          , T1.CD_KAISYA ");
             sb.AppendLine("          , T1.DD_SEINEN ");
             sb.AppendLine("       FROM TBTEC08G T1 ");
             sb.AppendLine("      WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
@@ -931,7 +933,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
             sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
             sb.AppendLine(" ) T2 ");
-            sb.AppendLine(" WHERE (TO_CHAR(SYSDATE - 365, 'YYYY') || SUBSTR(T2.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine(" WHERE T2.CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine(" AND (TO_CHAR(SYSDATE - 365, 'YYYY') || SUBSTR(T2.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
             sb.AppendLine("        OR  ");
             sb.AppendLine("        TO_CHAR(SYSDATE, 'YYYY') || SUBSTR(T2.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
             sb.AppendLine("        OR  ");
@@ -1753,16 +1756,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("FROM");
                 if (ai21kbn)
                 {
-                    sb.AppendLine("  TBAZ020M@ai21j T1");
+                    sb.AppendLine("  TBAZ020M T1");
                 }
                 else
                 {
-                    sb.AppendLine("  TBTEC12G@ai21j T1");
+                    sb.AppendLine("  TBTEC12G T1");
                 }
                 if (!string.IsNullOrEmpty(column1))
                 {
-                    sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
-                    sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
+                    sb.AppendLine("  LEFT JOIN TBV0231M T2");
+                    sb.AppendLine("    ON T2.CD_HANBAITEN = T1.CD_HANBAITEN");
+                    sb.AppendLine("    AND T2.CD_KAISYA = T1.CD_KAISYA");
                     sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
                     sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
                     sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1");
@@ -1771,8 +1775,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
                 if (!string.IsNullOrEmpty(column2))
                 {
-                    sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
-                    sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
+                    sb.AppendLine("  LEFT JOIN TBV0231M T3");
+                    sb.AppendLine("    ON T3.CD_HANBAITEN = T1.CD_HANBAITEN");
+                    sb.AppendLine("    AND T3.CD_KAISYA = T1.CD_KAISYA");
                     sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
                     sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
                     sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
@@ -1780,7 +1785,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":MJ_KUBUNID2", MjKubunid2);
                 }
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  T1.CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
                 sb.AppendLine("  AND TRIM(T1.CD_NORIKUSI) = TRIM(:CD_NORIKUSI)");
                 sb.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = TRIM(:KB_NOSYASYU)");
@@ -1790,6 +1796,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
+				command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_OKYAKU", CdCstmr);
                 command.Add(":CD_NORIKUSI", CdNorikusi);
@@ -2480,7 +2487,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        AND T05.NO_NOSEIRI = :NO_NOSEIRI ");
             sql.AppendLine("    ) VHC  ");
             sql.AppendLine("    LEFT JOIN TBTEC04G T04 /* 顧客管理ＤＢ */ ");
-            sql.AppendLine("      ON T04.CD_KAISYA = VHC.CD_KAISYA  ");
+            sql.AppendLine("      ON T04.CD_HANBAITEN = VHC.CD_HANBAITEN  ");
             sql.AppendLine("     AND T04.CD_KAISYA = VHC.CD_KAISYA  ");
             sql.AppendLine("     AND T04.CD_OKYAKU = VHC.ID_CSTMR  ");
             sql.AppendLine("    LEFT JOIN TBTEC08G T08 /* Ｊ顧客付加ＤＢ */ ");
