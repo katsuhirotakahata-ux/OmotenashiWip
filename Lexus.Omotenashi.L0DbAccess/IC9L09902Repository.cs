@@ -147,7 +147,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
-                    
+
+
                 // 登録NO陸支名称(右全角スペース埋め)
                 string keyRikusimKj = cdNoRikusi.PadRight(5);
                 command.Add(":CD_NORIKUSI", keyRikusimKj);

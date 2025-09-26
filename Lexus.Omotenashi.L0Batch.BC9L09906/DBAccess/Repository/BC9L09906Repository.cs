@@ -42,13 +42,15 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             string sql =
                 @"-- ai21会社コードDB取得
                 SELECT 1
-                FROM TBV0200M@AI21J
-                WHERE ROWNUM = 1
+                FROM TBV0200M
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                  AND ROWNUM = 1
             ";
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 DataTable dt = new DataTable();
                 cmd.CommandText = sql;
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 this.ExecuteNonQuery(cmd);
             }
         }

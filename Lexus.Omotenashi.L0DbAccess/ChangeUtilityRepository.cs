@@ -39,11 +39,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  CD_SYATAISK AS CD_COLOR");
                 sb.AppendLine("  , Trim(MJ_SYATAISK) AS KJ_COLOR");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TBBG075M@AI21J");// 車体色DB
-                sb.AppendLine("  WHERE Trim(CD_KAISYA) = Trim(:CD_KAISYA)");
+                sb.AppendLine("  TBBG075M");// 車体色DB
+                sb.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND Trim(CD_KAISYA) = Trim(:CD_KAISYA)");
                 sb.AppendLine("  AND Trim(CD_SYATAISK) = Trim(:CD_COLOR)");
 
                 command.CommandText = sb.ToString();
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd ?? string.Empty);
                 command.Add(":CD_COLOR", colorCd ?? string.Empty);
 

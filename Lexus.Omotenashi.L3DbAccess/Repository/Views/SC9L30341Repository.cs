@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    AND  T25.CD_CSTMR = T10.CD_CSTMR				
 			    AND  T10.CD_STAFFTEN IS NOT NULL            --※NULL値の結合があると速度がでないので重要				
 			    LEFT JOIN   --共通店舗				
-			      TVWL243S M0201				
+			      TBV0201M M0201				
 			    ON   M0201.CD_HANBAITEN = T10.CD_HANBAITEN				
 			    AND  M0201.CD_KAISYA = T10.CD_KAISYA				
 			    AND  M0201.CD_TENPO  = T10.CD_STAFFTEN				
@@ -306,7 +306,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			       , S244.DD_TAISYOKU				
 			       , '0' KB_SAKUSEISYS				
 			       FROM				
-			        TVWL244S S244				
+			        TBV0214M S244				
 			       UNION				
 			       SELECT				
 			         M222.CD_HANBAITEN				
@@ -322,7 +322,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			        (				
 			          SELECT *				
 			          FROM				
-			            TVWL244S S244				
+			            TBV0214M S244				
 			          WHERE				
 			          S244.CD_HANBAITEN = M222.CD_HANBAITEN				
 			          AND S244.CD_KAISYA = M222.CD_KAISYA				

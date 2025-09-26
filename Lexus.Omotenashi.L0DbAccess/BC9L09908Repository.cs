@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          SELECT CD_KAISYA");
                 sql.AppendLine("                , CD_SYOZOTEN");
                 sql.AppendLine("                , CD_SYAIN");
-                sql.AppendLine("           FROM TVWL244S AJ214");
+                sql.AppendLine("           FROM TBV0214M AJ214");
                 sql.AppendLine("           WHERE");
                 sql.AppendLine("              AJ214.CD_HANBAITEN = T1.CD_HANBAITEN");
                 sql.AppendLine("              AND AJ214.CD_KAISYA = T1.CD_KAISYA");
@@ -255,7 +255,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          SELECT CD_KAISYA");
                 sql.AppendLine("                , CD_SYOZOTEN");
                 sql.AppendLine("                , CD_SYAIN");
-                sql.AppendLine("           FROM TVWL244S AJ214");
+                sql.AppendLine("           FROM TBV0214M AJ214");
                 sql.AppendLine("           WHERE");
                 sql.AppendLine("              AJ214.CD_HANBAITEN = T1.CD_HANBAITEN");
                 sql.AppendLine("              AND AJ214.CD_KAISYA = T1.CD_KAISYA");

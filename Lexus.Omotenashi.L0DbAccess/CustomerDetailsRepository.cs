@@ -97,14 +97,16 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                     "SELECT DD_SEINEN "
-                  + "FROM TBAZ001M@ai21j "
-                  + "WHERE CD_KAISYA = :CD_KAISYA "
+                  + "FROM TBAZ001M "
+                  + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                  + "  AND CD_KAISYA = :CD_KAISYA "
                   + "  AND CD_OKYAKU = :CD_OKYAKU "
                   + "  AND TRIM(DD_SEINEN) IS NOT NULL "
                   + "  AND DD_SEINEN != '00000000' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
@@ -130,14 +132,16 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                     "SELECT DD_SEINEN "
-                  + "FROM TBTEC08G@ai21j "
-                  + "WHERE CD_KAISYA = :CD_KAISYA "
+                  + "FROM TBTEC08G "
+                  + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                  + "  AND CD_KAISYA = :CD_KAISYA "
                   + "  AND CD_OKYAKU = :CD_OKYAKU "
                   + "  AND TRIM(DD_SEINEN) IS NOT NULL "
                   + "  AND DD_SEINEN != '00000000' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
@@ -192,13 +196,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
-              + "FROM TBAZ016M@ai21j t1 "
-              + "LEFT JOIN TBV0231M@ai21j t2 "
-              + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
+              + "FROM TBAZ016M t1 "
+              + "LEFT JOIN TBV0231M t2 "
+              + "  ON  t2.CD_HANBAITEN = t1.CD_HANBAITEN "
+              + "  AND t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.MJ_BLOCKID = '02' "
               + "  AND t2.MJ_KUBUNID = '0031' "
               + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
             if (!includeCustomer)
             {
@@ -207,6 +213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
@@ -229,13 +236,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
-              + "FROM TBTEC10G@ai21j t1 "
-              + "LEFT JOIN TBV0231M@ai21j t2 "
-              + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
+              + "FROM TBTEC10G t1 "
+              + "LEFT JOIN TBV0231M t2 "
+              + "  ON  t2.CD_HANBAITEN = t1.CD_HANBAITEN "
+              + "  AND t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.MJ_BLOCKID = '02' "
               + "  AND t2.MJ_KUBUNID = '0031' "
               + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
-              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
             if (!includeCustomer)
             {
@@ -244,6 +253,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_OKYAKU", cdOkyaku);
 
@@ -300,16 +310,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT t3.KJ_TENTANMS "
               + "FROM TVWL011T t1 "
-              + " JOIN TBV0200M@ai21j t2 "
-              + "   ON t2.CD_HANBAITN = t1.CD_HANKAISY "
-              + " JOIN TBV0201M@ai21j t3 "
-              + "   ON t3.CD_KAISYA = t2.CD_KAISYA "
+              + " JOIN TBV0200M t2 "
+              + "   ON t2.CD_HANBAITEN = t1.CD_HANKAISY "
+              + " JOIN TBV0201M t3 "
+              + "   ON t3.CD_HANBAITEN = t2.CD_HANBAITEN "
+              + "  AND t3.CD_KAISYA = t2.CD_KAISYA "
               + "  AND t3.CD_TENPO = t1.CD_HANTENPO "
-              + "WHERE t1.CD_VCL = :CD_VCL "
+              + "WHERE t1.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t1.CD_VCL = :CD_VCL "
               + "  AND t1.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
 
@@ -465,8 +478,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN "
-              + "FROM TBV0214M@ai21j "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "FROM TBV0214M "
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND CD_KAISYA = :CD_KAISYA "
               + "  AND (DD_TAISYOKU IS NULL OR DD_TAISYOKU > SYSDATE) ";
             if (!string.IsNullOrEmpty(cdTenpo))
             {
@@ -478,6 +492,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             if (!string.IsNullOrEmpty(cdTenpo))
             {
@@ -505,19 +520,23 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT m18.DD_SAISINNK "
               + "FROM TVWL011T t11 "
               + "JOIN TVWL010T t10 "
-              + "  ON t10.CD_CSTMR = t11.CD_CSTMR "
-              + "JOIN TBAZ018M@ai21j m18 "
-              + "  ON m18.CD_KAISYA = t11.CD_KAISYA "
+              + "  ON t10.CD_HANBAITEN = t11.CD_HANBAITEN "
+              + " AND t10.CD_CSTMR = t11.CD_CSTMR "
+              + "JOIN TBAZ018M m18 "
+              + "  ON m18.CD_HANBAITEN = t11.CD_HANBAITEN "
+              + " AND m18.CD_KAISYA = t11.CD_KAISYA "
               + " AND m18.CD_OKYAKU = t10.CD_DCSTMR "
               + " AND m18.CD_NORIKUSI = t11.CD_NORIKUSI "
               + " AND m18.KB_NOSYASYU = t11.KB_NOSYASYU "
               + " AND m18.CD_NOGYOTAI = t11.CD_NOGYOTAI "
               + " AND m18.NO_NOSEIRI = t11.NO_NOSEIRI "
-              + "WHERE t11.CD_VCL = :CD_VCL "
+              + "WHERE t11.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t11.CD_VCL = :CD_VCL "
               + "  AND t11.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
 
@@ -917,19 +936,24 @@ namespace Lexus.Omotenashi.L0DbAccess
               + ":CD_SKSIKINO CD_SKSIKINO "
               + "FROM DUAL ) t101 "
               + "LEFT JOIN TVWL010T t010 "
-              + "ON t010.CD_CSTMR = t101.CD_CSTMR "
+              + "ON t010.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND t010.CD_CSTMR = t101.CD_CSTMR "
               + "LEFT JOIN TVWL010T u010 "
-              + "ON u010.CD_CSTMR = t101.CD_USER_CSTMR "
+              + "ON u010.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND u010.CD_CSTMR = t101.CD_USER_CSTMR "
               + "LEFT JOIN TVWL011T t011 "
-              + "ON t011.CD_VCL = t101.CD_VCL "
+              + "ON t011.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND t011.CD_VCL = t101.CD_VCL "
               + "AND t011.CD_CSTMR = t101.CD_CSTMR "
-              + "LEFT JOIN TBV0200M@ai21j m200 "
-              + "ON m200.CD_HANBAITN = t011.CD_HANKAISY "
-              + "LEFT JOIN TBV0201M@ai21j m201 "
-              + "ON m201.CD_KAISYA = m200.CD_KAISYA "
+              + "LEFT JOIN TBV0200M m200 "
+              + "ON m200.CD_HANBAITEN = t011.CD_HANKAISY "
+              + "LEFT JOIN TBV0201M m201 "
+              + "ON m201.CD_HANBAITEN = m200.CD_HANBAITEN "
+              + "AND m201.CD_KAISYA = m200.CD_KAISYA "
               + "AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "LEFT JOIN TVWL224V v224 "
-              + "ON v224.CD_KAISYA = t101.CD_KAISYA "
+              + "ON v224.CD_HANBAITEN = t101.CD_HANBAITEN "
+              + "AND v224.CD_KAISYA = t101.CD_KAISYA "
               + "AND v224.CD_SYAIN = t010.CD_STAFF ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -1506,16 +1530,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT g00.MJ_ZYUYOMEM "
               + "FROM TVWL010T t10 "
-              + "JOIN TBTEC00G@ai21j g00 "
-              + "  ON g00.CD_KAISYA = t10.CD_KAISYA "
+              + "JOIN TBTEC00G g00 "
+              + "  ON g00.CD_HANBAITEN = t10.CD_HANBAITEN "
+              + " AND g00.CD_KAISYA = t10.CD_KAISYA "
               + " AND g00.CD_OKYAKU = t10.CD_DCSTMR "
               + " AND g00.MJ_ZYUYOMEM IS NOT NULL "
-              + "WHERE t10.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t10.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t10.CD_KAISYA = :CD_KAISYA "
               + "  AND t10.CD_CSTMR = :CD_CSTMR "
               + "ORDER BY g00.DD_JYMTKYMD, g00.TM_SAKUSEI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_CSTMR", cdCstmr);
 
@@ -1551,9 +1578,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT g01.MJ_YOYKMEMO "
               + "FROM TVWL011T t11 "
               + "JOIN TVWL010T t10 "
-              + "  ON t10.CD_CSTMR = t11.CD_CSTMR "
-              + "JOIN TBSA001G@ai21j g01 "
-              + "  ON g01.CD_KAISYA = t11.CD_KAISYA "
+              + "  ON t10.CD_HANBAITEN = t11.CD_HANBAITEN "
+              + " AND t10.CD_CSTMR = t11.CD_CSTMR "
+              + "JOIN TBSA001G g01 "
+              + "  ON g01.CD_HANBAITEN = t11.CD_HANBAITEN "
+              + " AND g01.CD_KAISYA = t11.CD_KAISYA "
               + " AND g01.CD_OKYAKU = t10.CD_DCSTMR "
               + " AND g01.CD_NORIKUSI = t11.CD_NORIKUSI "
               + " AND g01.KB_NOSYASYU = t11.KB_NOSYASYU "
@@ -1562,7 +1591,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " AND g01.MJ_SAKUJYO = '0' "
               + " AND g01.KB_CANCEL = '0' "
               + " AND g01.MJ_YOYKMEMO IS NOT NULL "
-              + "WHERE t11.CD_KAISYA = :CD_KAISYA "
+              + "WHERE t11.CD_HANBAITEN = :CD_HANBAITEN "
+              + "  AND t11.CD_KAISYA = :CD_KAISYA "
               + "  AND t11.CD_VCL = :CD_VCL "
               + "  AND t11.CD_CSTMR = :CD_CSTMR "
               + "  AND g01.DT_NYUUKOYT >= :DT_NYUUKOYT_ST "
@@ -1571,6 +1601,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
