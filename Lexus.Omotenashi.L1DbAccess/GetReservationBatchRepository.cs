@@ -2185,8 +2185,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sbAi.Append(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom, 'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS') ");
             // SQLコマンドの置換
             string sbText = sbAi.ToString();
-            sbText = sbText.Replace(":DD_LastupdateFrom", DD_LastupdateFrom);
-            sbText = sbText.Replace(":DD_LastupdateTo", DD_LastupdateTo);
+            sbText = sbText.Replace(":DD_LastupdateTo", "'" + DD_LastupdateTo + "'");
+            sbText = sbText.Replace(":DD_LastupdateFrom", "'" + DD_LastupdateFrom + "'");
             // API処理の実行
             DataTable dtAi = new DataTable();
             dtAi = GetFuriwakeData(sbText).GetAwaiter().GetResult();
