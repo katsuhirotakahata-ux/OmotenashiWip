@@ -2038,129 +2038,120 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <returns></returns>
         public List<ReservationCheckMekaDTO> GetReservationModifiedTBSA012G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
-            try
-            {
-                // 取得API呼び出し
-                StringBuilder sbAi = new StringBuilder();
-                sbAi.Append(" SELECT ");
-                sbAi.Append(" SR.CD_KAISYA ");
-                sbAi.Append(" , SR.CD_TENPO ");
-                sbAi.Append(" , SR.NO_YOYAKUID ");
-                sbAi.Append(" , SR.CD_YOYKMSAI ");
-                sbAi.Append(" , EP.CD_SYAIN STALL_SYAIN_NEW ");
-                sbAi.Append(" , SYND2.KJ_SYAINMEI STALL_SYAINM_NEW ");
-                sbAi.Append(" , EP.DT_KOSIN DT_KOSIN_SMB ");
-                sbAi.Append(" FROM ");
-                sbAi.Append(" TBSA005G SR ");
-                sbAi.Append(" LEFT JOIN( ");
-                sbAi.Append(" SELECT ");
-                sbAi.Append(" CD_KAISYA ");
-                sbAi.Append(" , CD_TENPO ");
-                sbAi.Append(" , NO_YOYAKUID ");
-                sbAi.Append(" , CD_YOYKMSAI ");
-                sbAi.Append(" , MIN(CD_SYAIN) CD_SYAIN ");
-                sbAi.Append(" , MAX(DT_KOSIN) DT_KOSIN ");
-                sbAi.Append(" FROM ");
-                sbAi.Append(" TBSA012G ");
-                sbAi.Append(" GROUP BY ");
-                sbAi.Append(" CD_KAISYA ");
-                sbAi.Append(" , CD_TENPO ");
-                sbAi.Append(" , NO_YOYAKUID ");
-                sbAi.Append(" , CD_YOYKMSAI ");
-                sbAi.Append(" ) EP ");
-                sbAi.Append(" ON EP.CD_KAISYA = SR.CD_KAISYA ");
-                sbAi.Append(" AND EP.CD_TENPO = SR.CD_TENPO ");
-                sbAi.Append(" AND EP.NO_YOYAKUID = SR.NO_YOYAKUID ");
-                sbAi.Append(" AND EP.CD_YOYKMSAI = SR.CD_YOYKMSAI ");
-                sbAi.Append(" LEFT JOIN TBV0214M SYND2 ");
-                sbAi.Append(" ON SYND2.CD_KAISYA = EP.CD_KAISYA ");
-                sbAi.Append(" AND SYND2.CD_SYAIN = EP.CD_SYAIN ");
-                sbAi.Append(" WHERE ");
-                sbAi.Append(" SR.MJ_SAKUJYO = '0' ");
-                sbAi.Append(" AND EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom, 'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS') ");
-                // SQLコマンドの置換
-                string sbText = sbAi.ToString();
-                sbText = sbText.Replace(":DD_CurrentDate", "'" + DD_CurrentDate + "'");
-                sbText = sbText.Replace(":DD_LastupdateFrom", "'" + DD_LastupdateFrom + "'");
-                DataTable dtAi = new DataTable();
-                // API処理の実行
-                dtAi = GetFuriwakeData(sbText).GetAwaiter().GetResult();
+            // 取得API呼び出し
+            StringBuilder sbAi = new StringBuilder();
+            sbAi.Append(" SELECT ");
+            sbAi.Append(" SR.CD_KAISYA ");
+            sbAi.Append(" , SR.CD_TENPO ");
+            sbAi.Append(" , SR.NO_YOYAKUID ");
+            sbAi.Append(" , SR.CD_YOYKMSAI ");
+            sbAi.Append(" , EP.CD_SYAIN STALL_SYAIN_NEW ");
+            sbAi.Append(" , SYND2.KJ_SYAINMEI STALL_SYAINM_NEW ");
+            sbAi.Append(" , EP.DT_KOSIN DT_KOSIN_SMB ");
+            sbAi.Append(" FROM ");
+            sbAi.Append(" TBSA005G SR ");
+            sbAi.Append(" LEFT JOIN( ");
+            sbAi.Append(" SELECT ");
+            sbAi.Append(" CD_KAISYA ");
+            sbAi.Append(" , CD_TENPO ");
+            sbAi.Append(" , NO_YOYAKUID ");
+            sbAi.Append(" , CD_YOYKMSAI ");
+            sbAi.Append(" , MIN(CD_SYAIN) CD_SYAIN ");
+            sbAi.Append(" , MAX(DT_KOSIN) DT_KOSIN ");
+            sbAi.Append(" FROM ");
+            sbAi.Append(" TBSA012G ");
+            sbAi.Append(" GROUP BY ");
+            sbAi.Append(" CD_KAISYA ");
+            sbAi.Append(" , CD_TENPO ");
+            sbAi.Append(" , NO_YOYAKUID ");
+            sbAi.Append(" , CD_YOYKMSAI ");
+            sbAi.Append(" ) EP ");
+            sbAi.Append(" ON EP.CD_KAISYA = SR.CD_KAISYA ");
+            sbAi.Append(" AND EP.CD_TENPO = SR.CD_TENPO ");
+            sbAi.Append(" AND EP.NO_YOYAKUID = SR.NO_YOYAKUID ");
+            sbAi.Append(" AND EP.CD_YOYKMSAI = SR.CD_YOYKMSAI ");
+            sbAi.Append(" LEFT JOIN TBV0214M SYND2 ");
+            sbAi.Append(" ON SYND2.CD_KAISYA = EP.CD_KAISYA ");
+            sbAi.Append(" AND SYND2.CD_SYAIN = EP.CD_SYAIN ");
+            sbAi.Append(" WHERE ");
+            sbAi.Append(" SR.MJ_SAKUJYO = '0' ");
+            sbAi.Append(" AND EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom, 'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS') ");
+            // SQLコマンドの置換
+            string sbText = sbAi.ToString();
+            sbText = sbText.Replace(":DD_LastupdateTo", "'" + DD_LastupdateTo + "'");
+            sbText = sbText.Replace(":DD_LastupdateFrom", "'" + DD_LastupdateFrom + "'");
+            DataTable dtAi = new DataTable();
+            // API処理の実行
+            dtAi = GetFuriwakeData(sbText).GetAwaiter().GetResult();
 
-                // おもてなしテーブル参照
-                StringBuilder sb = new StringBuilder();
-                sb.AppendLine(" SELECT ");
-                sb.AppendLine(" S.CD_YOYAKU ");
-                sb.AppendLine(" , S.CD_KAISYA ");
-                sb.AppendLine(" , S.CD_TENPO ");
-                sb.AppendLine(" , S.DT_YOYAKU ");
-                sb.AppendLine(" , S.CD_SMBYOYAKU ");
-                sb.AppendLine(" , S.DT_KOSIN ");
-                sb.AppendLine(" , S.CD_YOYKMSAI ");
-                sb.AppendLine(" FROM ");
-                sb.AppendLine(" TVWL101T S ");
-                sb.AppendLine(" WHERE ");
-                sb.AppendLine(" S.CD_HANBAITEN = :CD_HANBAITEN ");
-                sb.AppendLine(" AND S.CD_KAISYA = :CD_Kaisya ");
-                sb.AppendLine(" AND S.CD_TENPO = :CD_Tenpo ");
-                sb.AppendLine(" AND(S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
-                sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate ");
-                // コマンドの設定
-                DbCommand command = this.Connection.CreateCommand();
-                command.CommandText = sb.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_Kaisya", CD_Kaisya);
-                command.Add(":CD_Tenpo", CD_Tenpo);
-                command.Add(":DD_CurrentDate", DD_CurrentDate);
-                // SQLの実行
-                DataTable dt = new DataTable();
-                this.Fill(dt, command);
-                // LINQで結合
-                var result = dt.AsEnumerable()
-                    .Join(
-                        dtAi.AsEnumerable(),
-                        a => new 
-                        {
-                            CD_KAISYA = a.Field<string>("CD_KAISYA")  
-                            ,CD_TENPO = a.Field<string>("CD_TENPO") 
-                            ,NO_YOYAKUID = a["CD_SMBYOYAKU"] == DBNull.Value ? "" : a.Field<string>("CD_SMBYOYAKU").Substring(1)
-                            ,CD_YOYKMSAI = a["CD_YOYKMSAI"] == DBNull.Value ? 0 : a.Field<int>("CD_YOYKMSAI")
-                        },
-                        b => new 
-                        {
-                            CD_KAISYA = b.Field<string>("CD_KAISYA")      
-                            ,CD_TENPO = b.Field<string>("CD_TENPO") 
-                            ,NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<string>("NO_YOYAKUID")
-                            ,CD_YOYKMSAI = b["CD_YOYKMSAI"] == DBNull.Value ? 0 : b.Field<int>("CD_YOYKMSAI")
-                        },
-                        (a, b) => new
-                        {
-                            CD_YOYAKU = a.Field<long>("CD_YOYAKU")
-                            , CD_KAISYA = a.Field<string>("CD_KAISYA")
-                            , CD_TENPO = a.Field<string>("CD_TENPO")
-                            , DT_YOYAKU = a.Field<string>("DT_YOYAKU")
-                            , CD_SMBYOYAKU = a.Field<string>("CD_SMBYOYAKU")
-                            , DT_KOSIN = a.Field<DateTime>("DT_KOSIN")
-                            , STALL_SYAIN_NEW = b.Field<string>("STALL_SYAIN_NEW")
-                            , STALL_SYAINM_NEW = b.Field<string>("STALL_SYAINM_NEW")
-                            , DT_KOSIN_SMB = b.Field<DateTime>("DT_KOSIN_SMB")
-                        }
-                    );
-                // 結果をデータテーブルに保存
-                DataTable resultDt = new DataTable();
-                resultDt = ToDataTable(result);
-                // モデルに組み込み
-                var list = new List<ReservationCheckMekaDTO>();
-                CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, resultDt);
+            // おもてなしテーブル参照
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" SELECT ");
+            sb.AppendLine(" S.CD_YOYAKU ");
+            sb.AppendLine(" , S.CD_KAISYA ");
+            sb.AppendLine(" , S.CD_TENPO ");
+            sb.AppendLine(" , S.DT_YOYAKU ");
+            sb.AppendLine(" , S.CD_SMBYOYAKU ");
+            sb.AppendLine(" , S.DT_KOSIN ");
+            sb.AppendLine(" , S.CD_YOYKMSAI ");
+            sb.AppendLine(" FROM ");
+            sb.AppendLine(" TVWL101T S ");
+            sb.AppendLine(" WHERE ");
+            sb.AppendLine(" S.CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine(" AND S.CD_KAISYA = :CD_Kaisya ");
+            sb.AppendLine(" AND S.CD_TENPO = :CD_Tenpo ");
+            sb.AppendLine(" AND(S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
+            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate ");
+            // コマンドの設定
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+            command.Add(":CD_Kaisya", CD_Kaisya);
+            command.Add(":CD_Tenpo", CD_Tenpo);
+            command.Add(":DD_CurrentDate", DD_CurrentDate);
+            // SQLの実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            // LINQで結合
+            var result = dt.AsEnumerable()
+                .Join(
+                    dtAi.AsEnumerable(),
+                    a => new 
+                    {
+                        CD_KAISYA = a.Field<string>("CD_KAISYA")  
+                        ,CD_TENPO = a.Field<string>("CD_TENPO") 
+                        ,NO_YOYAKUID = a["CD_SMBYOYAKU"] == DBNull.Value ? "" : a.Field<string>("CD_SMBYOYAKU").Substring(1)
+                        ,CD_YOYKMSAI = (long)(a.Field<int?>("CD_YOYKMSAI") ?? 0)
+                    },
+                    b => new 
+                    {
+                        CD_KAISYA = b.Field<string>("CD_KAISYA")      
+                        ,CD_TENPO = b.Field<string>("CD_TENPO") 
+                        ,NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString()
+                        ,CD_YOYKMSAI = b.Field<long?>("CD_YOYKMSAI") ?? 0
+                    },
+                    (a, b) => new
+                    {
+                        CD_YOYAKU = a.Field<long>("CD_YOYAKU")
+                        , CD_KAISYA = a.Field<string>("CD_KAISYA")
+                        , CD_TENPO = a.Field<string>("CD_TENPO")
+                        , DT_YOYAKU = a.Field<string>("DT_YOYAKU")
+                        , CD_SMBYOYAKU = a.Field<string>("CD_SMBYOYAKU")
+                        , DT_KOSIN = a.Field<DateTime>("DT_KOSIN")
+                        , STALL_SYAIN_NEW = b.Field<string>("STALL_SYAIN_NEW")
+                        , STALL_SYAINM_NEW = b.Field<string>("STALL_SYAINM_NEW")
+                        , DT_KOSIN_SMB = b.Field<DateTime>("DT_KOSIN_SMB")
+                    }
+                );
+            // 結果をデータテーブルに保存
+            DataTable resultDt = new DataTable();
+            resultDt = ToDataTable(result);
+            // モデルに組み込み
+            var list = new List<ReservationCheckMekaDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, resultDt);
 
-                list.ForEach(a => a.NO_PRIO = 1);
-                return list;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("message:{0}", ex.Message));
-                Console.WriteLine("{2:yyyy/MM/dd HH:mm:ss}:Retrieve Error:{0}. message:{1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ex.Message, DateTime.Now);
-                return null;
-            }
+            list.ForEach(a => a.NO_PRIO = 1);
+            return list;
         }
 
         /// <summary>
@@ -2174,91 +2165,92 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <returns></returns>
         public List<ReservationCheckMekaDTO> GetReservationModifiedTBSA011G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
-            try
-            {
-                StringBuilder sbAi = new StringBuilder();
-                sbAi.Append(" SELECT ");
-                sbAi.Append(" MIN(SSW.CD_SYAIN) KEEP(DENSE_RANK LAST ORDER BY SSW.DT_KOSIN) STALL_SYAIN_NEW ");
-                sbAi.Append(" ,MAX(SSW.DT_KOSIN) DT_KOSIN_SMB ");
-                sbAi.Append(" ,SR.CD_KAISYA ");
-                sbAi.Append(" ,SR.CD_TENPO ");
-                sbAi.Append(" ,SR.NO_YOYAKUID ");
-                sbAi.Append(" ,SR.CD_YOYKMSAI ");
-                sbAi.Append(" TBSA005G SR ");
-                sbAi.Append(" LEFT JOIN TBSA011G SSW ");
-                sbAi.Append(" ON SSW.CD_KAISYA = SR.CD_KAISYA ");
-                sbAi.Append(" AND SSW.CD_TENPO = SR.CD_TENPO ");
-                sbAi.Append(" AND SSW.NO_STALL = SR.NO_STALL ");
-                sbAi.Append(" AND TO_CHAR(SSW.DT_SAGYO, 'YYYYMMDD') = TO_CHAR(SR.DT_SIYOST, 'YYYYMMDD') ");
-                sbAi.Append(" WHERE ");
-                sbAi.Append(" SR.MJ_SAKUJYO = '0' ");
-                sbAi.Append(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom, 'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS') ");
-                // SQLコマンドの置換
-                string sbText = sbAi.ToString();
-                sbText = sbText.Replace(":DD_LastupdateFrom", DD_LastupdateFrom);
-                sbText = sbText.Replace(":DD_LastupdateTo", DD_LastupdateTo);
-                // API処理の実行
-                DataTable dtAi = new DataTable();
-                dtAi = GetFuriwakeData(sbText).GetAwaiter().GetResult();
+            StringBuilder sbAi = new StringBuilder();
+            sbAi.Append(" SELECT ");
+            sbAi.Append(" SSW.CD_SYAIN ");
+            sbAi.Append(" ,SSW.DT_KOSIN ");
+            sbAi.Append(" ,SR.CD_KAISYA ");
+            sbAi.Append(" ,SR.CD_TENPO ");
+            sbAi.Append(" ,SR.NO_YOYAKUID ");
+            sbAi.Append(" ,SR.CD_YOYKMSAI ");
+            sbAi.Append(" FROM ");
+            sbAi.Append(" TBSA005G SR ");
+            sbAi.Append(" LEFT JOIN TBSA011G SSW ");
+            sbAi.Append(" ON SSW.CD_KAISYA = SR.CD_KAISYA ");
+            sbAi.Append(" AND SSW.CD_TENPO = SR.CD_TENPO ");
+            sbAi.Append(" AND SSW.NO_STALL = SR.NO_STALL ");
+            sbAi.Append(" AND TO_CHAR(SSW.DT_SAGYO, 'YYYYMMDD') = TO_CHAR(SR.DT_SIYOST, 'YYYYMMDD') ");
+            sbAi.Append(" WHERE ");
+            sbAi.Append(" SR.MJ_SAKUJYO = '0' ");
+            sbAi.Append(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom, 'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS') ");
+            // SQLコマンドの置換
+            string sbText = sbAi.ToString();
+            sbText = sbText.Replace(":DD_LastupdateFrom", DD_LastupdateFrom);
+            sbText = sbText.Replace(":DD_LastupdateTo", DD_LastupdateTo);
+            // API処理の実行
+            DataTable dtAi = new DataTable();
+            dtAi = GetFuriwakeData(sbText).GetAwaiter().GetResult();
 
-                // おもてなしテーブル参照
-                StringBuilder sb = new StringBuilder();
-                sb.AppendLine(" SELECT ");
-                sb.AppendLine(" S.CD_YOYAKU ");
-                sb.AppendLine(" , S.CD_KAISYA ");
-                sb.AppendLine(" , S.CD_TENPO ");
-                sb.AppendLine(" , S.DT_YOYAKU ");
-                sb.AppendLine(" , S.CD_SMBYOYAKU ");
-                sb.AppendLine(" , S.DT_KOSIN ");
-                sb.AppendLine(" , S.CD_YOYKMSAI ");
-                sb.AppendLine(" FROM ");
-                sb.AppendLine(" TVWL101T S ");
-                sb.AppendLine(" WHERE ");
-                sb.AppendLine(" S.CD_HANBAITEN = :CD_HANBAITEN ");
-                sb.AppendLine(" AND S.CD_KAISYA = :CD_Kaisya ");
-                sb.AppendLine(" AND S.CD_TENPO = :CD_Tenpo ");
-                sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
-                sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate ");
-                // コマンドの設定
-                DbCommand command = this.Connection.CreateCommand();
-                command.CommandText = sb.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_Kaisya", CD_Kaisya);
-                command.Add(":CD_Tenpo", CD_Tenpo);
-                command.Add(":DD_CurrentDate", DD_CurrentDate);
-                DataTable dt = new DataTable();
-                this.Fill(dt, command);
+            // おもてなしテーブル参照
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" SELECT ");
+            sb.AppendLine(" S.CD_YOYAKU ");
+            sb.AppendLine(" , S.CD_KAISYA ");
+            sb.AppendLine(" , S.CD_TENPO ");
+            sb.AppendLine(" , S.DT_YOYAKU ");
+            sb.AppendLine(" , S.CD_SMBYOYAKU ");
+            sb.AppendLine(" , S.DT_KOSIN ");
+            sb.AppendLine(" , S.CD_YOYKMSAI ");
+            sb.AppendLine(" FROM ");
+            sb.AppendLine(" TVWL101T S ");
+            sb.AppendLine(" WHERE ");
+            sb.AppendLine(" S.CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine(" AND S.CD_KAISYA = :CD_Kaisya ");
+            sb.AppendLine(" AND S.CD_TENPO = :CD_Tenpo ");
+            sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
+            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate ");
+            // コマンドの設定
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+            command.Add(":CD_Kaisya", CD_Kaisya);
+            command.Add(":CD_Tenpo", CD_Tenpo);
+            command.Add(":DD_CurrentDate", DD_CurrentDate);
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
 
-                // LINQで結合（１回目）
-                var smallResult = dt.AsEnumerable()
-                    .Join(
-                        dtAi.AsEnumerable(),
-                        a => new
-                        {
-                            CD_KAISYA = a.Field<string>("CD_KAISYA"),
-                            CD_TENPO = a.Field<string>("CD_TENPO"),
-                            NO_YOYAKUID = a["CD_SMBYOYAKU"] == DBNull.Value ? "" : a.Field<string>("CD_SMBYOYAKU").Substring(1),
-                            CD_YOYKMSAI = a["CD_YOYKMSAI"] == DBNull.Value ? 0 : a.Field<int>("CD_YOYKMSAI")
-                        },
-                        b => new
-                        {
-                            CD_KAISYA = b.Field<string>("CD_KAISYA"),
-                            CD_TENPO = b.Field<string>("CD_TENPO"),
-                            NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<string>("NO_YOYAKUID"),
-                            CD_YOYKMSAI = b["CD_YOYKMSAI"] == DBNull.Value ? 0 : b.Field<int>("CD_YOYKMSAI")
-                        },
-                        (a, b) => new { a, b }
-                    )
-                    .GroupBy(x => new
+            // LINQで結合（１回目）
+            var smallResult = dt.AsEnumerable()
+                .Join(
+                    dtAi.AsEnumerable(),
+                    a => new
                     {
-                        CD_YOYAKU = x.a.Field<long>("CD_YOYAKU"),
-                        CD_KAISYA = x.a.Field<string>("CD_KAISYA"),
-                        CD_TENPO = x.a.Field<string>("CD_TENPO"),
-                        DT_YOYAKU = x.a.Field<string>("DT_YOYAKU"),
-                        CD_SMBYOYAKU = x.a.Field<string>("CD_SMBYOYAKU"),
-                        DT_KOSIN = x.a.Field<DateTime>("DT_KOSIN")
-                    })
-                    .Select(g => new
+                        CD_KAISYA = a.Field<string>("CD_KAISYA"),
+                        CD_TENPO = a.Field<string>("CD_TENPO"),
+                        NO_YOYAKUID = a["CD_SMBYOYAKU"] == DBNull.Value ? "" : a.Field<string>("CD_SMBYOYAKU").Substring(1),
+                        CD_YOYKMSAI = (long)(a.Field<int?>("CD_YOYKMSAI") ?? 0)
+                    },
+                    b => new
+                    {
+                        CD_KAISYA = b.Field<string>("CD_KAISYA"),
+                        CD_TENPO = b.Field<string>("CD_TENPO"),
+                        NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString(),
+                        CD_YOYKMSAI = b.Field<long?>("CD_YOYKMSAI") ?? 0
+                    },
+                    (a, b) => new { a, b }
+                )
+                .GroupBy(x => new
+                {
+                    CD_YOYAKU = x.a.Field<long>("CD_YOYAKU"),
+                    CD_KAISYA = x.a.Field<string>("CD_KAISYA"),
+                    CD_TENPO = x.a.Field<string>("CD_TENPO"),
+                    DT_YOYAKU = x.a.Field<string>("DT_YOYAKU"),
+                    CD_SMBYOYAKU = x.a.Field<string>("CD_SMBYOYAKU"),
+                    DT_KOSIN = x.a.Field<DateTime>("DT_KOSIN")
+                })
+                .Select(g => { 
+                    var maxDtKosin = g.Max(x => x.b.Field<DateTime>("DT_KOSIN"));
+                    return new
                     {
                         g.Key.CD_YOYAKU,
                         g.Key.CD_KAISYA,
@@ -2266,70 +2258,69 @@ namespace Lexus.Omotenashi.L1DbAccess
                         g.Key.DT_YOYAKU,
                         g.Key.CD_SMBYOYAKU,
                         g.Key.DT_KOSIN,
-                        // もし g の中の値を取りたい場合は First() などで取得
-                        STALL_SYAIN_NEW = g.First().b.Field<string>("STALL_SYAIN_NEW"),
-                        DT_KOSIN_SMB = g.First().b.Field<DateTime>("DT_KOSIN_SMB")
-                    });
+                        DT_KOSIN_SMB = maxDtKosin,
+                        STALL_SYAIN_NEW = g
+                            .Where(x => x.b.Field<DateTime>("DT_KOSIN") == maxDtKosin)
+                            .Select(x => x.b.Field<string>("CD_SYAIN"))
+                            .Min()
+                    };
+                });
 
-                DataTable smallDt = new DataTable();
-                this.Fill(dt, command);
-                // おもてなしテーブル参照２
-                StringBuilder sbb = new StringBuilder();
-                sbb.AppendLine(" SELECT ");
-                sbb.AppendLine(" SYNS.CD_KAISYA ");
-                sbb.AppendLine(" ,SYNS.CD_SYAIN ");
-                sbb.AppendLine(" ,SYNS.KJ_SYAINMEI STALL_SYAINM_NEW ");
-                sbb.AppendLine(" FROM ");
-                sbb.AppendLine(" TBV0214M SYNS ");
-                // コマンドの設定
-                DbCommand tbvCommand = this.Connection.CreateCommand();
-                tbvCommand.CommandText = sbb.ToString();
-                DataTable dtt = new DataTable();
-                this.Fill(dtt, tbvCommand);
-                // LINQで結合（２回目）
-                var result = smallResult.GroupJoin(
-                    dtt.AsEnumerable(),
-                    a => new
-                    {
-                        CD_KAISYA = a.CD_KAISYA
-                        , STALL_SYAIN_NEW = a.STALL_SYAIN_NEW
-                    },
-                    b => new
-                    {
-                        CD_KAISYA = b.Field<string>("CD_KAISYA")
-                        ,STALL_SYAIN_NEW = b.Field<string>("CD_SYAIN")
-                    },
-                    (a, gj) => new { a, gj }
-                ).SelectMany(
-                    x => x.gj.DefaultIfEmpty(),
-                    (x, b) => new
-                    {
-                        x.a.CD_YOYAKU
-                        , x.a.CD_KAISYA
-                        , x.a.CD_TENPO
-                        , x.a.DT_YOYAKU
-                        , x.a.CD_SMBYOYAKU
-                        , x.a.DT_KOSIN
-                        , x.a.STALL_SYAIN_NEW
-                        , x.a.DT_KOSIN_SMB
-                        , STALL_SYAINM_NEW = b.Field<string>("STALL_SYAINM_NEW")
-                    }
-                );
+            DataTable smallDt = new DataTable();
+            this.Fill(dt, command);
+            // おもてなしテーブル参照２
+            StringBuilder sbb = new StringBuilder();
+            sbb.AppendLine(" SELECT ");
+            sbb.AppendLine(" SYNS.CD_KAISYA ");
+            sbb.AppendLine(" ,SYNS.CD_SYAIN ");
+            sbb.AppendLine(" ,SYNS.KJ_SYAINMEI STALL_SYAINM_NEW ");
+            sbb.AppendLine(" FROM ");
+            sbb.AppendLine(" TBV0214M SYNS ");
+            sbb.AppendLine(" WHERE ");
+            sbb.AppendLine(" SYNS.CD_HANBAITEN = :CD_HANBAITEN ");
+            // コマンドの設定
+            DbCommand tbvCommand = this.Connection.CreateCommand();
+            tbvCommand.Add(":CD_HANBAITEN", this.HanbaitenCd);
+            tbvCommand.CommandText = sbb.ToString();
+            DataTable dtt = new DataTable();
+            this.Fill(dtt, tbvCommand);
+            // LINQで結合（２回目）
+            var result = smallResult.GroupJoin(
+                dtt.AsEnumerable(),
+                a => new
+                {
+                    CD_KAISYA = a.CD_KAISYA
+                    , STALL_SYAIN_NEW = a.STALL_SYAIN_NEW
+                },
+                b => new
+                {
+                    CD_KAISYA = b.Field<string>("CD_KAISYA")
+                    ,STALL_SYAIN_NEW = b.Field<string>("CD_SYAIN")
+                },
+                (a, gj) => new { a, gj }
+            ).SelectMany(
+                x => x.gj.DefaultIfEmpty(),
+                (x, b) => new
+                {
+                    x.a.CD_YOYAKU
+                    , x.a.CD_KAISYA
+                    , x.a.CD_TENPO
+                    , x.a.DT_YOYAKU
+                    , x.a.CD_SMBYOYAKU
+                    , x.a.DT_KOSIN
+                    , x.a.STALL_SYAIN_NEW
+                    , x.a.DT_KOSIN_SMB
+                    , STALL_SYAINM_NEW = b.Field<string>("STALL_SYAINM_NEW")
+                }
+            );
 
-                DataTable resultDt = new DataTable();
-                resultDt = ToDataTable(result);
-                var list = new List<ReservationCheckMekaDTO>();
-                CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, resultDt);
+            DataTable resultDt = new DataTable();
+            resultDt = ToDataTable(result);
+            var list = new List<ReservationCheckMekaDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, resultDt);
 
-                list.ForEach(a => a.NO_PRIO = 2);
-                return list;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("message:{0}", ex.Message));
-                Console.WriteLine("{2:yyyy/MM/dd HH:mm:ss}:Retrieve Error:{0}. message:{1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ex.Message, DateTime.Now);
-                return null;
-            }
+            list.ForEach(a => a.NO_PRIO = 2);
+            return list;
         }
 
         /// <summary>
