@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , (");
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM TVWL021T");
-                sql.AppendLine(" WHERE TVWL021T.CD_HANBAITEN = TVWL101T.CD_HANBAITEN)");
+                sql.AppendLine(" WHERE TVWL021T.CD_HANBAITEN = TVWL101T.CD_HANBAITEN");
                 sql.AppendLine("   AND TVWL021T.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sql.AppendLine("    AS KB_GOYOMEI");
 
@@ -392,7 +392,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                 //  今日の未来店の予約の中で時間順にランク付け
                 sql.AppendLine("       , RANK() OVER(PARTITION BY TVWL101T.CD_HANBAITEN ");
-                sql.AppendLine("       ,                        , TVWL101T.CD_VCL ");
+                sql.AppendLine("                                , TVWL101T.CD_VCL ");
                 sql.AppendLine("                                , TVWL101T.CD_CSTMR  ");
                 sql.AppendLine("                         ORDER BY CASE WHEN TVWL101T.DT_YOYAKU = TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 0 ELSE 1 END ASC ");
                 sql.AppendLine("                                , CASE WHEN TVWL101T.CD_STATUS = '01' THEN 0 ELSE 1 END ASC ");
@@ -684,7 +684,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      GROUP BY  ");
                 sql.AppendLine("          T101.CD_HANBAITEN,T101.CD_KAISYA,T101.CD_TENPO,T101.CD_CSTMR,T101.CD_VCL,T101.DT_YOYAKU,T101.TM_YOTEI,T101.CD_RTT  ");
                 sql.AppendLine("  ) T01  ");
-                sql.AppendLine("  /****　ご用命リスト ******/  ");
+                sql.AppendLine("  /**** ご用命リスト ******/  ");
                 sql.AppendLine("  --予約時のご用命の集計  ");
                 sql.AppendLine("  LEFT JOIN  ");
                 sql.AppendLine("   ( SELECT  ");
@@ -719,7 +719,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      AND T.CD_STATUS = '00'   ");
                 sql.AppendLine("      AND T.CD_YOYAKU > 0  ");
                 sql.AppendLine("      AND T.KB_DELRESERVE = '0'  ");
-                sql.AppendLine("     GROUP BY T.CD_KAISYA , T.CD_TENPO , T.CD_VCL,  T.CD_CSTMR , T.DT_YOYAKU , T.TM_YOTEI   ");
+                sql.AppendLine("     GROUP BY T.CD_HANBAITEN, T.CD_KAISYA , T.CD_TENPO , T.CD_VCL,  T.CD_CSTMR , T.DT_YOYAKU , T.TM_YOTEI   ");
                 sql.AppendLine("   ) T21Y  ");
                 sql.AppendLine("  ON  T01.CD_HANBAITEN  = T21Y.CD_HANBAITEN  ");
                 sql.AppendLine("  AND T01.CD_KAISYA  = T21Y.CD_KAISYA  ");
@@ -807,7 +807,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      T21Y.CD_KAISYA  IS NOT NULL  ");
                 sql.AppendLine("  OR  T21R.CD_KAISYA  IS NOT NULL  ");
                 sql.AppendLine("  OR  T21T.CD_RTUKE   IS NOT NULL  ");
-                sql.AppendLine(" 　)TVWL242V  ");
+                sql.AppendLine("   )TVWL242V  ");
                 sql.AppendLine("     ON TVWL242V.CD_HANBAITEN = TVWL101T.CD_HANBAITEN ");
                 sql.AppendLine("    AND TVWL242V.CD_KAISYA = TVWL101T.CD_KAISYA ");
                 sql.AppendLine("    AND TVWL242V.CD_TENPO = TVWL101T.CD_TENPO ");
@@ -901,7 +901,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("        GROUP BY    ");
                 sql.AppendLine("                T101.CD_HANBAITEN,T101.CD_KAISYA,T101.CD_TENPO,T101.CD_CSTMR,T101.CD_VCL,T101.DT_YOYAKU,T101.TM_YOTEI,T101.CD_RTT    ");
                 sql.AppendLine("    ) T01    ");
-                sql.AppendLine("    /****　ご用命リスト ******/    ");
+                sql.AppendLine("    /**** ご用命リスト ******/    ");
                 sql.AppendLine("    --予約時のご用命の集計    ");
                 sql.AppendLine("    LEFT JOIN    ");
                 sql.AppendLine("     ( SELECT    ");
@@ -953,8 +953,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      ,   LISTAGG(REPLACE(T.MJ_VALUE,',','&#44;'),',') WITHIN GROUP (order by NVL(T.KB_GOYOMEI,'9') ,CASE WHEN NVL(T.CD_GOYOMEI,'0  ') = '0  ' THEN '999' ELSE T.CD_GOYOMEI END ,  T.CD_GYMELIST) GOYOMEI   ");
                 sql.AppendLine("    FROM TVWL021T T   ");
                 sql.AppendLine("    WHERE  ");
-                sql.AppendLine("  　　　　T.CD_HANBAITEN = :CD_HANBAITEN  ");
-                sql.AppendLine("  　　AND T.CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("          T.CD_HANBAITEN = :CD_HANBAITEN  ");
+                sql.AppendLine("      AND T.CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("      AND T.CD_TENPO = :CD_TENPO  ");
                 if (displayMode == "1")
                 {
@@ -992,8 +992,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   (SELECT T.CD_HANBAITEN , T.CD_RTUKE , LISTAGG(REPLACE(T.MJ_VALUE,',','&#44;'),',') WITHIN GROUP (order by NVL(T.KB_GOYOMEI,'9') ,CASE WHEN NVL(T.CD_GOYOMEI,'0  ') = '0  ' THEN '999' ELSE T.CD_GOYOMEI END ,  T.CD_GYMELIST) GOYOMEI   ");
                 sql.AppendLine("    FROM TVWL021T T   ");
                 sql.AppendLine("    WHERE   ");
-                sql.AppendLine("  　　　　　　T.CD_HANBAITEN = :CD_HANBAITEN  ");
-                sql.AppendLine("  　　AND T.CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("          T.CD_HANBAITEN = :CD_HANBAITEN  ");
+                sql.AppendLine("      AND T.CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("      AND T.CD_TENPO = :CD_TENPO  ");
                 if (displayMode == "1")
                 {

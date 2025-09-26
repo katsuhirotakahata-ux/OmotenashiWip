@@ -852,7 +852,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                         , UT.CD_STAFFTEN , UT.CD_STAFF    ");
             sql.AppendLine("                         , ROW_NUMBER() OVER (   ");
             sql.AppendLine("                             PARTITION BY UT.CD_HANBAITEN    ");
-            sql.AppendLine("                                          UT.CD_KAISYA    ");
+            sql.AppendLine("                                        , UT.CD_KAISYA    ");
             sql.AppendLine("                                        , UT.CD_OKYAKU    ");
             sql.AppendLine("                                 ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN '0'    ");
             sql.AppendLine("                                               ELSE UT.CD_STAFFTEN    ");
@@ -2827,7 +2827,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("            NO_NOSEIRI,");
             sql.AppendLine("            TM_YOTEI,");
             sql.AppendLine("            LISTAGG(MJ_MOKUP, '/') WITHIN GROUP (ORDER BY TO_NUMBER(CD_MOKUTEKI)) AS MJ_MOKUP_LIST,");
-            sql.AppendLine("            ROW_NUMBER() OVER (PARTITION BY CD_KAISYA, CD_TENPO, KJ_RIKUSIM, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI) AS ROW_NUM");
+            sql.AppendLine("            ROW_NUMBER() OVER (PARTITION BY CD_HANBAITEN, CD_KAISYA, CD_TENPO, KJ_RIKUSIM, KB_NOSYASYU, CD_NOGYOTAI, NO_NOSEIRI ORDER BY TM_YOTEI) AS ROW_NUM");
             sql.AppendLine("        FROM TVWL101T");
             sql.AppendLine("        WHERE CD_HANBAITEN = :CD_HANBAITEN");
             sql.AppendLine("            AND CD_KAISYA = :CD_KAISYA");
@@ -2894,7 +2894,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    /* カラー情報取得 */");
             sql.AppendLine("    --TVWL011TのMJ_COLORに、コードでなく名称が格納されているため、取得は不要");
 
-            sql.AppendLine("　WHERE T10.CD_HANBAITEN = :CD_HANBAITEN");
+            sql.AppendLine("  WHERE T10.CD_HANBAITEN = :CD_HANBAITEN");
             sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
 
