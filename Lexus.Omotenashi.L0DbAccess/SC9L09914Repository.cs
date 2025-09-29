@@ -44,46 +44,27 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText =
                 @"
                     SELECT
-                        t1.DD_TUTI
-                        , t1.TM_TUTI
-                        , t1.MJ_TUTI 
+                        DD_TUTI
+                        , TM_TUTI
+                        , MJ_TUTI 
                     FROM
-                        TVWL020T t1 
-                        CROSS JOIN XMLTABLE( 
-                            '/Request' PASSING XMLTYPE(t1.MJ_TUTI) COLUMNS TUTI VARCHAR2(4000) PATH 'Parameters/item[key=""TUTI""]/value/text()'
-                            , CUSTOMER VARCHAR2(4000) PATH 'Parameters/item[key=""CUSTOMER""]/value/text()'
-                            , CUSTOMERID VARCHAR2(4000) PATH 'Parameters/item[key=""CUSTOMERID""]/value/text()'
-                        ) x 
-                        INNER JOIN LATERAL ( 
-                            SELECT
-                                t2.* 
-                            FROM
-                                TVWL310T t2 
-                            WHERE
-                                t2.CD_HANBAITEN = t1.CD_HANBAITEN 
-                                AND t2.CD_KAISYA = t1.CD_KAISYA 
-                                AND t2.CD_TENPO = t1.CD_TENPO 
-                                AND t2.NO_RCHIP = '1' 
-                                AND (t2.CD_RTT = x.TUTI OR x.TUTI IS NULL) 
-                                AND (t2.CD_CSTMR = x.CUSTOMER OR t2.CD_CSTMR = x.CUSTOMERID) FETCH FIRST 1 ROWS ONLY
-                        ) t2 
-                            ON 1 = 1 
+                        TVWL020T 
                     WHERE
-                        t1.CD_HANBAITEN = :CD_HANBAITEN 
-                        AND t1.CD_KAISYA = :CD_KAISYA
-                        AND t1.CD_TENPO = :CD_TENPO
-                        AND t1.DD_TUTI = TO_CHAR(SYSDATE, 'YYYYMMDD') 
+                        CD_HANBAITEN = :CD_HANBAITEN
+                        AND CD_KAISYA = :CD_KAISYA
+                        AND CD_TENPO = :CD_TENPO
+                        AND DD_TUTI = TO_CHAR(SYSDATE, 'YYYYMMDD') 
                         AND ( 
-                            t1.CD_TUTI IN ('2090', '4410', '4310', '3200') 
+                            CD_TUTI IN ('2090', '4410', '4310', '3200') 
                             OR ( 
-                                t1.CD_TUTI = '4260' 
+                                CD_TUTI = '4260' 
                                 AND ( 
-                                    t1.CD_SKSIKINO IN ('SC9L30332', 'SC9L30333', 'SC9L30334')
+                                    CD_SKSIKINO IN ('SC9L30332', 'SC9L30333' , 'SC9L30334')
                                 )
                             )
                         ) 
                     ORDER BY
-                        t1.TM_TUTI DESC";
+                        TM_TUTI DESC";
 
             cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
@@ -100,13 +81,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         ///  車両情報を取得
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="tutiId">通知ID</param>
         /// <returns>車両情報</returns>
-        public CarInfoDTO GetCarInfo(string cdKaisya, string cdTenpo, string cdRtt, string cdCstmr, string tutiId)
+        public CarInfoDTO GetCarInfo(string cdRtt)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -121,31 +98,88 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    TVWL225V  ");
                 sql.AppendLine(" WHERE ");
                 sql.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND CD_RTT = :CD_RTT ");
 
-                // お見送り通知の場合
-                if (SENDOFF_INSERT.Equals(tutiId))
-                {
-                    sql.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
-                    sql.AppendLine("  AND CD_TENPO = :CD_TENPO");
-                    sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR ");
-                    sql.AppendLine(" ORDER BY ");
-                    sql.AppendLine("  DT_SAKUSEI DESC FETCH FIRST 1 ROW ONLY ");
+                // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_RTT", cdRtt);
 
-                    // パラメータ構築
-                    cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                    cmd.Add(":CD_KAISYA", cdKaisya);
-                    cmd.Add(":CD_TENPO", cdTenpo);
-                    cmd.Add(":CD_CSTMR", cdCstmr);
-                }
-                // お見送り通知以外の場合
-                else
-                {
-                    sql.AppendLine("  AND CD_RTT = :CD_RTT ");
+                cmd.CommandText = sql.ToString();
 
-                    // パラメータ構築
-                    cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                    cmd.Add(":CD_RTT", cdRtt);
-                }
+                this.Fill(dt, cmd);
+
+                CarInfoDTO list = new CarInfoDTO();
+                CommonUtil.SetDTOValueFromDataTable(list, dt);
+
+                return list;
+            }
+        }
+
+        /// <summary>
+        ///  車両情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>車両情報</returns>
+        public CarInfoDTO GetSendCarInfo(string cdKaisya, string cdTenpo, string cdCstmr)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("    V225.KJ_RIKUSIM ");
+                sql.AppendLine("    , V225.KB_NOSYASYU ");
+                sql.AppendLine("    , V225.CD_NOGYOTAI ");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("    TVWL301T T301");
+                sql.AppendLine("    INNER JOIN TVWL310T T310 ");
+                sql.AppendLine("        ON T310.CD_HANBAITEN = T301.CD_HANBAITEN ");
+                sql.AppendLine("        AND T310.CD_KAISYA = T301.CD_KAISYA ");
+                sql.AppendLine("        AND T310.CD_TENPO = T301.CD_TENPO ");
+                sql.AppendLine("        AND T310.CD_CSTMR = T301.CD_CSTMR ");
+                sql.AppendLine("        AND TO_CHAR(T310.DT_SAKUSEI, 'yyyy-MM-dd') = T301.DD_RAITEN ");
+                sql.AppendLine("        AND T310.KB_RCHIP = '1' ");
+                sql.AppendLine("    INNER JOIN TVWL225V V225 ");
+                sql.AppendLine("        ON V225.CD_HANBAITEN = T310.CD_HANBAITEN ");
+                sql.AppendLine("        AND V225.CD_RTT = T310.CD_RTT ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("    T301.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T301.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T301.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T301.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T301.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-MM-dd') ");
+                sql.AppendLine(" UNION ");
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("    V225.KJ_RIKUSIM ");
+                sql.AppendLine("    , V225.KB_NOSYASYU ");
+                sql.AppendLine("    , V225.CD_NOGYOTAI ");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("    TVWL301T T301 ");
+                sql.AppendLine("    INNER JOIN TVWL310T T310 ");
+                sql.AppendLine("        ON T310.CD_HANBAITEN = T301.CD_HANBAITEN ");
+                sql.AppendLine("        AND T310.CD_KAISYA = T301.CD_KAISYA ");
+                sql.AppendLine("        AND T310.CD_TENPO = T301.CD_TENPO ");
+                sql.AppendLine("        AND T310.CD_CSTMR = T301.CD_CSTMR ");
+                sql.AppendLine("        AND TO_CHAR(T310.DT_SAKUSEI, 'yyyy-MM-dd') = T301.DD_RAITEN ");
+                sql.AppendLine("        AND T310.KB_RCHIP = '2' ");
+                sql.AppendLine("    INNER JOIN TVWL225V V225 ");
+                sql.AppendLine("        ON V225.CD_HANBAITEN = T310.CD_HANBAITEN ");
+                sql.AppendLine("        AND V225.CD_RTT = T310.CD_RTT ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("    T301.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T301.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T301.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T301.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T301.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-MM-dd') ");
+
+                // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_CSTMR", cdCstmr);
 
                 cmd.CommandText = sql.ToString();
 
@@ -213,7 +247,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdArea">エリアコード</param>
         /// <returns>エリア名</returns>
-        public string GetAreaName(string cdKaisya, string cdTenpo, string cdArea)
+        public SC9L09914AreaDataDTO GetAreaData(string cdKaisya, string cdTenpo, string cdArea)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -222,6 +256,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT ");
                 sql.AppendLine("    MJ_TANAMEA ");
+                sql.AppendLine("    , KB_TAREA ");
                 sql.AppendLine(" FROM  ");
                 sql.AppendLine("    TVWL301M ");
                 sql.AppendLine(" WHERE ");
@@ -240,14 +275,10 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 this.Fill(dt, cmd);
 
-                if (dt.Rows.Count == 0)
-                {
-                    return string.Empty;
-                }
-                else
-                {
-                    return dt.Rows[0]["MJ_TANAMEA"].ToString();
-                }
+                SC9L09914AreaDataDTO list = new SC9L09914AreaDataDTO();
+                CommonUtil.SetDTOValueFromDataTable(list, dt);
+
+                return list;
             }
         }
 
