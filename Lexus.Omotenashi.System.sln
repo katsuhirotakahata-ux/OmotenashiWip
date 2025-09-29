@@ -90,6 +90,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0WebTests
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09913", "Lexus.Omotenashi.L0Batch.BC9L09913\Lexus.Omotenashi.L0Batch.BC9L09913.csproj", "{D6F10CA8-B04B-4209-8951-D19F9C677B08}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09917", "Lexus.Omotenashi.L0Batch.BC9L09917\Lexus.Omotenashi.L0Batch.BC9L09917.csproj", "{41D68794-4848-412F-9E95-97D24D67A818}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
