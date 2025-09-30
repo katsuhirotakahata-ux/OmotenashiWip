@@ -136,7 +136,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             List<GetReservationBatchDTO> getReservationBatchFromICj = GetReservationBatchFromICj(CD_Kaisya_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
 
             // 来店予定リスト取得
-            List<GetVisitCustomerDTO> getVisitCustomer = GetVisitCustomer();
+            List<GetVisitCustomerDTO> getVisitCustomer = GetVisitCustomer(CD_Kaisya_Tenpo);
 
             listGenkouIcropj = getReservationBatchFromICj.
                                 SelectMany(ai21SelectValue => getVisitCustomer
@@ -1284,8 +1284,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// 来店予定リストを取得
         /// </summary>
+        /// <param name="CD_Kaisya_Tenpo">会社コード, 店舗コード</param>
         /// <returns>来店予定リスト</returns>
-        private List<GetVisitCustomerDTO> GetVisitCustomer()
+        private List<GetVisitCustomerDTO> GetVisitCustomer(List<string> CD_Kaisya_Tenpo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT ");
@@ -1302,6 +1303,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("     TVWL101T ");
             sb.AppendLine(" WHERE ");
             sb.AppendLine("     CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine("     AND (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine("     AND CD_YOYAKU IS NULL");
 
             DbCommand command = this.Connection.CreateCommand();
