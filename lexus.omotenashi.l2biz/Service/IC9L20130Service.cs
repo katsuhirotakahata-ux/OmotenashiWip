@@ -1922,9 +1922,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private int UpdateKokyakuKihon(IC9L20130RequestXmlData.RootKaoNinshoInformation info, string kaisyaCd, string tenpoCd, decimal kaoTourokuId)
         {
             //おもてなし_顧客基本の更新
-            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+            var MjKaoImageSPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+            var MjKaoImageLPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+            var MjKaoImageSSPath = this.ServiceContext.HanbaitenCd + "\\" + info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
 
             return this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath);
         }

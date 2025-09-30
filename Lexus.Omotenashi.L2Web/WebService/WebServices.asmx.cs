@@ -399,7 +399,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             CdGeto,
                             KbSyasyu,
                             KbInOut,
-                            CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                            l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                             L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
                             L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
                             L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfNonNotify);      // 91:対象外(非通知)
@@ -449,7 +449,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdGeto,
                                 KbSyasyu,
                                 KbInOut,
-                                CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                                 L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //  1:非通知対象
                                 L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //  0:徒歩でない
                                 L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfGoOut);     // 94:対象外(外出中)
@@ -539,7 +539,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdGeto,
                                     KbSyasyu,
                                     KbInOut,
-                                    CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                    l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                                     L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
                                     L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
                                     L2Constant.TVWL225TConst.CD_UKEST.VisitByLoanerCar);         // 93:代車来店
@@ -672,7 +672,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             CdGeto,
                                             KbSyasyu,
                                             KbInOut,
-                                            CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                            l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                                             L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                             L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                             L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
@@ -837,7 +837,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 CdGeto,
                                                 KbSyasyu,
                                                 KbInOut,
-                                                CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                                l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                                                 L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                                 L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                                 L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
@@ -1149,7 +1149,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                     CdGeto,
                                                     KbSyasyu,
                                                     KbInOut,
-                                                    CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                                    l2ServiceContext.HanbaitenCd + "\\" + CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
                                                     L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                                     L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                                     L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
