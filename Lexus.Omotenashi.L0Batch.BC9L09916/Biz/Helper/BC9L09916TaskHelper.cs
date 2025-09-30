@@ -84,10 +84,13 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 								}
 
 								// SQL(INSERT)文動的生成
-								string insertSql = servicePerTask.createInsertSql(wkTable, furiwakeResData, dealerCode, nowJst);
+								List<string> insertSqlList = servicePerTask.createInsertSqlList(wkTable, furiwakeResData, dealerCode, nowJst);
 
 								// ワークテーブルデータ登録
-								servicePerTask.InsertWkTable(insertSql);
+								foreach (string insertSql in insertSqlList)
+								{
+									servicePerTask.InsertWkTable(insertSql);
+								}
 
 								// 主キー情報の取得
 								string tablePk = servicePerTask.getTablePk(tableId);

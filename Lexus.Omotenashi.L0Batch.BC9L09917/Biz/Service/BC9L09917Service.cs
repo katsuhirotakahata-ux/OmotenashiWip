@@ -1,12 +1,7 @@
 ﻿using System;
-using System.IO;
-using System.Text;
-using System.Reflection;
 using System.Configuration;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.BC9L09917Common.MVCUtil;
 using Lexus.Omotenashi.BC9L09917Common.Constant;
 using Lexus.Omotenashi.BC9L09917Common.Util;
@@ -252,6 +247,8 @@ namespace Lexus.Omotenashi.BC9L09917Biz.Service
 				Process proc = new Process();
 				proc.StartInfo.FileName = funcPath;
 				proc.StartInfo.Arguments = " "+"--dlr=" + dealerCode;
+				proc.StartInfo.CreateNoWindow = true;
+				proc.StartInfo.UseShellExecute = false;
 				Log.Info("実行コマンド："+ proc.StartInfo.FileName + proc.StartInfo.Arguments);
 				proc.Start();
 			}

@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.BC9L09917Biz.Models
 				Dlr = GetList(optionMap, "dlr"),
 				FuncId = GetList(optionMap, "funcid"),
 				Dlrg = GetList(optionMap, "dlrg"),
-				FuncIdg = GetList(optionMap, "tblg"),
+				FuncIdg = GetList(optionMap, "funcidg"),
 			};
 		}
 

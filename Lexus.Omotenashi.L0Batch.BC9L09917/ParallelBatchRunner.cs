@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using Lexus.Omotenashi.BC9L09917Common.Constant;
 using Lexus.Omotenashi.BC9L09917Common.Util;
 using Lexus.Omotenashi.BC9L09917Common.BatchException;
@@ -44,7 +43,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09917
 				//実行対象機能IDの設定
 				List<string> targetFuncId = service.getTargetFuncId(options);
 
-				// 取り込み対象販売店の取得
+				// 実行対象販売店の取得
 				// パラメータ指定がない場合はDBから取得
 				List<string> targetHanbaiten = service.getTargetCdHanbaiten(options);
 

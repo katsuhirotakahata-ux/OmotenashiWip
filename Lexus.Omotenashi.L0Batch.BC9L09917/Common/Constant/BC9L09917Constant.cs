@@ -13,22 +13,6 @@ namespace Lexus.Omotenashi.BC9L09917Common.Constant
         /// </summary>
         public static class EXIT_CODE
         {
-            internal enum ExitCode
-            {
-                Success = 0,
-                Failed = -1,
-                DuplicateDlrError = 1001,
-                DuplicatefuncIdError = 1002,
-                RequiredfuncIdError = 1003,
-                NoConfigfuncIdgError = 2001,
-                NoConfigDlrError = 2002,
-                NoConfigDlrgError = 2003,
-                NoConfigMaxTaskError = 2004,
-                NoConfigFuncPathError = 2005,
-                FuncAccessError = 3000,
-            }
-
-
             /// <summary>
             /// 正常終了
             /// </summary>
