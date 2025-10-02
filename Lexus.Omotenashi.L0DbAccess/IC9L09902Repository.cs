@@ -187,13 +187,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" MERGE INTO TVWL036T T1 ");
                 sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
+                sql.AppendLine("       SELECT :CD_HANBAITEN AS CD_HANBAITEN ");
+                sql.AppendLine("            , :CD_KAISYA AS CD_KAISYA ");
                 sql.AppendLine("            , :CD_TENPO AS CD_TENPO ");
                 sql.AppendLine("            , :NO_YOUKYU AS NO_YOUKYU ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
-                sql.AppendLine("           T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("           T1.CD_HANBAITEN = T2.CD_HANBAITEN ");
+                sql.AppendLine("       AND T1.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("       AND T1.CD_TENPO = T2.CD_TENPO ");
                 sql.AppendLine("       AND T1.NO_YOUKYU = T2.NO_YOUKYU ");
                 sql.AppendLine("       ) ");

@@ -285,7 +285,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("MERGE INTO TVWL010T");
             sb.AppendLine("USING DUAL");
-            sb.AppendLine("ON (TVWL010T.CD_CSTMR = :CD_CSTMR)");
+            sb.AppendLine("ON (TVWL010T.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("    AND TVWL010T.CD_CSTMR = :CD_CSTMR)");
             sb.AppendLine("WHEN MATCHED THEN");
             sb.AppendLine("  UPDATE");
             sb.AppendLine("SET");
@@ -428,7 +429,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("MERGE INTO TVWL011T");
             sb.AppendLine("USING DUAL");
-            sb.AppendLine("ON (TVWL011T.CD_VCL = :CD_VCL)");
+            sb.AppendLine("ON (TVWL011T.CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("    AND TVWL011T.CD_VCL = :CD_VCL)");
             sb.AppendLine("WHEN MATCHED THEN");
             sb.AppendLine("  UPDATE");
             sb.AppendLine("SET");
