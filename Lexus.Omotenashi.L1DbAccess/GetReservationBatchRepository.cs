@@ -2127,10 +2127,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                     },
                     b => new 
                     {
-                        CD_KAISYA = b.Field<string>("CD_KAISYA")      
-                        ,CD_TENPO = b.Field<string>("CD_TENPO") 
-                        ,NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString()
-                        ,CD_YOYKMSAI = b.Field<long?>("CD_YOYKMSAI") ?? 0
+                        CD_KAISYA = b.Table.Columns.Contains("CD_KAISYA") ? b.Field<string>("CD_KAISYA") : ""
+                        ,CD_TENPO = b.Table.Columns.Contains("CD_TENPO") ? b.Field<string>("CD_TENPO") : ""
+                        ,NO_YOYAKUID = b.Table.Columns.Contains("NO_YOYAKUID") ? b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString() : ""
+                        ,CD_YOYKMSAI = b.Table.Columns.Contains("CD_YOYKMSAI") ? b.Field<long?>("CD_YOYKMSAI") ?? 0 : 0
                     },
                     (a, b) => new
                     {
@@ -2234,10 +2234,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                     },
                     b => new
                     {
-                        CD_KAISYA = b.Field<string>("CD_KAISYA"),
-                        CD_TENPO = b.Field<string>("CD_TENPO"),
-                        NO_YOYAKUID = b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString(),
-                        CD_YOYKMSAI = b.Field<long?>("CD_YOYKMSAI") ?? 0
+                        CD_KAISYA = b.Table.Columns.Contains("CD_KAISYA") ? b.Field<string>("CD_KAISYA") : "",
+                        CD_TENPO = b.Table.Columns.Contains("CD_TENPO") ? b.Field<string>("CD_TENPO") : "",
+                        NO_YOYAKUID = b.Table.Columns.Contains("NO_YOYAKUID") ? b["NO_YOYAKUID"] == DBNull.Value ? "" : b.Field<long>("NO_YOYAKUID").ToString() : "",
+                        CD_YOYKMSAI = b.Table.Columns.Contains("CD_YOYKMSAI") ? b.Field<long?>("CD_YOYKMSAI") ?? 0 : 0
                     },
                     (a, b) => new { a, b }
                 )
