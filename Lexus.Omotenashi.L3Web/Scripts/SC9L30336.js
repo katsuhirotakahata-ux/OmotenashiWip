@@ -31,7 +31,7 @@ var L30336Model = {
         floorCd : "",
         url     : ""
     },
-}
+    }
 
 var L30336 = {
 
@@ -119,12 +119,21 @@ var L30336 = {
         var searchMode = $('.L30336-search-target-btn-enable');
         if (searchMode.length == 0) return;
 
+        const dateFrom = $("#SC9L30336-datepicker-from").val();
+        const dateTo = $("#SC9L30336-datepicker-to").val();
+
+        if (dateFrom > dateTo) {
+            $('.error-overlay').show();
+            $('.error-popup').show();
+            return;
+        }
+
         switch ($('#L30336_Search').data('mode')) {
             case 1:
                 // 検索開始
                 var type = $('#' + searchMode[0].id).data('search-mode');
                 if ($.isFunction(L30336Model.SearchCallBack)) {
-                    L30336Model.SearchCallBack(type, $("#L30336_SearchText").val());
+                    L30336Model.SearchCallBack(type, $("#L30336_SearchText").val(), dateFrom, dateTo);
                 }
                 break;
             case 2:
@@ -225,6 +234,20 @@ var L30336 = {
     }
 
 }
+
+$(document).ready(function () {
+    const $closeButton = $('.error-popup-btn');
+    const $overlay = $('.error-overlay');
+    const $popup = $('.error-popup');
+
+    function closePopup() {
+        $overlay.hide();
+        $popup.hide();
+    }
+
+    $closeButton.on('click', closePopup);
+    $overlay.on('click', closePopup);
+});
 
 $(function () {
     L30336.load()

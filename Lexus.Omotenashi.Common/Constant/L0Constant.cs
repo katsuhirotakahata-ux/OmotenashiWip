@@ -1021,6 +1021,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0015";
                 }
+
+                /// <summary>
+                /// カレンダー過去日付選択不可期間
+                /// </summary>
+                public static class CalendarNotSelectDate
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0041";
+                }
             }
         }
 

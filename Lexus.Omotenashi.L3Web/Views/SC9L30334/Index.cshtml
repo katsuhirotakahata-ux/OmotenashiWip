@@ -1,6 +1,7 @@
 ﻿@{
     ViewBag.Title = "Customer Info Board";
     ViewBag.Search = true;
+    ViewBag.isEnableCalendar = true;
 }
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30334Model
@@ -14,6 +15,7 @@
     @Styles.Render("~/Content/themes/base/css")
     @Html.Css("~/Content/SC9L30334.css")
     @Html.Css("~/Content/SC9L00254.css")
+    @Html.Css("~/Content/OC9L00203.css")
 }
 
 @section scripts {
@@ -26,6 +28,7 @@
     @Html.Js("~/Scripts/L3PushNotification.js")
     @Html.Js("~/Scripts/SC9L00254.js")
     @Html.Js("~/Scripts/SC9L00254PopUp.js")
+    @Html.Js("~/Scripts/OC9L00203.js")
 
     <script type="text/javascript">
 
@@ -58,8 +61,13 @@
             </div>
             <div>
                 <div id="detailsbox-btn">
-                    <div class="btn-box-left" id="hukki" >復　元</div>
-                    <div class="btn-box-right" id="shosai" >詳　細</div>
+                    <div class="btn-box-left" id="hukki">復　元</div>
+                    <div class="btn-box-right" id="shosai">詳　細</div>
+                </div>
+                <div class="SC9L30334-footer-fixed">
+                    <div class="pager-counter" id="pager-counter"  value=""></div>
+                    <div class="pager-prev" id="pager-prev">＜</div>
+                    <div class="pager-next" id="pager-next">＞</div>
                 </div>
             </div>
         </div>
