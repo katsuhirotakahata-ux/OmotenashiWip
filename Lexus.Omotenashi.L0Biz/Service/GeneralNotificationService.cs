@@ -624,6 +624,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     Log.Error("Inner exception: " + inner.GetType().Name + ": " + inner.Message);
                     Log.Error("Stack trace: " + inner.StackTrace);
+                    Log.Error("【xml確認用】" + xml);
                 }
             }
             catch (Exception ex)
@@ -645,6 +646,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <exception cref="ApplicationException"></exception>
         private async Task PushServerPostAsync(string pushUrl, string xml)
         {
+
+            if (this.ServiceContext.ProgramId == "MC9L30501")
+            {
+                Log.Info("機能ID：MC9L30501");
+                Log.Info("【確認用】pushUrl：" + pushUrl);
+            }
+
+            if (this.ServiceContext.ProgramId == "MC9L30340")
+            {
+                Log.Info("機能ID：MC9L30340");
+                Log.Info("【確認用】pushUrl：" + pushUrl);
+            }
+
             StringContent content = new StringContent(xml, Encoding.UTF8, "application/xml");
             HttpResponseMessage response = await Client.PostAsync(pushUrl, content).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
@@ -1221,6 +1235,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 存在しない場合は顧客IDを使用して取得
                     tuti = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    if (String.IsNullOrEmpty(tuti))
+                    {
+                        return null;
+                    }
                 }
 
                 // ユーザー情報の取得
@@ -1758,6 +1776,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (pushAPNsNotificationType == PushAPNsNotificationTypes.SendOffInsert && !parameters.ContainsKey("TUTI"))
                 {
                     var cdRtt = DbContext.GeneralPurposeNotification.GetCdRtt(kaisyaCd, tenpoCd, parameters["CUSTOMERID"]);
+                    if (String.IsNullOrEmpty(cdRtt))
+                    {
+                        return string.Empty;
+                    }
                     parameters.Add("TUTI", cdRtt);
                 }
 

@@ -78,6 +78,7 @@
     <Compile Include="DTO\SC9L00254DTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\SC9L09813DTO.cs" />
+    <Compile Include="DTO\SC9L09914AreaDataDTO.cs" />
     <Compile Include="DTO\SC9L09915DTO.cs" />
     <Compile Include="DTO\SC9L09818DTO.cs" />
     <Compile Include="DTO\SC9L09914CustomerInfoDTO.cs" />

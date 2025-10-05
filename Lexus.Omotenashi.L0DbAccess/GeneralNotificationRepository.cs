@@ -1051,6 +1051,12 @@ INNER JOIN TVWL320T WORKT
                 this.Fill(dt, command);
             }
 
+            if (dt.Rows.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
             // データの領域確保
             return dt.Rows[0]["CD_RTT"].ToString();
         }

@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Util;
@@ -91,8 +92,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             List<SC9L09914NotificationHistory> infoList = new List<SC9L09914NotificationHistory>();
 
-            int deleteCount = 0;
-
             // DBから取得した通知履歴をXML形式の通知履歴に変換する
             foreach (SC9L09914DTO tutiXml in historyMasterXml)
             {
@@ -119,8 +118,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 顧客ID
                 string cdCstmer = GetKeyValue(nodeList, "CUSTOMERID");
 
-                // 車両情報を取得
-                var carInfo = this.DbContext.SC9L09914.GetCarInfo(cdKaisya, cdTenpo, cdRtt, cdCstmer, tutiId);
+                var carInfo = new CarInfoDTO();
+
+                // お見送り通知の場合
+                if (SENDOFF_INSERT.Equals(tutiId))
+                {
+                    carInfo = this.DbContext.SC9L09914.GetSendCarInfo(cdKaisya, cdTenpo, cdCstmer);
+                }
+                // お見送り通知以外の場合
+                else
+                {
+                    // 車両情報を取得
+                    carInfo = this.DbContext.SC9L09914.GetCarInfo(cdRtt);
+                }
 
                 // 来店目的を取得
                 var mjMokuteki = GetKeyValue(nodeList, "MOKUTEKI");
@@ -193,8 +203,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // エリアコードを取得
                     var areaCode = GetKeyValue(nodeList, "AREA");
 
-                    // エリア名称を取得
-                    areaName = this.DbContext.SC9L09914.GetAreaName(cdKaisya, cdTenpo, areaCode);
+                    // エリア名称と店内エリア区分を取得
+                    SC9L09914AreaDataDTO getAreaData = this.DbContext.SC9L09914.GetAreaData(cdKaisya, cdTenpo, areaCode);
+
+                    // エリアが外出の場合表示しない
+                    if (getAreaData.KbTarea == L3Constant.DB.KB_TAREA.TENPO_OUT)
+                    {
+                        continue;
+                    }
+
+                    areaName = getAreaData.MjTanamea;
 
                     // テーブルコードを取得
                     var tableCode = GetKeyValue(nodeList, "TABLE");
@@ -212,6 +230,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 通知IDが店内移動通知の場合、車種と色と整理番号と来店目的と担当SCを取得
                 if (tutiId == CUSTOMER_UPDATE)
                 {
+                    // 移動前エリアを取得
+                    var fromArea = GetKeyValue(nodeList, "FROMAREA");
+
+                    // 移動後エリアを取得
+                    var area = GetKeyValue(nodeList, "AREA");
+
+                    // エリアが違えば処理を行う
+                    if (fromArea == area)
+                    {
+                        continue;
+                    }
+
+                    // // 退店に移動(Toが空文字)の場合処理しない。
+                    if (string.IsNullOrEmpty(area))
+                    {
+                        continue;
+                    }
+
                     // 顧客情報を取得
                     var customerInfo = this.DbContext.SC9L09914.GetCustomerInfo(cdRtt);
 
@@ -226,22 +262,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (tutiId == BEFORE_COMPLETE_NOTIFY)
                 {
                     dtWorkComp = GetKeyValue(nodeList, "HIKIWATASHI");
-                }
-
-                // 通知IDがお見送り通知の場合、// 顧客IDが同じかつ、最新の店内移動通知を削除する
-                if (tutiId == SENDOFF_INSERT)
-                {
-                    for (int dlist = infoList.Count - 1; 0 <= dlist; dlist--)
-                    {
-                        XDocument deleteXml = XDocument.Parse(historyMasterXml[dlist + deleteCount].MjTuti);
-                        IEnumerable<XElement> deleteList = WebServiceUtil.TrackList(deleteXml, "Request", "Parameters", "item");
-                        if (GetKeyValue(deleteList, "CUSTOMER") == cdCstmer && infoList[dlist].TutiId == CUSTOMER_UPDATE)
-                        {
-                            infoList.RemoveAt(dlist);
-                            deleteCount++;
-                            break;
-                        }
-                    }
                 }
 
                 // 各通知の情報を格納
