@@ -1303,7 +1303,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("     TVWL101T ");
             sb.AppendLine(" WHERE ");
             sb.AppendLine("     CD_HANBAITEN = :CD_HANBAITEN ");
-            sb.AppendLine("     AND (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
+            sb.AppendLine("     AND (CD_KAISYA, CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine("     AND CD_YOYAKU IS NULL");
 
             DbCommand command = this.Connection.CreateCommand();
