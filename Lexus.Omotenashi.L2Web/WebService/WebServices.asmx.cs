@@ -2815,6 +2815,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 入力チェック
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 // お出迎え指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 

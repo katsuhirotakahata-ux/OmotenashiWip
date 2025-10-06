@@ -252,6 +252,8 @@
     <Compile Include="Service\GetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
+    <Compile Include="Service\HanbaitenCheckerService.cs" />
+    <Compile Include="Service\Interface\IHanbaitenCheckerService.cs" />
     <Compile Include="Service\Interface\ISC9L00254Service.cs" />
     <Compile Include="Service\Interface\ISC9L09915Service.cs" />
     <Compile Include="Service\Interface\ISC9L09818Service.cs" />

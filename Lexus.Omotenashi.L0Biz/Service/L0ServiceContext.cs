@@ -113,6 +113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGetCopyBatchTargetTenpoService _GetCopyBatchTargetTenpoService;
         private ICreateCopyReservationService _CreateCopyReservationService;
         private IZyuyoMemoService _ZyuyoMemoService;
+        private IHanbaitenCheckerService _HanbaitenCheckerService;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -758,6 +759,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ICreateCopyReservationService CreateCopyReservationService
         {
             get { return _CreateCopyReservationService ?? (_CreateCopyReservationService = BizProxy<ICreateCopyReservationService>.Create(new CreateCopyReservationService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 販売店コードのチェック
+        /// </summary>
+        public IHanbaitenCheckerService HanbaitenCheckerService
+        {
+            get { return _HanbaitenCheckerService ?? (_HanbaitenCheckerService = BizProxy<IHanbaitenCheckerService>.Create(new HanbaitenCheckerService((L0ServiceContext)this))); }
         }
 
         #region テーブル

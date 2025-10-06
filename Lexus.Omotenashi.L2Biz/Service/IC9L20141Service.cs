@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public IC9L20141Service(L2ServiceContext serviceContext)
             : base(serviceContext)
         {
-            l0ServiceContent = new L0ServiceContext("IC9L20141");
+            l0ServiceContent = new L0ServiceContext("IC9L20141", this.ServiceContext.HanbaitenCd);
         }
 
         #endregion

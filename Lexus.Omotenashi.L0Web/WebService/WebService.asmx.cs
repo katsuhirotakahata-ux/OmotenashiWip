@@ -475,6 +475,16 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 // 入力チェック
                 l0ServiceContext.IC9L00306Service.CheckXmlData(xmlData);
 
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
                 //ウォッチ設定値情報取得
                 watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
 

@@ -44,6 +44,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public class RootDetail
         {
             /// <summary>
+            /// CdHanbaitenタグ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public String CdHanbaiten { get; set; }
+
+            /// <summary>
             /// CdKaisyaタグ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]

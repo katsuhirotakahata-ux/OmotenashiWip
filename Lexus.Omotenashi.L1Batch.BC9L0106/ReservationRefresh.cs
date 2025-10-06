@@ -28,7 +28,13 @@ namespace Lexus.Omotenashi.L1Batch
 			//L0コンテキスト取得
 			L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-			L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+            // 販売店コード存在チェック
+            var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+            // コンテキストに販売店コードを設定
+            l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+            L1ServiceContext cont = new L1ServiceContext(FUNC_ID, hanbaitenCd);
 
 			//処理対象の会社コード、店鋪コードのリストを取得
 			List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);

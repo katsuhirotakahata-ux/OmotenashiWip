@@ -55,8 +55,15 @@ namespace Lexus.Omotenashi.L2Batch
 					throw new Exception("ゲートカメラ画像のパスが存在しません");
 				}
 
-				//設定項目の確認 保存期間
-				string daysKeepPictures = ConfigurationManager.AppSettings["DaysKeepPictures"];
+                // 販売店コード存在チェック
+                var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
+
+                // コンテキストに販売店コードを設定
+                l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+                l2ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+                //設定項目の確認 保存期間
+                string daysKeepPictures = ConfigurationManager.AppSettings["DaysKeepPictures"];
 				int daysKeepPicturesInt;
 				if (string.IsNullOrWhiteSpace(daysKeepPictures))
 				{

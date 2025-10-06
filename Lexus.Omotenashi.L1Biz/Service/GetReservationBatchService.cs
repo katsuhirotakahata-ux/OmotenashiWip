@@ -1549,7 +1549,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>bool</returns>
         private bool IsDisplayServiceShain(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(this.ProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
 
             var column1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0001");
