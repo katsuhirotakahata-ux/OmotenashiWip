@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine(" FROM ");
             sql.AppendLine("     TVWL041T ");
             sql.AppendLine(" WHERE ");
-            sql.AppendLine("     KB_HANBAITEN = :KB_HANBAITEN ");
+            sql.AppendLine("     CD_HANBAITEN = :CD_HANBAITEN ");
             sql.AppendLine(" AND KB_SYSTEM = :KB_SYSTEM ");
 
             var data = new Ai21OperationInfoDto();
