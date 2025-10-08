@@ -43,13 +43,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.CD_KAISYA ");
-                sql.AppendLine("   FROM TBV0200M@AI21J T1 ");
-                sql.AppendLine("  WHERE T1.CD_HANBAITN = :CD_HANBAITN ");
+                sql.AppendLine("   FROM TBV0200M T1 ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITN", cdHanbaiten.PadRight(5, ' '));
+                command.Add(":CD_HANBAITEN", cdHanbaiten.PadRight(5, ' '));
 
                 // 実行
                 this.Fill(dt, command);
