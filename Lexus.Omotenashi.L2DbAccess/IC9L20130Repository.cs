@@ -177,7 +177,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  FROM TVWL010T ");
                 if (cstmrCd.HasValue)
                 {
-                    sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
+                    sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                    sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR ");
                 } else
                 {
                     sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
@@ -190,6 +191,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 if (cstmrCd.HasValue)
                 {
+                    command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                     command.Add(":CD_CSTMR", cstmrCd);
                 }
                 else
