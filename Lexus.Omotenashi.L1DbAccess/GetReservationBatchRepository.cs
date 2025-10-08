@@ -2279,7 +2279,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sbb.AppendLine(" FROM ");
             sbb.AppendLine(" TBV0214M SYNS ");
             sbb.AppendLine(" WHERE ");
-            sbb.AppendLine(" SYNS.CD_HANBAITEN = :CD_HANBAITEN ");
+            sbb.AppendLine(" SYNS.CD_HANBAITN = :CD_HANBAITEN ");
             // コマンドの設定
             DbCommand tbvCommand = this.Connection.CreateCommand();
             tbvCommand.Add(":CD_HANBAITEN", this.HanbaitenCd);

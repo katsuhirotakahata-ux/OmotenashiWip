@@ -426,7 +426,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 // 最新更新日を保存
                 LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First();
-                var sysMaxDt = Getlist.Max(a => DateTime.Parse(a.DTKOSIN)).ToString();
+                var sysMaxDt = Getlist.Max(a => string.IsNullOrEmpty(a.DTKOSIN) ? null : DateTime.Parse(a.DTKOSIN).ToString());
                 if (string.IsNullOrEmpty(sysMaxDt))
                 {
                     sysMaxDt = DateTime.Now.ToString();
