@@ -1489,10 +1489,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      , CD_SKSIKINO   ");
                 sb.AppendLine("      , CD_KSNKINO    ");
                 sb.AppendLine("   FROM TVWL303M      ");
-                sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("   WHERE CD_HANBAITEN = :CD_HANBAITEN  ");
+                sb.AppendLine("     AND CD_KAISYA   = :CD_KAISYA  ");
                 sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
 
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", aDto.CdKaisya);
                 cmd.Add(":CD_TENPO", aDto.CdTenpo);
                 Fill(dt, cmd);
