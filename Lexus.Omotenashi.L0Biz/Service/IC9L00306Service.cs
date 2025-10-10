@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// <summary>
             /// 販売店コード
             /// </summary>
-            public static readonly int HanbaitenCode = 4;
+            public static readonly int HanbaitenCode = 5;
         }
 		#endregion
 
