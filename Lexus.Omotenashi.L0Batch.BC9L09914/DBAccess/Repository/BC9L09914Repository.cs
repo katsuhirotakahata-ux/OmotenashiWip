@@ -90,7 +90,6 @@ namespace Lexus.Omotenashi.BC9L09914DBAccess.Repository
                 sql.AppendLine("      AND T225.DT_KOSIN < TRUNC(SYSDATE)))");
                 sql.AppendLine("   AND  ( T101.CD_RTT IS NOT NULL");
                 sql.AppendLine("   OR T225.CD_YOYAKU  IS NOT NULL )");
-                sql.AppendLine("   AND T101.CD_HANBAITEN = :CD_HANBAITEN");
                 sql.AppendLine("    ORDER BY  T101.DT_KOSIN,");
                 sql.AppendLine("    T101.CD_KAISYA,");
                 sql.AppendLine("    T101.CD_TENPO");
