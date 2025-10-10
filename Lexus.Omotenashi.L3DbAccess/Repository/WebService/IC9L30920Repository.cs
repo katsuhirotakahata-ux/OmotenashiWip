@@ -40,12 +40,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT CD_YOYAKU");
             sb.AppendLine("  FROM TVWL101T");
-            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("   AND CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_SMBYOYAKU", cdSmbYoyaku);

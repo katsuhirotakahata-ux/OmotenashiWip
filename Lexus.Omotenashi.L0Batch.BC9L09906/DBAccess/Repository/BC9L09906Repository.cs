@@ -42,13 +42,15 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             string sql =
                 @"-- ai21会社コードDB取得
                 SELECT 1
-                FROM TBV0200M@AI21J
-                WHERE ROWNUM = 1
+                FROM TBV0200M
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                  AND ROWNUM = 1
             ";
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 DataTable dt = new DataTable();
                 cmd.CommandText = sql;
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 this.ExecuteNonQuery(cmd);
             }
         }
@@ -67,7 +69,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                       FL_ONLN_FAIL
                     , DT_KEKKA_KOSIN
                 FROM TVWL041T
-                WHERE KB_SYSTEM = :KB_SYSTEM
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                AND KB_SYSTEM = :KB_SYSTEM
             ";
 
             DataTable dt = new DataTable();
@@ -75,6 +78,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             {
                 cmd.CommandText = sql;
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":KB_SYSTEM", TVWL041TConst.KB_SYSTEM_AI21);
 
                 this.Fill(dt, cmd);
@@ -105,7 +109,8 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                     , DT_KOSIN        = SYSTIMESTAMP
                     , CD_KSNSYA       = :CD_KSNKINO
                     , CD_KSNKINO      = :CD_KSNKINO
-                WHERE KB_SYSTEM = :KB_SYSTEM
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                AND   KB_SYSTEM = :KB_SYSTEM
             ";
 
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -113,6 +118,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                 cmd.CommandText = sql;
                 cmd.Add(":FL_ONLN_FAIL", flOnlnFail);
                 cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":KB_SYSTEM", TVWL041TConst.KB_SYSTEM_AI21);
 
                 this.ExecuteNonQuery(cmd);

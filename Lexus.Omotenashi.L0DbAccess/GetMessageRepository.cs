@@ -28,11 +28,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_KAISYA, CD_TENPO, CD_MESSAGE, MJ_MESSAGE"); 
             sb.AppendLine(" FROM TVWL004M");
+            sb.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
             sb.AppendLine(" ORDER BY CD_MESSAGE, CD_KAISYA, CD_TENPO");
 
             DataTable dt = new DataTable();
             DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sb.ToString(); 
+            command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             this.Fill(dt, command);
 
             List<MessageDTO> list = new List<MessageDTO>();

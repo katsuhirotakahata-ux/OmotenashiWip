@@ -38,7 +38,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 			/// 店舗コード
 			/// </summary>
 			public static readonly string TenpoCode = "003";
-		}
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "004";
+        }
 
 		/// <summary>
 		/// 入力XML共通の属性項目ごとのサイズ
@@ -59,7 +64,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 			/// 店舗コード
 			/// </summary>
 			public static readonly int TenpoCode = 3;
-		}
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
+        }
 		#endregion
 
 		#region メソッド
@@ -161,8 +171,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 			{
 				throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
 			}
-			// 会社コード
-			WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
+            // 会社コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
 			// 店舗コード
 			WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);

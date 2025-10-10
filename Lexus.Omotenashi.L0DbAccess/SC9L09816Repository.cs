@@ -55,6 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -178,12 +179,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL103M T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -218,19 +221,23 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ,M015.KB_DUO ");
             sql.AppendLine("    ,M103.MJ_MOKUP ");
             sql.AppendLine("    ,M103.MJ_MOKUA ");
-            sql.AppendLine(" FROM TBSA015M@AI21J M015 ");
-            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
-            sql.AppendLine("     ON M015.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine(" FROM TBSA015M M015 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M M006 ");
+            sql.AppendLine("     ON M015.CD_HANBAITEN = M006.CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = M006.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_SVKATEGR = M006.CD_SVKATEGR ");
-            sql.AppendLine(" LEFT JOIN TBFY222M@AI21J M222  ");
-            sql.AppendLine("     ON M015.CD_KAISYA = M222.CD_KAISYA  ");
+            sql.AppendLine(" LEFT JOIN TBFY222M M222  ");
+            sql.AppendLine("     ON M015.CD_HANBAITEN = M222.CD_HANBAITEN  ");
+            sql.AppendLine("     AND M015.CD_KAISYA = M222.CD_KAISYA  ");
             sql.AppendLine("     AND M015.CD_TEITENSB = M222.CD_TEITENSB  ");
             sql.AppendLine("     AND M015.KB_DUO = M222.KB_DUO  ");
             sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
-            sql.AppendLine("     ON M015.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     ON M015.CD_HANBAITEN = M103.CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = M103.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_TENPO = M103.CD_TENPO ");
             sql.AppendLine("     AND M015.NO_SYOHIN = M103.NO_SYOHIN ");
-            sql.AppendLine(" WHERE M015.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine(" WHERE M015.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_TENPO = :CD_TENPO ");
             sql.AppendLine(" ORDER BY M015.CD_SVKATEGR, M015.NO_SYOHIN ");
 
@@ -258,20 +265,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ,M014.KB_DUO ");
             sql.AppendLine("    ,M103.MJ_MOKUP ");
             sql.AppendLine("    ,M103.MJ_MOKUA ");
-            sql.AppendLine(" FROM TBSA014M@AI21J M014 ");
-            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
-            sql.AppendLine("     ON M014.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine(" FROM TBSA014M M014 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M M006 ");
+            sql.AppendLine("     ON M014.CD_HANBAITEN = M006.CD_HANBAITEN ");
+            sql.AppendLine("     AND M014.CD_KAISYA = M006.CD_KAISYA ");
             sql.AppendLine("     AND M014.CD_SVKATEGR = M006.CD_SVKATEGR ");
-            sql.AppendLine(" LEFT JOIN TBFY222M@AI21J M222  ");
-            sql.AppendLine("     ON M014.CD_KAISYA = M222.CD_KAISYA  ");
+            sql.AppendLine(" LEFT JOIN TBFY222M M222  ");
+            sql.AppendLine("     ON M014.CD_HANBAITEN = M222.CD_HANBAITEN  ");
+            sql.AppendLine("     AND M014.CD_KAISYA = M222.CD_KAISYA  ");
             sql.AppendLine("     AND M014.CD_TEITENSB = M222.CD_TEITENSB  ");
             sql.AppendLine("     AND M014.KB_DUO = M222.KB_DUO  ");
             sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
-            sql.AppendLine("     ON M014.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     ON M014.CD_HANBAITEN = M103.CD_HANBAITEN ");
+            sql.AppendLine("     AND M014.CD_KAISYA = M103.CD_KAISYA ");
             sql.AppendLine("     AND M014.CD_TEITENSB = M103.CD_TEITENSB ");
             sql.AppendLine("     AND M014.KB_DUO = M103.KB_DUO ");
             sql.AppendLine("     AND M103.CD_TENPO = :CD_TENPO ");
-            sql.AppendLine(" WHERE M014.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine(" WHERE M014.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("     AND M014.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("     AND M014.CD_TEITENSB <> :CD_TEITENSB_NOT_SET ");
             sql.AppendLine(" UNION ALL ");
             sql.AppendLine(" SELECT ");
@@ -286,15 +297,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ,:KB_DUO_NOT_SET KB_DUO ");
             sql.AppendLine("    ,M103.MJ_MOKUP ");
             sql.AppendLine("    ,M103.MJ_MOKUA ");
-            sql.AppendLine(" FROM TBSA015M@AI21J M015 ");
-            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
-            sql.AppendLine("     ON M015.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine(" FROM TBSA015M M015 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M M006 ");
+            sql.AppendLine("     ON M015.CD_HANBAITEN = M006.CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = M006.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_SVKATEGR = M006.CD_SVKATEGR ");
             sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
-            sql.AppendLine("     ON M015.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     ON M015.CD_HANBAITEN = M103.CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = M103.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_TENPO = M103.CD_TENPO ");
             sql.AppendLine("     AND M015.NO_SYOHIN = M103.NO_SYOHIN ");
-            sql.AppendLine(" WHERE M015.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine(" WHERE M015.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("     AND M015.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_TENPO = :CD_TENPO ");
             sql.AppendLine("     AND M015.CD_TEITENSB = :CD_TEITENSB_NOT_SET ");
             sql.AppendLine(" ORDER BY CD_SVKATEGR, NO_SYOHIN, CD_TEITENSB, KB_DUO ");

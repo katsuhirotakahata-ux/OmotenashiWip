@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 Task.Run(() =>
                 {
-                    L0ServiceContext context = new L0ServiceContext(this.ProgramId);
+                    L0ServiceContext context = new L0ServiceContext(this.ProgramId, this.ServiceContext);
                     context.KeyTagLabelService.Print(kaisyaCd, tenpoCd, rttCd, false);
                 });
                 return;

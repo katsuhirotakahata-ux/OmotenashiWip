@@ -701,6 +701,23 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0054";
                 }
+
+                    /// <summary>
+                    /// Appleデバイス用_蓋フラグ
+                    /// </summary>
+                    public static class KbFuta
+                    {
+                        /// <summary>
+                        /// 設定値コード
+                        /// </summary>
+                        public static readonly string CdSetting = "0055";
+
+                        /// <summary>
+                        /// オフ
+                        /// </summary>
+                        public static readonly string Close = "0";
+                 
+                    }
             }
 
             /// <summary>

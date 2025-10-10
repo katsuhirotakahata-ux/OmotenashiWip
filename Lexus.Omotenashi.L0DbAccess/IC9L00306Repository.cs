@@ -31,13 +31,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql = "SELECT MJ_SETVALUE "
                        + "  FROM TVWL003M "
-                       + " WHERE CD_KAISYA = :CD_KAISYA "
+                       + " WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                       + "   AND CD_KAISYA = :CD_KAISYA "
                        + "   AND CD_TENPO = :CD_TENPO "
                        + "   AND CD_GMBLOCK = 'L00' "
                        + "   AND CD_SETTING = '0024' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
 

@@ -31,7 +31,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_KAISYA, CD_TENPO, CD_TUTI, CD_PROGRAM "
                 + "FROM TVWL002M "
-                + "WHERE CD_KAISYA = :CD_KAISYA "
+                + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                + "  AND CD_KAISYA = :CD_KAISYA "
                 + "  AND CD_TENPO = :CD_TENPO "
                 + "  AND CD_TUTI = :CD_TUTI "
                 + "  AND KB_SUB = :KB_SUB "
@@ -39,6 +40,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_TUTI", tutiCd);
@@ -71,12 +73,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT L301M.MJ_TANAMEA                 ");
                 sql.AppendLine("   FROM TVWL301M L301M                   ");
-                sql.AppendLine("  WHERE L301M.CD_KAISYA     = :CD_KAISYA ");
+                sql.AppendLine("  WHERE L301M.CD_HANBAITEN  = :CD_HANBAITEN ");
+                sql.AppendLine("    AND L301M.CD_KAISYA     = :CD_KAISYA ");
                 sql.AppendLine("    AND L301M.CD_TENPO      = :CD_TENPO  ");
                 sql.AppendLine("    AND L301M.CD_TAREA      = :CD_TAREA  ");
 
                 command.CommandText = sql.ToString();
 
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_TAREA", areaCd);
@@ -166,35 +170,45 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    L315T.DT_DISABLED ");                   // 洗車リスト削除指定日時
                 sql.AppendLine("FROM TVWL310T L310T");
                 sql.AppendLine("INNER JOIN TVWL301T L301T -- 来店者/同伴者ステータス");
-                sql.AppendLine("        ON L310T.CD_KAISYA  = L301T.CD_KAISYA");
+                sql.AppendLine("        ON L310T.CD_HANBAITEN = L301T.CD_HANBAITEN");
+                sql.AppendLine("       AND L310T.CD_KAISYA  = L301T.CD_KAISYA");
                 sql.AppendLine("       AND L310T.CD_TENPO   = L301T.CD_TENPO");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L301T.CD_CSTMR");
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
                 sql.AppendLine("INNER JOIN TVWL240V L240V -- 来店通知");
-                sql.AppendLine("        ON L240V.CD_RTT     = L310T.CD_RTT");
+                sql.AppendLine("        ON L240V.CD_HANBAITEN = L310T.CD_HANBAITEN ");
+                sql.AppendLine("       AND L240V.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("INNER JOIN TVWL241V L241V  -- 来店_客リスト");
-                sql.AppendLine("        ON L240V.CD_RTT     = L241V.CD_RTT");
+                sql.AppendLine("        ON L240V.CD_HANBAITEN = L241V.CD_HANBAITEN");
+                sql.AppendLine("       AND L240V.CD_RTT     = L241V.CD_RTT");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L241V.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
-                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT");
+                sql.AppendLine("        ON L225T.CD_HANBAITEN = L310T.CD_HANBAITEN");
+                sql.AppendLine("       AND L225T.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
-                sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L010T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
-                sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L306T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_KAISYA   = L306T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
-                sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L101T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
                 sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
-                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L313T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_KAISYA   = L313T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL315T L315T -- 洗車リスト");
-                sql.AppendLine("       ON L315T.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("       ON L315T.CD_HANBAITEN = L313T.CD_HANBAITEN");
+                sql.AppendLine("      AND L315T.CD_KAISYA   = L313T.CD_KAISYA");
                 sql.AppendLine("      AND L315T.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN");
                 sql.AppendLine("      AND L315T.NO_WASH     = L313T.NO_WASH");
                 sql.AppendLine("      AND L315T.KB_DELETE   = :KB_DELETE");
-                sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
                 sql.AppendLine("  AND L310T.CD_CSTMR    = :CD_CSTMR");
@@ -202,6 +216,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
@@ -296,32 +311,41 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    L315T.DT_DISABLED ");                   // 洗車リスト削除指定日時
                 sql.AppendLine("FROM TVWL310T L310T");
                 sql.AppendLine("INNER JOIN TVWL301T L301T -- 来店者/同伴者ステータス");
-                sql.AppendLine("        ON L310T.CD_KAISYA  = L301T.CD_KAISYA");
+                sql.AppendLine("        ON L310T.CD_HANBAITEN = L301T.CD_HANBAITEN");
+                sql.AppendLine("       AND L310T.CD_KAISYA  = L301T.CD_KAISYA");
                 sql.AppendLine("       AND L310T.CD_TENPO   = L301T.CD_TENPO");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L301T.CD_CSTMR");
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
                 sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
-                sql.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT");
+                sql.AppendLine("       ON L310T.CD_HANBAITEN = L240V.CD_HANBAITEN");
+                sql.AppendLine("      AND L310T.CD_RTT = L240V.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
-                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT");
+                sql.AppendLine("       ON L225T.CD_HANBAITEN = L310T.CD_HANBAITEN");
+                sql.AppendLine("      AND L225T.CD_RTT     = L310T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
-                sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L010T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
-                sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L306T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_KAISYA   = L306T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
-                sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L101T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
                 sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
-                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("       ON L240V.CD_HANBAITEN = L313T.CD_HANBAITEN");
+                sql.AppendLine("      AND L240V.CD_KAISYA   = L313T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL315T L315T -- 洗車リスト");
-                sql.AppendLine("       ON L315T.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("       ON L315T.CD_HANBAITEN = L313T.CD_HANBAITEN");
+                sql.AppendLine("      AND L315T.CD_KAISYA   = L313T.CD_KAISYA");
                 sql.AppendLine("      AND L315T.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN");
                 sql.AppendLine("      AND L315T.NO_WASH     = L313T.NO_WASH");
                 sql.AppendLine("      AND L315T.KB_DELETE   = :KB_DELETE");
-                sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("  AND L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
                 sql.AppendLine("  AND L310T.CD_CSTMR    = :CD_CSTMR");
@@ -329,6 +353,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
@@ -368,14 +393,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("       L303M2.MJ_DNAMEA MJ_DNAMEA2 ");
                 sql.AppendLine("  FROM TVWL303T L303T ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ ");
-                sql.AppendLine("    ON L303T.CD_KAISYA = L303M.CD_KAISYA ");
+                sql.AppendLine("    ON L303T.CD_HANBAITEN = L303M.CD_HANBAITEN ");
+                sql.AppendLine("   AND L303T.CD_KAISYA = L303M.CD_KAISYA ");
                 sql.AppendLine("   AND L303T.CD_TENPO  = L303M.CD_TENPO ");
                 sql.AppendLine("   AND L303T.CD_DRINK  = L303M.CD_DRINK ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M2               -- 呈茶ドリンクマスタ2 ");
-                sql.AppendLine("    ON L303T.CD_KAISYA = L303M2.CD_KAISYA ");
+                sql.AppendLine("    ON L303T.CD_HANBAITEN = L303M2.CD_HANBAITEN ");
+                sql.AppendLine("   AND L303T.CD_KAISYA = L303M2.CD_KAISYA ");
                 sql.AppendLine("   AND L303T.CD_TENPO  = L303M2.CD_TENPO ");
                 sql.AppendLine("   AND L303T.CD_DRINK2 = L303M2.CD_DRINK ");
-                sql.AppendLine(" WHERE L303T.CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine(" WHERE L303T.CD_HANBAITEN = :CD_HANBAITEN  ");
+                sql.AppendLine("   AND L303T.CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
                 sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
                 sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
@@ -385,6 +413,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
@@ -422,7 +451,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  MJ_SSKAOIMG,");
                 sb.AppendLine("  MIN(KB_ZOKUGARA) KB_ZOKUGARA");
                 sb.AppendLine("FROM TVWL241V");
-                sb.AppendLine("WHERE CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("WHERE CD_HANBAITEN = :CD_HANBAITEN");
+                sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
                 sb.AppendLine("  AND CD_RTT    = :CD_RTT");
                 sb.AppendLine("GROUP BY");
@@ -433,6 +463,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_RTT", rttId);
@@ -465,20 +496,24 @@ namespace Lexus.Omotenashi.L0DbAccess
     SELECT PROC.CD_SYAIN
       FROM TVWL045T PROC
 INNER JOIN TVWL019M PROCM
-        ON PROCM.CD_KAISYA  = PROC.CD_KAISYA
+        ON PROCM.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND PROCM.CD_KAISYA  = PROC.CD_KAISYA
        AND PROCM.CD_TENPO   = PROC.CD_TENPO
        AND PROCM.CD_PROCESS = PROC.CD_PROCESS
 INNER JOIN TVWL230T CAMERA
-        ON CAMERA.CD_KAISYA  = PROC.CD_KAISYA
+        ON CAMERA.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND CAMERA.CD_KAISYA  = PROC.CD_KAISYA
        AND CAMERA.CD_TENPO   = PROC.CD_TENPO
        AND CAMERA.CD_SYAIN   = PROC.CD_SYAIN
        AND CAMERA.CD_GCAMERA = :NOTI_CD_CAMERA
        AND CAMERA.FL_SELECT  = '1'
 INNER JOIN TVWL201M CAMERAM
-        ON CAMERAM.CD_KAISYA  = CAMERA.CD_KAISYA
+        ON CAMERAM.CD_HANBAITEN = CAMERA.CD_HANBAITEN
+       AND CAMERAM.CD_KAISYA  = CAMERA.CD_KAISYA
        AND CAMERAM.CD_TENPO   = CAMERA.CD_TENPO
        AND CAMERAM.CD_GETO    = CAMERA.CD_GCAMERA
-     WHERE PROC.CD_KAISYA     = :CD_KAISYA
+     WHERE PROC.CD_HANBAITEN  = :CD_HANBAITEN
+       AND PROC.CD_KAISYA     = :CD_KAISYA
        AND PROC.CD_TENPO      = :CD_TENPO
        AND PROC.CD_PROCESS    = '01'
        AND PROC.FL_SELECT     = '1'
@@ -493,6 +528,7 @@ INNER JOIN TVWL201M CAMERAM
        )
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOTI_CD_TANTO", notificationTantoCode ?? "");
@@ -522,16 +558,19 @@ INNER JOIN TVWL201M CAMERAM
     SELECT PROC.CD_SYAIN
       FROM TVWL045T PROC
 INNER JOIN TVWL019M PROCM
-        ON PROCM.CD_KAISYA  = PROC.CD_KAISYA
+        ON PROCM.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND PROCM.CD_KAISYA  = PROC.CD_KAISYA
        AND PROCM.CD_TENPO   = PROC.CD_TENPO
        AND PROCM.CD_PROCESS = PROC.CD_PROCESS
-     WHERE PROC.CD_KAISYA  = :CD_KAISYA
+     WHERE PROC.CD_HANBAITEN = :CD_HANBAITEN
+       AND PROC.CD_KAISYA  = :CD_KAISYA
        AND PROC.CD_TENPO   = :CD_TENPO
        AND PROC.CD_PROCESS = '03'
        AND PROC.FL_SELECT  = '1'
        AND PROC.FL_NOTI    = '1'
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
 
@@ -560,27 +599,32 @@ INNER JOIN TVWL019M PROCM
     SELECT PROC.CD_SYAIN
       FROM TVWL045T PROC
 INNER JOIN TVWL019M PROCM
-        ON PROCM.CD_KAISYA  = PROC.CD_KAISYA
+        ON PROCM.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND PROCM.CD_KAISYA  = PROC.CD_KAISYA
        AND PROCM.CD_TENPO   = PROC.CD_TENPO
        AND PROCM.CD_PROCESS = PROC.CD_PROCESS
 INNER JOIN TVWL319T AREA
-        ON AREA.CD_KAISYA    = PROC.CD_KAISYA
+        ON AREA.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND AREA.CD_KAISYA    = PROC.CD_KAISYA
        AND AREA.CD_TENPO     = PROC.CD_TENPO
        AND AREA.CD_SYAIN     = PROC.CD_SYAIN
        AND AREA.CD_TAREA     = :NOTI_CD_AREA
        AND AREA.FL_SELECT    = '1'
        AND AREA.FL_FLOORMOVE = '1'
 INNER JOIN TVWL301M AREAM
-        ON AREAM.CD_KAISYA  = AREA.CD_KAISYA
+        ON AREAM.CD_HANBAITEN = AREA.CD_HANBAITEN
+       AND AREAM.CD_KAISYA  = AREA.CD_KAISYA
        AND AREAM.CD_TENPO   = AREA.CD_TENPO
        AND AREAM.CD_TAREA   = AREA.CD_TAREA
-     WHERE PROC.CD_KAISYA     = :CD_KAISYA
+     WHERE PROC.CD_HANBAITEN  = :CD_HANBAITEN
+       AND PROC.CD_KAISYA     = :CD_KAISYA
        AND PROC.CD_TENPO      = :CD_TENPO
        AND PROC.CD_PROCESS    = '02'
        AND PROC.FL_SELECT     = '1'
        AND PROC.FL_NOTI       = '1'
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOTI_CD_AREA", notificationAreaCode);
@@ -612,21 +656,25 @@ INNER JOIN TVWL301M AREAM
     SELECT PROC.CD_SYAIN
       FROM TVWL045T PROC
 INNER JOIN TVWL019M PROCM
-        ON PROCM.CD_KAISYA  = PROC.CD_KAISYA
+        ON PROCM.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND PROCM.CD_KAISYA  = PROC.CD_KAISYA
        AND PROCM.CD_TENPO   = PROC.CD_TENPO
        AND PROCM.CD_PROCESS = PROC.CD_PROCESS
 INNER JOIN TVWL319T AREA
-        ON AREA.CD_KAISYA    = PROC.CD_KAISYA
+        ON AREA.CD_HANBAITEN = PROC.CD_HANBAITEN
+       AND AREA.CD_KAISYA    = PROC.CD_KAISYA
        AND AREA.CD_TENPO     = PROC.CD_TENPO
        AND AREA.CD_SYAIN     = PROC.CD_SYAIN
        AND AREA.CD_TAREA     = :NOTI_CD_AREA
        AND AREA.FL_WORKNOTI  = '1'
 INNER JOIN TVWL301M AREAM
-        ON AREAM.CD_KAISYA  = AREA.CD_KAISYA
+        ON AREAM.CD_HANBAITEN = AREA.CD_HANBAITEN
+       AND AREAM.CD_KAISYA  = AREA.CD_KAISYA
        AND AREAM.CD_TENPO   = AREA.CD_TENPO
        AND AREAM.CD_TAREA   = AREA.CD_TAREA
 INNER JOIN TVWL320T WORKT
-        ON WORKT.CD_KAISYA     = PROC.CD_KAISYA
+        ON WORKT.CD_HANBAITEN  = PROC.CD_HANBAITEN
+       AND WORKT.CD_KAISYA     = PROC.CD_KAISYA
        AND WORKT.CD_TENPO      = PROC.CD_TENPO
        AND WORKT.CD_SYAIN      = PROC.CD_SYAIN
        AND WORKT.FL_SELECT     = '1'
@@ -642,13 +690,15 @@ INNER JOIN TVWL320T WORKT
                          :NOTI_INCL_VP       = '3'
                )
        )
-     WHERE PROC.CD_KAISYA     = :CD_KAISYA
+     WHERE PROC.CD_HANBAITEN  = :CD_HANBAITEN
+       AND PROC.CD_KAISYA     = :CD_KAISYA
        AND PROC.CD_TENPO      = :CD_TENPO
        AND PROC.CD_PROCESS    = '02'
        AND PROC.FL_SELECT     = '1'
        AND PROC.FL_NOTI       = '1'
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOTI_CD_WORK", notificationNoticeCode);
@@ -679,7 +729,8 @@ INNER JOIN TVWL320T WORKT
                 cmd.CommandText = @"
     SELECT WORKT.CD_SYAIN
       FROM TVWL320T WORKT
-     WHERE WORKT.CD_KAISYA     = :CD_KAISYA
+     WHERE WORKT.CD_HANBAITEN  = :CD_HANBAITEN
+       AND WORKT.CD_KAISYA     = :CD_KAISYA
        AND WORKT.CD_TENPO      = :CD_TENPO
        AND WORKT.FL_SELECT     = '1'
        AND WORKT.CD_WORKNOTI   = '4'
@@ -693,6 +744,7 @@ INNER JOIN TVWL320T WORKT
            )
 ";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOTI_CD_TANTO", notificationTantoCode ?? "");
@@ -729,21 +781,24 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("    , V225.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V225.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V225.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')"); 
+                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')");
                 sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',',  '　') END MJ_MOKUA");             // 来店目的
                 sql.AppendLine("    , REPLACE(V225.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("FROM TVWL225V V225");
                 sql.AppendLine("LEFT JOIN TVWL101T T101 --来店予定リストDB");
-                sql.AppendLine("       ON T101.CD_KAISYA = V225.CD_KAISYA");
+                sql.AppendLine("       ON T101.CD_HANBAITEN = V225.CD_HANBAITEN");
+                sql.AppendLine("       AND T101.CD_KAISYA = V225.CD_KAISYA");
                 sql.AppendLine("       AND T101.CD_TENPO = V225.CD_TENPO");
                 sql.AppendLine("       AND T101.CD_RTT = V225.CD_RTT");
-                sql.AppendLine("WHERE V225.CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("WHERE V225.CD_HANBAITEN   = :CD_HANBAITEN");
+                sql.AppendLine("  AND V225.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND V225.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND V225.CD_RTT      = :CD_RTT");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdRtt);
@@ -798,7 +853,8 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("                FROM");
                 sql.AppendLine("                    TVWL303T T303");
                 sql.AppendLine("                WHERE");
-                sql.AppendLine("                    T303.CD_KAISYA = T310.CD_KAISYA");
+                sql.AppendLine("                    T303.CD_HANBAITEN = T310.CD_HANBAITEN");
+                sql.AppendLine("                    AND T303.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("                    AND T303.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("                    AND T303.CD_RTT = T310.CD_RTT");
                 sql.AppendLine("                    AND T303.CD_CSTMR = T303.CD_CSTMR");
@@ -807,27 +863,33 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("      ) AS DT_TEICYA");                         // 呈茶実績日時
                 sql.AppendLine("FROM TVWL310T T310");
                 sql.AppendLine("LEFT JOIN TVWL240V V240 --来店リストView");
-                sql.AppendLine("       ON V240.CD_KAISYA = T310.CD_KAISYA");
+                sql.AppendLine("       ON V240.CD_HANBAITEN = T310.CD_HANBAITEN");
+                sql.AppendLine("       AND V240.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND V240.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND V240.CD_RTT = T310.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL301M M301 --店内エリアマスタ");
-                sql.AppendLine("       ON M301.CD_KAISYA = T310.CD_KAISYA");
+                sql.AppendLine("       ON M301.CD_HANBAITEN = T310.CD_HANBAITEN");
+                sql.AppendLine("       AND M301.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND M301.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND M301.CD_TAREA = T310.CD_TAREA");
                 sql.AppendLine("LEFT JOIN TVWL302M M302 --店内エリアテーブルマスタ");
-                sql.AppendLine("       ON M302.CD_KAISYA = T310.CD_KAISYA");
+                sql.AppendLine("       ON M302.CD_HANBAITEN = T310.CD_HANBAITEN");
+                sql.AppendLine("       AND M302.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND M302.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND M302.CD_TAREA = T310.CD_TAREA");
                 sql.AppendLine("       AND M302.CD_TABLENO = T310.CD_TABLENO");
                 sql.AppendLine("LEFT JOIN TVWL010T T010 --おもてなし_顧客基本");
-                sql.AppendLine("       ON T010.CD_CSTMR = T310.CD_CSTMR");
-                sql.AppendLine("WHERE T310.CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("       ON T010.CD_HANBAITEN = T310.CD_HANBAITEN");
+                sql.AppendLine("       AND T010.CD_CSTMR = T310.CD_CSTMR");
+                sql.AppendLine("WHERE T310.CD_HANBAITEN   = :CD_HANBAITEN");
+                sql.AppendLine("  AND T310.CD_KAISYA    = :CD_KAISYA");
                 sql.AppendLine("  AND T310.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND T310.CD_RTT      = :CD_RTT");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdRtt);
@@ -866,20 +928,23 @@ INNER JOIN TVWL320T WORKT
                 if (ltcFlg == "0" || string.IsNullOrEmpty(ltcFlg))
                 {
                     sql.AppendLine("    , CHIME");                       // チャイム
-                // LTC顧客の場合
-                } else
+                                                                         // LTC顧客の場合
+                }
+                else
                 {
                     sql.AppendLine("    , CHIME_LTC");                       // LTCチャイム
                 }
                 sql.AppendLine("    , NOTICE_TEXT");                   // 読上げテキスト
                 sql.AppendLine("FROM TVWL041M ");
-                sql.AppendLine("WHERE CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("WHERE CD_HANBAITEN   = :CD_HANBAITEN");
+                sql.AppendLine("  AND CD_KAISYA    = :CD_KAISYA");
                 sql.AppendLine("  AND CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND CD_INCOME      = :CD_INCOME");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_INCOME", tutiCd);
@@ -894,14 +959,66 @@ INNER JOIN TVWL320T WORKT
 
             return incomeMaster;
         }
+        /// <summary>
+        /// テーブル名を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaId">エリアID</param>
+        /// <param name="tableId">テーブルID</param>
+        /// <returns>来店通知ID</returns>
+        public CdTableDTO GetCdTable(string kaisyaCd, string tenpoCd, string areaId, string tableId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT                                          ");
+                sql.AppendLine("    TRIM(L302M.MJ_TABLENO) AS MJ_TABLENO        ");
+                sql.AppendLine("FROM                                            ");
+                sql.AppendLine("    TVWL302M L302M                              ");
+                sql.AppendLine("WHERE                                           ");
+                sql.AppendLine("    L302M.CD_HANBAITEN = :CD_HANBAITEN          ");
+                sql.AppendLine("    AND L302M.CD_KAISYA = :CD_KAISYA            ");
+                sql.AppendLine("    AND L302M.CD_TENPO = :CD_TENPO              ");
+                sql.AppendLine("    AND L302M.CD_TAREA = :CD_TAREA              ");
+                sql.AppendLine("    AND L302M.CD_TABLENO = :CD_TABLENO          ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_TAREA", areaId);
+                command.Add(":CD_TABLENO", tableId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            List<CdTableDTO> list = new List<CdTableDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            if (list.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
+            // データの領域確保
+            return list[0];
+        }
 
         /// <summary>
         /// 来店通知IDを取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="customerId">顧客ID</param>
-        /// <returns>来店通知ID</returns>
+        /// <param name="customerId">顧客コード</param>
+        /// <returns>結果</returns>
         public string GetCdRtt(string kaisyaCd, string tenpoCd, string customerId)
         {
             DataTable dt = new DataTable();
@@ -911,18 +1028,21 @@ INNER JOIN TVWL320T WORKT
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine("SELECT");
-                sql.AppendLine("    CD_RTT");                      // 来店通知ID
-                sql.AppendLine("FROM TVWL225V");
-                sql.AppendLine("WHERE CD_KAISYA   = :CD_KAISYA");
-                sql.AppendLine("  AND CD_TENPO    = :CD_TENPO");
-                sql.AppendLine("  AND CD_CSTMR      = :CD_CSTMR");
-                sql.AppendLine("ORDER BY");
-                sql.AppendLine("DT_SAKUSEI DESC FETCH FIRST 1 ROW ONLY");
+                sql.AppendLine("SELECT                                      ");
+                sql.AppendLine("    CD_RTT                                  ");
+                sql.AppendLine("FROM TVWL225V                               ");
+                sql.AppendLine("WHERE                                       ");
+                sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN            ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA              ");
+                sql.AppendLine("    AND CD_TENPO    = :CD_TENPO             ");
+                sql.AppendLine("    AND CD_CSTMR    = :CD_CSTMR             ");
+                sql.AppendLine(" ORDER BY                                   ");
+                sql.AppendLine("    DT_SAKUSEI DESC FETCH FIRST 1 ROW ONLY  ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_CSTMR", customerId);
@@ -931,8 +1051,60 @@ INNER JOIN TVWL320T WORKT
                 this.Fill(dt, command);
             }
 
+            if (dt.Rows.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
             // データの領域確保
-            return dt.Rows[0][0].ToString();
+            return dt.Rows[0]["CD_RTT"].ToString();
+        }
+
+        /// <summary>
+        /// ユーザー情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        public ApnsCustomerInfoDTO GetCustomerInfo(string cdKaisya, string cdTenpo, string cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("SELECT                               ");
+                sb.AppendLine(" MJ_SYASYU                           ");
+                sb.AppendLine(" ,KB_NOSYASYU                        ");
+                sb.AppendLine(" ,CD_NOGYOTAI                        ");
+                sb.AppendLine(" ,KJ_RIKUSIM                         ");
+                sb.AppendLine(" ,MJ_RYUUI                           ");
+                sb.AppendLine("FROM                                 ");
+                sb.AppendLine(" TVWL240V                            ");
+                sb.AppendLine("WHERE                                ");
+                sb.AppendLine(" CD_HANBAITEN    = :CD_HANBAITEN     ");
+                sb.AppendLine(" AND CD_KAISYA   = :CD_KAISYA        ");
+                sb.AppendLine(" AND CD_TENPO    = :CD_TENPO         ");
+                sb.AppendLine(" AND CD_RTT      = :CD_RTT           ");
+
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ構築
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", cdRtt);
+
+                // 実行
+                this.Fill(dt, cmd);
+            }
+
+            List<ApnsCustomerInfoDTO> list = new List<ApnsCustomerInfoDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            // データの領域確保
+            return list[0];
         }
     }
 }

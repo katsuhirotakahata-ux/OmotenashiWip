@@ -36,7 +36,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" MIN(SU_HYOJIJUN)");
             sb.AppendLine(" FROM TVWL245C");
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" Trim(CD_KAISYA) = :CD_KAISYA");
+            sb.AppendLine("        CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("    AND Trim(CD_KAISYA) = :CD_KAISYA");
 
             if (isLexus)
             {
@@ -56,6 +57,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
 
             DataTable dt = new DataTable();
@@ -81,12 +83,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT T1.CD_LEXHAN ");
                 sql.AppendLine("      , T1.KB_DUOTENPO ");
                 sql.AppendLine("   FROM TBV0201M T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
 

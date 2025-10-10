@@ -85,13 +85,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
                 }
 
-                sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
+                sql.AppendLine("  WHERE CD_HANBAITEN  = :CD_HANBAITEN          ");
+                sql.AppendLine("    AND CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", notifyVisitCd);
@@ -142,13 +144,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     command.Add(":COMP_TEITYA", L3Constant.DB.KB_TSIJI.CHECKED);
                 }
 
-                sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
+                sql.AppendLine("  WHERE CD_HANBAITEN  = :CD_HANBAITEN          ");
+                sql.AppendLine("    AND CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", notifyVisitCd);

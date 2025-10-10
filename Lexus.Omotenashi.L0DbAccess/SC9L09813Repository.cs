@@ -32,8 +32,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     ,L301M.CD_TFLOOR
                     ,L301M.KB_DISPCAPA
                     ,L301M.NU_DISPORDR
-                    ,NO_RECPDEST
-                    ,NO_RANDON
+                    ,L301M.NO_RECPDEST
+                    ,L301M.NO_RANDON
                     ,L301M.KB_TEICYAALERT
                     ,L301M.KB_TEICYAAREA
                     ,L301M.DT_KOSIN
@@ -45,13 +45,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                         END FLG_DSTN_AREA
                 FROM TVWL301M L301M
                 INNER JOIN TVWL316M L316M
-                    ON L301M.CD_KAISYA = L316M.CD_KAISYA
+                    ON L301M.CD_HANBAITEN = L316M.CD_HANBAITEN
+                        AND L301M.CD_KAISYA = L316M.CD_KAISYA
                         AND L301M.CD_TENPO = L316M.CD_TENPO
                         AND L301M.CD_TFLOOR = L316M.CD_TFLOOR
-                WHERE L301M.CD_KAISYA = :CD_KAISYA
+                WHERE L301M.CD_HANBAITEN = :CD_HANBAITEN
+                    AND L301M.CD_KAISYA = :CD_KAISYA
                     AND L301M.CD_TENPO = :CD_TENPO
                     ORDER BY L301M.NU_DISPORDR";
 
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -78,9 +81,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     ,KB_TFLOOR
                     ,MJ_TFLOORA
                 FROM TVWL316M
-                WHERE CD_KAISYA = :CD_KAISYA
+                WHERE CD_HANBAITEN = :CD_HANBAITEN
+                    AND CD_KAISYA = :CD_KAISYA
                     AND CD_TENPO = :CD_TENPO
                 ORDER BY NO_DISPORDR";
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -109,11 +114,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     MAX(TO_CHAR(L301M.DT_KOSIN, 'YYYY/MM/DD HH24:MI:SS.FF3')) AS DT_KOSIN
                 FROM TVWL301M L301M
                 INNER JOIN TVWL316M L316M
-                    ON L301M.CD_KAISYA = L316M.CD_KAISYA
+                    ON L301M.CD_HANBAITEN = L316M.CD_HANBAITEN
+                        AND L301M.CD_KAISYA = L316M.CD_KAISYA
                         AND L301M.CD_TENPO = L316M.CD_TENPO
                         AND L301M.CD_TFLOOR = L316M.CD_TFLOOR
-                WHERE L301M.CD_KAISYA = :CD_KAISYA
+                WHERE L301M.CD_HANBAITEN = :CD_HANBAITEN
+                    AND L301M.CD_KAISYA = :CD_KAISYA
                     AND L301M.CD_TENPO = :CD_TENPO";
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
             DataTable dt = new DataTable();
@@ -136,13 +144,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         public void DeleteAreas(string cdKaisya, string cdTenpo, DbTransaction tx)
         {
             string sql = "DELETE FROM TVWL301M "
-                + "WHERE CD_KAISYA = :CD_KAISYA "
+                + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+                + "AND CD_KAISYA = :CD_KAISYA "
                 + "AND CD_TENPO = :CD_TENPO ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;
             command.CommandText = sql;
 
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             this.ExecuteNonQuery(command);

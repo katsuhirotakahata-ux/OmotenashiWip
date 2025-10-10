@@ -47,13 +47,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL301M");
             sb.AppendLine("WHERE");
-            sb.AppendLine("  CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("  CD_HANBAITEN = :CD_HANBAITEN");
+            sb.AppendLine("  AND CD_KAISYA  = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO    = :CD_TENPO");
             sb.AppendLine("  AND FL_RECPDEST    = :FL_RECPDEST"); 
             sb.AppendLine("ORDER BY");
             sb.AppendLine("  NO_RECPDEST ASC");
 
             cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":FL_RECPDEST", "1");//1:表示

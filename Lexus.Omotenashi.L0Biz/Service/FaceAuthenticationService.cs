@@ -722,7 +722,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private bool IsFaceAuthenticationEnabled(NotifyVisitModel notifyData)
         {
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId, this.ServiceContext);
 
             var isYotei = notifyData.FgYotei ?? "1";    
             var isToho = notifyData.FgToho ?? "1";

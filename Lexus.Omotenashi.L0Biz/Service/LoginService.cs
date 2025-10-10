@@ -297,5 +297,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
             return userInfo;
         }
+
+        /// <summary>
+        /// iPhone_ログインAPIのResponseXMLの生成
+        /// </summary>
+        /// <param name="ret">処理結果クラスのリスト</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public AC9L09902ResponseXmlData CreateResponseXml(AC9L09902ResponseXmlData.RootDetail ret, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            AC9L09902ResponseXmlData response = new AC9L09902ResponseXmlData();
+
+            // Headerクラスに値をセット
+            AC9L09902ResponseXmlData.RootHead head = new AC9L09902ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラスに値をセット
+            AC9L09902ResponseXmlData.RootDetail detail = new AC9L09902ResponseXmlData.RootDetail();
+            detail = ret;
+
+            // Header,Detailにセットした値をResponseに反映
+            response.Head = head;
+            response.Detail = detail;
+
+            return response;
+        }
     }
 }

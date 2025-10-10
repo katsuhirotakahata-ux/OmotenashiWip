@@ -33,10 +33,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_RTT, FG_NEW, KB_RTT, CD_UKEST, CD_UMOKUTEKI, "
               + "KJ_OKYAKUM, KN_OKYAKUSE,KN_OKYAKUME, KJ_SIYOM, MJ_SYASYU, NO_NOSEIRI, MJ_RTMOKUTEKI, KB_UMATIGAISYUTU, DT_KENTI, DD_UMODORI, TM_UMODORI, MJ_RYUUI, MJ_SNTAGYME, CD_GCAMERA "
               + "FROM TVWL240V "
-              + "WHERE CD_RTT = :CD_RTT ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN "
+              + "AND CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_RTT", rttCd);
 
             var dt = new DataTable();
@@ -63,10 +65,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT MJ_PRINTER "
               + "FROM TVWL030M "
-              + "WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GETO = :CD_GCAMERA ";
+              + "WHERE CD_HANBAITEN = :CD_HANBAITEN AND CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GETO = :CD_GCAMERA ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tempoCd);
             command.Add(":CD_GCAMERA", gateCameraCd.PadRight(128));

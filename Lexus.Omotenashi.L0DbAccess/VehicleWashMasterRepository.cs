@@ -47,12 +47,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("     L321M.FL_WDEFAULT                          ");
                 sb.AppendLine("   , L321M.NO_WPEOPLE                           ");
                 sb.AppendLine("   FROM TVWL321M L321M                          ");
-                sb.AppendLine("  WHERE L321M.CD_KAISYA     = :CD_KAISYA        ");
+                sb.AppendLine("  WHERE L321M.CD_HANBAITEN  = :CD_HANBAITEN  ");
+                sb.AppendLine("    AND L321M.CD_KAISYA     = :CD_KAISYA        ");
                 sb.AppendLine("    AND L321M.CD_TENPO      = :CD_TENPO         ");
                 sb.AppendLine("    AND :DT_WSPEC          >= L321M.TM_WSPECST  ");
                 sb.AppendLine("    AND :DT_WSPEC           < L321M.TM_WSPECED  ");
 
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":DT_WSPEC", targetTime);
@@ -87,11 +89,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , L321M.NO_WPEOPLE                         ");
                 sb.AppendLine("   , L321M.DT_KOSIN                           ");
                 sb.AppendLine("   FROM TVWL321M L321M                        ");
-                sb.AppendLine("  WHERE L321M.CD_KAISYA    = :CD_KAISYA       ");
+                sb.AppendLine("  WHERE L321M.CD_HANBAITEN = :CD_HANBAITEN    ");
+                sb.AppendLine("    AND L321M.CD_KAISYA    = :CD_KAISYA       ");
                 sb.AppendLine("    AND L321M.CD_TENPO     = :CD_TENPO        ");
                 sb.AppendLine("  ORDER BY L321M.NO_WSETTING                  ");
 
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 Fill(dt, cmd);

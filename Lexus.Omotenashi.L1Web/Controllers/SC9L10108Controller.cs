@@ -287,7 +287,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
-            var l0SvcCon = new L0ServiceContext(FuncId);
+            var l0SvcCon = new L0ServiceContext(FuncId, this.Context.HanbaitenCd);
             var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))

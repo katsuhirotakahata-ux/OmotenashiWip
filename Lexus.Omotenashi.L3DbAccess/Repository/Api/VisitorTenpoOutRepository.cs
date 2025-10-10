@@ -41,12 +41,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                       FROM 
                         TVWL310T L310T
                       WHERE 
-                            CD_KAISYA   = :CD_KAISYA
+                            CD_HANBAITEN = :CD_HANBAITEN
+                        AND CD_KAISYA   = :CD_KAISYA
                         AND CD_TENPO    = :CD_TENPO
                         AND CD_RTT      = :CD_RTT
                         AND NO_RCHIP    = :NO_RCHIP";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":CD_RTT", dto.CdRtt);
@@ -80,10 +82,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     @"--来店日時取得(退店登録API AC9L30703)
                       SELECT DT_KENTI
                         FROM TVWL240V
-                       WHERE CD_KAISYA = :CD_KAISYA
+                       WHERE CD_HANBAITEN = :CD_HANBAITEN
+                         AND CD_KAISYA = :CD_KAISYA
                          AND CD_TENPO  = :CD_TENPO
                          AND CD_RTT    = :CD_RTT";
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", rttId);
@@ -128,7 +132,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         CD_KSNSYA  = :CD_KSNSYA,
                         CD_KSNKINO = :CD_KSNKINO
                       WHERE
-                            CD_KAISYA   = :CD_KAISYA
+                            CD_HANBAITEN = :CD_HANBAITEN
+                        AND CD_KAISYA   = :CD_KAISYA
                         AND CD_TENPO    = :CD_TENPO
                         AND CD_RTT      = :CD_RTT";
 
@@ -144,6 +149,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     cmd.CommandText += "   AND NO_RCHIP    = :NO_RCHIP";
                 }
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":CD_RTT", dto.CdRtt);
@@ -186,12 +192,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         CD_KSNSYA  = :CD_KSNSYA,
                         CD_KSNKINO = :CD_KSNKINO
                       WHERE
-                            CD_KAISYA   = :CD_KAISYA
+                            CD_HANBAITEN = :CD_HANBAITEN
+                        AND CD_KAISYA   = :CD_KAISYA
                         AND CD_TENPO    = :CD_TENPO
                         AND CD_RTT      = :CD_RTT
                         AND NO_RCHIP    = :NO_RCHIP";
 
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 if (string.IsNullOrEmpty(tTableNo)) {
                     cmd.Add(":CD_TABLENO", DBNull.Value);
                 } else {

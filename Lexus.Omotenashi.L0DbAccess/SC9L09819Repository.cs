@@ -45,13 +45,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM                                        ");
                 sb.AppendLine("     TVWL041M L041M                          ");
                 sb.AppendLine(" WHERE                                       ");
-                sb.AppendLine("     L041M.CD_KAISYA = :CD_KAISYA            ");
+                sb.AppendLine("     L041M.CD_HANBAITEN = :CD_HANBAITEN            ");
+                sb.AppendLine("     AND L041M.CD_KAISYA = :CD_KAISYA            ");
                 sb.AppendLine("     AND L041M.CD_TENPO = :CD_TENPO          ");
                 sb.AppendLine(" ORDER BY                                    ");
                 sb.AppendLine("     L041M.CD_INCOME                         ");
 
                 DbCommand cmd = this.Connection.CreateCommand();
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
 
@@ -98,7 +100,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("     L041M.CD_KSNKINO = :CD_KSNKINO,			");
                 sb.AppendLine("     L041M.DT_KOSIN = SYSDATE                ");
                 sb.AppendLine(" WHERE										");
-                sb.AppendLine("     L041M.CD_KAISYA = :CD_KAISYA			");
+                sb.AppendLine("     L041M.CD_HANBAITEN = :CD_HANBAITEN			");
+                sb.AppendLine("     AND L041M.CD_KAISYA = :CD_KAISYA			");
                 sb.AppendLine("     AND L041M.CD_TENPO = :CD_TENPO			");
                 sb.AppendLine("     AND L041M.CD_INCOME = :CD_INCOME		");
 
@@ -114,6 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":NOTICE_TEXT", noticeText);
                 cmd.Add(":CD_KSNSYA", this.UserId);
                 cmd.Add(":CD_KSNKINO", cdKsnkino);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_INCOME", cdIncome);

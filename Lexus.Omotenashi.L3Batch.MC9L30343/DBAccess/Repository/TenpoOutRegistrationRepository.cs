@@ -59,10 +59,12 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("     , L310T.CD_CSTMR                      ");
             sql.AppendLine("  FROM TVWL310T L310T                      ");
             sql.AppendLine(" INNER JOIN TVWL301M L301M                 ");
-            sql.AppendLine("    ON L310T.CD_KAISYA  =  L301M.CD_KAISYA ");
+            sql.AppendLine("    ON L310T.CD_HANBAITEN = L301M.CD_HANBAITEN ");
+            sql.AppendLine("   AND L310T.CD_KAISYA  =  L301M.CD_KAISYA ");
             sql.AppendLine("   AND L310T.CD_TENPO   =  L301M.CD_TENPO  ");
             sql.AppendLine("   AND L310T.CD_TAREA   =  L301M.CD_TAREA  ");
-            sql.AppendLine(" WHERE L310T.CD_KAISYA  =  :CD_KAISYA      ");
+            sql.AppendLine(" WHERE L310T.CD_HANBAITEN = :CD_HANBAITEN  ");
+            sql.AppendLine("   AND L310T.CD_KAISYA  =  :CD_KAISYA      ");
             sql.AppendLine("   AND L310T.CD_TENPO   =  :CD_TENPO       ");
             sql.AppendLine("   AND L310T.DD_TAITEN  IS NULL            ");
             sql.AppendLine("   AND ((                                  ");
@@ -75,6 +77,7 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("   AND L310T.DT_SAKUSEI <  :NOW_DATE       ");
             cmd.CommandText = sql.ToString();
 
+            cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
@@ -112,7 +115,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
                         CD_KSNSYA  = :CD_KSNSYA,
                         CD_KSNKINO = :CD_KSNKINO
                       WHERE
-                            CD_KAISYA   = :CD_KAISYA
+                            CD_HANBAITEN = :CD_HANBAITEN
+                        AND CD_KAISYA   = :CD_KAISYA
                         AND CD_TENPO    = :CD_TENPO
                         AND CD_RTT      = :CD_RTT";
 
@@ -122,6 +126,7 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
                     cmd.Add(":NO_RCHIP", chipNo);
                 }
                 // パラメータ設定
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", rttId);

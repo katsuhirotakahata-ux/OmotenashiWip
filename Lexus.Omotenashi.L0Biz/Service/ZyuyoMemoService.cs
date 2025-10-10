@@ -415,7 +415,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         public string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd, decimal cdCstmr)
         {
-            var l0Context = new L0ServiceContext(this.ProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
 
             var settingMaster = settingManager.GetSettingMaster(cdKaisya, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.JikiJRenkeiKbn.CdSetting);

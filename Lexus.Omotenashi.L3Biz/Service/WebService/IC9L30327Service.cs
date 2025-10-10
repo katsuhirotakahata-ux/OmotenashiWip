@@ -387,7 +387,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             const string HYOUJI = "1";
             string result = HIHYOUJI;
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID, this.ServiceContext.HanbaitenCd);
 
             // インフォメーションマークフラグの取得用パラメータのセット(利用している値のみセットする)
             var infMarkParam = new InformationMarkDisplayJudgeInfo()

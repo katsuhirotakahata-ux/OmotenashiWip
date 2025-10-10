@@ -173,7 +173,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                        INNER JOIN 
                        			(				
 			SELECT				
-			          T25.CD_RTT				
+			          T25.CD_HANBAITEN				
+			        , T25.CD_RTT				
 			        , T25.CD_KAISYA				
 			        , T25.CD_TENPO				
 			        , T25.CD_VCL				
@@ -262,17 +263,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			     TVWL225T T25				
 			    LEFT JOIN   --顧客基本				
 			     TVWL010T T10				
-			    ON T25.CD_CSTMR = T10.CD_CSTMR				
+			    ON   T25.CD_HANBAITEN = T10.CD_HANBAITEN				
+			    AND  T25.CD_CSTMR = T10.CD_CSTMR				
 			    AND  T10.CD_STAFFTEN IS NOT NULL            --※NULL値の結合があると速度がでないので重要				
 			    LEFT JOIN   --共通店舗				
-			      TVWL243S M0201				
-			    ON   M0201.CD_KAISYA = T10.CD_KAISYA				
+			      TBV0201M M0201				
+			    ON   M0201.CD_HANBAITEN = T10.CD_HANBAITEN				
+			    AND  M0201.CD_KAISYA = T10.CD_KAISYA				
 			    AND  M0201.CD_TENPO  = T10.CD_STAFFTEN				
 			    LEFT JOIN   --社員View				
 							
 			(				
 			  SELECT				
-			      T.CD_KAISYA				
+			      T.CD_HANBAITEN				
+			    , T.CD_KAISYA				
 			    , T.CD_TENPO				
 			    , T.CD_SYAIN				
 			    , T.KJ_SYAINMEI				
@@ -294,17 +298,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    FROM				
 			     (				
 			       SELECT				
-			         S244.CD_KAISYA				
+			         S244.CD_HANBAITEN				
+			       , S244.CD_KAISYA				
 			       , S244.CD_SYOZOTEN AS CD_TENPO				
 			       , S244.CD_SYAIN				
 			       , S244.KJ_SYAINMEI				
 			       , S244.DD_TAISYOKU				
 			       , '0' KB_SAKUSEISYS				
 			       FROM				
-			        TVWL244S S244				
+			        TBV0214M S244				
 			       UNION				
 			       SELECT				
-			         M222.CD_KAISYA				
+			         M222.CD_HANBAITEN				
+			       , M222.CD_KAISYA				
 			       , M222.CD_TENPO				
 			       , M222.CD_SYAIN				
 			       , M222.KJ_SYAINMEI				
@@ -316,9 +322,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			        (				
 			          SELECT *				
 			          FROM				
-			            TVWL244S S244				
+			            TBV0214M S244				
 			          WHERE				
-			          S244.CD_KAISYA = M222.CD_KAISYA				
+			          S244.CD_HANBAITEN = M222.CD_HANBAITEN				
+			          AND S244.CD_KAISYA = M222.CD_KAISYA				
 			          AND S244.CD_SYAIN = M222.CD_SYAIN				
 			          AND S244.CD_SYOZOTEN = M222.CD_TENPO -- 店舗違いは重複に含めない				
 			        )				
@@ -326,34 +333,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    LEFT JOIN				
 			     TVWL223M M223				
 			    ON				
-			        T.CD_KAISYA = M223.CD_KAISYA				
+			        T.CD_HANBAITEN = M223.CD_HANBAITEN				
+			    AND T.CD_KAISYA = M223.CD_KAISYA				
 			    AND T.CD_TENPO = M223.CD_TENPO				
 			    AND T.CD_SYAIN = M223.CD_SYAIN				
 			    LEFT JOIN				
 			     TVWL231M M231				
 			    ON				
-			        M223.CD_KAISYA = M231.CD_KAISYA				
+			        M223.CD_HANBAITEN = M231.CD_HANBAITEN				
+			    AND M223.CD_KAISYA = M231.CD_KAISYA				
 			    AND M223.CD_TENPO  = M231.CD_TENPO				
 			    AND M223.CD_YAKUSYOKU = M231.CD_YAKUSYOKU				
 			    LEFT JOIN 				
 			     TVWL003M M003				
 			    ON				
-			        M231.CD_KAISYA = M003.CD_KAISYA				
+			        M231.CD_HANBAITEN = M003.CD_HANBAITEN				
+			    AND M231.CD_KAISYA = M003.CD_KAISYA				
 			    AND M231.CD_TENPO  = M003.CD_TENPO				
 			    AND M003.CD_SETTING='0049'				
 			) V224	
-                ON   V224.CD_KAISYA = T25.CD_KAISYA			
+                ON   V224.CD_HANBAITEN = T25.CD_HANBAITEN			
+                AND  V224.CD_KAISYA = T25.CD_KAISYA			
 			    AND  V224.CD_TENPO  = T25.CD_TENPO			
 			    AND  V224.CD_SYAIN  = T10.CD_STAFF			
 			    LEFT JOIN			
 			     TVWL101T T01 --予約リスト			
-			    ON T25.CD_YOYAKU = T01.CD_YOYAKU			
+			    ON  T25.CD_HANBAITEN = T01.CD_HANBAITEN			
+			    AND T25.CD_YOYAKU = T01.CD_YOYAKU			
 			    AND T25.CD_KAISYA = T01.CD_KAISYA			
 			    AND T25.CD_TENPO = T01.CD_TENPO			
 			    /****　ご用命リスト ******/			
 			    --予約時のご用命の集計			
 			    LEFT JOIN TVWL042T T21Y			
-			    ON  T21Y.CD_KAISYA  = T01.CD_KAISYA			
+			    ON  T21Y.CD_HANBAITEN = T01.CD_HANBAITEN			
+			    AND T21Y.CD_KAISYA  = T01.CD_KAISYA			
 			    AND T21Y.CD_TENPO   = T01.CD_TENPO			
 			    AND T21Y.CD_VCL     = T01.CD_VCL			
 			    AND T21Y.CD_CSTMR   = T01.CD_CSTMR			
@@ -361,14 +374,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    AND T21Y.TM_YOTEI   = T01.TM_YOTEI			
 			    --来店から受付完了前のご用命の集計			
 			    LEFT JOIN TVWL043T T21R			
-			    ON  T21R.CD_KAISYA  = T25.CD_KAISYA			
+			    ON  T21R.CD_HANBAITEN = T25.CD_HANBAITEN			
+			    AND T21R.CD_KAISYA  = T25.CD_KAISYA			
 			    AND T21R.CD_TENPO   = T25.CD_TENPO			
 			    AND T21R.CD_CSTMR   = T25.CD_CSTMR			
 			    AND T21R.CD_VCL     = T25.CD_VCL 			
 			    AND T25.DT_KENTI BETWEEN T21R.DD_SAKUSEI AND T21R.DD_SAKUSEI + 1			
 			    --受付完了後のご用命の集計			
 			    LEFT JOIN TVWL044T T21T			
-			    ON T25.CD_RTT = T21T.CD_RTUKE			
+			    ON  T25.CD_HANBAITEN = T21T.CD_HANBAITEN			
+			    AND T25.CD_RTT = T21T.CD_RTUKE			
 						
 						
 			    /****************************************			
@@ -379,7 +394,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    LEFT JOIN --受付後の来店目的			
 			        (			
 			            SELECT			
-			                  T101.CD_RTT			
+			                  T101.CD_HANBAITEN			
+			                , T101.CD_RTT			
 			                --最優先目的の決定			
 			                , MIN( T101.CD_MOKUTEKI ) KEEP ( DENSE_RANK FIRST ORDER BY M.KB_MOKUTEKI , TO_NUMBER(T101.CD_MOKUTEKI),T101.CD_YOYAKU )    CD_MOKUTEKI			
 			                --目的名称の結合			
@@ -395,20 +411,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			            FROM    TVWL101T T101			
 			                LEFT JOIN			
 			                        TVWL221M M			
-			                ON      T101.CD_KAISYA      = M.CD_KAISYA 			
+			                ON      T101.CD_HANBAITEN   = M.CD_HANBAITEN 			
+			                AND     T101.CD_KAISYA      = M.CD_KAISYA 			
 			                AND     T101.CD_TENPO       = M.CD_TENPO			
 			                AND     T101.CD_MOKUTEKI    = M.CD_MOKUTEKI			
 			            WHERE   T101.CD_STATUS      <> '01' --来店済み・退店			
 			            AND     T101.KB_DELETE      <> '1'  --削除されていない			
 			            AND     T101.CD_RTT         > 0			
 			            GROUP BY 			
-			                  T101.CD_RTT			
+			                  T101.CD_HANBAITEN			
+			                , T101.CD_RTT			
 			        ) T101P			
-			    ON T25.CD_RTT = T101P.CD_RTT			
+			    ON  T25.CD_HANBAITEN = T101P.CD_HANBAITEN			
+			    AND T25.CD_RTT = T101P.CD_RTT			
 			    LEFT JOIN --今日の受付前目的			
 			        (			
 			            SELECT			
-			                    V107.CD_KAISYA			
+			                    V107.CD_HANBAITEN			
+			                ,   V107.CD_KAISYA			
 			                ,   V107.CD_TENPO			
 			                ,   V107.CD_VCL			
 			                ,   V107.CD_CSTMR			
@@ -428,7 +448,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			            FROM			
 			      (			
 			SELECT			
-			        T101.CD_KAISYA			
+			        T101.CD_HANBAITEN			
+			    ,   T101.CD_KAISYA			
 			    ,   T101.CD_TENPO			
 			    ,   T101.CD_VCL			
 			    ,   T101.CD_CSTMR			
@@ -465,7 +486,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			INNER JOIN  --当日直近の来店予定に絞り込む			
 			(			
 			    SELECT			
-			            T101.CD_KAISYA			
+			            T101.CD_HANBAITEN			
+			        ,   T101.CD_KAISYA			
 			        ,   T101.CD_TENPO			
 			        ,   T101.CD_VCL			
 			        ,   T101.CD_CSTMR			
@@ -479,13 +501,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    AND T101.CD_STATUS = '01'			
 			    AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL)			
 			    GROUP BY			
-			            T101.CD_KAISYA			
+			            T101.CD_HANBAITEN			
+			        ,   T101.CD_KAISYA			
 			        ,   T101.CD_TENPO			
 			        ,   T101.CD_VCL			
 			        ,   T101.CD_CSTMR			
 			        ,   T101.DT_YOYAKU			
 			) TGT			
-			ON  T101.CD_KAISYA      = TGT.CD_KAISYA			
+			ON  T101.CD_HANBAITEN   = TGT.CD_HANBAITEN			
+			AND T101.CD_KAISYA      = TGT.CD_KAISYA			
 			AND T101.CD_TENPO       = TGT.CD_TENPO			
 			AND T101.CD_VCL         = TGT.CD_VCL			
 			AND T101.CD_CSTMR       = TGT.CD_CSTMR			
@@ -493,10 +517,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			AND T101.TM_YOTEI       = TGT.TM_RAITEN			
 			WHERE   --ワークに無いものに絞る			
 			    NOT EXISTS(			
-			        SELECT 1 FROM TVWL106T TW WHERE TW.CD_YOYAKU = T101.CD_YOYAKU)			
+			        SELECT 1 FROM TVWL106T TW
+                    WHERE TW.CD_HANBAITEN = T101.CD_HANBAITEN
+                      AND TW.CD_YOYAKU = T101.CD_YOYAKU)			
 			    AND NOT EXISTS(			
 			            SELECT 1 FROM TVWL225T T25			
-			            WHERE   T25.CD_KAISYA   = T101.CD_KAISYA			
+			            WHERE   T25.CD_HANBAITEN = T101.CD_HANBAITEN			
+			             AND    T25.CD_KAISYA   = T101.CD_KAISYA			
 			             AND    T25.CD_TENPO    = T101.CD_TENPO			
 			             AND    T25.CD_VCL      = T101.CD_VCL			
 			             AND    T25.CD_CSTMR    = T101.CD_CSTMR			
@@ -508,7 +535,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    AND T101.CD_STATUS <> '04'			
 			UNION ALL			
 			SELECT			
-			        T106.CD_KAISYA			
+			        T106.CD_HANBAITEN			
+			    ,   T106.CD_KAISYA			
 			    ,   T106.CD_TENPO			
 			    ,   T106.CD_VCL			
 			    ,   T106.CD_CSTMR			
@@ -549,17 +577,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			) V107			
  			            LEFT JOIN				
 			                    TVWL221M M				
-			            ON      V107.CD_KAISYA      = M.CD_KAISYA 				
+			            ON      V107.CD_HANBAITEN   = M.CD_HANBAITEN 				
+			            AND     V107.CD_KAISYA      = M.CD_KAISYA 				
 			            AND     V107.CD_TENPO       = M.CD_TENPO				
 			            AND     V107.CD_MOKUTEKI    = M.CD_MOKUTEKI				
 			            GROUP BY				
-			                    V107.CD_KAISYA				
+			                    V107.CD_HANBAITEN				
+			                ,   V107.CD_KAISYA				
 			                ,   V107.CD_TENPO				
 			                ,   V107.CD_VCL				
 			                ,   V107.CD_CSTMR				
 			                ,   V107.DT_RAITEN				
 			        )  V107				
-			    ON  T25.CD_KAISYA   = V107.CD_KAISYA				
+			    ON  T25.CD_HANBAITEN = V107.CD_HANBAITEN				
+			    AND T25.CD_KAISYA   = V107.CD_KAISYA				
 			    AND T25.CD_TENPO    = V107.CD_TENPO				
 			    AND T25.CD_VCL      = V107.CD_VCL				
 			    AND T25.CD_CSTMR    = V107.CD_CSTMR				
@@ -567,14 +598,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    /**** 申し送り ******/			
              LEFT JOIN			
          (			
-            SELECT  CASE WHEN COUNT(T22.CD_MSOKLIST) > 0 THEN 1 ELSE 0 END CNT --申し送り有無（※旧TODOリストID）			
+            SELECT  T22.CD_HANBAITEN		
+                ,   CASE WHEN COUNT(T22.CD_MSOKLIST) > 0 THEN 1 ELSE 0 END CNT --申し送り有無（※旧TODOリストID）			
                 ,   LISTAGG( REPLACE(T22.MJ_VALUE,',','&#44;') , ',' ) WITHIN GROUP( ORDER BY T22.CD_MOUSI , T22.CD_MSOKLIST )  MJ_MOUSI --申し送り事項（カンマ区切り）			
                 , NVL(MAX(CASE WHEN T22.CD_MOUSI = '90' THEN 1 ELSE 0 END), 0) AS -- 通知禁止フラグ 			
             ,     T25.CD_RTT			
             FROM    TVWL022T T22			
             INNER JOIN 			
                     TVWL225T T25			
-            ON      T22.CD_RTT = T25.CD_RTT 			
+            ON      T22.CD_HANBAITEN = T25.CD_HANBAITEN 			
+            AND     T22.CD_RTT = T25.CD_RTT 			
             AND     T25.DT_KENTI >=  TRUNC(SYSDATE-90)			
             AND     (			
                         (   			
@@ -597,44 +630,53 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                             )			
                         )			
             GROUP BY			
-                    T25.CD_RTT			
+                    T22.CD_HANBAITEN			
+                ,   T25.CD_RTT			
          ) T22			
-            ON      T22.CD_RTT    = T25.CD_RTT 			
+            ON      T22.CD_HANBAITEN = T25.CD_HANBAITEN 			
+            AND     T22.CD_RTT    = T25.CD_RTT 			
 			
 			
             )L240V			
 				
-                             ON  L310T.CD_RTT   =  L240V.CD_RTT
+                             ON  L310T.CD_HANBAITEN = L240V.CD_HANBAITEN
+                             AND L310T.CD_RTT   =  L240V.CD_RTT
                              AND L310T.CD_KAISYA = L240V.CD_KAISYA
                              AND L310T.CD_TENPO =  L240V.CD_TENPO
                        INNER JOIN TVWL301M L301M
-                             ON L310T.CD_KAISYA  = L301M.CD_KAISYA
+                             ON  L310T.CD_HANBAITEN = L301M.CD_HANBAITEN
+                             AND L310T.CD_KAISYA  = L301M.CD_KAISYA
                              AND L310T.CD_TENPO  = L301M.CD_TENPO
                              AND L310T.CD_TAREA  = L301M.CD_TAREA
                              AND L301M.KB_TAREA  = :TENPO_OUT
                         LEFT JOIN TVWL313T L313T
-                             ON  L240V.CD_KAISYA = L313T.CD_KAISYA 
+                             ON  L240V.CD_HANBAITEN = L313T.CD_HANBAITEN 
+                             AND L240V.CD_KAISYA = L313T.CD_KAISYA 
                              AND L240V.CD_TENPO  = L313T.CD_TENPO
                              AND L240V.CD_VCL    = L313T.CD_VCL
                              AND L240V.CD_RTT    = L313T.CD_RTT
                         LEFT JOIN TVWL315T L315T
-                             ON  L313T.CD_KAISYA   = L315T.CD_KAISYA 
+                             ON  L313T.CD_HANBAITEN = L315T.CD_HANBAITEN 
+                             AND L313T.CD_KAISYA   = L315T.CD_KAISYA 
                              AND L313T.CD_TENPO    = L315T.CD_TENPO
                              AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN
                              AND L313T.NO_WASH     = L315T.NO_WASH
                              AND L315T.KB_DELETE   = :KB_DELETE
                         LEFT JOIN TVWL306T L306T
-                             ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
+                             ON  L240V.CD_HANBAITEN = L306T.CD_HANBAITEN 
+                             AND L240V.CD_KAISYA  = L306T.CD_KAISYA 
                              AND L240V.CD_TENPO  = L306T.CD_TENPO
                              AND L240V.CD_RTT    = L306T.CD_RTT
                         LEFT JOIN TVWL319M L319M
-                             ON L306T.CD_KAISYA  = L319M.CD_KAISYA 
+                             ON  L306T.CD_HANBAITEN = L319M.CD_HANBAITEN 
+                             AND L306T.CD_KAISYA  = L319M.CD_KAISYA 
                              AND L306T.CD_TENPO  = L319M.CD_TENPO
                              AND L306T.CD_PAREA  = L319M.CD_PAREA
                         LEFT JOIN 
 			(				
 			    SELECT				
-			      T27.CD_RTT				
+			      T27.CD_HANBAITEN				
+			     ,T27.CD_RTT				
 			     ,T27.CD_KAOTUTI				
 			     ,T27.CD_CSTMR				
 			     ,T27.KN_OKYAKUSE				
@@ -657,19 +699,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			     TVWL227T T27				
 			    LEFT JOIN				
 			     TVWL225T T25				
-			    ON T27.CD_RTT = T25.CD_RTT				
+			    ON  T27.CD_HANBAITEN = T25.CD_HANBAITEN				
+			    AND T27.CD_RTT = T25.CD_RTT				
 			    LEFT JOIN				
 			     TVWL226T T26				
-			    ON T27.CD_KAOTUTI = T26.CD_KAOTUTI				
+			    ON  T27.CD_HANBAITEN = T26.CD_HANBAITEN				
+			    AND T27.CD_KAOTUTI = T26.CD_KAOTUTI				
 			    LEFT JOIN				
 			     TVWL233M M23				
-			     ON T25.CD_KAISYA = M23.CD_KAISYA				
+			     ON T25.CD_HANBAITEN = M23.CD_HANBAITEN				
+			    AND T25.CD_KAISYA = M23.CD_KAISYA				
 			    AND T25.CD_TENPO = M23.CD_TENPO				
 			    AND T27.CD_KAOTUTI = M23.CD_KAOTUTI				
 			) L241V				
-                             ON L240V.CD_RTT = L241V.CD_RTT
+                             ON  L240V.CD_HANBAITEN = L241V.CD_HANBAITEN
+                             AND L240V.CD_RTT = L241V.CD_RTT
                              AND L240V.CD_CSTMR = L241V.CD_CSTMR
-                       WHERE L310T.CD_KAISYA    = :CD_KAISYA
+                       WHERE L310T.CD_HANBAITEN   = :CD_HANBAITEN
+                             AND L310T.CD_KAISYA  = :CD_KAISYA
                              AND L310T.CD_TENPO   = :CD_TENPO
                              AND L310T.KB_RCHIP   = :KB_PARENT_CHIP
                              AND L310T.KB_DELETE  = :KB_DELETE           
@@ -679,6 +726,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                               , NVL(L240V.TM_UMODORI,'-999')
                               , L240V.CD_RTT";
 
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
@@ -739,13 +787,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("           L301M.CD_TFLOOR                       ");
             sb.AppendLine("      FROM TVWL301M L301M                        ");
             sb.AppendLine("  WHERE                                          ");
-            sb.AppendLine("        L301M.CD_KAISYA = :CD_KAISYA             ");
+            sb.AppendLine("        L301M.CD_HANBAITEN = :CD_HANBAITEN       ");
+            sb.AppendLine("    AND L301M.CD_KAISYA = :CD_KAISYA             ");
             sb.AppendLine("    AND L301M.CD_TENPO  = :CD_TENPO              ");
             sb.AppendLine("    AND L301M.KB_TAREA  = :KB_TAREA              ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.TENPO_OUT);
@@ -780,13 +830,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
             sb.AppendLine("SELECT L301M.CD_TFLOOR                                        ");
             sb.AppendLine("  FROM TVWL301M L301M                                         ");
-            sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
+            sb.AppendLine(" WHERE L301M.CD_HANBAITEN = :CD_HANBAITEN                     ");
+            sb.AppendLine("   AND L301M.CD_KAISYA = :CD_KAISYA                           ");
             sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
             sb.AppendLine("   AND L301M.CD_TAREA  = :CD_TAREA                            ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 cmd.Add(":CD_TAREA", tAreaCd);
@@ -822,7 +874,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("SELECT L319M.CD_PAREA,                                        ");
             sb.AppendLine("       L319M.MJ_PANAMEP                                       ");
             sb.AppendLine("  FROM TVWL319M L319M                                         ");
-            sb.AppendLine(" WHERE L319M.CD_KAISYA   = :CD_KAISYA                         ");
+            sb.AppendLine(" WHERE L319M.CD_HANBAITEN = :CD_HANBAITEN                     ");
+            sb.AppendLine("   AND L319M.CD_KAISYA   = :CD_KAISYA                         ");
             sb.AppendLine("   AND L319M.CD_TENPO    = :CD_TENPO                          ");
             sb.AppendLine("   AND L319M.FL_OUTAREA  = :DISP                              ");
             sb.AppendLine(" ORDER BY NO_OUTAREA ASC                                      ");
@@ -830,6 +883,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 cmd.Add(":DISP", L3Constant.DB.FL_OUTAREA.DISP);
@@ -868,12 +922,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine(" -- カギ、駐車エリアコード更新(SC9L30341) --");
             sb.AppendLine(" SELECT CD_RTT                              ");
             sb.AppendLine("   FROM TVWL306T L306T                      ");
-            sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA            ");
+            sb.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN        ");
+            sb.AppendLine("    AND CD_KAISYA   = :CD_KAISYA            ");
             sb.AppendLine("    AND CD_VCL      = :CD_VCL               ");
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
 
@@ -927,13 +983,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 default:
                     break;
             }
-            sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA ");
+            sb.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.AppendLine("   AND CD_KAISYA   = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
             sb.AppendLine("   AND CD_RTT      = :CD_RTT");
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_RTT", rttId);
@@ -1097,12 +1155,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
             sb.AppendLine(" WHERE                                              ");
-            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("       CD_HANBAITEN = :CD_HANBAITEN                 ");
+            sb.AppendLine("   AND CD_KAISYA = :CD_KAISYA                       ");
             sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_VCL", vclCd);

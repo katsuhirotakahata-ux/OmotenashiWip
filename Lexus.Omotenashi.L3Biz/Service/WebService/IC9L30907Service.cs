@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 洗車情報一覧を取得する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907");
+            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907", this.ServiceContext.HanbaitenCd);
             List<WashWaitVehicleInfo> dto = l0ServiceContext.VehicleWash.GetVehicleWashList(kaisyaCd, tenpoCd, syainCd);
 
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 拭き上げ情報一覧取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907");
+            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907", this.ServiceContext.HanbaitenCd);
             List<WashWaitVehicleInfo> dto = l0ServiceContext.VehicleWash.GetVehicleWipeList(kaisyaCd, tenpoCd, syainCd);
 
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));

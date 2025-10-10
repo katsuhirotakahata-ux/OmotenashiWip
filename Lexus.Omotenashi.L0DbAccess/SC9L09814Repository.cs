@@ -44,10 +44,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                            , L315M.NO_DISPORDR
                            , L315M.MJ_VTABURL
                        FROM TVWL315M L315M
-                      WHERE L315M.CD_KAISYA = :kaisya
+                      WHERE L315M.CD_HANBAITEN = :hanbaiten
+                        AND L315M.CD_KAISYA = :kaisya
                         AND L315M.CD_TENPO  = :tenpo
                         AND L315M.MJ_VTABURL LIKE '%SC9L30333%'
                    ORDER BY L315M.NO_DISPORDR";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 Fill(dt, cmd);
@@ -82,7 +84,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                       FROM
                         TVWL301M L301M
                       WHERE
-                            L301M.CD_KAISYA = :kaisya
+                            L301M.CD_HANBAITEN = :hanbaiten
+                        AND L301M.CD_KAISYA = :kaisya
                         AND L301M.CD_TENPO  = :tenpo
                         AND L301M.CD_TFLOOR = :floor
                         AND L301M.KB_TAREA = '01'   -- 店内エリアのみ
@@ -90,10 +93,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                             SELECT 1
                             FROM TVWL312M L312M
                             WHERE
-                                L312M.CD_KAISYA  = :kaisya
+                                L312M.CD_HANBAITEN  = :hanbaiten
+                            AND L312M.CD_KAISYA  = :kaisya
                             AND L312M.CD_TENPO   = :tenpo
                             AND L312M.CD_TFLOOR  = :floor
                             AND L312M.CD_VLAYOUT <> :layout
+                            AND L301M.CD_HANBAITEN = L312M.CD_HANBAITEN
                             AND L301M.CD_KAISYA = L312M.CD_KAISYA
                             AND L301M.CD_TENPO  = L312M.CD_TENPO
                             AND L301M.CD_TFLOOR = L312M.CD_TFLOOR
@@ -101,6 +106,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         )
                       ORDER BY
                             L301M.NU_DISPORDR";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -133,10 +139,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     @"--
                       SELECT L316M.FL_TAITEN
                        FROM TVWL316M L316M
-                      WHERE L316M.CD_KAISYA = :kaisya
+                      WHERE L316M.CD_HANBAITEN = :hanbaiten
+                        AND L316M.CD_KAISYA = :kaisya
                         AND L316M.CD_TENPO  = :tenpo
                         AND L316M.CD_TFLOOR = :floor
                         AND L316M.FL_TAITEN = '1'";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -177,17 +185,20 @@ namespace Lexus.Omotenashi.L0DbAccess
                       FROM
                         TVWL302M L302M
                       INNER JOIN TVWL301M L301M
-                        ON L302M.CD_KAISYA = L301M.CD_KAISYA
+                        ON L302M.CD_HANBAITEN = L301M.CD_HANBAITEN
+                       AND L302M.CD_KAISYA = L301M.CD_KAISYA
                        AND L302M.CD_TENPO  = L301M.CD_TENPO
                        AND L302M.CD_TAREA  = L301M.CD_TAREA
                       WHERE
-                            L302M.CD_KAISYA = :kaisya
+                            L302M.CD_HANBAITEN = :hanbaiten
+                        AND L302M.CD_KAISYA = :kaisya
                         AND L302M.CD_TENPO  = :tenpo
                         AND L301M.CD_TFLOOR = :floor
                       ORDER BY 
                         L302M.CD_TAREA,
                         L302M.NO_LDISPORDR";
 
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -220,11 +231,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                       FROM
                         TVWL302M L302M
                       INNER JOIN TVWL301M L301M
-                        ON L302M.CD_KAISYA = L301M.CD_KAISYA
+                        ON L302M.CD_HANBAITEN = L301M.CD_HANBAITEN
+                       AND L302M.CD_KAISYA = L301M.CD_KAISYA
                        AND L302M.CD_TENPO  = L301M.CD_TENPO
                        AND L302M.CD_TAREA  = L301M.CD_TAREA
                       WHERE
-                            L302M.CD_KAISYA = :kaisya
+                            L302M.CD_HANBAITEN = :hanbaiten
+                        AND L302M.CD_KAISYA = :kaisya
                         AND L302M.CD_TENPO  = :tenpo
                         AND L301M.CD_TFLOOR = :floor
                       GROUP BY 
@@ -232,6 +245,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         L302M.CD_TENPO";
 
                 cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
                 Fill(dt, cmd);
@@ -269,12 +283,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                       FROM
                         TVWL312M L312M
                       WHERE
-                            L312M.CD_KAISYA  = :kaisya
+                            L312M.CD_HANBAITEN  = :hanbaiten
+                        AND L312M.CD_KAISYA  = :kaisya
                         AND L312M.CD_TENPO   = :tenpo
                         AND L312M.CD_TFLOOR  = :floor
                         AND L312M.CD_VLAYOUT = :layout
                       ORDER BY
                             L312M.NO_DISPAREA";
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -309,7 +325,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                       FROM
                         TVWL312M L312M
                       WHERE
-                            L312M.CD_KAISYA  = :kaisya
+                            L312M.CD_HANBAITEN  = :hanbaiten
+                        AND L312M.CD_KAISYA  = :kaisya
                         AND L312M.CD_TENPO   = :tenpo
                         AND L312M.CD_TFLOOR  = :floor
                         AND L312M.CD_VLAYOUT = :layout
@@ -319,6 +336,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         L312M.CD_TFLOOR,
                         L312M.CD_VLAYOUT";
 
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -430,15 +448,18 @@ namespace Lexus.Omotenashi.L0DbAccess
                             FROM
                                 TVWL312M L312M
                             WHERE
-                                L312M.CD_KAISYA  = :kaisya
+                                L312M.CD_HANBAITEN  = :hanbaiten
+                            AND L312M.CD_KAISYA  = :kaisya
                             AND L312M.CD_TENPO   = :tenpo
                             AND L312M.CD_TFLOOR  = :floor
                             AND L312M.CD_VLAYOUT = :layout
+                            AND L302M.CD_HANBAITEN = L312M.CD_HANBAITEN
                             AND L302M.CD_KAISYA = L312M.CD_KAISYA
                             AND L302M.CD_TENPO  = L312M.CD_TENPO
                             AND L302M.CD_TAREA  = L312M.CD_TAREA
                         )";
 
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -531,11 +552,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     @"-- エリアテーブルマスタ削除
                     DELETE FROM TVWL312M L312M
                     WHERE
-                        L312M.CD_KAISYA  = :kaisya
+                        L312M.CD_HANBAITEN  = :hanbaiten
+                    AND L312M.CD_KAISYA  = :kaisya
                     AND L312M.CD_TENPO   = :tenpo
                     AND L312M.CD_TFLOOR  = :floor
                     AND L312M.CD_VLAYOUT = :layout";
 
+                cmd.Add(":hanbaiten", this.HanbaitenCd);
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);

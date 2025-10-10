@@ -43,13 +43,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT KJ_MNITEM ");
                 sql.AppendLine("      , MJ_URL ");
                 sql.AppendLine(" FROM TVWL031M ");
-                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine(" ORDER BY NO_DISPODR ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 

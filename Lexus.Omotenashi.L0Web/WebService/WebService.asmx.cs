@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.Diagnostics;                                         
+using System.Diagnostics;
 using System.Reflection;
 using System.IO;
 using System.Xml;
@@ -17,6 +17,7 @@ using System.Xml.Serialization;
 using System.Configuration;
 using System.Xml.Linq;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -46,10 +47,29 @@ namespace Lexus.Omotenashi.L0Web.WebService
         private const int FIELD_REQUIRED_ERROR = 1000;
 
         /// <summary>
+        /// 終了コード(販売店コード DB存在エラー)
+        /// </summary>
+        private const int ERROR_NO_HANBAITEN_CODE = 1101;
+
+        /// <summary>
         /// 終了コード(想定外エラー発生)
         /// </summary>
         private const int EXCEPTION_ERROR = 9999;
 
+        /// <summary>
+        /// 終了コード(正常終了)
+        /// </summary>
+        private const string NO_ERROR_MESSAGE = "ログイン成功";
+
+        /// <summary>
+        /// メッセージ(ユーザーID 項目必須エラー)
+        /// </summary>
+        private const string ERROR_USER_NOT_FOUND_MESSAGE = "ログインに失敗しました(ユーザーIDまたはパスワードが存在しません)";
+
+        /// <summary>
+        /// メッセージ(販売店コード DB存在エラー)
+        /// </summary>
+        private const string ERROR_NO_HANBAITEN_MESSAGE = "ログインに失敗しました(販売店コードが存在しません)";
 
         private const string FIELD_KAISYA_CD_NAME = "KaisyaCD";
         private const int FIELD_KAISYA_CD_INDEX = 1;
@@ -65,7 +85,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
         private const string FIELD_KEY_NAME = "key";
 
         private const string FIELD_VALUE_NAME = "value";
-
 
         #endregion
 
@@ -87,10 +106,10 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 Dictionary<string, string> parameters;
                 resultCode = ParseOC9L00301Request(paraXml, out kaisyaCd, out tenpoCd, out tutiCd, out parameters);
                 if (resultCode == NO_ERROR_CODE)
-                {                    
+                {
                     var serviceContext = new L0ServiceContext("OC9L00301", ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                     serviceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
-                   
+
                 }
             }
             catch (Exception ex)
@@ -108,7 +127,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             tenpoCd = null;
             tutiCd = null;
             parameters = new Dictionary<string, string>();
-            
+
             try
             {
                 XmlDocument xml = new XmlDocument();
@@ -131,7 +150,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 {
                     return FIELD_REQUIRED_ERROR + FIELD_TUTI_CD_INDEX;
                 }
-                                                
+
                 var para = xml.GetElementsByTagName(FIELD_PARAMETERS_NAME);
                 if (para != null && para.Count > 0)
                 {
@@ -423,7 +442,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
             // RequestXml
             IC9L00306RequestXmlData xmlData = null;
-            
+
             // ResponseXml
             IC9L00306ResponseXmlData resData = null;
 
@@ -436,7 +455,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 Message = string.Empty
             };
 
-			IC9L00306Model watchSettings = new IC9L00306Model();
+            IC9L00306Model watchSettings = new IC9L00306Model();
 
             //　エビデンス出力
             WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
@@ -456,8 +475,18 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 // 入力チェック
                 l0ServiceContext.IC9L00306Service.CheckXmlData(xmlData);
 
-				//ウォッチ設定値情報取得
-				watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
+                // 販売店コードをコンテキストに設定する
+                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
+                }
+                else
+                {
+                    l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+                }
+
+                //ウォッチ設定値情報取得
+                watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
 
             }
             catch (WebServiceException wex)
@@ -482,7 +511,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             finally
             {
                 // ResponseXML生成
-				resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, watchSettings, rcvTime);
+                resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, watchSettings, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {
@@ -612,89 +641,89 @@ namespace Lexus.Omotenashi.L0Web.WebService
         /// <param name="paraXml"></param>
         /// <returns></returns>
         [WebMethod]
-		[ValidateInput(false)]
-		public IC9L09901ResponseXmlData IC9L09901(string paraXml)
-		{
-			var watch = Stopwatch.StartNew();
-			Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+        [ValidateInput(false)]
+        public IC9L09901ResponseXmlData IC9L09901(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
-			const string FUNC_ID = "IC9L09901";
+            const string FUNC_ID = "IC9L09901";
 
-			// RequestXml
-			IC9L09901RequestXmlData xmlData = null;
+            // RequestXml
+            IC9L09901RequestXmlData xmlData = null;
 
-			// ResponseXml
-			IC9L09901ResponseXmlData resData = null;
+            // ResponseXml
+            IC9L09901ResponseXmlData resData = null;
 
-			// 受信時間
-			System.DateTime rcvTime = System.DateTime.Now;
+            // 受信時間
+            System.DateTime rcvTime = System.DateTime.Now;
 
-			var Common = new IC9L09901ResponseXmlData.DetailCommon()
-			{
-				ResultCode = WebServiceUtil.Succeed,
-				Message = string.Empty
-			};
+            var Common = new IC9L09901ResponseXmlData.DetailCommon()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
 
-			//　エビデンス出力
-			WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+            //　エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
 
-			// サービスコンテキスト
-			var l0ServiceContext = new L0ServiceContext(FUNC_ID);
-			
-			try
-			{
-				//xml解析
-				using (StringReader reader = new StringReader(paraXml))
-				{
-					XmlSerializer inXml = new XmlSerializer(typeof(IC9L09901RequestXmlData));
-					xmlData = (IC9L09901RequestXmlData)inXml.Deserialize(reader);
-				}
-				
-				// 入力チェック
-				l0ServiceContext.IC9L09901Service.CheckXmlData(xmlData);
-				
-				//T-Connect開通状況取得
-				resData = l0ServiceContext.IC9L09901Service.GetTConnectStatus( paraXml);
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            try
+            {
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L09901RequestXmlData));
+                    xmlData = (IC9L09901RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック
+                l0ServiceContext.IC9L09901Service.CheckXmlData(xmlData);
+
+                //T-Connect開通状況取得
+                resData = l0ServiceContext.IC9L09901Service.GetTConnectStatus(paraXml);
 
 
-			}
-			catch (WebServiceException wex)
-			{
-				Common.ResultCode = wex.ResultCode;
-				Common.Message = wex.Message;
+            }
+            catch (WebServiceException wex)
+            {
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
 
-			}
-			catch (InvalidOperationException xmlEx)
-			{
-				Common.ResultCode = WebServiceUtil.XmlError;
-				Common.Message = xmlEx.Message;
-				Log.Error(xmlEx.Message);
-			}
-			catch (Exception ex)
-			{
-				Common.ResultCode = WebServiceUtil.SystemError;
-				Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
-				Log.Error(ex.Message);
-				Log.Error(ex.StackTrace);
-			}
-			finally
-			{
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
 
-				using (StringWriter writer = new StringWriter())
-				{
-					XmlSerializer outXml = new XmlSerializer(typeof(IC9L09901ResponseXmlData));
-					outXml.Serialize(writer, resData);
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L09901ResponseXmlData));
+                    outXml.Serialize(writer, resData);
 
-					// エビデンス出力
-					WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
 
-					Log.Info(writer.ToString());
-				}
-			}
+                    Log.Info(writer.ToString());
+                }
+            }
 
-			Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
-			return resData;
-		}
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
 
         /// <summary>
         /// eケアウォーニング通知IF
@@ -834,7 +863,8 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 if (!string.IsNullOrEmpty(xmlData.CdHanbaiten))
                 {
                     l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaiten);
-                } else
+                }
+                else
                 {
                     l0ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
                 }
@@ -956,6 +986,121 @@ namespace Lexus.Omotenashi.L0Web.WebService
             return resData;
         }
 
+        /// <summary>
+        /// iPhone_ログインAPI
+        /// </summary>
+        /// <param name="paraXml">RequestXML</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public AC9L09902ResponseXmlData AC9L09902(string paraXml)
+        {
+            // ログ
+            var watch = Stopwatch.StartNew();
+            string methodName = MethodBase.GetCurrentMethod().Name;
+            Log.Info($"{methodName} WebService Begin. RequestXML={paraXml}");
+
+            // 初期値
+            const string FunctionId = "AC9L09902";
+            DateTime rcvTime = DateTime.Now;
+            int resultCode = NO_ERROR_CODE;
+            string message = NO_ERROR_MESSAGE;
+
+            // サービス初期化
+            var l0ServiceContext = new L0ServiceContext(FunctionId, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            var loginService = new LoginService(l0ServiceContext);
+
+            // XMLデータ（リクエスト/レスポンス）
+            AC9L09902RequestXmlData xmlData = null;
+            AC9L09902ResponseXmlData.RootDetail detail = null;
+            AC9L09902ResponseXmlData resData = new AC9L09902ResponseXmlData();
+
+            try
+            {
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer serializer = new XmlSerializer(typeof(AC9L09902RequestXmlData));
+                    xmlData = (AC9L09902RequestXmlData)serializer.Deserialize(reader);
+                }
+
+                // 認証情報取得
+                string loginId = xmlData?.Detail?.UserId;
+                string password = "";
+
+                // Request値チェック(ユーザーID)
+                if (string.IsNullOrEmpty(loginId))
+                {
+                    resultCode = FIELD_REQUIRED_ERROR;
+                    message = ERROR_USER_NOT_FOUND_MESSAGE;
+                    detail = new AC9L09902ResponseXmlData.RootDetail
+                    {
+                        ResultCode = resultCode,
+                        Message = message
+                    };
+                }
+                else
+                {
+                    // ログイン認証
+                    UserInfo userInfo = loginService.Authenticate(loginId, password);
+
+                    // 設定値マスタから「蓋フラグ」取得
+                    SettingMasterModel FgFuta = l0ServiceContext.SettingMaster.GetSettingMaster(userInfo.CdKaisya, userInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);
+
+
+                    if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
+
+                    {
+                        // 販売店コードがないユーザーだった場合
+                        resultCode = ERROR_NO_HANBAITEN_CODE;
+                        message = ERROR_NO_HANBAITEN_MESSAGE;
+                        detail = new AC9L09902ResponseXmlData.RootDetail
+                        {
+                            ResultCode = resultCode,
+                            Message = message
+                        };
+                    }
+                    else
+                    {
+                        // 成功時
+                        resData.Head = new AC9L09902ResponseXmlData.RootHead
+                        {
+                            ReceivedDate = rcvTime.ToString("yyyy/MM/dd HH:mm:ss"),
+                            TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+                        };
+
+                        detail = new AC9L09902ResponseXmlData.RootDetail
+                        {
+                            ResultCode = resultCode,
+                            Message = message,
+                            CdKaisya = userInfo.CdKaisya,
+                            CdSyain = userInfo.CdSyain,
+                            KjSyainMei = userInfo.KjSyainMei,
+                            CdSyozoTen = userInfo.CdSyozoTen,
+                            CdDealer = userInfo.CdDealer,
+                            CdHanbaiten = userInfo.CdHanbaiten,
+                            FgFuta = FgFuta.SettingValue,
+                        };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                resultCode = EXCEPTION_ERROR;
+                detail = new AC9L09902ResponseXmlData.RootDetail
+                {
+                    ResultCode = resultCode,
+                    Message = ex.Message
+                };
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = loginService.CreateResponseXml(detail, rcvTime);
+                Log.Info($"{methodName} WebService End. elapsed:{watch.Elapsed.ToString("s'.'ffff")}");
+            }
+
+            return resData;
+        }
         #endregion
     }
 }

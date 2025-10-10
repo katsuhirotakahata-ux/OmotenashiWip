@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                             //設定値をコンソール出力
                             Console.WriteLine("CdKaisya:{0};CdTenpo:{1}", item.CdKaisya, item.CdTenpo);
 
-                            context = new L0ServiceContext(FUNC_ID);
+                            context = new L0ServiceContext(FUNC_ID, hanbaitenCd);
                             // トランザクション開始
                             context.Start();
 

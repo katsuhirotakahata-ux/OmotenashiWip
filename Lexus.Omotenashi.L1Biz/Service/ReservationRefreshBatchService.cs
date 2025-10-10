@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
-                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                L0ServiceContext l0Context = new L0ServiceContext(strProgramId, this.ServiceContext.HanbaitenCd);
                 var list = l0Context.ECareService.GetECareList(dto.CdKaisya, dto.CDTENPO, dto.CDVCL.Value, dto.CDCSTMR.Value);
                 if (list.Count > 0)
                 {

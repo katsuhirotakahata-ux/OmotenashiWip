@@ -5,22 +5,27 @@ DELETE
 FROM
     TVWL022T 
 WHERE
-    CD_MSOKLIST IN ( 
+    CD_HANBAITEN = :CD_HANBAITEN
+    AND CD_MSOKLIST IN ( 
         SELECT
             CD_MSOKLIST 
         FROM
             TVWL022T T2 
             INNER JOIN TVWL003M T3 
-                ON T2.CD_KAISYA = T3.CD_KAISYA 
+                ON T2.CD_HANBAITEN = T3.CD_HANBAITEN
+                AND T2.CD_KAISYA = T3.CD_KAISYA 
                 AND T2.CD_TENPO = T3.CD_TENPO 
                 AND T3.CD_GMBLOCK = 'L00' 
                 AND T3.CD_SETTING = '0041' 
             LEFT JOIN TVWL101T T4 
-                ON T2.CD_YOYAKU = T4.CD_YOYAKU 
+                ON T2.CD_HANBAITEN = T4.CD_HANBAITEN
+                AND T2.CD_YOYAKU = T4.CD_YOYAKU 
             LEFT JOIN TVWL225T T5 
-                ON T2.CD_RTT = T5.CD_RTT 
+                ON T2.CD_HANBAITEN = T5.CD_HANBAITEN
+                AND T2.CD_RTUKE = T5.CD_RTT 
         WHERE
-            T2.CD_KAISYA = :CD_KAISYA 
+            T2.CD_HANBAITEN = :CD_HANBAITEN
+            AND T2.CD_KAISYA = :CD_KAISYA 
             AND T2.CD_TENPO = :CD_TENPO 
             AND ( 
                 ( 

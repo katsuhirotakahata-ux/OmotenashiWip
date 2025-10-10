@@ -48,7 +48,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine(" FROM ");
             sql.AppendLine("     TVWL041T ");
             sql.AppendLine(" WHERE ");
-            sql.AppendLine("     KB_SYSTEM = :KB_SYSTEM ");
+            sql.AppendLine("     CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine(" AND KB_SYSTEM = :KB_SYSTEM ");
 
             var data = new Ai21OperationInfoDto();
 
@@ -58,6 +59,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":KB_SYSTEM", L0Constant.TVWL041TConst.KB_SYSTEM.Ai21);
 
                 // 実行
