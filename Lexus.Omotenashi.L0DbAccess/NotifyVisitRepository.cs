@@ -1033,8 +1033,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_HANBAITEN = :CD_HANBAITEN");
             sb.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  T1.CD_HANBAITEN = :CD_HANBAITEN");
-            sb.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
 
             command.CommandText = sb.ToString();
 
@@ -1042,7 +1040,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
 
             // 実行
             DataTable dt = new DataTable();
