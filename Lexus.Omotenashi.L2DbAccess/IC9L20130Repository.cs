@@ -364,8 +364,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("FROM");
                 sql.AppendLine("  TVWL227T T1,");
                 sql.AppendLine("  TVWL226T T2");
-                sql.AppendLine("WHERE");
-                sql.AppendLine("  AND T1.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("WHERE T1.CD_HANBAITEN = :CD_HANBAITEN");
                 sql.AppendLine("  AND T1.CD_HANBAITEN = T2.CD_HANBAITEN");
                 sql.AppendLine("  AND T1.CD_KAOTUTI = T2.CD_KAOTUTI");
                 if (raitenTutiId != null)

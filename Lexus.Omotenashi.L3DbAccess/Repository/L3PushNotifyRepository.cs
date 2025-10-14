@@ -123,7 +123,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       DT_SAKUSEI,
                       ROW_NUMBER() OVER (PARTITION BY CD_RTT ORDER BY DT_SAKUSEI DESC) AS RN 
                        FROM TVWL321T 
-                       WHERE KB_RCHIP = '1' 
+                       WHERE CD_HANBAITEN = :hanbaitenCd 
+                       AND KB_RCHIP = '1' 
                        AND KB_TFLOOR = '01' 
                        ORDER BY CD_HANBAITEN, DT_SAKUSEI DESC
                      ) L321T 

@@ -1091,7 +1091,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("            AND CD_VCL = :CD_DROP_VCL");
                 sql.AppendLine("    ) ORIG");
                 sql.AppendLine("        ON (");
-                sql.AppendLine("            T011.CD_VCL = :CD_DRAG_VCL");
+                sql.AppendLine("            T011.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("            AND T011.CD_VCL = :CD_DRAG_VCL");
                 sql.AppendLine("        )");
                 sql.AppendLine("WHEN MATCHED THEN");
                 sql.AppendLine("UPDATE");
@@ -1202,7 +1203,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("            AND CD_RTT = :CD_DROP_RTT");
                 sql.AppendLine("    ) ORIG");
                 sql.AppendLine("        ON (");
-                sql.AppendLine("            T225.CD_RTT = :CD_DRAG_RTT");
+                sql.AppendLine("            T225.CD_HANBAITEN = :CD_HANBAITEN");
+                sql.AppendLine("            AND T225.CD_RTT = :CD_DRAG_RTT");
                 sql.AppendLine("        )");
                 sql.AppendLine("WHEN MATCHED THEN");
                 sql.AppendLine("UPDATE");
@@ -1273,7 +1275,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("     AND   CD_CSTMR = :CD_CSTMR ");
                     sb.AppendLine("    ) ORIG");
                     sb.AppendLine("        ON (");
-                    sb.AppendLine("            T227.CD_RTT = :CD_DROP_RTT");
+                    sb.AppendLine("            T227.CD_HANBAITEN = :CD_HANBAITEN");
+                    sb.AppendLine("        AND T227.CD_RTT = :CD_DROP_RTT");
                     sb.AppendLine("        AND T227.CD_CSTMR = :CD_CSTMR");
                     sb.AppendLine("        )");
                     sb.AppendLine("WHEN MATCHED THEN");
