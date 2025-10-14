@@ -124,9 +124,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             l0db.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
-            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
-
-
+            if (displayMode.Equals("1"))
+            {
+                model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            }
+            else
+            {
+                model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
+            }
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
             model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
