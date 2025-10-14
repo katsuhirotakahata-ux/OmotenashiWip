@@ -60,6 +60,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("                            , ROW_NUMBER() OVER (PARTITION BY CD_OKYAKU ORDER BY DT_KOSIN DESC) as rn");
                 sql.AppendLine("                        FROM");
                 sql.AppendLine("                            TBTEC00G");
+                sql.AppendLine("                        WHERE");
+                sql.AppendLine("                            CD_HANBAITEN = :CD_HANBAITEN");
                 sql.AppendLine("                    )");
                 sql.AppendLine("                WHERE");
                 sql.AppendLine("                    rn = 1");
@@ -117,6 +119,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("                            , ROW_NUMBER() OVER (PARTITION BY CD_OKYAKU ORDER BY DT_KOSIN DESC) as rn"); 
                 sql.AppendLine("                        FROM");
                 sql.AppendLine("                            TBTEC00G");
+                sql.AppendLine("                        WHERE");
+                sql.AppendLine("                            CD_HANBAITEN = :CD_HANBAITEN");
                 sql.AppendLine("                    )"); 
                 sql.AppendLine("                WHERE");
                 sql.AppendLine("                    rn = 1");
