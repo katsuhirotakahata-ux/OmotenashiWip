@@ -1113,7 +1113,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                                     , CD_KSNSYA = :CD_KSNSYA
                                     , CD_KSNKINO = :CD_KSNKINO 
                                 WHERE
-                                    CD_HANBAITEN = :CD_HANBAITEN                                    AND CD_RTT = :CD_RTT                                ";
+                                    CD_HANBAITEN = :CD_HANBAITEN
+                                    AND CD_RTT = :CD_RTT
+                                ";
 
                     
                     command.CommandText = sql;
@@ -1339,12 +1341,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                var sql = @"                            SELECT
+                var sql = @"
+                            SELECT
                                 NVL(CD_YOYAKU, 0) AS CD_YOYAKU 
                             FROM
                                 TVWL225T 
                             WHERE
-                                CD_HANBAITEN = :CD_HANBAITEN                                AND CD_RTT = :CD_RTT                            ";
+                                CD_HANBAITEN = :CD_HANBAITEN
+                                AND CD_RTT = :CD_RTT
+                            ";
 
                 command.CommandText = sql;
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
