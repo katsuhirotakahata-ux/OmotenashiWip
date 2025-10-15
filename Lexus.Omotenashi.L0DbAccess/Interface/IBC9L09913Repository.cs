@@ -18,5 +18,11 @@
         /// <returns>LTCフラグ</returns>
         int UpdateLtcCustomer();
 
+        /// <summary>
+        /// LTCフラグを取得
+        /// </summary>
+        /// <returns>LTCフラグ</returns>
+        string GetLtcFlg();
+
     }
 }

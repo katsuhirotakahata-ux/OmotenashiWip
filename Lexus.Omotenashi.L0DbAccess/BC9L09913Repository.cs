@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using System.Data;
 using System.Data.Common;
 using System.Text;
 
@@ -134,5 +135,38 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
+
+        /// <summary>
+        /// LTCフラグを取得
+        /// </summary>
+        /// <returns>LTCフラグ</returns>
+        public string GetLtcFlg()
+        {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT");
+                sql.AppendLine("    CD_LTCFLG");
+                sql.AppendLine("FROM");
+                sql.AppendLine("    TVWL049M");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("    CD_HANBAITEN = :CD_HANBAITEN");
+
+                DbCommand command = this.Connection.CreateCommand();
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                var dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count == 1)
+                {
+                    return dt.Rows[0].Field<string>(0);
+                }
+
+                return string.Empty;
+         }
     }
 }
