@@ -119,7 +119,9 @@
     <Content Include="SQL\270_NTPS_TVWL310T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\280_CL_TVWL321T.sql" />
+    <Content Include="SQL\280_CL_TVWL321T.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQL\390_NSK_TVWL225T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

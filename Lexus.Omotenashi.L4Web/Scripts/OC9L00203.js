@@ -5364,7 +5364,7 @@ $(function() {
     /**
     * 年月と週の選択機能の無いカレンダーを表示する。
     * 表示する形式を○○月○○日に変更したもの
-    * 過去日付は14日前(14日前の同日-１日)まで選択可能
+    * 過去日付は14日前(今日を含む)まで選択可能
     *
     * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
     * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
@@ -5382,16 +5382,16 @@ $(function() {
         showCancelButton: true,
         showOn: 'input-button',
         altFormat: 'mm月dd日',
-        // 過去日付は14日前前(14日前前の同日ー１日)まで
+        // 過去日付は14日前(今日を含むため式では＋1日する。)まで
         minDate: (function () {
             let today = new Date();
             let fourteenDaysAgo = new Date(today);
-            fourteenDaysAgo.setDate(today.getDate() - OC9L00203_CalendarNotSelectDate);
+            fourteenDaysAgo.setDate(today.getDate() - OC9L00203_CalendarNotSelectDate + 1);
             return fourteenDaysAgo;
         })(),
         maxDate: (function () {
             return new Date();
-        })
+        })()
     });
 
     /**
