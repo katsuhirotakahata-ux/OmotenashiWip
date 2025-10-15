@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.BC9L09917Biz.Service
 		/// </summary>
 		private static List<string> getDlrGroupFromConfig(string[] dlrGroupCode)
 		{
-			const string KeyPrefix = "HANBAITEN_GROUP_";
+			const string KeyPrefix = "DLR_GROUP_";
 			List<string> result = new List<string>();
 			HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 

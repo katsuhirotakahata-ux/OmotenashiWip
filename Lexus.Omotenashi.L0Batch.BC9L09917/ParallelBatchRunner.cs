@@ -86,11 +86,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09917
 			sb.Append(string.Format("End. ExitCode:{0} ", code.ToString()));
 			if (code != Constant.EXIT_CODE.SUCCESS)
 			{
-				sb.Append("並列実行バッチ失敗");
+				sb.Append("並列実行用バッチ失敗");
 			}
 			else
 			{
-				sb.Append("並列実行バッチ成功");
+				sb.Append("並列実行用バッチ成功");
 			}
 			Log.Info(sb.ToString());
 			Environment.Exit(code);
