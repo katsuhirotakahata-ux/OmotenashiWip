@@ -200,8 +200,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
-                    data.DdTaiten = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
-                  : visitor.DtKenti.ToString("yyyy/MM/dd HH:mm");
+                    data.DdTaiten = (visitor.DdTaiten.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DdTaiten.ToString("H:mm")
+                  : visitor.DdTaiten.ToString("yyyy/MM/dd HH:mm");
                     if (visitor.CdCstmr != 0)
                     {
                         L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");

@@ -746,6 +746,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // 予定情報よりおもてなし車両Entityを生成
                                 decimal CdVcl = string.IsNullOrWhiteSpace(firstRow.CdVcl) ? 0 : decimal.Parse(firstRow.CdVcl);
                                 carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
+                                
+                                // 車両情報を更新
+                                l0ServiceContext.ReservationService.UpdateVehicleInfo(CdVcl, CdCstmr, NoRikush, NoSyasyu, keyNoGyotaiCd, UpperNoGyotaiCd);
 
                                 // 来店目的の数、予約リストテーブルを生成
                                 foreach (ReservationModel item in optionResModelList)
