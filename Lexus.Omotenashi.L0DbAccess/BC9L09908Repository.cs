@@ -271,7 +271,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 

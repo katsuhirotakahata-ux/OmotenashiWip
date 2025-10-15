@@ -475,8 +475,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  --お客様チップ作成 (AC9L30323-3) ");
             sb.AppendLine("  INSERT INTO TVWL310T ");
             sb.AppendLine("    ( CD_HANBAITEN,    ");
-            sb.AppendLine("      CD_KAISYA, 　　　");
-            sb.AppendLine("      CD_TENPO,  　　　");
+            sb.AppendLine("      CD_KAISYA,       ");
+            sb.AppendLine("      CD_TENPO,        ");
             sb.AppendLine("      CD_RTT,          ");
             sb.AppendLine("      CD_CSTMR,        ");
             sb.AppendLine("      NO_RCHIP,        ");
@@ -495,7 +495,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KSNKINO,      ");
             sb.AppendLine("      DD_TAITEN)       ");
             sb.AppendLine("  SELECT               ");
-            sb.AppendLine("      :CD_HANBAITEN,   ");
+            sb.AppendLine("      CD_HANBAITEN,   ");
             sb.AppendLine("      CD_KAISYA,       ");
             sb.AppendLine("      CD_TENPO,        ");
             sb.AppendLine("      :CD_RTT,         ");
