@@ -71,6 +71,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -193,6 +194,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 
@@ -300,6 +302,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
 

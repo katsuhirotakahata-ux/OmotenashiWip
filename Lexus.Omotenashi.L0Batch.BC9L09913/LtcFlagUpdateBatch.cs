@@ -13,6 +13,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09913
         private const string FUNC_ID = "BC9L09913";
 
         /// <summary>
+        /// LTC対象販売店
+        /// </summary>
+        private const string LTC_HANBAITEN = "1";
+
+        /// <summary>
         /// メイン処理
         /// 夜間１回にLTCフラグを更新する。（TM東京のみ）
         /// </summary>
@@ -35,6 +40,15 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09913
 
                 // 販売店コードを取得
                 context.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+                // LTCフラグを取得
+                var ltcFlg = context.BC9L09913.GetLtcFlg();
+
+                // LTC対象販売店チェック
+                if (ltcFlg != LTC_HANBAITEN)
+                {
+                    throw new Exception("LTC対象外の販売店です");
+                }
 
                 try
                 {

@@ -957,11 +957,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string delstr;
             if (String.IsNullOrEmpty(oldNotifyVisitModel.CdGcamera))
             {
-                delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\";
+                delstr = this.ServiceContext.HanbaitenCd + "\\" + oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\";
             }
             else
             {
-                delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\" + oldNotifyVisitModel.CdGcamera.Trim() + "\\";
+                delstr = this.ServiceContext.HanbaitenCd + "\\" + oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\" + oldNotifyVisitModel.CdGcamera.Trim() + "\\";
             }
             oldNotifyVisitModel.MjVclpicnm = oldNotifyVisitModel.MjVclpicnm.Replace(delstr,"");
             

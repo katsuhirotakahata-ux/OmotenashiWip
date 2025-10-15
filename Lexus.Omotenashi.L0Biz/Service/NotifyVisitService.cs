@@ -1756,7 +1756,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    notifyEntity.MjVclpicnm = notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.DtKenti.ToString("yyyyMMdd") + "\\" + gateCameraCd + "\\" + notifyEntity.MjVclpicnm.Trim();
+                    notifyEntity.MjVclpicnm = this.ServiceContext.HanbaitenCd + "\\" + notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.DtKenti.ToString("yyyyMMdd") + "\\" + gateCameraCd + "\\" + notifyEntity.MjVclpicnm.Trim();
                 }
 
                 //顧客予備区分
