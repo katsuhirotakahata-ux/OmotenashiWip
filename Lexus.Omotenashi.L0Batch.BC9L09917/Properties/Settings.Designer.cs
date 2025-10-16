@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Lexus.Omotenashi.L0Batch.BC9L09916.Properties {
+namespace Lexus.Omotenashi.L0Batch.BC9L09917.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
