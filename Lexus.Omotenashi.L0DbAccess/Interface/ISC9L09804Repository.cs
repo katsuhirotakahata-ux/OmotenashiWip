@@ -75,6 +75,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int DeleteStaffAdditionalMaster(string cdKaisya, string cdTenpo, string cdSyain);
 
         /// <summary>
+        /// スタッフスケジュールの削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+       int DeleteStaffScheduleMaster(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain);
+
+        /// <summary>
         /// ダミーログインマスタの作成/更新
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

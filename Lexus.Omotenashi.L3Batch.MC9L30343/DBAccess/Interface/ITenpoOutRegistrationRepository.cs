@@ -28,5 +28,23 @@ namespace Lexus.Omotenashi.MC9L30343
         /// <param name="chipNo"></param>
         /// <returns></returns>
         int SetTaiten(string cdKaisya, string cdTenpo, decimal rttId, string kbRChip, decimal chipNo);
+
+        /// <summary>
+        /// 退店顧客コードリスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="hanbaitenCd"></param>
+        /// <returns></returns>
+        List<string> GetCstmrIdList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 最終来店日更新
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="hanbaitenCd"></param>
+        /// <returns></returns>
+        int UpdateLraiten(string cdKaisya, List<string> cdCstmr);
     }
 }
