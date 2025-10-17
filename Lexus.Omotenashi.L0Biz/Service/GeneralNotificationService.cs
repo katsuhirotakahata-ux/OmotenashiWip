@@ -613,7 +613,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             string xml = CreateNotificationXml(dest, tutiCd, parameters);
 
-            Log.Info("Notify Post. UserID:" + dest.CdProgram + "@" + dest.CdKaisya + dest.CdTenpo);
+            Log.Info("Notify Post. UserID:" + dest.CdProgram + "@" + this.ServiceContext.HanbaitenCd + dest.CdKaisya + dest.CdTenpo);
             try
             {
                 PushServerPostAsync(_pushUrl, xml).Wait();
@@ -767,7 +767,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
 
-            string originId = ServiceContext.ProgramId + "@" + kaisyaCd + tenpoCd;
+            string originId = ServiceContext.ProgramId + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
             foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
             {
                 string destId = targetUser.CdSyain + "@" + kaisyaCd + tenpoCd;
