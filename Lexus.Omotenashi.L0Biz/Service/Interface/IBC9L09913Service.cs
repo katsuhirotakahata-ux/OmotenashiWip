@@ -17,5 +17,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         void UpdateLtc();
+
+        /// <summary>
+        /// LTCフラグを取得
+        /// </summary>
+        string GetLtcFlg();
     }
 }

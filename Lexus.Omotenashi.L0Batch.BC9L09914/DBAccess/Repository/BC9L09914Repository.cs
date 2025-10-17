@@ -33,6 +33,15 @@ namespace Lexus.Omotenashi.BC9L09914DBAccess.Repository
         {
         }
 
+        #region 定数
+
+        /// <summary>
+        /// TM東京の販売店コード
+        /// </summary>
+        private const string TM_TOKYO_CD_HANBAITEN = "03601";
+
+        #endregion
+
         /// <summary>
         /// 予約・来店データを取得する
         /// </summary>
@@ -94,7 +103,7 @@ namespace Lexus.Omotenashi.BC9L09914DBAccess.Repository
                 sql.AppendLine("    T101.CD_KAISYA,");
                 sql.AppendLine("    T101.CD_TENPO");
                 command.CommandText = sql.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_HANBAITEN", TM_TOKYO_CD_HANBAITEN);
                 // 実行
                 this.Fill(dt, command);
             }

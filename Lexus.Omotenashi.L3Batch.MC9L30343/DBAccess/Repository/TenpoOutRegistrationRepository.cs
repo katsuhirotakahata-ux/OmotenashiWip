@@ -157,7 +157,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("        FROM ");
             sql.AppendLine("            TVWL310T T310 ");
             sql.AppendLine("        WHERE ");
-            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("            T310.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("            AND NOT EXISTS ( ");
             sql.AppendLine("                SELECT ");
             sql.AppendLine("                    * ");
             sql.AppendLine("                FROM ");
@@ -191,7 +192,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("        FROM ");
             sql.AppendLine("            TVWL310T T310 ");
             sql.AppendLine("        WHERE ");
-            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("            T310.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("            AND NOT EXISTS ( ");
             sql.AppendLine("                SELECT ");
             sql.AppendLine("                    * ");
             sql.AppendLine("                FROM ");
@@ -225,7 +227,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("        FROM ");
             sql.AppendLine("            TVWL310T T310 ");
             sql.AppendLine("        WHERE ");
-            sql.AppendLine("            NOT EXISTS ( ");
+            sql.AppendLine("            T310.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("            AND NOT EXISTS ( ");
             sql.AppendLine("                SELECT ");
             sql.AppendLine("                    * ");
             sql.AppendLine("                FROM ");
@@ -260,7 +263,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("            FROM ");
             sql.AppendLine("                TVWL310T T310 ");
             sql.AppendLine("            WHERE ");
-            sql.AppendLine("                NOT EXISTS ( ");
+            sql.AppendLine("                T310.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("                AND NOT EXISTS ( ");
             sql.AppendLine("                    SELECT ");
             sql.AppendLine("                        * ");
             sql.AppendLine("                    FROM ");
@@ -297,7 +301,8 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             sql.AppendLine("            FROM ");
             sql.AppendLine("                TVWL310T T310 ");
             sql.AppendLine("            WHERE ");
-            sql.AppendLine("                NOT EXISTS ( ");
+            sql.AppendLine("                T310.CD_HANBAITEN = :CD_HANBAITEN ");
+            sql.AppendLine("                AND NOT EXISTS ( ");
             sql.AppendLine("                    SELECT ");
             sql.AppendLine("                        * ");
             sql.AppendLine("                    FROM ");

@@ -395,12 +395,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			return columnNames;
 		}
 
-		/// <summary>
-		/// SQL(INSERT)文動的生成
-		/// </summary>
-		public string createInsertSql(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst)
+		public List<string> createInsertSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst)
 		{
-			// 列名は先頭行から取得
 			List<string> columnNames = getColumnNames(furiwakeResData);
 
 			var dateCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -415,47 +411,40 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			columnNames.Add("TM_JIKKOU");
 			columnNames.Add("TM_TORIKOMI");
 
-			// データ本体
 			JArray rows = JArray.Parse(furiwakeResData);
 
-			StringBuilder sql = new StringBuilder();
-			sql.Append("INSERT ALL ");
+			var insertList = new List<string>(rows.Count);
+
+			string colsJoined = string.Join(", ", columnNames);
 
 			for (int r = 0; r < rows.Count; r++)
 			{
 				JObject row = (JObject)rows[r];
 
-				// INTO 句（列名）
-				sql.Append("INTO ").Append(wkTable).Append(" (");
-				for (int i = 0; i < columnNames.Count; i++)
-				{
-					if (i > 0) sql.Append(", ");
-					sql.Append(columnNames[i]);
-				}
-				sql.Append(") VALUES (");
+				var sb = new StringBuilder();
+				sb.Append("INSERT INTO ").Append(wkTable).Append(" (").Append(colsJoined).Append(") VALUES (");
 
-				// VALUES 句
 				for (int i = 0; i < columnNames.Count; i++)
 				{
-					if (i > 0) sql.Append(", ");
+					if (i > 0) sb.Append(", ");
 					string col = columnNames[i];
 
 					if (col.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
 					{
-						sql.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("'");
+						sb.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("'");
 						continue;
 					}
 
 					if (col.Equals("TM_JIKKOU", StringComparison.OrdinalIgnoreCase))
 					{
-						string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss");
-						sql.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS')");
+						string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+						sb.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS')");
 						continue;
 					}
 
 					if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
 					{
-						sql.Append("SYSDATE");
+						sb.Append("SYSDATE");
 						continue;
 					}
 
@@ -468,32 +457,43 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 								? ((DateTime)token).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
 								: token.ToString();
 
-							sql.Append("TO_DATE('")
-							   .Append(raw.Replace("'", "''"))
-							   .Append("','").Append("YYYY-MM-DD HH24:MI:SS").Append("')");
+							if (string.IsNullOrWhiteSpace(raw))
+							{
+								string escaped = EscapeSqlLiteral(raw);
+								sb.Append("'").Append(escaped).Append("'");
+							}
+							else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$")){
+								sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("'");
+							}
+							else
+							{
+								sb.Append("TO_DATE('")
+							  .Append(raw.Replace("'", "''"))
+							  .Append("','YYYY-MM-DD HH24:MI:SS')");
+							}
 						}
 						else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
 						{
-							sql.Append(token.ToString());
+							sb.Append(token.ToString());
 						}
 						else
 						{
 							string raw = token.ToString();
 							string escaped = EscapeSqlLiteral(raw);
-							sql.Append("'").Append(escaped).Append("'");
+							sb.Append("'").Append(escaped).Append("'");
 						}
 					}
 					else
 					{
-						sql.Append("NULL");
+						sb.Append("NULL");
 					}
 				}
 
-				sql.Append(") ");
+				sb.Append(")");
+				insertList.Add(sb.ToString());
 			}
 
-			sql.Append("SELECT * FROM dual");
-			return sql.ToString();
+			return insertList;
 		}
 
 		private static string EscapeSqlLiteral(string value)
@@ -504,11 +504,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		/// <summary>
 		/// ワークテーブルデータ登録
 		/// </summary>
-		public void InsertWkTable(string insertSql)
+		public void InsertWkTable(string insertListql)
 		{
 			try
 			{
-				DbContext.BC9L09916Repository.insertWorkTable(insertSql);
+				DbContext.BC9L09916Repository.insertWorkTable(insertListql);
 			}
 			catch (Exception)
 			{

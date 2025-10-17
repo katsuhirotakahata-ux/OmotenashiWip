@@ -29,5 +29,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //LTCフラグを1で更新する
             this.DbContext.BC9L09913.UpdateLtcCustomer();
         }
+
+        /// <summary>
+        /// LTCフラグを取得
+        /// </summary>
+        /// <returns>LTCフラグ</returns>
+        public string GetLtcFlg()
+        {
+            // LTCフラグを取得
+            return this.DbContext.BC9L09913.GetLtcFlg();
+        }
     }
 }
