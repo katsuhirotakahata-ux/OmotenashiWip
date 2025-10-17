@@ -86,7 +86,7 @@ namespace Lexus.Omotenashi.BC9L09918Biz.Service
 
 			if (targetCdHanbaiten == null || targetCdHanbaiten.Count == 0)
 			{
-				throw new BC9L09918Exception(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, "定期取込対象販売店登録なし");
+				throw new BC9L09918Exception(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, "実行対象販売店登録なし");
 			}
 
 			return targetCdHanbaiten;
