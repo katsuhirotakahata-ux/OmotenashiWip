@@ -1339,7 +1339,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  ,MEIGI.KJ_KYAYOBI2  ");
                 sql.AppendLine("  ,MEIGI.KB_KYAKUZOKUSEI  ");
                 sql.AppendLine("  ,MEIGI.CD_STAFFTEN CD_TANTENPO  ");
-                sql.AppendLine("  ,TVWL243S.KJ_TENTANMS KJ_TANTENPO  ");
+                sql.AppendLine("  ,TBV0201M.KJ_TENTANMS KJ_TANTENPO  ");
                 sql.AppendLine("  ,TVWL101T.DT_KOSIN  ");
                 sql.AppendLine("  ,TVWL101TG.CD_YOYAKUS  ");
                 sql.AppendLine("  ,TVWL101TG.CD_MOKUTEKIS  ");
