@@ -770,7 +770,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string originId = ServiceContext.ProgramId + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
             foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
             {
-                string destId = targetUser.CdSyain + "@" + kaisyaCd + tenpoCd;
+                string destId = targetUser.CdSyain + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
 
                 StringBuilder xml = new StringBuilder();
                 xml.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
