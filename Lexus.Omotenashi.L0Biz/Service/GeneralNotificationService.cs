@@ -653,6 +653,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error("PushServer response .. " + response.ToString());
                 throw new ApplicationException(response.ToString());
             }
+
+            if (response.IsSuccessStatusCode && this.ServiceContext.ProgramId == "MC9L30340")
+            {
+                Log.Info("機能ID：MC9L30340");
+                Log.Info("【確認用】xml：" + xml);
+            }
+
+            if (response.IsSuccessStatusCode && this.ServiceContext.ProgramId == "MC9L30501")
+            {
+                Log.Info("機能ID：MC9L30501");
+                Log.Info("【確認用】xml：" + xml);
+            }
         }
 
         /// <summary>
