@@ -1014,7 +1014,7 @@ var app = {
             // 来店通知IDを取得
             var rttId = $(self).parents().eq(1).attr("rttid");
             // 来店日を取得
-            var dtMove = $(self).parents().eq(2).find("td.visitingtime").attr("data-dt");
+            var dtMove = $(self).parents().eq(1).find("td.visitingtime").attr("data-dt");
             // yyyyMMdd形式に変換
             var formatDate = dtMove.split(' ')[0].replace(/\//g, '');
 
