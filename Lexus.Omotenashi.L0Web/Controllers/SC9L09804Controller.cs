@@ -254,7 +254,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // スタッフ情報の削除
-                this.Context.SC9L09804.DeleteStaffInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdDealer,staffInfoDelList);
+                this.Context.SC9L09804.DeleteStaffInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdHanbaiten,staffInfoDelList);
 
                 // スタッフ情報の作成更新
                 this.Context.SC9L09804.CreateAndUpdateStaffInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdDealer, staffInfoList);
