@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="staffInfoList">削除対象のスタッフ情報リスト</param>
-        void DeleteStaffInfo(string cdKaisya, string cdTenpo, List<SC9L09804StaffInformation> staffInfoList);
+        void DeleteStaffInfo(string cdKaisya, string cdTenpo, string cdHanbaiten, List<SC9L09804StaffInformation> staffInfoList);
 
         /// <summary>
         /// スタッフ情報を各種マスタへ作成/更新する

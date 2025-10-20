@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="staffInfoList">削除対象のスタッフ情報リスト</param>
-        public void DeleteStaffInfo(string cdKaisya, string cdTenpo, List<SC9L09804StaffInformation> staffInfoList)
+        public void DeleteStaffInfo(string cdKaisya, string cdTenpo, string cdHanbaiten,List<SC9L09804StaffInformation> staffInfoList)
         {
             if (staffInfoList == null || !staffInfoList.Any())
             {
@@ -177,6 +177,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // スタッフ紐付解除
                 CommonParameter cp = new CommonParameter("SC9L09804", cdKaisya, cdTenpo);
                 ServiceContext.ScStaffControlService.SetScOutaiStaffCancel(cp, cdSyain);
+
+                //スタッフスケジュールの削除
+                DbContext.SC9L09804.DeleteStaffScheduleMaster(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
             }
         }
 

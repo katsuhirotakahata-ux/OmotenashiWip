@@ -134,8 +134,94 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
                 return count;
             }
         }
+        /// <summary>
+        /// 退店顧客コードリスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="hanbaitenCd"></param>
+        /// <returns></returns>
+        public List<string> GetCstmrIdList(string cdKaisya, string cdTenpo)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("   SELECT CD_CSTMR   ");
+                sql.AppendLine("   FROM TVWL225T   ");
+                sql.AppendLine("   WHERE    ");
+                sql.AppendLine("   CD_KAISYA = :CD_KAISYA   ");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO   ");
+                sql.AppendLine("   AND CD_HANBAITEN = :CD_HANBAITEN   ");
+                sql.AppendLine("   AND DT_TAITEN BETWEEN :DT_TAITEN_ST AND :DT_TAITEN_ED   ");
+                cmd.CommandText = sql.ToString();
+
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                cmd.Add(":DT_TAITEN_ST", DateTime.Today.AddDays(-1)); 
+                cmd.Add(":DT_TAITEN_ED", DateTime.Today.AddSeconds(-1)); 
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+                if (dt.Rows.Count == 0)
+                {
+                    return new List<string>();
+                }
+                List<string> list = dt.AsEnumerable()
+                    .Select(r => Convert.ToString(r["CD_CSTMR"]))
+                    .Where(x => !string.IsNullOrEmpty(x))
+                    .Distinct()
+                    .ToList();
+                return list;
+            }
+
+        }
+
+        /// <summary>
+        /// 最終来店日更新
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="hanbaitenCd"></param>
+        /// <returns></returns>
+        public int UpdateLraiten(string cdKaisya, List<string> cdCstmr)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("   UPDATE TVWL010T   ");
+                sql.AppendLine("   SET DT_LRAITEN = :DT_TAITEN,  ");
+                sql.AppendLine("   DT_KOSIN   = SYSTIMESTAMP    ");
+                sql.AppendLine("     WHERE CD_CSTMR IN (");
+                for (int i = 0; i < cdCstmr.Count; i++)
+                {
+                    sql.Append(cdCstmr[i].ToString());
+                    if (i < cdCstmr.Count - 1)
+                    {
+                        sql.Append(", ");
+                    }
+                }
+                sql.AppendLine("  )    AND CD_KAISYA   = :CD_KAISYA");
+                sql.AppendLine("   AND CD_HANBAITEN = :CD_HANBAITEN   ");
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":DT_TAITEN", DateTime.Today.AddSeconds(-1));
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                List<decimal> list = new List<decimal>();
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count; ;
+            }
+
+        }
 
         #endregion
-    
+
     }
 }
