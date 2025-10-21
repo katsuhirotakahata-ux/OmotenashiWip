@@ -395,7 +395,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			return columnNames;
 		}
 
-		public List<string> createInsertSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst)
+		public List<string> createInsertSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst ,string mjDtTarget)
 		{
 			List<string> columnNames = getColumnNames(furiwakeResData);
 
@@ -444,7 +444,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 					if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
 					{
-						sb.Append("SYSDATE");
+						sb.Append("TO_DATE('").Append(EscapeSqlLiteral(mjDtTarget)).Append("','YYYY-MM-DD HH24:MI:SS')");
 						continue;
 					}
 
@@ -462,7 +462,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 								string escaped = EscapeSqlLiteral(raw);
 								sb.Append("'").Append(escaped).Append("'");
 							}
-							else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$")){
+							else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$"))
+							{
 								sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("'");
 							}
 							else
@@ -637,6 +638,37 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		public void updateLastImport(string dealerCode, string tableId, DateTime nowJst)
 		{
 			DbContext.BC9L09916Repository.updateTVWL048M(dealerCode, tableId, IMPORT_FUNC_ID, nowJst);
+		}
+
+		/// <summary>
+		/// ai21レプリカDB更新日時取得
+		/// </summary>
+		public async Task<string> getMjDtTarget(string dealerCode, HttpClient httpClient, IAppSettingsProvider settings)
+		{
+			try
+			{
+				// ai21レプリカDB更新日時抽出SQL取得
+				string selectMjDtTargetSql = ConfigurationManager.AppSettings["MJ_DTTARGET.SQL"];
+
+				if (string.IsNullOrWhiteSpace(selectMjDtTargetSql))
+				{
+					throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_SQL_ERR, "ai21レプリカDB更新日時抽出SQL未定義");
+				}
+
+				// ふりわけAPI実行
+				string furiwakeResData = await this.furiwakeApi(selectMjDtTargetSql, dealerCode, httpClient, settings);
+
+				// JSON形式から抽出
+				var arr = JArray.Parse(furiwakeResData);
+				return arr[0]["mj_dttarget"].ToString();
+			}
+			catch(BC9L09916Exception ex) {
+				throw ex;
+			}
+			catch
+			{
+				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, "ai21レプリカDB更新日時取得失敗");
+			}
 		}
 	}
 }

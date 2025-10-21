@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Threading.Tasks;
 using System.Threading;
 using Lexus.Omotenashi.BC9L09916Biz.Models;
@@ -54,6 +55,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 							//会社コードの取得
 							string kaisyaCd = servicePerTask.getCdKaisya(dealerCode);
 
+							//ai21レプリカDB更新日時取得
+							string mjDtTarget = await servicePerTask.getMjDtTarget(dealerCode, httpClient, settings);
+
 							//取得対象テーブルの設定
 							List<string> targetTable = servicePerTask.getTargetTbl(options);
 
@@ -84,7 +88,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 								}
 
 								// SQL(INSERT)文動的生成
-								List<string> insertSqlList = servicePerTask.createInsertSqlList(wkTable, furiwakeResData, dealerCode, nowJst);
+								List<string> insertSqlList = servicePerTask.createInsertSqlList(wkTable, furiwakeResData, dealerCode, nowJst, mjDtTarget);
 
 								// ワークテーブルデータ登録
 								foreach (string insertSql in insertSqlList)
