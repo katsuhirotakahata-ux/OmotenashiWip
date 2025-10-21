@@ -68,6 +68,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Model.CdRtt = GetId("CdRtt");
                 Model.ChipNo = GetId("ChipNo");
                 Model.FgCallResave = "0";
+                // メッセージマスタからメッセージを取得
+                Model.LimitMessage = Message[Msg.MSG00230002];
 
                 if (!string.IsNullOrEmpty(Request["FgCallResave"]))
                 {

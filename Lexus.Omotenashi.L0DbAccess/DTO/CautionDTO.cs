@@ -91,5 +91,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_RYUUI")]
         public string CdRyuui { get; set; }
+
+        /// <summary>
+        /// 優先表示NO
+        /// </summary>
+        [Column("NO_PRIORITY")]
+        public string NoPriority { get; set; }
     }
 }

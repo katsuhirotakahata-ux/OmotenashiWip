@@ -175,6 +175,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string MSG00228004 { get; set; }
 
+        /// <summary>
+        /// 優先表示項目上限のエラーメッセージ
+        /// </summary>
+        public string LimitMessage;
+
         #region 公開関数
 
         /// <summary>

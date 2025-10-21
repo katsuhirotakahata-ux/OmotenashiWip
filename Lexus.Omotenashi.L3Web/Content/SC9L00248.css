@@ -152,7 +152,6 @@ html, body {
 /*  height: 437px; */
 /* padding-top: 20px; */
   padding-left: 20px;
-  overflow-y: auto;
   width: 436px;
   height: 493px;
   margin-top: 20px; 
@@ -193,7 +192,6 @@ html, body {
 
 .SC9L00248-pop .edit {
   height: 185px;
-  padding-top: 20px;
   padding-left: 20px;
 }
 .SC9L00248-pop .period {
@@ -224,6 +222,9 @@ html, body {
   background-color:  rgba(255, 255, 255, 0.85);
   font-size: 23px;
   padding-left: 8px;
+  resize: none;
+  min-height: 71px;
+  overflow-y: auto;
 }
 .SC9L00248-pop .edit .next {
   border: none;
@@ -332,4 +333,16 @@ html, body {
 .memoDlg.ui-widget-overlay {
   -webkit-tap-highlight-color: #000000;
   background-color: rgba(0, 0, 0, 0.5);
+}
+
+.memo-edit-text {
+	width: 346px;
+	height: 35px;
+	border-radius: 4px;
+	border-style: solid;
+	border-width: 1px;
+	border-color: rgba(0, 0, 0, 30);
+	background-color: rgba(255, 255, 255, 0.85);
+	font-size: 23px;
+	margin-left: 8px;
 }

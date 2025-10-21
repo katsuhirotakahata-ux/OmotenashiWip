@@ -39,6 +39,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , DT_SAKUSEI "
               + "     , DT_KOSIN "
               + "     , CD_RYUUI "
+              + "     , NO_PRIORITY "
               + "  FROM TVWL012T "
               + " WHERE CD_KAISYA = :CD_KAISYA "
               + "   AND CD_TENPO = :CD_TENPO "
@@ -72,7 +73,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdRyuui"></param>
         /// <param name="dtSakusei"></param>
         /// <param name="dtKosin"></param>
-        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui, string dtSakusei, string dtKosin)
+        /// <param name="noPriority"></param>
+        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui, string dtSakusei, string dtKosin, string noPriority)
         {
             string sql =
                 "INSERT INTO TVWL012T( "
@@ -90,6 +92,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_KSNSYA "
               + "     , CD_SKSIKINO "
               + "     , CD_KSNKINO "
+              + "     , NO_PRIORITY "
               + "     , CD_RYUUI "
               + ") "
               + "VALUES ( "
@@ -106,7 +109,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_SKSISYA "
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
-              + "     , :CD_KSNKINO ";
+              + "     , :CD_KSNKINO "
+              + "     , :NO_PRIORITY ";
             if (string.IsNullOrEmpty(cdRyuui))
             {
                 sql = sql + " , null) ";
@@ -127,6 +131,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":MJ_RYUUI", mjRyuui);
             command.Add(":DT_SAKUSEI", dtSakusei);
             command.Add(":DT_KOSIN", dtKosin);
+            command.Add(":NO_PRIORITY", noPriority);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -162,7 +167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="mjRyuui"></param>
         /// <param name="cdRyui"></param>
         /// <param name="dtKosin"</param>
-        public void UpdateCautionList(string mjRyuui, decimal cdRyui, string dtKosin)
+        public void UpdateCautionList(string mjRyuui, decimal cdRyui, string dtKosin, string noPriority)
         {
             string sql =
                 "UPDATE TVWL012T "
@@ -170,6 +175,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , DT_KOSIN = :DT_KOSIN "
               + "     , CD_KSNSYA = :CD_KSNSYA "
               + "     , CD_KSNKINO = CD_KSNKINO "
+              + "     , NO_PRIORITY = :NO_PRIORITY "
               + " WHERE CD_RYUI = :CD_RYUI ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -177,6 +183,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_RYUI", cdRyui);
             command.Add(":MJ_RYUUI", mjRyuui);
             command.Add(":DT_KOSIN", dtKosin);
+            command.Add(":NO_PRIORITY", noPriority);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
 
