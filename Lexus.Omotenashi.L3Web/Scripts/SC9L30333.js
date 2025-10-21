@@ -75,6 +75,7 @@ var L30333Const
     //
     L30333Model = {
         Setting: {
+            HanbaitenCd: '',
             CdKaisya: '',
             CdTenpo: '',
             Floor: '01',
@@ -3225,7 +3226,7 @@ $(function () {
         icrop.push.C_COMMAND_RAWXML = "icrop:lgin:"
         // PUSH通知ログインユーザー名を設定
         icrop.getUser = function () {
-            return L30333.FUNC_ID + '@' + L30333Model.Setting.CdKaisya + L30333Model.Setting.CdTenpo
+            return L30333.FUNC_ID + '@' + L30333Model.HanbaitenCd + L30333Model.Setting.CdKaisya + L30333Model.Setting.CdTenpo
         }
     }
 

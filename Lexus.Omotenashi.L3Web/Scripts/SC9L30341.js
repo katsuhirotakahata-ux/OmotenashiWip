@@ -220,6 +220,10 @@ var app = {
             },
 
             /**
+             * 販売店コード
+             */
+            HanbaitenCd: '',
+            /**
              * 会社コード
              */
             CdKaisya: '',
@@ -1868,7 +1872,7 @@ $(function () {
         icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
         // PUSH通知ログインユーザー名を設定
         icrop.getUser = function () {
-            return L30341Const.FUNC_ID + '@' + L30341Model.Setting.CdKaisya + L30341Model.Setting.CdTenpo;
+            return L30341Const.FUNC_ID + '@' + L030341Model.HanbaitenCd + L30341Model.Setting.CdKaisya + L30341Model.Setting.CdTenpo;
         };
     }
     gPushQueue.pushIntervalTimer = 10;

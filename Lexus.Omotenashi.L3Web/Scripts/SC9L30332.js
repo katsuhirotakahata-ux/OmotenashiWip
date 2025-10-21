@@ -70,7 +70,10 @@ var L30332Const;
     /**
      * 画面内Model.
      */
-    L30332Model = {
+        L30332Model = {
+
+        /* 販売店コード     */
+        HanbaitenCd: '',
 
         /* 会社コード       */
         CdKaisya: '',
@@ -214,7 +217,7 @@ var L30332Const;
                 icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
                 // PUSH通知ログインユーザー名を設定
                 icrop.getUser = function () {
-                    return L30332Const.FUNC_ID + '@' + L30332Model.CdKaisya + L30332Model.CdTenpo;
+                    return L30332Const.FUNC_ID + '@' + L30332Model.HanbaitenCd + L30332Model.CdKaisya + L30332Model.CdTenpo;
                 };
             }
 
