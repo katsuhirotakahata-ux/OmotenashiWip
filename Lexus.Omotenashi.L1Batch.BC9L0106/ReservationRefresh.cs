@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L1Batch
         /// <summary>
         /// DB更新対象テーブル名
         /// </summary>
-        private const string UPDATE_DB = "TBTEC04G,TBTEC08G,TBTEC10G";
+        private const string UPDATE_DB = "TBTEC04G,TBTEC08G,TBTEC10G,TBAZ000M,TBAZ001M,TBAZ016M";
 
         /// <summary>
         /// 来店予定DBの洗い替え、バッチスタート
