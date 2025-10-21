@@ -539,44 +539,25 @@ OC9L00230.setUppriorityButton = function () {
     $('.OC9L00230-pop .priority-button').unbind("click");
     $('.OC9L00230-pop .priority-button').click(function () {
         const buttonId = this.id;
-        var newNumber = 0;
-        var newValue = "";
+        var newNumber = null;
         // クリックされたボタン要素を取得
         var buttonValue = $(this).val();
-        // もし1以外なら0に変更
+        // ボタンの判定
+        const buttonMax = 3;
         if (buttonValue !== "i") {
-            newValue = "i";
-        } else if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === "1") == false &&
-            OC9L00230.editList.some(item => item["NoPriority"] === "1") == false) {
-            newNumber = 1;
-            newValue = "1";
-        } else if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === "2") == false &&
-            OC9L00230.editList.some(item => item["NoPriority"] === "2") == false) {
-            newNumber = 2;
-            newValue = "2";
-        } else if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === "3") == false &&
-            OC9L00230.editList.some(item => item["NoPriority"] === "3") == false) {
-            newNumber = 3;
-            newValue = "3";
-        } else {
-            newValue = "i";
-            $('.csv-error-overlay').show();
-            $('.csv-error-popup').show();
-            $('.csv-error-popup #csv-error-popup-message').text(OC9L00230.MSG00230002);
-        }
-        // 繰り下げ
-        if (buttonValue !== "i") {
-            const valueMax = 3;
+            // もしi以外なら0に変更
+            newNumber = 0;
+            // 変更した値より大きい値の値を１つ減らす
             const valueMin = Number(buttonValue) + 1;
-            for (var v = valueMin; v <= valueMax; v++) {
+            for (var v = valueMin; v <= buttonMax; v++) {
                 var valueName = v.toString();
                 if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === valueName)) {
                     const eListid = Number(OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 1;
                     $(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid).find(".priority-button").val(v - 1);
                     OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).NoPriority = (v - 1).toString();
-                    OC9L00230.displayEditMasterList[eListid].KbEdit = "1";
-                    OC9L00230.editMasterList[eListid].NoPriority = (v - 1).toString();
-                    OC9L00230.editMasterList[eListid].KbEdit = "1";
+                    const eMListid = Number(OC9L00230.editMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 1;
+                    OC9L00230.editMasterList[eMListid].NoPriority = (v - 1).toString();
+                    OC9L00230.editMasterList[eMListid].KbEdit = "1";
                 } else if (OC9L00230.editList.some(item => item["NoPriority"] === valueName)) {
                     const eListid = OC9L00230.editList.findIndex(item => item["NoPriority"] === valueName);
                     $(".OC9L00230-pop #OC9L00230-pop-free-ul li").eq(eListid).find(".priority-button").val(v - 1);
@@ -584,29 +565,44 @@ OC9L00230.setUppriorityButton = function () {
                     OC9L00230.editList[eListid].KbEdit = "1";
                 }
             }
-        }
-        // 値の代入及び選択
-        if ($(this).parent().attr('class') !== "edit") {
-            if ($(this).parents("ul")[0].id == "OC9L00230-pop-free-ul") {
-                OC9L00230.editList[buttonId].NoPriority = newNumber.toString();
-                OC9L00230.editList[buttonId].KbEdit = "1";
-            } else {
-                OC9L00230.editMasterList[buttonId].KbEdit = "1";
-                OC9L00230.editMasterList[buttonId].NoPriority = newNumber.toString();
-                $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
-                    if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
-                        var displeyIndex = modelNumber;
-                        OC9L00230.displayEditMasterList[displeyIndex].KbEdit = "1";
-                        OC9L00230.displayEditMasterList[displeyIndex].NoPriority = newNumber.toString();
-                    }
-                });
+        } else {
+            // iなら空いてる値を格納
+            for (var a = 1; a <= buttonMax; a++) {
+                var buttonCheckVal = a.toString();
+                if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === buttonCheckVal) == false &&
+                    OC9L00230.editList.some(item => item["NoPriority"] === buttonCheckVal) == false &&
+                    newNumber == null) {
+                    newNumber = a;
+                }
+            }
+            // 空いてる値がない場合、エラー出力
+            if (newNumber == null) {
+                newNumber = 0;
+                $('.csv-error-overlay').show();
+                $('.csv-error-popup').show();
+                $('.csv-error-popup #csv-error-popup-message').text(OC9L00230.MSG00230002);
             }
         }
-        // 見た目変更
-        if (newValue !== "i") {
-            var backColor = "#FF0000";
+        // 値の代入及び選択
+        if ($(this).parents("ul")[0].id == "OC9L00230-pop-free-ul") {
+            OC9L00230.editList[buttonId].NoPriority = newNumber.toString();
+            OC9L00230.editList[buttonId].KbEdit = "1";
         } else {
+            OC9L00230.editMasterList[buttonId].KbEdit = "1";
+            OC9L00230.editMasterList[buttonId].NoPriority = newNumber.toString();
+            $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
+                if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
+                    OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber.toString();
+                }
+            });
+        }
+        // 見た目変更
+        if (newNumber == 0) {
             var backColor = "#A1A3A6";
+            var newValue = "i";
+        } else {
+            var backColor = "#FF0000";
+            var newValue = newNumber.toString();
         }
         this.style.backgroundColor = backColor;
         $(this).val(newValue);
