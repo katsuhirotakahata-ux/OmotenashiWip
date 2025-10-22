@@ -1,0 +1,187 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Master.master.cs" Inherits="OmotenashiPortalSite.WebUI.Master" %>
+
+<!DOCTYPE html>
+        <style type="text/css">
+        html{
+            height:100%;
+        }
+
+        body {
+            font-family:"Meiryo UI", "MS UI Gothic", "MS PGothic", "ＭＳ Ｐゴシック", "MS Gothic", "ＭＳ ゴシック", sans-serif;
+            font-size:13pt;
+            margin:0px;
+            padding: 0;
+            height:100%;
+        }
+
+        .body_area1 {
+            height: 70px;
+            text-align:center;
+            width: 1366px;
+            float: left;
+        }
+       .body_area2 {
+            height: 100%;
+            
+            width: 1366px;
+            float: left;
+            clear:right;
+        }
+       .body_area3 {
+            height: 600px;
+            text-align:center;
+            width: 200px;
+            float: left;
+            clear:left;
+            background-color:aliceblue;
+            padding-left:20px;
+            padding-top:20px;
+        }
+       .body_area4 {
+            height: calc(100vh - 80px);
+            width: 1090px;
+            float: left;
+            padding-left:20px;
+            padding-right:20px;
+        }
+       .area1Lbl {
+            width: 1260px;
+            height: 50px;
+            text-align: left;
+            vertical-align: middle;
+        }
+       .area2_table {
+           border: solid 1px white;
+           border-collapse: collapse;
+           width: 100%;
+       }
+       .area2_Lbl {
+            width: 200px;
+            height: 30px;
+            text-align: center;
+            vertical-align: middle;
+        }
+       .area2_MeiLbl {
+            width: 700px;
+            height: 30px;
+            font-size: 20px;
+            text-align: left;
+            vertical-align: middle;
+        }
+       .sideMenuArea {
+            float: left;
+            clear:left;
+            background-color:aliceblue;
+            display: table;
+            border-collapse: separate;  /* セルの間隔を空ける */
+            border-spacing: 10px 10px;  /* 左右 上下で記述 */
+            height:100%;
+            width:220px;
+       }
+       .sideMenuAreaBody {
+            padding-left:20px;
+            padding-top:20px;
+            overflow-y:auto;
+            overflow-x:hidden;
+            height:100%;
+            display: table-row;
+       }
+       .sideMenuAreaFooter {
+           height:auto;
+           white-space:nowrap;
+           display: table-row;
+       }
+       .sideMenuAreaFooterBox {
+           border:1px #ccc solid ;
+           padding:4px;
+           background-color:lightgoldenrodyellow;
+           height:auto;
+           margin-bottom:10px;
+       }
+       .sideMenuContents {
+           margin:3px 0px;
+           padding:0px;
+       }
+       
+       .tableHeader {
+           border-collapse:collapse;
+           border-spacing:0px;
+       }
+
+    </style>
+<script type="text/javascript">
+    window.onload = function () {
+        var target = document.getElementById("mail");
+        var Addless = document.getElementById("lbladdress");
+        target.href = target.href + Addless.textContent.replace(/\r?\n/g, '');
+    }
+
+</script>
+<html>
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form2" runat="server" style="height:calc(100% - 56px)">
+            <div class="titleBar" style="display:table;height:56px;width:100%;margin:0;">
+                <div class="titleBarLeft" style="display:table-row;background-color:#0e0d6a;color:white;">
+                    <div class="" style="display:table-cell;font-size:24pt;padding:5px 5px 10px 20px;">おもてなしシステムポータルサイト</div>
+                </div>
+                <div class="titleBarRight" style="display:table-row;">
+                    <div class="" style="display:table-cell;">
+                        
+                        <!--<div id="today" class="" style="font-size:12pt;text-align: right;padding:0px 10px 0px 10px;"></div>-->
+
+                    </div>
+
+                </div>
+            </div>
+        
+
+        <div class="body_area2">
+
+            <div class="sideMenuArea">
+                <div class="sideMenuAreaBody" >
+                    <div style="margin-top:5px;margin-left:10px">
+                        <p class="sideMenuContents"><asp:HyperLink ID="Lbl_FAQ" runat="server" Font-Size="12pt" NavigateUrl="./Home.aspx">ホーム</asp:HyperLink></p>
+                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink2" runat="server" Font-Size="12pt" NavigateUrl="./DownloadFileList.aspx">申請書類ダウンロード</asp:HyperLink></p>
+                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink1" runat="server" Font-Size="12pt" NavigateUrl="./DownloadManual.aspx">マニュアルダウンロード</asp:HyperLink></p>
+                    </div>
+                </div>
+
+                <div class="sideMenuAreaFooter">
+                    <asp:Label ID="Label3" Text='お問合せ先' runat="server" Font-Size="12pt"/><hr />
+                    <div class="sideMenuAreaFooterBox">
+                        <strong><asp:Label ID="Lbl_IMAGE_VISIBLE" Text='おもてなしシステムヘルプデスク' runat="server" Font-Size="11pt"/></strong><br />
+                    
+                        <asp:Label ID="Title_TelNo" Text='電話番号：' runat="server" Font-Size="10pt"/>
+                        <asp:Label ID="lblTelNo" Text='' runat="server" Font-Size="10pt"/><br />
+
+                        <asp:Label ID="Title_RecepTime" Text='受付時間：' runat="server" Font-Size="10pt"/>
+                        <asp:Label ID="lblRecepTime" Text='' runat="server" Font-Size="10pt"/><br />
+                        <asp:Label ID="Label1" Text='稼働日：' runat="server" Font-Size="10pt"/>
+                        <asp:Label ID="Label2" Text='359日/年' runat="server" Font-Size="10pt"/><br />
+                        <asp:Label ID="Label4" Text='※毎年12月30日から1月3日' runat="server" Font-Size="9pt"/><br />
+                        <asp:Label ID="Label5" Text='&nbsp;&nbsp;及び入居ビル保安検査日は非稼働' runat="server" Font-Size="9pt"/><br />
+
+                        <asp:Label ID="Title_mail" Text='メールアドレス：' runat="server" Font-Size="10pt"/><br />
+                        <a id="mail" href="mailto:" >
+                            <asp:Label ID="lbladdress" Text='' runat="server" Font-Size="10pt" />
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+    <%--ChatBot--%>
+    <script type='text/javascript' src='https://ws1.sinclo.jp/client/5e4e058a5a6c0.js'></script>
+</body>
+</html>
