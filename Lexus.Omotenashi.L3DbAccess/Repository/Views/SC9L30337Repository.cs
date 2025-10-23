@@ -260,7 +260,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("          FROM                                                                          ");
                 sql.AppendLine("            TVWL022T L022T                                                              ");
                 sql.AppendLine("          WHERE                                                                         ");
-                sql.AppendLine("            AND L022T.CD_HANBAITEN = L240V.CD_HANBAITEN                                           ");
+                sql.AppendLine("            L022T.CD_HANBAITEN = L240V.CD_HANBAITEN                                           ");
                 sql.AppendLine("            AND L022T.CD_KAISYA = L240V.CD_KAISYA                                           ");
                 sql.AppendLine("            AND L022T.CD_TENPO = L240V.CD_TENPO                                         ");
                 sql.AppendLine("            AND L022T.CD_RTT = L240V.CD_RTT                                                   ");
