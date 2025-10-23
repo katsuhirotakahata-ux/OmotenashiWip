@@ -1165,7 +1165,7 @@ $(function () {
                 $("#OC9L00230-func-setting-ul").append(
                     '<li style="padding-left:31px;"></li>'
                 );
-                $(".OC9L00230-pop li")
+                $(".OC9L00230-pop #OC9L00230-func-setting-ul li")
                     .filter(":last")
                     .append(
                         '<label style="position: relative;"><input class="settingChkBox2" type="checkbox" value="' +
@@ -1177,7 +1177,7 @@ $(function () {
                         "</label>"
                     );
                 if (model.KbTuti == "20") {
-                    $(".OC9L00230-pop li")
+                    $(".OC9L00230-pop #OC9L00230-func-setting-ul li")
                         .filter(":last")
                         .find("select")
                         .append(
@@ -1187,7 +1187,7 @@ $(function () {
                 $(".OC9L00230-pop li").filter(":last").find("select").val(model.KbTuti);
             } else {
                 $("#OC9L00230-pop-choice-ul").append("<li></li>");
-                $(".OC9L00230-pop li")
+                $(".OC9L00230-pop #OC9L00230-pop-choice-ul li")
                     .filter(":last")
                     .append(
                         '<label><input class="settingChkBox" type="checkbox" value="' +
@@ -1199,7 +1199,7 @@ $(function () {
                         "</label>"
                     ); //.append(OC9L00230.Calendar);
                 if (model.KbTuti == "20") {
-                    $(".OC9L00230-pop li")
+                    $(".OC9L00230-pop #OC9L00230-pop-choice-ul li")
                         .filter(":last")
                         .find("select")
                         .append(
