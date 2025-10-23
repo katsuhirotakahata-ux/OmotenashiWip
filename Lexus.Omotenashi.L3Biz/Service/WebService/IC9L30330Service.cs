@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             // 販売店コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode,
-                WebServiceUtil.ItemType.OPTIONAL, PgConst.XmlItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode,

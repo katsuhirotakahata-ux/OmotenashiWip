@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
             // サービス初期化
-            var l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID, this.Context.HanbaitenCd);
             var SC9L09915Service = new SC9L09915Service(l0ServiceContext);
 
             // メッセージマスタからメッセージを取得

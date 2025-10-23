@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, TRANSMISSION_DATE_CODE, WebServiceUtil.ItemType.MANDATORY, TRANSMISSION_DATE_SIZE, WebServiceUtil.ValueType.DATETIME);
 
             // 販売店コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, HANBAITEN_CD_CODE, WebServiceUtil.ItemType.OPTIONAL, HANBAITEN_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, HANBAITEN_CD_CODE, WebServiceUtil.ItemType.MANDATORY, HANBAITEN_CD_SIZE, WebServiceUtil.ValueType.OTHER);
 
             // 会社コード
             CheckCode(xmlData.Detail.CdKaisya, KAISYA_CD_CODE, KAISYA_CD_SIZE);

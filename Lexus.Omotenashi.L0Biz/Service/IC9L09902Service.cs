@@ -375,6 +375,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.ECareWarningInformation, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
+            // 販売店コード設定
+            // チェックから取得までをこのメソッドで実施で WebService 側で設定できないのでここで設定
+            this.ServiceContext.SetCdHanbaitenFunc(() => xmlData.Detail.Common.CdHanbaiten);
+            this.DbContext.SetCdHanbaitenFunc(() => xmlData.Detail.Common.CdHanbaiten);
+
             // 会社コード取得
             DataTable kaisyaDb = this.DbContext.IC9L09902.GetKaisyaCodeDb(xmlData.Detail.Common.CdHanbaiten);
             if (kaisyaDb == null || kaisyaDb.Rows.Count == 0)

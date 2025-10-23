@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 try
                 {
                     // 販売店コード
-                    WebServiceUtil.CheckItemValue(item.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+                    WebServiceUtil.CheckItemValue(item.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
                     // 会社コード
                     WebServiceUtil.CheckItemValue(item.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -263,16 +263,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 var KaoTourokuResultInformation = xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation[i];
 
                 // 販売店コードをコンテキストに設定する
-                if (!string.IsNullOrEmpty(KaoTourokuResultInformation.CdHanbaiten))
-                {
-                    this.ServiceContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
-                    this.DbContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
-                }
-                else
-                {
-                    this.ServiceContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
-                    this.DbContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
-                }
+                this.ServiceContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
+                this.DbContext.SetCdHanbaitenFunc(() => KaoTourokuResultInformation.CdHanbaiten);
 
                 var result = resultList[i];
                 int ret = -100;

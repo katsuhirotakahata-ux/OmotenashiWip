@@ -49,6 +49,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// 社員コード
             /// </summary>
             public static readonly string ShainCode = "004";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "005";
         }
 
         /// <summary>
@@ -76,6 +81,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// </summary>
             public static readonly int ShainCode = 6;
 
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
         }
 
         /// <summary>
@@ -185,6 +194,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
+
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 

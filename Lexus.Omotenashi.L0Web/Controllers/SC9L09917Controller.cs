@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             string methodName = MethodBase.GetCurrentMethod().Name;
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-            var l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID, this.Context.HanbaitenCd);
             var loginService = new LoginService(l0ServiceContext);
 
             try

@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             WebServiceUtil.CheckItemValue(UpdateDate, ItemID.UpdateDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.UpdateDate, WebServiceUtil.ValueType.DATETIME);
 
             // 販売店コード
-            WebServiceUtil.CheckItemValue(CdHanbaiten, ItemID.CdHanbaiten, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdHanbaiten, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(CdHanbaiten, ItemID.CdHanbaiten, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdHanbaiten, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion
