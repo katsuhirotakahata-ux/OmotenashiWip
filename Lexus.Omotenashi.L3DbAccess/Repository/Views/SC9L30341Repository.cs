@@ -576,6 +576,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                                 ELSE 1
                                 END
                             , T22.DT_KOSIN DESC
+                            , T22.DT_SAKUSEI DESC
                             , T22.CD_MSOKLIST 
                 )  MJ_MOUSI --申し送り事項（カンマ区切り）			
                 , NVL(MAX(CASE WHEN T22.CD_MOUSI = '90' THEN 1 ELSE 0 END), 0) AS -- 通知禁止フラグ 			

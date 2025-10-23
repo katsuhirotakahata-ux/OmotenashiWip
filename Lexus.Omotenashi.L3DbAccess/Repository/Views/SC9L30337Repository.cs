@@ -255,6 +255,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("                  ELSE 1                                                                ");
                 sql.AppendLine("                  END                                                                   ");
                 sql.AppendLine("                , L022T.DT_KOSIN DESC                                                   ");
+                sql.AppendLine("                , L022T.DT_SAKUSEI DESC                                                 ");
                 sql.AppendLine("                , L022T.CD_MSOKLIST                                                     ");
                 sql.AppendLine("           )                                                                            ");
                 sql.AppendLine("          FROM                                                                          ");
