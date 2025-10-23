@@ -1184,7 +1184,7 @@ $(function () {
                             $("<option>").val("20").text(OC9L00230.DateFormat(model.DdTutied))
                         );
                 }
-                $(".OC9L00230-pop li").filter(":last").find("select").val(model.KbTuti);
+                $(".OC9L00230-pop #OC9L00230-func-setting-ul li").filter(":last").find("select").val(model.KbTuti);
             } else {
                 $("#OC9L00230-pop-choice-ul").append("<li></li>");
                 $(".OC9L00230-pop #OC9L00230-pop-choice-ul li")
@@ -1206,7 +1206,7 @@ $(function () {
                             $("<option>").val("20").text(OC9L00230.DateFormat(model.DdTutied))
                         );
                 }
-                $(".OC9L00230-pop li").filter(":last").find("select").val(model.KbTuti);
+                $(".OC9L00230-pop #OC9L00230-func-setting-ul li").filter(":last").find("select").val(model.KbTuti);
             }
         });
 
