@@ -112,6 +112,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             else
             {
+                var cookieUserId = Response.Cookies[UserIdCookieName];
+                cookieUserId.Value = loginId;
+                WebUtil.CookieSettings(cookieUserId);
+
+                var cookieHanbaitenCd = Response.Cookies[CdHanbaitenCookieName];
+                cookieHanbaitenCd.Value = userInfo.CdHanbaiten;
+                WebUtil.CookieSettings(cookieHanbaitenCd);
+
                 Response.Cookies[UserIdCookieName].Value = loginId;
                 Response.Cookies[CdHanbaitenCookieName].Value = userInfo.CdHanbaiten;
                 Session[UserInfoSessionName] = userInfo;

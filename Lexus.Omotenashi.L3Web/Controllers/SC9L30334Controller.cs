@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // アプリケーションパス
-                ViewBag.BaseUrl = "http://" + Request.Url.Authority +
+                ViewBag.BaseUrl = "https://" + Request.Url.Authority +
                     Request.ApplicationPath.TrimEnd('/');
 
                 // 会社コード、店舗コード取得
