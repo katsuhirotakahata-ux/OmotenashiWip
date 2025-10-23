@@ -260,9 +260,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("          FROM                                                                          ");
                 sql.AppendLine("            TVWL022T L022T                                                              ");
                 sql.AppendLine("          WHERE                                                                         ");
-                sql.AppendLine("            L022T.CD_KAISYA = L240V.CD_KAISYA                                           ");
+                sql.AppendLine("            AND L022T.CD_HANBAITEN = L240V.CD_HANBAITEN                                           ");
+                sql.AppendLine("            AND L022T.CD_KAISYA = L240V.CD_KAISYA                                           ");
                 sql.AppendLine("            AND L022T.CD_TENPO = L240V.CD_TENPO                                         ");
-                sql.AppendLine("            AND CD_RTT = L240V.CD_RTT                                                   ");
+                sql.AppendLine("            AND L022T.CD_RTT = L240V.CD_RTT                                                   ");
                 sql.AppendLine("     ) AS MJ_MOUSI                                          -- 申し送り事項             ");
                 sql.AppendLine("     , L240V.CD_VCL      AS CD_VCL                          -- 車両ID                   ");
                 sql.AppendLine("     , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID     ");
