@@ -315,11 +315,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20101RequestXmlData(reqXml);
 
                 // 販売店コードをコンテキストに設定する
-                if (!string.IsNullOrEmpty(xmlData.CdHanbaitn))
-                {
-                    l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaitn);
-                    l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaitn);
-                }
+                l0ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaitn);
+                l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaitn);
 
                 //業態コードに"？"または"?"が含まれているかチェック
                 if(l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
