@@ -73,6 +73,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             item.CdRyui = dto.CdRyui;
                             item.KbSelect = 1;
                             item.DtSakusei = dto.DtSakusei.ToString();
+                            item.DtKosin = dto.DtKosin.ToString();
                             item.NoPriority = dto.NoPriority;
                             break;
                         }

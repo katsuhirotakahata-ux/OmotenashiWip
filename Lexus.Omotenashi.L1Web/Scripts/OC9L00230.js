@@ -492,6 +492,8 @@ OC9L00230.setUpCheckbox = function () {
                     ":" +
                     ("0" + date.getSeconds()).slice(-2);
                 OC9L00230.displayEditMasterList[displeyIndex].DtSakusei = today;
+                OC9L00230.displayEditMasterList[displeyIndex].DtKosin = today;
+                OC9L00230.editMasterList[index].KbEdit = 1;
                 OC9L00230.editMasterList[index].DtSakusei = today;
                 OC9L00230.editMasterList[index].DtKosin = today;
             }
@@ -745,6 +747,12 @@ OC9L00230.setTransferOfMaster = function (modelList) {
     if (modelList != null) {
         // 降順にソート
         modelList.sort(function (a, b) {
+            var dateAA = new Date(a.DtKosin);
+            var dateBA = new Date(b.DtKosin);
+            if (dateAA || dateBA)
+            {
+                return dateBA - dateAA;
+            }
             var dateA = new Date(a.DtSakusei);
             var dateB = new Date(b.DtSakusei);
             return dateB - dateA;
@@ -878,6 +886,11 @@ OC9L00230.setCautionPriority = function (modelMasterList, modelList) {
 OC9L00230.setCautionMaster = function (modelList) {
     // 降順にソート
     modelList.sort(function (a, b) {
+        var dateAA = new Date(a.DtKosin);
+        var dateBA = new Date(b.DtKosin);
+        if (dateAA || dateBA) {
+            return dateBA - dateAA;
+        }
         var dateA = new Date(a.DtSakusei);
         var dateB = new Date(b.DtSakusei);
         return dateB - dateA;
@@ -1489,6 +1502,10 @@ $(function () {
                         OC9L00230.editList[index].DtKosin = today;
                     }
                 } else {
+                    let popButton = $(".OC9L00230-pop #OC9L00230-pop-free-ul li").eq(index).find(".priority-button");
+                    if (popButton.val() !== "i" && popButton.val() !== null) {
+                        popButton.click();
+                    }
                     OC9L00230.editList[index].MjRyuui = "";
                     OC9L00230.editList[index].CdRyui = Number(model.CdRyui);
                     OC9L00230.editList[index].KbDelete = 1;
