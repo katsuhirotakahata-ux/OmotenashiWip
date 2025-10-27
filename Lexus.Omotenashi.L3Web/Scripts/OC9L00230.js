@@ -746,7 +746,7 @@ OC9L00230.setTransferOfMaster = function (modelList) {
         modelList.sort(function (a, b) {
             var dateAA = new Date(a.DtKosin);
             var dateBA = new Date(b.DtKosin);
-            if (dateAA || dateBA)
+            if ((a.DtKosin || b.DtKosin) && (a.DtKosin != b.DtKosin))
             {
                 return dateBA - dateAA;
             }
@@ -885,7 +885,8 @@ OC9L00230.setCautionMaster = function (modelList) {
     modelList.sort(function (a, b) {
         var dateAA = new Date(a.DtKosin);
         var dateBA = new Date(b.DtKosin);
-        if (dateAA || dateBA) {
+        if ((a.DtKosin || b.DtKosin) && (a.DtKosin != b.DtKosin))
+        {
             return dateBA - dateAA;
         }
         var dateA = new Date(a.DtSakusei);
