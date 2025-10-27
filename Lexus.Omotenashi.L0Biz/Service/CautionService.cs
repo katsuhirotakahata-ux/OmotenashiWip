@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             if (mstData != null)
                             {
                                 // マスタに存在する場合は、該当の留意事項コードにて作成
-                                code = model.CdRyuui;
+                                code = model.MjValue;
                             }
                             this.DbContext.Caution.UpdateCautionList(code, model.CdRyui, model.DtKosin, model.NoPriority);
                         }

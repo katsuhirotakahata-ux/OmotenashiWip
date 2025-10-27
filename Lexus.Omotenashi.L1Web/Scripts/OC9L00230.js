@@ -358,7 +358,7 @@ OC9L00230.createCaution = function () {
         model.DtSakusei = "";
         model.KbDelete = "0";
         model.KbEdit = "0";
-        model.NoPriority = "0";
+        model.NoPriority = null;
         $("#OC9L00230-pop-free-ul").empty();
         $(".OC9L00230-pop #OC9L00230-pop-free-ul li").css('padding-left', 25);
         $(".OC9L00230-pop #OC9L00230-pop-free-ul .priority-button").css('margin-right', 5);
@@ -547,8 +547,6 @@ OC9L00230.setUppriorityButton = function () {
         // ボタンの判定
         const buttonMax = 3;
         if (buttonValue !== "i") {
-            // もしi以外なら0に変更
-            newNumber = 0;
             // 変更した値より大きい値の値を１つ減らす
             const valueMin = Number(buttonValue) + 1;
             for (var v = valueMin; v <= buttonMax; v++) {
@@ -579,7 +577,6 @@ OC9L00230.setUppriorityButton = function () {
             }
             // 空いてる値がない場合、エラー出力
             if (newNumber == null) {
-                newNumber = 0;
                 $('.csv-error-overlay').show();
                 $('.csv-error-popup').show();
                 $('.csv-error-popup #csv-error-popup-message').text(OC9L00230.MSG00230002);
@@ -587,19 +584,19 @@ OC9L00230.setUppriorityButton = function () {
         }
         // 値の代入及び選択
         if ($(this).parents("ul")[0].id == "OC9L00230-pop-free-ul") {
-            OC9L00230.editList[buttonId].NoPriority = newNumber.toString();
+            OC9L00230.editList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
             OC9L00230.editList[buttonId].KbEdit = "1";
         } else {
             OC9L00230.editMasterList[buttonId].KbEdit = "1";
-            OC9L00230.editMasterList[buttonId].NoPriority = newNumber.toString();
+            OC9L00230.editMasterList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
             $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
                 if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
-                    OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber.toString();
+                    OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber ? newNumber.toString() : null;
                 }
             });
         }
         // 見た目変更
-        if (newNumber == 0) {
+        if (newNumber == null) {
             var backColor = "#A1A3A6";
             var newValue = "i";
         } else {
