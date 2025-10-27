@@ -677,8 +677,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>通知XML文</returns>
         private string CreateNotificationXml(NotificationDestinationDTO dest, string tutiCd, Dictionary<string, string> parameters)
         {
-            string originId = this.ServiceContext.ProgramId + "@" + dest.CdKaisya + dest.CdTenpo;
-            string destId = dest.CdProgram + "@" + dest.CdKaisya + dest.CdTenpo;
+            string originId = this.ServiceContext.ProgramId + "@" + this.ServiceContext.HanbaitenCd + dest.CdKaisya + dest.CdTenpo;
+            string destId = dest.CdProgram + "@" + this.ServiceContext.HanbaitenCd + dest.CdKaisya + dest.CdTenpo;
             DateTime transDate = DateTime.Now;
 
             StringBuilder xml = new StringBuilder();
@@ -1560,6 +1560,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             sb.AppendLine("    <Request>");
             sb.AppendLine("      <Destination>");
+            sb.AppendFormat("        <HanbaitenCD>{0}</HanbaitenCD>\r\n", this.ServiceContext.HanbaitenCd);
             sb.AppendFormat("        <KaisyaCD>{0}</KaisyaCD>\r\n", dest.CdKaisya);
             sb.AppendFormat("        <TenpoCD>{0}</TenpoCD>\r\n", dest.CdTenpo);
             sb.AppendFormat("        <TutiID>{0}</TutiID>\r\n", tutiCd);
