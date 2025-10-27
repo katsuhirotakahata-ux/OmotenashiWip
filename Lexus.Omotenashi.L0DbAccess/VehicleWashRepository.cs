@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
-using static Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
