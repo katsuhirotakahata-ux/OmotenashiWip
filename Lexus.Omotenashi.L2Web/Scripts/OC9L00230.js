@@ -587,10 +587,26 @@ OC9L00230.setUppriorityButton = function () {
             OC9L00230.editList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
             OC9L00230.editList[buttonId].KbEdit = "1";
         } else {
+            const date = new Date();
+            // 現在の日付と時刻を取得
+            const today =
+                date.getFullYear() +
+                "/" +
+                ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+                "/" +
+                ("0" + date.getDate()).slice(-2) +
+                " " +
+                ("0" + date.getHours()).slice(-2) +
+                ":" +
+                ("0" + date.getMinutes()).slice(-2) +
+                ":" +
+                ("0" + date.getSeconds()).slice(-2);
             OC9L00230.editMasterList[buttonId].KbEdit = "1";
             OC9L00230.editMasterList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
+            OC9L00230.editMasterList[buttonId].DtKosin = today;
             $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
                 if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
+                    OC9L00230.displayEditMasterList[modelNumber].DtKosin = today;
                     OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber ? newNumber.toString() : null;
                 }
             });
