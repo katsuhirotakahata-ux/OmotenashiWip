@@ -85,8 +85,6 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         /// <param name="filePath">ファイルパス</param>
         public void Upload(string blobName,string filePath)
         {
-            System.Net.ServicePointManager.SecurityProtocol =
-    System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
             string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
             string proxyFlg = ConfigurationManager.AppSettings["ProxyFlg"];
