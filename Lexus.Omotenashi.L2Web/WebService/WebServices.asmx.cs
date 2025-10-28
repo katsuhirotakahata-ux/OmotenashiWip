@@ -31,6 +31,7 @@ using Lexus.Omotenashi.L0Biz.Api;
 using System.Net;
 using System.Collections.Specialized;
 using System.Web;
+using System.Net.Http;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -285,9 +286,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // ai21運用情報連携取得IFにPOST送信して結果を得る
                     string url = ConfigurationManager.AppSettings[IC9L09913_URL_KEY];
                     byte[] responseData = null;
-                    using (WebClient webClient = new WebClient())
+                    using (HttpClient httpClient = new HttpClient())
                     {
-                        responseData = webClient.UploadValues(url, new NameValueCollection());
+                        HttpResponseMessage response = httpClient.PostAsync(url, default(HttpContent)).Result;
+                        responseData = response.Content.ReadAsByteArrayAsync().Result;
                     }
 
                     string isAi21Usable = Encoding.UTF8.GetString(responseData);

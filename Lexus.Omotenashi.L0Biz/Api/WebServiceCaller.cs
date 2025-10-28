@@ -4,6 +4,8 @@ using System.IO;
 using System.Net;
 using System.Text;
 using System.Xml.Serialization;
+using System.Net.Http;
+using System.Net.Http.Headers;
 
 namespace Lexus.Omotenashi.L0Biz.Api
 {
@@ -120,7 +122,6 @@ namespace Lexus.Omotenashi.L0Biz.Api
             try
             {
                 string path = new Uri(webServiceUrl).ToString();
-                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(new Uri(path));
 
                 DateTime rcvDate = DateTime.Now;
 
@@ -133,17 +134,12 @@ namespace Lexus.Omotenashi.L0Biz.Api
 
                 WebServiceUtil.OutputEvidencdLog(appId, rcvDate, true, sb.ToString());
 
-                req.Method = "POST";
-                req.ContentType = contentType;
-                req.ContentLength = postDataBytes.Length;
-                using (Stream reqStream = req.GetRequestStream())
-                {
-                    reqStream.Write(postDataBytes, 0, postDataBytes.Length);
-                }
+                ByteArrayContent content = new ByteArrayContent(postDataBytes);
+                content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
+                HttpClient httpClient = new HttpClient();
+                HttpResponseMessage res = httpClient.PostAsync(new Uri(path), content).Result;
 
-                using (WebResponse res = req.GetResponse())
-                using (Stream resStream = res.GetResponseStream())
-                using (StreamReader sr = new StreamReader(resStream, enc))
+                using (StreamReader sr = new StreamReader(res.Content.ReadAsStreamAsync().Result, enc))
                 {
                     string stringResponse = sr.ReadToEnd();
 
