@@ -295,6 +295,20 @@ OC9L00230.setTransferOfValue = function (transferMasterList, transferList) {
 OC9L00230.createTransferOf = function () {
     var text = $.trim($(".edit-textarea").val());
     if (text && text.length <= 50) {
+        const date = new Date();
+        //現在の日付と時刻を取得
+        const today =
+            date.getFullYear() +
+            "/" +
+            ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+            "/" +
+            ("0" + date.getDate()).slice(-2) +
+            " " +
+            ("0" + date.getHours()).slice(-2) +
+            ":" +
+            ("0" + date.getMinutes()).slice(-2) +
+            ":" +
+            ("0" + date.getSeconds()).slice(-2);
         var model = new Object();
         var index = $(".OC9L00230-pop #OC9L00230-pop-free-ul li").length;
         // var code = $('.OC9L00230-pop .edit select').val();
@@ -311,8 +325,15 @@ OC9L00230.createTransferOf = function () {
         model.KbDelete = "0";
         model.CdRtuke = "0";
         model.KbEdit = "0";
-        model.DtSakusei = "";
+        model.DtSakusei = today;
+        model.DtKosin = today;
         OC9L00230.setUpTextArea();
+        // 降順にソート
+        OC9L00230.editList.sort(function (a, b) {
+            var dateAA = a.DtKosin ? new Date(a.DtKosin) : new Date(0);
+            var dateBA = b.DtKosin ? new Date(b.DtKosin) : new Date(0);
+            return dateBA - dateAA;
+        });
         $("#OC9L00230-pop-free-ul").empty();
         OC9L00230.editList.unshift(model);
         $.each(OC9L00230.editList, function (index, model) {
@@ -339,6 +360,35 @@ OC9L00230.createTransferOf = function () {
                 $(".OC9L00230-pop li").filter(":last").find("select").val(model.KbTuti);
             }
         });
+        // 編集時の処理
+        $(".memo-edit-text").unbind("change");
+        $('.memo-edit-text').on('change', function () {
+            // IDを取得し、値を抽出
+            var id = $(this).attr('id');
+            const index = id.replace("edit-memo-", "");
+            // 値が異なるかの判定
+            if (OC9L00230.editList[index].MjValue != $(this).val()) {
+                //現在の日付と時刻を取得
+                const date = new Date();
+                const today =
+                    date.getFullYear() +
+                    "/" +
+                    ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+                    "/" +
+                    ("0" + date.getDate()).slice(-2) +
+                    " " +
+                    ("0" + date.getHours()).slice(-2) +
+                    ":" +
+                    ("0" + date.getMinutes()).slice(-2) +
+                    ":" +
+                    ("0" + date.getSeconds()).slice(-2);
+                // 日付を更新
+                OC9L00230.editList[index].DtKosin = today;
+                // 名前を登録
+                var value = $(this).val();
+                OC9L00230.editList[index].MjValue = value;
+            }
+        });
         // $('.OC9L00230-pop .edit .edit-text').after(OC9L00230.Calendar);
         OC9L00230.setUpCalendar();
     }
@@ -350,19 +400,40 @@ OC9L00230.createTransferOf = function () {
 OC9L00230.createCaution = function () {
     var text = $.trim($(".edit-textarea").val());
     if (text && text.length <= 50) {
+        const date = new Date();
+        //現在の日付と時刻を取得
+        const today =
+            date.getFullYear() +
+            "/" +
+            ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+            "/" +
+            ("0" + date.getDate()).slice(-2) +
+            " " +
+            ("0" + date.getHours()).slice(-2) +
+            ":" +
+            ("0" + date.getMinutes()).slice(-2) +
+            ":" +
+            ("0" + date.getSeconds()).slice(-2);
         var model = new Object();
         var index = $(".OC9L00230-pop #OC9L00230-pop-free-ul li").length;
         $(".edit-text").val("");
         model.CdRyui = "0";
         model.MjRyuui = text;
-        model.DtSakusei = "";
         model.KbDelete = "0";
         model.KbEdit = "0";
         model.NoPriority = null;
-        $("#OC9L00230-pop-free-ul").empty();
+        model.DtSakusei = today;
+        model.DtKosin = today;
         $(".OC9L00230-pop #OC9L00230-pop-free-ul li").css('padding-left', 25);
         $(".OC9L00230-pop #OC9L00230-pop-free-ul .priority-button").css('margin-right', 5);
         OC9L00230.setUpTextArea();
+        // 降順にソート
+        OC9L00230.editList.sort(function (a, b) {
+            var dateAA = a.DtKosin ? new Date(a.DtKosin) : new Date(0);
+            var dateBA = b.DtKosin ? new Date(b.DtKosin) : new Date(0);
+            return dateBA - dateAA;
+        });
+        $("#OC9L00230-pop-free-ul").empty();
         OC9L00230.editList.unshift(model);
         $.each(OC9L00230.editList, function (index, model) {
             if (model.MjRyuui !== "") {
@@ -393,6 +464,35 @@ OC9L00230.createCaution = function () {
                 if (model.KbDelete == "1") {
                     $(".OC9L00230-pop #OC9L00230-pop-free-ul li").eq(index).find(".priority-button").hide();
                 }
+            }
+        });
+        // 編集時の処理
+        $(".memo-edit-text").unbind("change");
+        $('.memo-edit-text').on('change', function () {
+            // IDを取得し、値を抽出
+            var id = $(this).attr('id');
+            const index = id.replace("edit-ryuui-", "");
+            // 値が異なるかの判定
+            if (OC9L00230.editList[index].MjRyuui != $(this).val()) {
+                //現在の日付と時刻を取得
+                const date = new Date();
+                const today =
+                    date.getFullYear() +
+                    "/" +
+                    ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+                    "/" +
+                    ("0" + date.getDate()).slice(-2) +
+                    " " +
+                    ("0" + date.getHours()).slice(-2) +
+                    ":" +
+                    ("0" + date.getMinutes()).slice(-2) +
+                    ":" +
+                    ("0" + date.getSeconds()).slice(-2);
+                // 日付を更新
+                OC9L00230.editList[index].DtKosin = today;
+                // 名前を登録
+                var value = $(this).val();
+                OC9L00230.editList[index].MjRyuui = value;
             }
         });
     }
@@ -799,8 +899,14 @@ OC9L00230.setTransferOf = function (modelList) {
     if (modelList != null) {
         // 降順にソート
         modelList.sort(function (a, b) {
-            var dateA = new Date(a.DtKosin);
-            var dateB = new Date(b.DtKosin);
+            var dateAA = new Date(a.DtKosin);
+            var dateBA = new Date(b.DtKosin);
+            if ((a.DtKosin || b.DtKosin) && (a.DtKosin != b.DtKosin))
+            {
+                return dateBA - dateAA;
+            }
+            var dateA = new Date(a.DtSakusei);
+            var dateB = new Date(b.DtSakusei);
             return dateB - dateA;
         })
     }
@@ -931,8 +1037,13 @@ OC9L00230.setCautionMaster = function (modelList) {
 OC9L00230.setCaution = function (modelList) {
     // 降順にソート
     modelList.sort(function (a, b) {
-        var dateA = new Date(a.DtKosin);
-        var dateB = new Date(b.DtKosin);
+        var dateAA = new Date(a.DtKosin);
+        var dateBA = new Date(b.DtKosin);
+        if ((a.DtKosin || b.DtKosin) && (a.DtKosin != b.DtKosin)) {
+            return dateBA - dateAA;
+        }
+        var dateA = new Date(a.DtSakusei);
+        var dateB = new Date(b.DtSakusei);
         return dateB - dateA;
     });
     $.each(modelList, function (index, model) {
@@ -1262,6 +1373,35 @@ $(function () {
                 $(".OC9L00230-pop li").filter(":last").find("select").val(model.KbTuti);
             }
         });
+        // 編集時の処理
+        $(".memo-edit-text").unbind("change");
+        $('.memo-edit-text').on('change', function () {
+            // IDを取得し、値を抽出
+            var id = $(this).attr('id');
+            const index = id.replace("edit-memo-", "");
+            // 値が異なるかの判定
+            if (OC9L00230.editList[index].MjValue != $(this).val()) {
+                //現在の日付と時刻を取得
+                const date = new Date();
+                const today =
+                    date.getFullYear() +
+                    "/" +
+                    ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+                    "/" +
+                    ("0" + date.getDate()).slice(-2) +
+                    " " +
+                    ("0" + date.getHours()).slice(-2) +
+                    ":" +
+                    ("0" + date.getMinutes()).slice(-2) +
+                    ":" +
+                    ("0" + date.getSeconds()).slice(-2);
+                // 日付を更新
+                OC9L00230.editList[index].DtKosin = today;
+                // 名前を登録
+                var value = $(this).val();
+                OC9L00230.editList[index].MjValue = value;
+            }
+        });
         OC9L00230.setUpTextArea();
         OC9L00230.setUpCheckbox();
         $(".OC9L00230-pop .tit").text("メモ");
@@ -1292,6 +1432,7 @@ $(function () {
             // 入力内容をeditListに設定する
             OC9L00230.editList.map((model, index) => {
                 const editText = $(`#edit-memo-${index}`).val();
+                /*
                 if ($(`#edit-memo-${index}`).val()) {
                     // 新規作成
                     if (model.DtSakusei === "") {
@@ -1335,7 +1476,8 @@ $(function () {
                 } else {
                     OC9L00230.editList[index].MjValue = "";
                     OC9L00230.editList[index].KbDelete = 1;
-                }
+                //}
+                */
             });
 
             OC9L00230.transferOfList.TransferOfMasterList = JSON.parse(
@@ -1450,6 +1592,35 @@ $(function () {
         $(".OC9L00230-pop .tit").addClass("infoIcon");
         $(".OC9L00230-pop .tit").removeClass("infoIconemo");
         $(".OC9L00230-pop .period").hide();
+        // 編集時の処理
+        $(".memo-edit-text").unbind("change");
+        $('.memo-edit-text').on('change', function () {
+            // IDを取得し、値を抽出
+            var id = $(this).attr('id');
+            const index = id.replace("edit-ryuui-", "");
+            // 値が異なるかの判定
+            if (OC9L00230.editList[index].MjRyuui != $(this).val()) {
+                //現在の日付と時刻を取得
+                const date = new Date();
+                const today =
+                    date.getFullYear() +
+                    "/" +
+                    ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
+                    "/" +
+                    ("0" + date.getDate()).slice(-2) +
+                    " " +
+                    ("0" + date.getHours()).slice(-2) +
+                    ":" +
+                    ("0" + date.getMinutes()).slice(-2) +
+                    ":" +
+                    ("0" + date.getSeconds()).slice(-2);
+                // 日付を更新
+                OC9L00230.editList[index].DtKosin = today;
+                // 名前を登録
+                var value = $(this).val();
+                OC9L00230.editList[index].MjRyuui = value;
+            }
+        });
         // 追加ボタン
         $(".next").unbind("click");
         $(".next").click(function () {
@@ -1469,62 +1640,6 @@ $(function () {
                 OC9L00230.setUpCheckboxPriority();
                 $(".edit-text").focus();
             }
-
-            // 入力内容をeditListに設定する
-            OC9L00230.editList.map((model, index) => {
-                const editText = $(`#edit-ryuui-${index}`).val();
-                if ($(`#edit-ryuui-${index}`).val()) {
-                    // 新規作成
-                    if (model.DtSakusei === "") {
-                        OC9L00230.editList[index].MjRyuui = editText;
-                        OC9L00230.editList[index].CdRyui = Number(model.CdRyui);
-                        const date = new Date();
-                        //現在の日付と時刻を取得
-                        const today =
-                            date.getFullYear() +
-                            "/" +
-                            ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
-                            "/" +
-                            ("0" + date.getDate()).slice(-2) +
-                            " " +
-                            ("0" + date.getHours()).slice(-2) +
-                            ":" +
-                            ("0" + date.getMinutes()).slice(-2) +
-                            ":" +
-                            ("0" + date.getSeconds()).slice(-2);
-                        OC9L00230.editList[index].DtKosin = today;
-                        OC9L00230.editList[index].DtSakusei = today;
-                        // 編集あり
-                    } else if (editText !== model.MjRyuui) {
-                        OC9L00230.editList[index].MjRyuui = editText;
-                        OC9L00230.editList[index].CdRyui = Number(model.CdRyui);
-                        OC9L00230.editList[index].KbEdit = 1;
-                        const date = new Date();
-                        //現在の日付と時刻を取得
-                        const today =
-                            date.getFullYear() +
-                            "/" +
-                            ("0" + (Number(date.getMonth()) + 1)).slice(-2) +
-                            "/" +
-                            ("0" + date.getDate()).slice(-2) +
-                            " " +
-                            ("0" + date.getHours()).slice(-2) +
-                            ":" +
-                            ("0" + date.getMinutes()).slice(-2) +
-                            ":" +
-                            ("0" + date.getSeconds()).slice(-2);
-                        OC9L00230.editList[index].DtKosin = today;
-                    }
-                } else {
-                    let popButton = $(".OC9L00230-pop #OC9L00230-pop-free-ul li").eq(index).find(".priority-button");
-                    if (popButton.val() !== "i" && popButton.val() !== null) {
-                        popButton.click();
-                    }
-                    OC9L00230.editList[index].MjRyuui = "";
-                    OC9L00230.editList[index].CdRyui = Number(model.CdRyui);
-                    OC9L00230.editList[index].KbDelete = 1;
-                }
-            });
 
             OC9L00230.cautionList.CautionMasterList = JSON.parse(
                 JSON.stringify(OC9L00230.editMasterList)
