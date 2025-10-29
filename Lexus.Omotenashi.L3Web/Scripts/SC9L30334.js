@@ -993,7 +993,7 @@ $(function () {
         icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
         // PUSH通知ログインユーザー名を設定
         icrop.getUser = function () {
-            return L30334Const.FUNC_ID + '@' + L30334Model.HanbaitenCd + L30334Model.Setting.CdKaisya + L30334Model.Setting.CdTenpo;
+            return L30334Const.FUNC_ID + '@' + L30334Model.Setting.HanbaitenCd + L30334Model.Setting.CdKaisya + L30334Model.Setting.CdTenpo;
         };
     }
     gPushQueue.pushIntervalTimer = 10;

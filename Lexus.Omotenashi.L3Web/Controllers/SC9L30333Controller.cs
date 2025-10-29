@@ -108,6 +108,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Floor floor = Context.SC9L30333.GetFloorData(cp, floorCd);
 
                 var model = new SC9L30333Model();
+                model.HanbaitenCd = UserInfo.CdHanbaiten;
                 model.CdKaisya = cp.cdKaisya;
                 model.CdTenpo = cp.cdTenpo;
                 model.FloorCd = FloorCd;
