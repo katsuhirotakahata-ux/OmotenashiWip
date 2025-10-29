@@ -15,6 +15,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30332Model
     {
         /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string hanbaitenCd { get; set; }
+
+        /// <summary>
         /// 会社コード
         /// </summary>
         public string cdKaisya { get; set; }

@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private const int OTHER_ERROR = -1;     //その他エラー
         private const int DB_DUPLICATE = -2;    //データ重複エラー
-        
+
         /// <summary>
         /// 外出エリア移動かの区分
         /// </summary>
@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #region ローカルクラス
         #endregion
-        
+
         /// <summary>
         /// 初期描画
         /// </summary>
@@ -85,6 +85,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 初期パラメータ取得
             this.Model = this.Context.SC9L30332.GetInitParameter(this.cp, washManage);
 
+            Model.hanbaitenCd = UserInfo.CdHanbaiten;        // 販売店コード
             Model.cdKaisya = cp.cdKaisya;        // 会社コード
             Model.cdTenpo = cp.cdTenpo;          // 店舗コード
 
@@ -390,7 +391,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             // 検索結果によっては戻り値を変える
-            switch (searchModel.searchCustomers.Count) 
+            switch (searchModel.searchCustomers.Count)
             {
                 case 0:
                     return Json(0);
@@ -463,11 +464,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             // おもてなし-1278 add start 戻り時間変更判定
                             if (result)
                             {
-                            // おもてなし-1278 add end 戻り時間変更判定
+                                // おもてなし-1278 add end 戻り時間変更判定
                                 // 外出時洗車枠取り直し
                                 washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
                                 ret = washInfo.Result;
-                            // おもてなし-1278 add start 戻り時間変更判定
+                                // おもてなし-1278 add start 戻り時間変更判定
                             }
                             // おもてなし-1278 add end 戻り時間変更判定
                         }
@@ -475,7 +476,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     try
                     {
                         Context.SC9L30332.CreateMoveHistory(cp, rtt, data.dstTArea, null, data.dstTFloor, data.chipNo, L3Constant.DB.KB_FLOOR.OUTSIDE);
-                    } 
+                    }
                     catch (Exception ex)
                     {
                         Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
@@ -567,9 +568,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, string date, string time)
         {
             // 戻り時間を登録する
-            date = (date != null ? date.Replace("/","").Trim() : null);
+            date = (date != null ? date.Replace("/", "").Trim() : null);
             time = (time != null ? time.Replace(":", "").Trim() : null);
-            if (time != null && time.Equals("---")) 
+            if (time != null && time.Equals("---"))
                 time = null;
 
             string ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rtt, "2", date, time);
@@ -689,7 +690,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
 
-            return Json( (ret == 0 ? "-1" : "0"));
+            return Json((ret == 0 ? "-1" : "0"));
         }
 
         /// <summary>
@@ -722,7 +723,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         Context.SC9L30332.CreateMoveHistory(cp, rttId, lastMoveInfo.CdTarea, lastMoveInfo.CdTableNo, lastMoveInfo.CdTfloor, chipNo.ToString(), lastMoveInfo.KbTfloor);
                     }
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     this.Context.Abort();
 
@@ -787,10 +788,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 顧客管理画面へ作業応対通知を送信する
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rtt, chipno, kbn);
 
-                    string watchKbn = comp   == "1" && delay  == "0" ? "1"
-                                    : comp   == "0" && delay  == "1" ? "2"
+                    string watchKbn = comp == "1" && delay == "0" ? "1"
+                                    : comp == "0" && delay == "1" ? "2"
                                                                      : "0";
-                    if (watchKbn != "-1") 
+                    if (watchKbn != "-1")
                     {
                         // AppleWatchへ作業完了通知を送信する
                         l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rtt, chipno, watchKbn);
@@ -801,12 +802,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
 
                 // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
-                if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint)) {
+                if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint))
+                {
                     ret = DB_DUPLICATE;
                 }
 
                 // 一意制約違反の場合はInfoログに出力する
-                switch(ret){
+                switch (ret)
+                {
                     case DB_DUPLICATE:
                         Log.Info(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                         break;
@@ -933,7 +936,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             List<SetScInfo> scOutai = new List<SetScInfo>();
 
             // SCリスト作成
-            for (int i = 0; i < scId.Count; i++) 
+            for (int i = 0; i < scId.Count; i++)
             {
                 // SC情報追加
                 scOutai.Add(new SetScInfo(scId[i]));
