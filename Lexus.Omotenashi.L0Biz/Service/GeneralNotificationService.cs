@@ -1793,7 +1793,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 完了予定が当日の場合は時刻を表示
                     if (customerInfo.DdSgyoed == DateTime.Now.ToString("yyyyMMdd"))
                     {
-                        sagyoYotei = customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "ふん";
+                        sagyoYotei = customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "分";
                     } 
                     // 完了予定は当日以外の場合は日付を表示
                     else
@@ -1808,7 +1808,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 引渡予定時刻が当日の場合は時刻を表示
                     if (customerInfo.DdHkyotei == DateTime.Now.ToString("yyyyMMdd"))
                     {
-                        sagyoYotei = customerInfo.TmGkyotei.Substring(0, 2) + "じ" + customerInfo.TmGkyotei.Substring(2, 2) + "ふん";
+                        sagyoYotei = customerInfo.TmGkyotei.Substring(0, 2) + "じ" + customerInfo.TmGkyotei.Substring(2, 2) + "分";
                     }
                     // 引渡予定時刻が当日以外の場合は日付を表示
                     else
