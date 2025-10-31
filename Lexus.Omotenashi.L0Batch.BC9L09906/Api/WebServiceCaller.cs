@@ -4,8 +4,6 @@ using System.IO;
 using System.Net;
 using System.Text;
 using System.Xml.Serialization;
-using System.Net.Http;
-using System.Net.Http.Headers;
 
 namespace Lexus.Omotenashi.BC9L09906Api
 {
@@ -60,6 +58,7 @@ namespace Lexus.Omotenashi.BC9L09906Api
             try
             {
                 string path = new Uri(webServiceUrl).ToString();
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(new Uri(path));
 
                 DateTime rcvDate = DateTime.Now;
 
@@ -72,12 +71,17 @@ namespace Lexus.Omotenashi.BC9L09906Api
 
                 WebServiceUtil.OutputEvidencdLog(appId, rcvDate, true, sb.ToString());
 
-                ByteArrayContent content = new ByteArrayContent(postDataBytes);
-                content.Headers.ContentType = new MediaTypeHeaderValue("application/x-www-form-urlencoded");
-                HttpClient httpClient = new HttpClient();
-                HttpResponseMessage res = httpClient.PostAsync(new Uri(path), content).Result;
+                req.Method = "POST";
+                req.ContentType = "application/x-www-form-urlencoded;";
+                req.ContentLength = postDataBytes.Length;
+                using (Stream reqStream = req.GetRequestStream())
+                {
+                    reqStream.Write(postDataBytes, 0, postDataBytes.Length);
+                }
 
-                using (StreamReader sr = new StreamReader(res.Content.ReadAsStreamAsync().Result, new UTF8Encoding(false)))
+                using (WebResponse res = req.GetResponse())
+                using (Stream resStream = res.GetResponseStream())
+                using (StreamReader sr = new StreamReader(resStream, new UTF8Encoding(false)))
                 {
                     string stringResponse = sr.ReadToEnd();
 

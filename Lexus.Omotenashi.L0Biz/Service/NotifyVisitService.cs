@@ -19,8 +19,6 @@ using System.Diagnostics;
 using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.Common.DbUtil;
-using System.Net.Http;
-using System.Net.Http.Headers;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -2081,21 +2079,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             byte[] postDataBytes = System.Text.Encoding.ASCII.GetBytes(postData);
 
-            ByteArrayContent content = new ByteArrayContent(postDataBytes);
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-            httpClientHandler.UseProxy = false;
-
+            WebRequest req = System.Net.WebRequest.Create(url);
             if (!string.IsNullOrWhiteSpace(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString()))
             {
-                httpClientHandler.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
-                httpClientHandler.UseProxy = true;
+                req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             }
+            req.Method = "POST";
+            req.ContentType = "application/x-www-form-urlencoded";
+            req.ContentLength = postDataBytes.Length;
 
-            content.Headers.ContentType = new MediaTypeHeaderValue("application/x-www-form-urlencoded");
-            HttpClient httpClient = new HttpClient(httpClientHandler);
-            HttpResponseMessage res = httpClient.PostAsync(url, content).Result;
+            System.IO.Stream reqStream = req.GetRequestStream();
+            reqStream.Write(postDataBytes, 0, postDataBytes.Length);
+            reqStream.Close();
 
-            System.IO.StreamReader sr = new System.IO.StreamReader(res.Content.ReadAsStreamAsync().Result, Encoding.UTF8);
+            System.Net.WebResponse res = req.GetResponse();
+            System.IO.Stream resStream = res.GetResponseStream();
+            System.IO.StreamReader sr = new System.IO.StreamReader(resStream, Encoding.UTF8);
             string ret = sr.ReadToEnd();
             sr.Close();
 
@@ -2217,27 +2216,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string json = "{\"raw\":\"" + urlSafe + "\"}";
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
 
-            ByteArrayContent content = new ByteArrayContent(jsonBytes);
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-            httpClientHandler.UseProxy = false;
-
+            WebRequest req = System.Net.WebRequest.Create(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString());
             if (!string.IsNullOrWhiteSpace(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString()))
             {
-                httpClientHandler.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
-                httpClientHandler.UseProxy = true;
+                req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             }
+            req.Method = "POST";
+            req.ContentType = "application/json; charset=UTF-8";
+            req.Headers.Set("Authorization", "Bearer " + accessToken);
+            req.ContentLength = jsonBytes.Length;
 
-            content.Headers.ContentType = new MediaTypeHeaderValue("application/json")
-            {
-                CharSet = "UTF-8"
-            };
+            System.IO.Stream reqStream = req.GetRequestStream();
+            reqStream.Write(jsonBytes, 0, jsonBytes.Length);
+            reqStream.Close();
 
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-            HttpClient httpClient = new HttpClient(httpClientHandler);
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            HttpResponseMessage res = httpClient.PostAsync(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString(), content).Result;
-
-            System.IO.StreamReader sr = new System.IO.StreamReader(res.Content.ReadAsStreamAsync().Result, Encoding.UTF8);
+            System.Net.WebResponse res = req.GetResponse();
+            System.IO.Stream resStream = res.GetResponseStream();
+            System.IO.StreamReader sr = new System.IO.StreamReader(resStream, Encoding.UTF8);
             string ret = sr.ReadToEnd();
             sr.Close();
         }
