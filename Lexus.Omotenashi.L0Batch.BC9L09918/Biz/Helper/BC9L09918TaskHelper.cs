@@ -22,7 +22,6 @@ namespace Lexus.Omotenashi.BC9L09918Biz
 
 			SemaphoreSlim gate = new SemaphoreSlim(maxTasks, maxTasks);
 			List<Task> tasks = new List<Task>();
-			HttpClient httpClient = new HttpClient();
 
 			for (int i = 0; i < targetHanbaiten.Count; i++)
 			{
