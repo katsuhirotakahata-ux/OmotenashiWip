@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 
 			foreach (var config in configKeyErrCode)
 			{
-				if (string.IsNullOrWhiteSpace(config.Key))
+				if (string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings[config.Key]))
 				{
 					throw new BC9L09919Exception(config.Value, config.Key + ".Config設定値不正");
 				}
