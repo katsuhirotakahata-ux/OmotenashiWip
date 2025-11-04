@@ -652,10 +652,11 @@ OC9L00230.setUppriorityButton = function () {
             for (var v = valueMin; v <= buttonMax; v++) {
                 var valueName = v.toString();
                 if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === valueName)) {
-                    const eListid = Number(OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 1;
+                    const eListid = Number(OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 2;
+                    console.log($(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid));
                     $(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid).find(".priority-button").val(v - 1);
                     OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).NoPriority = (v - 1).toString();
-                    const eMListid = Number(OC9L00230.editMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 1;
+                    const eMListid = Number(OC9L00230.editMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 2;
                     OC9L00230.editMasterList[eMListid].NoPriority = (v - 1).toString();
                     OC9L00230.editMasterList[eMListid].KbEdit = "1";
                 } else if (OC9L00230.editList.some(item => item["NoPriority"] === valueName)) {
