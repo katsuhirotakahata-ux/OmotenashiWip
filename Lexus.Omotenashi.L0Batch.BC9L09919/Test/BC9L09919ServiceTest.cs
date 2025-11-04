@@ -121,11 +121,15 @@ namespace Lexus.Omotenashi.BC9L09919Test
             var service = new BC9L09919Service(serviceContext);
             var startTime = DateTime.Now.AddMinutes(-10);
             var endTime = DateTime.Now;
+			var sqlResults = new List<SqlBuildResult>
+				{
+					new SqlBuildResult("", DateTime.Now)
+				};
 
-            // Act & Assert
-            try
+			// Act & Assert
+			try
             {
-                service.executeImportSql(null, startTime, endTime, "TEST_TABLE");
+                service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
                 Assert.Fail("例外が発生しませんでした");
             }
             catch (BC9L09919Exception ex)
@@ -135,120 +139,120 @@ namespace Lexus.Omotenashi.BC9L09919Test
             }
         }
 
-        [TestMethod]
-        public void No5_GetTargetTime_ValidParameters_ReturnsTimeMinusConfigMinutes()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            string dealerCode = "99999";
-            string tableId = "TBV0200M";
-            var config = new Dictionary<string, string>
-            {
-                ["DUP_FETCH_MINUTES"] = "5"
-            };
-            var expectedTime = new DateTime(2025, 10, 30, 17, 10, 30);
+		[TestMethod]
+		public void No5_GetTargetTime_ValidParameters_ReturnsTimeMinusConfigMinutes()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			string dealerCode = "99999";
+			string tableId = "TBV0200M";
+			var config = new Dictionary<string, string>
+			{
+				["DUP_FETCH_MINUTES"] = "5"
+			};
+			var expectedTime = new DateTime(2025, 10, 30, 17, 10, 30);
 
-            // Act
-            var result = service.getTargetTime(dealerCode, tableId, config);
+			// Act
+			var result = service.getTargetTime(dealerCode, tableId, config);
 
-            // Assert
-            Assert.AreEqual(expectedTime, result);
-        }
+			// Assert
+			Assert.AreEqual(expectedTime, result);
+		}
 
-        [TestMethod]
-        public void No7_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            var sqlResults = new List<SqlBuildResult>
-            {
-                new SqlBuildResult("INSERT INTO TBV0200M (CD_KAISYA,CD_HANBAITN,MJ_TENPOKET,KJ_KAISYATN,KJ_KAISYA,KB_DUOUMU,MJ_2JIKADO,CD_C90KAISY,KB_LEXTNUMU,NO_MYNO,MJ_IVTOROKU,DD_SAISINUP,TM_JIKKOU,TM_TORIKOMI,CD_HANBAITEN) VALUES ('02','53101','2','Ｉ７０３　２','ネッツトヨタ水戸ＩＴ７０３株式会社　　　',' ','1','01','1','HOUJINNO01002','T5310112345678',TO_DATE('2025-01-23 00:00:00', 'YYYY-MM-DD HH24:MI:SS'),TO_DATE('2024-01-15 12:00:00', 'YYYY-MM-DD HH24:MI:SS'),TO_DATE('2024-01-15 11:00:00', 'YYYY-MM-DD HH24:MI:SS'),'99999')", DateTime.Now)
-            };
-            var startTime = DateTime.Now.AddMinutes(-10);
-            var endTime = DateTime.Now;
+		[TestMethod]
+		public void No7_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			var sqlResults = new List<SqlBuildResult>
+			{
+				new SqlBuildResult("INSERT INTO TBV0200M (CD_KAISYA,CD_HANBAITN,MJ_TENPOKET,KJ_KAISYATN,KJ_KAISYA,KB_DUOUMU,MJ_2JIKADO,CD_C90KAISY,KB_LEXTNUMU,NO_MYNO,MJ_IVTOROKU,DD_SAISINUP,TM_JIKKOU,TM_TORIKOMI,CD_HANBAITEN) VALUES ('02','53101','2','Ｉ７０３　２','ネッツトヨタ水戸ＩＴ７０３株式会社　　　',' ','1','01','1','HOUJINNO01002','T5310112345678',TO_DATE('2025-01-23 00:00:00', 'YYYY-MM-DD HH24:MI:SS'),TO_DATE('2024-01-15 12:00:00', 'YYYY-MM-DD HH24:MI:SS'),TO_DATE('2024-01-15 11:00:00', 'YYYY-MM-DD HH24:MI:SS'),'99999')", DateTime.Now)
+			};
+			var startTime = DateTime.Now.AddMinutes(-10);
+			var endTime = DateTime.Now;
 
-            // Act - 正常パターンはAssert不要
-            service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
-        }
+			// Act - 正常パターンはAssert不要
+			service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
+		}
 
-        [TestMethod]
-        public void No8_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            var sqlResults = new List<SqlBuildResult>
-            {
-                new SqlBuildResult("UPDATE TBV0200M SET CD_HANBAITN = '53101', MJ_TENPOKET = '2', KJ_KAISYATN = 'Ｉ７０３　２', KJ_KAISYA = 'ネッツトヨタ水戸ＩＴ９９９株式会社　　　', KB_DUOUMU = ' ', MJ_2JIKADO = '1', CD_C90KAISY = '01', KB_LEXTNUMU = '1', NO_MYNO = 'HOUJINNO01002', MJ_IVTOROKU = 'T5310112345678', DD_SAISINUP = TO_DATE('2025-01-23 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), TM_JIKKOU = TO_DATE('2024-01-15 12:00:00', 'YYYY-MM-DD HH24:MI:SS'), TM_TORIKOMI = TO_DATE('2024-01-15 11:00:00', 'YYYY-MM-DD HH24:MI:SS') WHERE CD_KAISYA = '02' AND CD_HANBAITEN = '99999'", DateTime.Now)
-            };
-            var startTime = DateTime.Now.AddMinutes(-10);
-            var endTime = DateTime.Now;
+		[TestMethod]
+		public void No8_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			var sqlResults = new List<SqlBuildResult>
+			{
+				new SqlBuildResult("UPDATE TBV0200M SET CD_HANBAITN = '53101', MJ_TENPOKET = '2', KJ_KAISYATN = 'Ｉ７０３　２', KJ_KAISYA = 'ネッツトヨタ水戸ＩＴ９９９株式会社　　　', KB_DUOUMU = ' ', MJ_2JIKADO = '1', CD_C90KAISY = '01', KB_LEXTNUMU = '1', NO_MYNO = 'HOUJINNO01002', MJ_IVTOROKU = 'T5310112345678', DD_SAISINUP = TO_DATE('2025-01-23 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), TM_JIKKOU = TO_DATE('2024-01-15 12:00:00', 'YYYY-MM-DD HH24:MI:SS'), TM_TORIKOMI = TO_DATE('2024-01-15 11:00:00', 'YYYY-MM-DD HH24:MI:SS') WHERE CD_KAISYA = '02' AND CD_HANBAITEN = '99999'", DateTime.Now)
+			};
+			var startTime = DateTime.Now.AddMinutes(-10);
+			var endTime = DateTime.Now;
 
-            // Act - 正常パターンはAssert不要
-            service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
-        }
+			// Act - 正常パターンはAssert不要
+			service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
+		}
 
-        [TestMethod]
-        public void No9_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            var sqlResults = new List<SqlBuildResult>
-            {
-                new SqlBuildResult("DELETE FROM TBV0200M WHERE CD_KAISYA = '02' AND CD_HANBAITEN = '99999'", DateTime.Now)
-            };
-            var startTime = DateTime.Now.AddMinutes(-10);
-            var endTime = DateTime.Now;
+		[TestMethod]
+		public void No9_ExecuteImportSql_ValidSql_ExecutesSuccessfully()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			var sqlResults = new List<SqlBuildResult>
+			{
+				new SqlBuildResult("DELETE FROM TBV0200M WHERE CD_KAISYA = '02' AND CD_HANBAITEN = '99999'", DateTime.Now)
+			};
+			var startTime = DateTime.Now.AddMinutes(-10);
+			var endTime = DateTime.Now;
 
-            // Act - 正常パターンはAssert不要
-            service.executeImportSql(sqlResults, startTime, endTime, "TEST_TABLE");
-        }
+			// Act - 正常パターンはAssert不要
+			service.executeImportSql(sqlResults, startTime, endTime, "TBV0200M");
+		}
 
-        [TestMethod]
-        public void No10_UpdateLastImport_ValidParameters_UpdatesSuccessfully()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            string dealerCode = "99999";
-            string tableId = "TBV0200M";
-            DateTime nowJst = DateTime.Now;
+		[TestMethod]
+		public void No10_UpdateLastImport_ValidParameters_UpdatesSuccessfully()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			string dealerCode = "99999";
+			string tableId = "TBV0200M";
+			DateTime nowJst = DateTime.Now;
 
-            // Act
-            service.updateLastImport(dealerCode, tableId, nowJst);
-        }
+			// Act
+			service.updateLastImport(dealerCode, tableId, nowJst);
+		}
 
-        [TestMethod]
-        public void No11_GetTargetCdHanbaiten_EmptyDlrArray_ThrowsNoConfigDirError()
-        {
-            // Arrange
-            var dbContext = new BC9L09919DbAccessContext("BC9L09919");
-            var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
-            var service = new BC9L09919Service(serviceContext);
-            var options = BC9L09919ImportOptions.FromArgs(new string[] { });
+		[TestMethod]
+		public void No11_GetTargetCdHanbaiten_EmptyDlrArray_ThrowsNoConfigDirError()
+		{
+			// Arrange
+			var dbContext = new BC9L09919DbAccessContext("BC9L09919");
+			var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
+			var service = new BC9L09919Service(serviceContext);
+			var options = BC9L09919ImportOptions.FromArgs(new string[] { });
 
-            // Act & Assert
-            try
-            {
-                service.getTargetCdHanbaiten(options);
-                Assert.Fail("例外が発生しませんでした");
-            }
-            catch (BC9L09919Exception ex)
-            {
-                Assert.AreEqual(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, ex.ExitCode);
-                Assert.AreEqual("取込対象販売店登録なし", ex.Message);
-            }
-        }
+			// Act & Assert
+			try
+			{
+				service.getTargetCdHanbaiten(options);
+				Assert.Fail("例外が発生しませんでした");
+			}
+			catch (BC9L09919Exception ex)
+			{
+				Assert.AreEqual(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, ex.ExitCode);
+				Assert.AreEqual("取込対象販売店登録なし", ex.Message);
+			}
+		}
 
-        [TestMethod]
+		[TestMethod]
         public void No12_GetTargetCdHanbaiten_InvalidDlrGroup_ThrowsNoConfigDirgError()
         {
             // Arrange
@@ -277,7 +281,7 @@ namespace Lexus.Omotenashi.BC9L09919Test
             var dbContext = new BC9L09919DbAccessContext("BC9L09919");
             var serviceContext = new BC9L09919ServiceContext("BC9L09919", dbContext);
             var service = new BC9L09919Service(serviceContext);
-            var options = BC9L09919ImportOptions.FromArgs(new string[] { "--tbl" });
+            var options = BC9L09919ImportOptions.FromArgs(new string[] { });
 
             // Act & Assert
             try

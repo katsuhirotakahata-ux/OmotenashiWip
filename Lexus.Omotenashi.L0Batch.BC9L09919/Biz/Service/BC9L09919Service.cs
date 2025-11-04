@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 
 			if (targetCdHanbaiten == null || targetCdHanbaiten.Count == 0)
 			{
-				throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, "実行対象販売店登録なし");
+				throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_DIR_ERR, "取込対象販売店登録なし");
 			}
 
 			return targetCdHanbaiten;
@@ -279,6 +279,9 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 
 				if (string.IsNullOrWhiteSpace(raw))
 				{
+					if (key == "TBL_GROUP_ALL") {
+						throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_TBL_ERR, "取込対象テーブル定義なし");
+					}
 					throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_TBLG_ERR, "テーブルグループConfig定義なし");
 				}
 
