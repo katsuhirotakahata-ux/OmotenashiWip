@@ -652,7 +652,7 @@ OC9L00230.setUppriorityButton = function () {
             for (var v = valueMin; v <= buttonMax; v++) {
                 var valueName = v.toString();
                 if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === valueName)) {
-                    const eListid = OC9L00230.displayEditMasterList.findIndex(item => item["NoPriority"] === valueName);
+                    const eListid = OC9L00230.editMasterList.findIndex(item => item["NoPriority"] === valueName);
                     $(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid).find(".priority-button").val(v - 1);
                     OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).NoPriority = (v - 1).toString();
                     const eMListid = OC9L00230.editMasterList.findIndex(item => item["NoPriority"] === valueName);
