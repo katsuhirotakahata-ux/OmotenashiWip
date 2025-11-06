@@ -652,11 +652,10 @@ OC9L00230.setUppriorityButton = function () {
             for (var v = valueMin; v <= buttonMax; v++) {
                 var valueName = v.toString();
                 if (OC9L00230.displayEditMasterList.some(item => item["NoPriority"] === valueName)) {
-                    const eListid = Number(OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 2;
-                    console.log($(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid));
+                    const eListid = OC9L00230.editMasterList.findIndex(item => item["NoPriority"] === valueName);
                     $(".OC9L00230-pop #OC9L00230-pop-choice-ul li").eq(eListid).find(".priority-button").val(v - 1);
                     OC9L00230.displayEditMasterList.find(item => item["NoPriority"] === valueName).NoPriority = (v - 1).toString();
-                    const eMListid = Number(OC9L00230.editMasterList.find(item => item["NoPriority"] === valueName).CdRyuui) - 2;
+                    const eMListid = OC9L00230.editMasterList.findIndex(item => item["NoPriority"] === valueName);
                     OC9L00230.editMasterList[eMListid].NoPriority = (v - 1).toString();
                     OC9L00230.editMasterList[eMListid].KbEdit = "1";
                 } else if (OC9L00230.editList.some(item => item["NoPriority"] === valueName)) {
@@ -704,10 +703,8 @@ OC9L00230.setUppriorityButton = function () {
                 ("0" + date.getSeconds()).slice(-2);
             OC9L00230.editMasterList[buttonId].KbEdit = "1";
             OC9L00230.editMasterList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
-            OC9L00230.editMasterList[buttonId].DtKosin = today;
             $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
                 if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
-                    OC9L00230.displayEditMasterList[modelNumber].DtKosin = today;
                     OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber ? newNumber.toString() : null;
                 }
             });
