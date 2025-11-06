@@ -703,10 +703,8 @@ OC9L00230.setUppriorityButton = function () {
                 ("0" + date.getSeconds()).slice(-2);
             OC9L00230.editMasterList[buttonId].KbEdit = "1";
             OC9L00230.editMasterList[buttonId].NoPriority = newNumber ? newNumber.toString() : null;
-            OC9L00230.editMasterList[buttonId].DtKosin = today;
             $.each(OC9L00230.displayEditMasterList, function (modelNumber, model) {
                 if (OC9L00230.editMasterList[buttonId].MjValue === model.MjValue) {
-                    OC9L00230.displayEditMasterList[modelNumber].DtKosin = today;
                     OC9L00230.displayEditMasterList[modelNumber].NoPriority = newNumber ? newNumber.toString() : null;
                 }
             });
