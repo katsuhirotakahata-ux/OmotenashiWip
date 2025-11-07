@@ -128,6 +128,7 @@
     <Compile Include="GetCopyBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="GetSystemUrlMasterRepository.cs" />
+    <Compile Include="GetRiyouHanbaitenMasterRepository.cs" />
     <Compile Include="HanbaitenCheckerRepository.cs" />
     <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="IC9L00307Repository.cs" />
@@ -149,6 +150,7 @@
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGetSystemUrlMasterRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
+    <Compile Include="Interface\IGetRiyouHanbaitenMasterRepository.cs" />
     <Compile Include="Interface\IHanbaitenCheckerRepository.cs" />
     <Compile Include="Interface\IIC9L00304Repository.cs" />
     <Compile Include="Interface\IIC9L00306Repository.cs" />
