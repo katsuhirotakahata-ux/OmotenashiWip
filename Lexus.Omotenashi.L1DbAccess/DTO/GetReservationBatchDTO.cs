@@ -109,22 +109,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string NOSYOHIN { get; set; }
 
         /// <summary>
-        /// 商品名称
-        /// </summary>
-        [Column("KJ_SYOHINM")]
-        public string KJSYOHINM { get; set; }
-
-        /// <summary>
         /// 定点整備コード
         /// </summary>
         [Column("CD_TEITENSB")]
         public string CDTEITENSB { get; set; }
-
-        /// <summary>
-        /// 整備名称
-        /// </summary>
-        [Column("KJ_SEIBIMEI")]
-        public string KJSEIBIMEI { get; set; }
 
         /// <summary>
         /// 代車名
@@ -291,12 +279,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
         /// <summary>
-        /// 店舗名
-        /// </summary>
-        [Column("KJ_TENPOMEI")]
-        public string KJTENPOMEI { get; set; }
-
-        /// <summary>
         /// スタッフ店舗コード
         /// </summary>
         [Column("CD_STAFFTEN")]
@@ -345,18 +327,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CDYOYKMSAI { get; set; }
 
         /// <summary>
-        /// ストール社員コード
-        /// </summary>
-        [Column("STALL_SYAIN")]
-        public string STALLSYAIN { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        [Column("MJ_GYME")]
-        public string MJGYME { get; set; }
-
-        /// <summary>
         /// 予約来店ID
         /// </summary>
         [Column("CD_RAITENID")]
@@ -375,30 +345,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string HTIME { get; set; }
 
         /// <summary>
-        /// 引取予定日(終了)
-        /// </summary>
-        [Column("HE_DATE")]
-        public string HEDATE { get; set; }
-
-        /// <summary>
-        /// 引取予定時間(終了)
-        /// </summary>
-        [Column("HE_TIME")]
-        public string HETIME { get; set; }
-
-        /// <summary>
-        /// 納車予定日(開始)
-        /// </summary>
-        [Column("N_DATE")]
-        public string NDATE { get; set; }
-
-        /// <summary>
-        /// 納車予定時間(開始)
-        /// </summary>
-        [Column("N_TIME")]
-        public string NTIME { get; set; }
-
-        /// <summary>
         /// 納車予定日(終了)
         /// </summary>
         [Column("NE_DATE")]
@@ -409,24 +355,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NE_TIME")]
         public string NETIME { get; set; }
-
-        /// <summary>
-        /// 来店予定日
-        /// </summary>
-        [Column("W_DATE")]
-        public string WDATE { get; set; }
-
-        /// <summary>
-        /// 来店予定時間
-        /// </summary>
-        [Column("W_TIME")]
-        public string WTIME { get; set; }
-
-        /// <summary>
-        /// 納車区分名（引渡）
-        /// </summary>
-        //[Column("W_KJ_KMNM")]
-        //public string WKJKMNM { get; set; }
 
         /// <summary>
         /// お客様名カナ（姓）
@@ -487,12 +415,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KJ_TENTANMS")]
         public string KJTENTANMS { get; set; }
-
-        /// <summary>
-        /// カテゴリコード
-        /// </summary>
-        [Column("CD_SVKATEGR")]
-        public string CDSVKATEGR { get; set; }
 
         /// <summary>
         /// カテゴリ名称
@@ -757,18 +679,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_JISEKIST")]
         public string CD_JISEKIST { get; set; }
-
-        /// <summary>
-        /// 引取実績ステータス
-        /// </summary>
-        [Column("H_CD_JISEKIST")]
-        public string H_CD_JISEKIST { get; set; }
-
-        /// <summary>
-        /// 納車実績ステータス
-        /// </summary>
-        [Column("N_CD_JISEKIST")]
-        public string N_CD_JISEKIST { get; set; }
 
         /// <summary>
         /// ストールNo
