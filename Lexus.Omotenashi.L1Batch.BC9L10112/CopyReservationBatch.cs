@@ -53,14 +53,14 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
                 // サービスコンテキスト生成
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-                //今回バッチ起動日時として、SYSDATEを取得
-                DateTime newDtLastUpdate = l0ServiceContext.GetCopyBatchTargetTenpoService.GetSysDate();
-
                 // 販売店コード存在チェック
                 var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
 
                 // コンテキストに販売店コードを設定
                 l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
+
+                //今回バッチ起動日時として、SYSDATEを取得
+                DateTime newDtLastUpdate = l0ServiceContext.GetCopyBatchTargetTenpoService.GetSysDate();
 
                 //処理対象の会社コード、店舗コードのリストを取得
                 List<CopyBatchTargetTenpoModel> copyTargetList = l0ServiceContext.GetCopyBatchTargetTenpoService.GetCopyBatchTargetTenpo(FUNC_ID);
