@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 //利用販売店マスタ取得
-                DataTable date = this.DbContext.GetRiyouHanbaitenMasterRepository.Get_TVWL049M_all(hanbaitenCd, key);
+                DataTable date = this.DbContext.GetRiyouHanbaitenMasterRepository.Get_TVWL049M_key(hanbaitenCd, key);
 
                 //販売店コードの存在チェック
                 if (date == null)

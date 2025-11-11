@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICreateCopyReservationRepository _CreateCopyReservationRepository;
         private IZyuyoMemoRepository _ZyuyoMemoRepository;
         private IHanbaitenCheckerRepository _HanbaitenCheckerRepository;
-        private GetRiyouHanbaitenMasterRepository _GetRiyouHanbaitenMasterRepository;
+        private IGetRiyouHanbaitenMasterRepository _GetRiyouHanbaitenMasterRepository;
 
         #region テーブル
         private ITVWL101TRepository _TVWL101T;

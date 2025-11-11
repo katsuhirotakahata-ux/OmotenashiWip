@@ -11,6 +11,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="hanbaitenCd"></param>
         /// <param name="key"></param>
         /// <returns>取得対象カラム、設定値</returns>
-        DataTable Get_TVWL049M_all(string hanbaitenCd,string key);
+        DataTable Get_TVWL049M_key(string hanbaitenCd,string key);
     }
 }

@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="hanbaitenCd"></param>
         /// <param name="key"></param>
         /// <returns>取得対象カラム、設定値</returns>
-        public DataTable Get_TVWL049M_all(string hanbaitenCd, string key)
+        public DataTable Get_TVWL049M_key(string hanbaitenCd, string key)
         {
             DataTable dt = new DataTable();
             using (DbCommand command = this.Connection.CreateCommand())
