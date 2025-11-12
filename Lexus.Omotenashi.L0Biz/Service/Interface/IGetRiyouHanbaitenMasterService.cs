@@ -11,6 +11,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="hanbaitenCd">販売店コード</param>
         /// <param name="key">取得対象カラム</param>
         /// <returns>設定値</returns>
-        Dictionary<string, object> GetConfigValue(string hanbaitenCd, string key);
+        Dictionary<string, object> GetConfigValue(string key);
     }
 }

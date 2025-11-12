@@ -22,13 +22,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="hanbaitenCd">販売店コード</param>
         /// <param name="key">取得対象カラム</param>
         /// <returns>設定値</returns>
-        public Dictionary<string, object> GetConfigValue(string hanbaitenCd, string key)
+        public Dictionary<string, object> GetConfigValue(string key)
         {
-            Log.Info(string.Format(MethodBase.GetCurrentMethod().Name, "取得開始. hanbaitenCd:{0}, key:{1}", hanbaitenCd, key));
+            Log.Info(string.Format(MethodBase.GetCurrentMethod().Name, "取得開始. HanbaitenCd:{0}, key:{1}", this.ServiceContext.HanbaitenCd, key));
             try
             {
                 //利用販売店マスタ取得
-                DataTable date = this.DbContext.GetRiyouHanbaitenMasterRepository.Get_TVWL049M_key(hanbaitenCd, key);
+                DataTable date = this.DbContext.GetRiyouHanbaitenMasterRepository.Get_TVWL049M_key(key);
 
                 //販売店コードの存在チェック
                 if (date == null)
@@ -42,12 +42,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     result[col.ColumnName] = date.Rows[0][col];
                 }
-                Log.Info(string.Format(MethodBase.GetCurrentMethod().Name, "取得終了. hanbaitenCd:{0}, key:{1}", hanbaitenCd, key));
+                Log.Info(string.Format(MethodBase.GetCurrentMethod().Name, "取得終了. HanbaitenCd:{0}, key:{1}", this.ServiceContext.HanbaitenCd, key));
                 return result;
             }
             catch (Exception ex)
             {
-                Log.Error(string.Format(MethodBase.GetCurrentMethod().Name, "取得失敗. hanbaitenCd:{0}, key:{1}", hanbaitenCd, key + ex.Message));
+                Log.Error(string.Format(MethodBase.GetCurrentMethod().Name, "取得失敗. HanbaitenCd:{0}, key:{1}", this.ServiceContext.HanbaitenCd, key + ex.Message));
                 throw;
             }
 

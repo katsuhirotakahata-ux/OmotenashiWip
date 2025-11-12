@@ -86,8 +86,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 // コンテキストに販売店コードを設定
                 l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
 
-                // 実装イメージ(★★★このコメントは後で消す)
-                var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue(hanbaitenCd, "SFDCPASSWORD,CD_SFDCUSERID");
+                var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("SFDCPASSWORD,CD_SFDCUSERID");
 
                 string username = data["SFDCPASSWORD"].ToString();
                 string password = data["CD_SFDCUSERID"].ToString();
