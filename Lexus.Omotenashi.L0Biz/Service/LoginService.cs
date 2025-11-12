@@ -80,7 +80,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private string[] TenpoCodes
         {
-            get { return ConfigurationManager.AppSettings[TENPO_CODE].Split(','); }
+            get 
+            {
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+                Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_TENPO");
+
+                return data["CD_TENPO"].ToString().Split(','); 
+            }
         }
 
         /// <summary>
