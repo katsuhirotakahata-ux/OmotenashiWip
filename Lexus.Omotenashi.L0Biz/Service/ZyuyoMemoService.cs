@@ -389,7 +389,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (recordId != "")
                 {
-                    string JikiJDomain = ConfigurationManager.AppSettings["JikiJDomain"];
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+                    Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_JIKIJDOMAIN");
+                    string JikiJDomain = data["MJ_JIKIJDOMAIN"].ToString();
                     if (String.IsNullOrEmpty(JikiJDomain)) {
                         Log.Info(string.Format("GetReservationBatchEnd. No JikiJDomain"));
                         return null;
