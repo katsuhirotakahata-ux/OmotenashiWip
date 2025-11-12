@@ -62,7 +62,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private string GetKaisyaCode(string dealer)
         {
-            foreach (string kaisyaDealer in ConfigurationManager.AppSettings[KAISYA_CODE].Split(','))
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+            Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_KAISYA");
+            foreach (string kaisyaDealer in data["CD_KAISYA"].ToString().Split(','))
             {
                 var t = kaisyaDealer.Split('@');
                 if (t.Length == 2 && t[1] == dealer)
