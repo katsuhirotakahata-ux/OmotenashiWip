@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
 
@@ -1714,7 +1715,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             int ret = 0;
-            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+            string ltcValue = data["CD_LTCFLG"].ToString();
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');

@@ -1505,7 +1505,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private int UpdateLtcFlg()
         {
             int ret = 0;
-            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            var data = l0ServiceContext. GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+            string ltcValue = data["CD_LTCFLG"].ToString();
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');

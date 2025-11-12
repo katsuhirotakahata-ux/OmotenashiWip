@@ -265,7 +265,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateLtcFlg(TVWL101TDTO dto)
         {
             int ret = 0;
-            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+            var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+            string ltcValue = data["CD_LTCFLG"].ToString();
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');
