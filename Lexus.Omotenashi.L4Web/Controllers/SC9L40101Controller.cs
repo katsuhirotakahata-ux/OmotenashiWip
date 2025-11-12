@@ -106,7 +106,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         public ActionResult Index(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
-            cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             this.Model.IsLexus = new L0ServiceContext(FuncId, cdHanbaiten).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
             this.Model.PushUserId = FuncId + "@" + cdKaisya + cdTenpo;
             this.Model.CdKaisya = cdKaisya;
@@ -130,7 +129,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             Log.Trace(string.Format("LoadVehicleList  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
-            cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40101Model();
             
@@ -156,7 +154,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             Log.Trace(string.Format("LoadAndon  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
-            cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40101Model();
             
@@ -187,7 +184,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
-            cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             var model = new SC9L40101Model();
 
@@ -215,7 +211,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, rttId:{3}, cdStatus:{4}, cdSyain:{5}, cdHanbaiten:{6}", cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain, cdHanbaiten));
             var watch = Stopwatch.StartNew();
-            cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             string msg = SUCCESS_MESSAGE;
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
             l0Context.SetCdHanbaitenFunc(() => cdHanbaiten);
@@ -254,7 +249,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             int workerNumber = 0;
             try
             {
-                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
                 CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
                 var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
@@ -285,7 +279,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             int washWaitTime = 0;
             try
             {
-                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, cdHanbaiten);
                 washWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
             }
