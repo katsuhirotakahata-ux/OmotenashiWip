@@ -120,87 +120,60 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 重要メモ情報を取得
+        /// 重要メモ情報取得SQLを生成
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdDcstmr">基幹顧客ID</param>
-        /// <returns>顧客車両情報</returns>
-        public List<ZyuyoMemoDTO> GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
+        /// <returns>重要メモ情報取得SQL</returns>
+        public string GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
         {
-            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL Begin ****************"));
-            var list = new List<ZyuyoMemoDTO>();
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_ZYUYOMEM");
-                sql.AppendLine("     , MJ_ZYUYOMEM");
-                sql.AppendLine("     , DD_JYMTKYMD");
-                sql.AppendLine("  FROM TBTEC00G");
-                sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
-                sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
-                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
-                command.CommandText = sql.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_KAISYA", cdKaisya);
-                command.Add(":CD_OKYAKU", cdDcstmr);
-                var dt = new DataTable();
-                this.Fill(dt, command);
-                if (dt.Rows.Count > 0)
-                {
-                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
-                }
-            }
-            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL success ****************"));
-            return list;
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT CD_ZYUYOMEM");
+            sql.AppendLine("     , MJ_ZYUYOMEM");
+            sql.AppendLine("     , DD_JYMTKYMD");
+            sql.AppendLine("  FROM TBTEC00G");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
+            sql.AppendLine("   ORDER BY DT_KOSIN DESC");
+
+            // SQLパラメータ置換
+            sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
+            sql.Replace(":CD_OKYAKU", $"'{cdDcstmr}'");
+
+            return sql.ToString();
         }
 
         /// <summary>
-        /// 重要メモ情報を取得
+        /// 重要メモ情報取得SQLを生成
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
         /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
         /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
-        /// <returns>重要メモ情報</returns>
-        public List<ZyuyoMemoDTO> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        /// <returns>重要メモ情報取得SQL</returns>
+        public string GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
-            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************"));
-            var list = new List<ZyuyoMemoDTO>();
-            var dt = new DataTable();
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_ZYUYOMEM");
-                sql.AppendLine("     , MJ_ZYUYOMEM");
-                sql.AppendLine("     , DD_JYMTKYMD");
-                sql.AppendLine("  FROM TBTLC41G");
-                sql.AppendLine(" WHERE CD_HANBAITEN = :CD_HANBAITEN");
-                sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
-                sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
-                sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
-                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
-                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
-                command.CommandText = sql.ToString();
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                command.Add(":CD_KAISYA", cdKaisya);
-                command.Add(":CD_NORIKUSI", cdNorikusi);
-                command.Add(":KB_NOSYASYU", kbNosyasyu);
-                command.Add(":CD_NOGYOTAI", cdNogyotai);
-                command.Add(":NO_NOSEIRI", noNoseiri);
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT CD_ZYUYOMEM");
+            sql.AppendLine("     , MJ_ZYUYOMEM");
+            sql.AppendLine("     , DD_JYMTKYMD");
+            sql.AppendLine("  FROM TBTLC41G");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
+            sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+            sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+            sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+            sql.AppendLine("   ORDER BY DT_KOSIN DESC");
 
-                this.Fill(dt, command);
+            // SQLパラメータ置換
+            sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
+            sql.Replace(":CD_NORIKUSI", $"'{cdNorikusi}'");
+            sql.Replace(":KB_NOSYASYU", $"'{kbNosyasyu}'");
+            sql.Replace(":CD_NOGYOTAI", $"'{cdNogyotai}'");
+            sql.Replace(":NO_NOSEIRI", $"'{noNoseiri}'");
 
-            }
-
-            if (dt.Rows.Count > 0)
-            {
-                CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            }
-            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
-            return list;
+            return sql.ToString();
         }
 
 

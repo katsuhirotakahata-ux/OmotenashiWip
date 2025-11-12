@@ -1,16 +1,26 @@
-﻿using Lexus.Omotenashi.Common.Constant;
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.UI.WebControls;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using ZXing;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -56,6 +66,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public const string OUT_NO_TIME = "----";
 
+        #endregion
+
+        #region 列挙体
+        private enum RetDataTypes
+        {
+            String,
+            DataTable
+        }
         #endregion
 
         #region 公開関数
@@ -906,6 +924,180 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return model;
         }
+
+        /// <summary>
+		/// 腹持ちDB更新処理
+		/// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>
+        /// true ：更新成功／更新なし（おもてなし客） <br />
+        /// false：更新失敗
+        /// </returns>
+        public bool Ai21ImportDBUpdate(string kaisyaCd, decimal cstmrCd)
+        {
+            try
+            {
+                // 基幹顧客IDの有無判定結果と基幹顧客IDを取得
+                var isDcstmr = this.DbContext.PurposeRepository.IsDcstmr(kaisyaCd, cstmrCd);
+
+                // 予約登録対象顧客IDに紐づくおもてなし_顧客基本テーブルの基幹顧客IDが存在しない場合（おもてなし客）は更新なし
+                if (!isDcstmr.res)
+                {
+                    return true;
+                }
+
+                // ログイン中の販売店コードが取得できない場合はエラー
+                if (string.IsNullOrEmpty(this.DbContext.HanbaitenCd) || this.DbContext.HanbaitenCd == "*****")
+                {
+                    throw new Exception("対象販売店コード取得エラー");
+                }
+
+                #region 取得対象テーブル情報の取得
+                // ai客の判定結果を取得
+                string isAiKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsAiKyaku(kaisyaCd, isDcstmr.cdDcstmr);
+                DataTable dtAiKyaku = (DataTable)GetFuriwakeData(isAiKyakuSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                bool isAiKyaku = dtAiKyaku.Rows.Count > 0;
+
+                // J客の判定結果を取得
+                string isJKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsJKyaku(kaisyaCd, isDcstmr.cdDcstmr);
+                DataTable dtJKyaku = (DataTable)GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                bool isJKyaku = dtJKyaku.Rows.Count > 0;
+
+                // ai21レプリカDBの顧客基本DB（ai客）または顧客管理DB（J客）にデータなしの場合はエラー
+                if (!isAiKyaku && !isJKyaku)
+                {
+                    throw new Exception("テーブルグループConfig定義なし");
+                }
+
+                // テーブルIDリスト定義の取得
+                string raw = ConfigurationManager.AppSettings["TBL_GROUP_AI_J_KYAKU"];
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    throw new Exception("テーブルグループConfig定義なし");
+                }
+
+                // 車両基本の有無判定結果を取得
+                string isExistVehicleInfoSql = this.DbContext.PurposeRepository.CreateSqlForIsExistVehicleInfo(kaisyaCd, isDcstmr.cdDcstmr);
+                DataTable dtVehicleInfo = (DataTable)GetFuriwakeData(isExistVehicleInfoSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0;
+
+                // 取得対象テーブル設定時のスキップ対象を設定
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
+                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M" };
+
+                // 取得対象テーブルの設定
+                List<string> results = new List<string>();
+                HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                string[] tokens = raw.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                foreach (string token in tokens)
+                {
+                    string t = token == null ? string.Empty : token.Trim();
+                    // トリム結果がブランクならスキップ
+                    if (t.Length == 0)
+                    {
+                        continue;
+                    }
+                    // 基幹顧客IDに紐づく車両基本DBデータが存在しない場合は対象テーブルをスキップ
+                    if (!isExistVehicleInfo && skipTgtTbl_VehicleInfo.Contains(t))
+                    {
+                        continue;
+                    }
+                    // ai客の場合はJ客の対象テーブルをスキップ
+                    if ((isAiKyaku && !isJKyaku) && skipTgtTbl_AiKyaku.Contains(t))
+                    {
+                        continue;
+                    }
+                    // J客の場合はai客の対象テーブルをスキップ
+                    if ((!isAiKyaku && isJKyaku) && skipTgtTbl_JKyaku.Contains(t))
+                    {
+                        continue;
+                    }
+                    // 取得対象テーブルとして追加
+                    if (seen.Add(t))
+                    {
+                        results.Add(t);
+                    }
+                }
+
+                // 取得対象テーブルが設定されていない場合はエラー
+                if (results.Count == 0)
+                {
+                    throw new Exception("テーブルグループConfig定義なし");
+                }
+                #endregion
+
+                // ai21レプリカDB更新日時取得
+                string getMjDtTargetSql = this.DbContext.PurposeRepository.CreateSqlForGetMjDtTarget();
+                var arrMjDtTarget = JArray.Parse((string)GetFuriwakeData(getMjDtTargetSql, RetDataTypes.String).GetAwaiter().GetResult());
+                if (arrMjDtTarget.Count < 0)
+                {
+                    throw new Exception("ai21レプリカDB更新日時取得失敗");
+                }
+                string mjDtTarget = arrMjDtTarget[0]["mj_dttarget"].ToString();
+
+                // 顧客IDに紐づくおもてなし_車両基本データを取得
+                List< TVWL011TDTO > tVWL011Ts = new List< TVWL011TDTO >();
+                tVWL011Ts = this.DbContext.PurposeRepository.GetVehicleInfo(kaisyaCd, cstmrCd);
+
+                #region トランザクション
+                using (var transaction = DbContext.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        foreach (string tableId in results)
+                        {
+                            // 取得対象テーブルIDに対応する抽出SQLを生成
+                            string selectSql = this.DbContext.PurposeRepository.CreateSqlForGetTableData(tableId, kaisyaCd, isDcstmr.cdDcstmr, tVWL011Ts, mjDtTarget);
+                            if (string.IsNullOrEmpty(selectSql))
+                            {
+                                throw new Exception("抽出SQL生成失敗");
+                            }
+
+                            // ふりわけくんAPIの実行
+                            string furiwakeResData = (string)GetFuriwakeData(selectSql, RetDataTypes.String).GetAwaiter().GetResult();
+
+                            // 主キー情報の取得
+                            string pkConfig = tableId + ".PK";
+                            string tablePk = ConfigurationManager.AppSettings[pkConfig];
+                            if (string.IsNullOrWhiteSpace(tablePk))
+                            {
+                                throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
+                            }
+
+                            // SQL(MERGE)文動的生成
+                            string mergeSql = createMergeSql(tableId, furiwakeResData, tablePk);
+
+                            // 腹持ちDBデータ登録
+                            try
+                            {
+                                this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+                            }
+                            catch (Exception)
+                            {
+                                throw new Exception("腹持ちテーブル取込エラー");
+                            }
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+
+                    transaction.Commit();
+                }
+                #endregion
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Trace(ex.Message);
+                return false;
+            }
+        }
         #endregion
 
         #region 非公開関数
@@ -1614,6 +1806,152 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
             return ret;
+        }
+
+        /// <summary>
+        /// ふりわけくんAPIの実行
+        /// </summary>
+        /// <param name="sqlText">SQLテキスト</param>
+        /// <param name="type">返却するデータ種別</param>
+        /// <returns>引数で指定したデータ種別</returns>
+        private async Task<object> GetFuriwakeData(string sqlText, RetDataTypes type)
+        {
+            // サービス処理を呼び出し
+            IC9L09914Service furiwakeService = new IC9L09914Service(new AppSettingsProvider(), new HttpClient());
+            // リクエスト内容を作成
+            IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.DbContext.HanbaitenCd
+            };
+            // レスポンス用の値を作成
+            IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+            // 失敗時はエラーを出力
+            if (!(furiwakeResponse.StatusCode == int.Parse(HttpStatusCode.OK.ToString())))
+            {
+                throw new Exception("ふりわけくんデータ取得API失敗");
+            }
+
+            // 配列の準備
+            DataTable dt = new DataTable();
+
+            // 引数で指定したデータ種別に加工
+            switch (type)
+            {
+                case RetDataTypes.DataTable:
+                    // 配列の準備
+                    dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
+                    return dt;
+                case RetDataTypes.String:
+                default:
+                    return furiwakeResponse.Data;
+            }
+        }
+
+        /// <summary>
+		/// SQL(MERGE)文動的生成
+		/// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="furiwakeResData">ふりわけくんAPIレスポンスデータ</param>
+        /// <param name="tablePk">テーブルのプライマリキー</param>
+        /// <returns>テーブルデータ更新SQL</returns>
+		private string createMergeSql(string tableId, string furiwakeResData, string tablePk)
+        {
+            List<string> columnNames = getColumnNames(furiwakeResData);
+            DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResData);
+
+            List<string> pkList = new List<string>();
+            HashSet<string> pkSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            string[] tokens = tablePk.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < tokens.Length; i++)
+            {
+                string t = tokens[i] == null ? string.Empty : tokens[i].Trim();
+                if (t.Length == 0) continue;
+                if (pkSeen.Add(t)) pkList.Add(t);
+            }
+
+            // ON 句
+            StringBuilder on = new StringBuilder();
+            for (int i = 0; i < pkList.Count; i++)
+            {
+                if (i > 0) on.Append(" AND ");
+                on.Append("main.").Append(pkList[i]).Append(" = wk.").Append(pkList[i]);
+            }
+
+            // SET句
+            StringBuilder set = new StringBuilder();
+            bool firstSet = true;
+            for (int i = 0; i < columnNames.Count; i++)
+            {
+                string col = columnNames[i];
+                if (IsPrimaryKey(pkList, col)) continue;
+                if (!firstSet) set.Append(", ");
+                set.Append("main.").Append(col).Append(" = wk.").Append(col);
+                firstSet = false;
+            }
+
+            // INSERT / VALUES 句
+            StringBuilder insertCols = new StringBuilder();
+            StringBuilder insertVals = new StringBuilder();
+            for (int i = 0; i < columnNames.Count; i++)
+            {
+                if (i > 0) { insertCols.Append(", "); insertVals.Append(", "); }
+                insertCols.Append(columnNames[i]);
+                insertVals.Append("wk.").Append(columnNames[i]);
+            }
+
+            StringBuilder sql = new StringBuilder();
+            sql.Append("MERGE INTO ").Append(tableId).AppendLine(" main");
+            sql.Append(" USING ").Append(dt).AppendLine(" wk");
+            sql.Append(" ON (").Append(on.ToString()).AppendLine(")");
+            sql.AppendLine(" WHEN MATCHED THEN");
+            sql.Append(" UPDATE SET").AppendLine();
+            sql.Append("  ").AppendLine(set.ToString());
+            sql.AppendLine(" WHEN NOT MATCHED THEN");
+            sql.Append(" INSERT (").Append(insertCols.ToString()).AppendLine(")");
+            sql.Append(" VALUES (").Append(insertVals.ToString()).AppendLine(")");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+		/// APIレスポンスからColumn名を抽出
+		/// </summary>
+        /// <param name="furiwakeResData">ふりわけくんAPIレスポンスデータ</param>
+        /// <returns>Column名</returns>
+		private List<string> getColumnNames(string furiwakeResData)
+        {
+            JArray rows = JArray.Parse(furiwakeResData);
+            JObject first = rows[0] as JObject;
+
+            List<string> columnNames = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (JProperty p in first.Properties())
+            {
+                string name = p.Name == null ? string.Empty : p.Name.Trim();
+                if (name.Length == 0) continue;
+                if (seen.Add(name)) columnNames.Add(name);
+            }
+
+            return columnNames;
+        }
+
+        /// <summary>
+		/// プライマリキー判定
+		/// </summary>
+        /// <param name="pkList">プライマリキーリスト</param>
+        /// <param name="columnName">カラム名</param>
+        /// <returns>Column名</returns>
+        private bool IsPrimaryKey(IList<string> pkList, string columnName)
+        {
+            for (int i = 0; i < pkList.Count; i++)
+            {
+                if (string.Equals(pkList[i], columnName, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
         }
         #endregion
     }

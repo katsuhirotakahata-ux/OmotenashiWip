@@ -177,5 +177,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>洗車区分判定モデル</returns>
         SenshaKbModel CheckKbSensha(string kaisyaCd, string tenpoCd, decimal cdRtt, string kbSensha = "Unspecified");
 
+        /// <summary>
+		/// 腹持ちDB更新処理
+		/// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>
+        /// true ：更新成功／更新なし（おもてなし客） <br />
+        /// false：更新失敗
+        /// </returns>
+        bool Ai21ImportDBUpdate(string kaisyaCd, decimal cstmrCd);
     }
 }

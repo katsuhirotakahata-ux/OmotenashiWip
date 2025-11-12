@@ -1,19 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
 using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Runtime.Remoting.Contexts;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Web;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.SfApi;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0Biz.SfApi;
-using System.Net;
-using System.ServiceModel;
-using Lexus.Omotenashi.Common.Constant;
-using System.Configuration;
-using System.Runtime.Remoting.Contexts;
-using System.Linq;
+using Newtonsoft.Json;
+using Lexus.Omotenashi.Common.DbUtil;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -23,6 +30,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+
+        #region 列挙体
+        /// <summary>
+        /// 出力ログ切替フラグ
+        /// </summary>
+        private enum LogFlgs
+        {
+            Id,
+            No
+        }
+        #endregion
+
+        #region 非公開定数
+        /// <summary>	
+        /// DB更新対象テーブル名	
+        /// </summary>	
+        private const string UPDATE_DB = "TBTEC00G,TBTLC41G";
+        #endregion
 
         /// <summary>
         /// 顧客車両情報を取得する
@@ -57,12 +82,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr)){
                 ZyuyoMemoList = GetZyuyoMemoListById(cdKaisya, customerCar.CdDcstmr);
+                // ふりわけくんバッチ実行
+                RunFuriwakePeriodicBatch();
             }
             else
             {
                 if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri!=null)
                 {
                     ZyuyoMemoList = GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                    // ふりわけくんバッチ実行
+                    RunFuriwakePeriodicBatch();
                 }
             }
             return ZyuyoMemoList;
@@ -106,7 +135,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListById(string cdKaisya, string cdDcstmr)
         {
-            List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr);
+            List<ZyuyoMemoDTO> dtoList = GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr), LogFlgs.Id).GetAwaiter().GetResult();
             List <ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList != null && dtoList.Count > 0)
             {
@@ -126,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
-            List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri);
+            List<ZyuyoMemoDTO> dtoList = GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri), LogFlgs.No).GetAwaiter().GetResult();
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList!=null&&dtoList.Count > 0)
             {
@@ -485,6 +514,87 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return model.MjZyuyoMem;
+        }
+
+        /// <summary>
+        /// ふりわけくんAPIの実行
+        /// </summary>
+        /// <param name="sqlText">SQLテキスト</param>
+        /// <param name="logFlg">出力ログ切替フラグ</param>
+        /// <returns>重要メモ情報</returns>
+        private async Task<List<ZyuyoMemoDTO>> GetFuriwakeData(string sqlText, LogFlgs logFlg)
+        {
+            // 出力ログ設定
+            string sLogStr = string.Empty;
+            string eLogStr = string.Empty;
+            if (logFlg == LogFlgs.Id)
+            {
+                sLogStr = string.Format("★6：get GetZyuyoMemoList SQL Begin ****************");
+                eLogStr = string.Format("★6：get GetZyuyoMemoList SQL Success ****************");
+            }
+            else if (logFlg == LogFlgs.No)
+            {
+                sLogStr = string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************");
+                eLogStr = string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************");
+            }
+
+            // 開始ログ出力
+            Log.Trace(sLogStr);
+
+            // サービス処理を呼び出し
+            IC9L09914Service furiwakeService = new IC9L09914Service(new AppSettingsProvider(), new HttpClient());
+            // リクエスト内容を作成
+            IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.DbContext.HanbaitenCd
+            };
+            // レスポンス用の値を作成
+            IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+            // 失敗時はエラーを出力
+            if (!(furiwakeResponse.StatusCode == int.Parse(HttpStatusCode.OK.ToString())))
+            {
+                throw new Exception("ふりわけくんデータ取得API失敗");
+            }
+            // 配列の準備
+            var list = new List<ZyuyoMemoDTO>();
+            DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
+            // 重要メモ情報が存在する場合は返却
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+
+            // 終了ログ出力
+            Log.Trace(eLogStr);
+
+            return list;
+        }
+
+        /// <summary>
+        /// ふりわけくんバッチ実行
+        /// </summary>
+        /// <remarks>
+        /// 腹持ちDBの重要メモDB（TBTEC00G）、登録NOのみ客重要メモDB（TBTLC41G）を更新する
+        /// </remarks>
+        private void RunFuriwakePeriodicBatch()
+        {
+            // configから設定値を取得
+            string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
+
+            // ふりわけくんバッチを非同期実行
+            _ = Task.Run(() =>
+            {
+                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
+                Process proc = new Process();
+                proc.StartInfo.FileName = furiwakeKunPath;
+                proc.StartInfo.Arguments = "--dlr=" + this.DbContext.HanbaitenCd + " " + "--tbl=" + UPDATE_DB;
+                proc.StartInfo.UseShellExecute = false;
+                proc.StartInfo.CreateNoWindow = true;
+                proc.Start();
+                proc.WaitForExit();
+                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
+            });
         }
     }
 }
