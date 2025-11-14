@@ -200,10 +200,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
         #endregion
 
-        /// <summary>
-        /// ai21運用情報連携取得IF-URL取得キー
-        /// </summary>
-        private const string IC9L09913_URL_KEY = "URL_IC9L09913";
+        ///// <summary>
+        ///// ai21運用情報連携取得IF-URL取得キー
+        ///// </summary>
+        //private const string IC9L09913_URL_KEY = "URL_IC9L09913";
 
         #endregion
 
@@ -279,36 +279,36 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
-                try
-                {
-                    // ai21稼働時間外チェック
-                    // ai21運用情報連携取得IFにPOST送信して結果を得る
-                    string url = ConfigurationManager.AppSettings[IC9L09913_URL_KEY];
-                    byte[] responseData = null;
-                    using (WebClient webClient = new WebClient())
-                    {
-                        responseData = webClient.UploadValues(url, new NameValueCollection());
-                    }
+                //try
+                //{
+                //    // ai21稼働時間外チェック
+                //    // ai21運用情報連携取得IFにPOST送信して結果を得る
+                //    string url = ConfigurationManager.AppSettings[IC9L09913_URL_KEY];
+                //    byte[] responseData = null;
+                //    using (WebClient webClient = new WebClient())
+                //    {
+                //        responseData = webClient.UploadValues(url, new NameValueCollection());
+                //    }
 
-                    string isAi21Usable = Encoding.UTF8.GetString(responseData);
+                //    string isAi21Usable = Encoding.UTF8.GetString(responseData);
 
-                    // ai21稼働時間外の場合、システムエラーとして処理を終了する
-                    if (L0Constant.IC9L09913Const.AI21_UNAVAILABLE == isAi21Usable)
-                    {
-                        throw new WebServiceAi21Exception(ResultCode_SystemError, "ai21稼働時間外エラー");
-                    }
-                }
-                catch (WebServiceAi21Exception)
-                {
-                    // ai21稼働時間外エラーの場合は例外をそのままスローし、大元のcatch文で処理する
-                    throw;
-                }
-                catch (Exception e)
-                {
-                    // 通信エラーなど、例外が発生した場合は処理継続
-                    Log.Info(e.Message);
-                    Log.Info(e.StackTrace);
-                }
+                //    // ai21稼働時間外の場合、システムエラーとして処理を終了する
+                //    if (L0Constant.IC9L09913Const.AI21_UNAVAILABLE == isAi21Usable)
+                //    {
+                //        throw new WebServiceAi21Exception(ResultCode_SystemError, "ai21稼働時間外エラー");
+                //    }
+                //}
+                //catch (WebServiceAi21Exception)
+                //{
+                //    // ai21稼働時間外エラーの場合は例外をそのままスローし、大元のcatch文で処理する
+                //    throw;
+                //}
+                //catch (Exception e)
+                //{
+                //    // 通信エラーなど、例外が発生した場合は処理継続
+                //    Log.Info(e.Message);
+                //    Log.Info(e.StackTrace);
+                //}
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
