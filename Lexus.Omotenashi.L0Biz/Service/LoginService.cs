@@ -78,15 +78,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 店舗コードを取得します。
         /// </summary>
-        private string[] TenpoCodes
+        private string[] TenpoCodes(string CdHanbaiten)
         {
-            get 
-            {
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
-                Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_TENPO");
 
-                return data["CD_TENPO"].ToString().Split(','); 
-            }
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, CdHanbaiten);
+            return l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigTenpoValue();
+
         }
 
         /// <summary>
@@ -131,7 +128,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             LoginDTO dto = this.DbContext.AtscLogin.Authenticate(splited[0], kaisyaCode);
-            if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
+            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
             {
                 return null;
             }
@@ -172,7 +169,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             LoginDTO dto = this.DbContext.DummyLogin.Authenticate(splited[0], splited[1], password);
-            if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
+
+            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
             {
                 return null;
             }
@@ -240,7 +238,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             LoginDTO dto = this.DbContext.AtscLogin.GetUserInfo(splited[0], kaisyaCode);
-            if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
+            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
             {
                 return null;
             }
@@ -281,7 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             LoginDTO dto = this.DbContext.DummyLogin.GetUserInfo(splited[0], splited[1]);
-            if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
+            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
             {
                 return null;
             }
