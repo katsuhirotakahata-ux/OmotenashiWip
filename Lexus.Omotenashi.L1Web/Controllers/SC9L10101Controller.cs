@@ -81,9 +81,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Model.MaxDateOverMessage = string.Format(Message[Msg.MSG10101005], maxDate);
 
                 // 設定値マスタからカレンダー過去日付選択不可期間
-                this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
+                this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                     L0Constant.TVWL003MConst.L0.CalendarNotSelectDate.CdSetting,
                                                     "3");
+                this.Model.CdHanbaiten = UserInfo.CdHanbaiten;
             }
 
             return View(this.Model);
