@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Lexus.Omotenashi.L0Biz.Models;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -16,7 +17,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 利用店舗マスタから店舗コードを取得
         /// </summary>
-        /// <returns>店舗コード群</returns>
+        /// <returns>店舗コード</returns>
         string[] GetConfigTenpoValue();
     }
 }

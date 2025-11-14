@@ -1,4 +1,6 @@
-﻿using System.Data;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Collections.Generic;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -15,7 +17,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 利用店舗マスタから店舗コードを取得
         /// </summary>
-        /// <returns>店舗コード群</returns>
+        /// <returns>店舗コード</returns>
         DataTable Get_TVWL050M_Tenpo();
     }
 }

@@ -1,7 +1,9 @@
 ﻿using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -56,7 +58,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 利用店舗マスタから店舗コードを取得
         /// </summary>
-        /// <returns>店舗コード群</returns>
+        /// <returns>店舗コード</returns>
         public string[] GetConfigTenpoValue()
         {
             Log.Info(string.Format(MethodBase.GetCurrentMethod().Name, "取得開始. HanbaitenCd:{0}, key:{1}", this.ServiceContext.HanbaitenCd));
