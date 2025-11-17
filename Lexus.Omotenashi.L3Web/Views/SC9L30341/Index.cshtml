@@ -31,7 +31,7 @@
     @Html.Js("~/Scripts/SC9L00254.js")
     @Html.Js("~/Scripts/SC9L00254PopUp.js")
 
-    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    <script>var PUSH_SERVER_IP = "@ViewBag.commonSvName";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
     @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")

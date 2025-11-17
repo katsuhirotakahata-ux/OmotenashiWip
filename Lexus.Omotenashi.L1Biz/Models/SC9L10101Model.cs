@@ -137,5 +137,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 販売店コード
         /// </summary>
         public string CdHanbaiten { get; set; }
+
+        /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
     }
 }

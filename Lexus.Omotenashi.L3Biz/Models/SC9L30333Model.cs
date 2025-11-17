@@ -58,6 +58,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool ShowOutButton { get; set; }
 
         /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30333Model()

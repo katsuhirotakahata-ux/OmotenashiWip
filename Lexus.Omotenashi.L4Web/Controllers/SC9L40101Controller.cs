@@ -112,6 +112,9 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             this.Model.CdTenpo = cdTenpo;
             this.Model.CdSyain = string.Format("{0, -6}", cdSyain);
             this.Model.CdHanbaiten = cdHanbaiten;
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
+            var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
+            this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
 
             return View(Model);
         }

@@ -173,6 +173,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 予約候補リスト
         /// </summary>
         public List<OptionReservationDTO> OptionReservationList { get; set; }
+
+        /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
         #endregion
 
         #region 公開関数

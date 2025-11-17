@@ -151,9 +151,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //洗車管理機能有無の情報取得
                 cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
                 model.WashManage = cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
-                
+
                 //SCスタッフ表示区分取得
                 model.KbShowSC = Context.SC9L30333.GetKbShowSc(cp);
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
+                var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
+                this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
+
 
                 return View(model);
             }

@@ -69,6 +69,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string WashManage { get; set; }
 
+        /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
+
 
         /// <summary>
         /// コンストラクタ
