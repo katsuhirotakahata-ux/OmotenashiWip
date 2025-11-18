@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 
 			foreach (var row in deltaData)
 			{
-				var (operationType, timestamp, columns) = ParseJsonRow(row);
+				var (operationType, timestamp, columns) = ParseJsonRow(row, tableId);
 				var sql = GenerateSql(operationType, tableId, columns, row, primaryKeys, tmJikko, tmTorikomi, cdHanbaiten);
 				list.Add(new SqlBuildResult(sql, timestamp));
 			}
@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 		/// <summary>
 		/// JSONの行データをパースして操作タイプ、タイムスタンプ、カラムデータを抽出
 		/// </summary>
-		private static (string operationType, DateTime? timestamp, Dictionary<string, JsonElement> columns) ParseJsonRow(JsonElement row)
+		private static (string operationType, DateTime? timestamp, Dictionary<string, JsonElement> columns) ParseJsonRow(JsonElement row, string tableId)
 		{
 			string operationType = row.GetProperty("optype").GetString().Trim().ToUpperInvariant();
 
@@ -67,10 +67,12 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 			if (row.TryGetProperty("timestamp", out var timestampElement) && DateTime.TryParse(timestampElement.GetString(), out var parsedTimestamp))
 				timestamp = parsedTimestamp;
 
+			var importColumns = GetImportColumnsFromConfig(tableId);
 			var columns = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
 			foreach (var property in row.EnumerateObject())
 			{
 				if (MetaKeys.Contains(property.Name)) continue;
+				if (importColumns.Count > 0 && !importColumns.Contains(property.Name.ToUpperInvariant())) continue;
 				columns[property.Name] = property.Value;
 			}
 
@@ -177,6 +179,23 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 		}
 
 		/// <summary>
+		/// 設定ファイルから取込カラム情報を取得
+		/// </summary>
+		private static HashSet<string> GetImportColumnsFromConfig(string tableId)
+		{
+			var configKey = tableId + ".COLUMN";
+			var csvValue = ConfigurationManager.AppSettings[configKey];
+			if (string.IsNullOrWhiteSpace(csvValue))
+				return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+			return new HashSet<string>(
+				csvValue.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+					   .Select(columnName => columnName.Trim().ToUpperInvariant())
+					   .Where(columnName => columnName.Length > 0),
+				StringComparer.OrdinalIgnoreCase);
+		}
+
+		/// <summary>
 		/// WHERE句を構築
 		/// </summary>
 		private static string BuildWhereClause(IReadOnlyList<string> primaryKeysWithShop, Dictionary<string, JsonElement> columns, JsonElement? row, string cdHanbaiten)
@@ -232,8 +251,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 
 				case JsonValueKind.String:
 					var stringValue = jsonElement.GetString();
-					// 日付形式の場合、ナノ秒部分を削除
-					if (DateTime.TryParse(stringValue, out var dateTime))
+					// 日付形式の場合のみ、ナノ秒部分を削除して日付変換
+					if (IsDateTimeFormat(stringValue) && DateTime.TryParse(stringValue, out var dateTime))
 					{
 						return ToLiteral(dateTime);
 					}
@@ -258,6 +277,14 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 		private static string ToLiteral(string stringValue)
 		{
 			return "'" + stringValue.Replace("'", "''") + "'";
+		}
+
+		/// <summary>
+		/// 文字列が日付形式かどうかを判定
+		/// </summary>
+		private static bool IsDateTimeFormat(string value)
+		{
+			return value.Contains("-") && (value.Contains(":") || value.Length >= 10);
 		}
 
 

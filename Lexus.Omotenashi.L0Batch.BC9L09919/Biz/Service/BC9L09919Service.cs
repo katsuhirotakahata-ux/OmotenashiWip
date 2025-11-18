@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Collections.Generic;
 using System.Linq;
@@ -114,11 +114,14 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 			try
 			{
 				var certPath = config["AZURE_CERTIFICATE_PATH"];
-				var cert = new X509Certificate2(certPath);
+				var certPassword = ConfigurationManager.AppSettings["AZURE_CERTIFICATE_PASSWORD"];
+				var cert = new X509Certificate2(certPath, certPassword, X509KeyStorageFlags.MachineKeySet | X509KeyStorageFlags.Exportable);
+
 				return new ClientCertificateCredential(config["AZURE_TENANT_ID"], config["AZURE_CLIENT_ID"], cert);
 			}
-			catch
+			catch (Exception ex)
 			{
+				Log.Info(ex.Message);
 				throw new BC9L09919Exception(Constant.EXIT_CODE.AZURE_AUTH_ERR, "Azure認証エラー");
 			}
 		}
@@ -130,11 +133,12 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		{
 			try
 			{
-				var scopes = new[] { config["REST_API_ID"] + "./default" };
+				var scopes = new[] { config["REST_API_ID"] + "/.default" };
 				return await credential.GetTokenAsync(new TokenRequestContext(scopes));
 			}
-			catch
+			catch (Exception ex)
 			{
+				Log.Info(ex.Message);
 				throw new BC9L09919Exception(Constant.EXIT_CODE.AZURE_AUTH_ERR, "Azure認証エラー");
 			}
 		}
@@ -279,7 +283,8 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 
 				if (string.IsNullOrWhiteSpace(raw))
 				{
-					if (key == "TBL_GROUP_ALL") {
+					if (key == "TBL_GROUP_ALL")
+					{
 						throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_TBL_ERR, "取込対象テーブル定義なし");
 					}
 					throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_TBLG_ERR, "テーブルグループConfig定義なし");
@@ -308,14 +313,20 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		/// </summary>
 		public DateTime getTargetTime(string dealerCode, string tableId, Dictionary<string, string> config)
 		{
+			try
+			{
+				string lastImport = DbContext.BC9L09919Repository.SelectTargetTimeFromTVWL048M(dealerCode, IMPORT_FUNC_ID, tableId);
 
-			string lastImport = DbContext.BC9L09919Repository.SelectTargetTimeFromTVWL048M(dealerCode, IMPORT_FUNC_ID, tableId);
+				DateTime dtLastImport = DateTime.Parse(lastImport);
 
-			DateTime dtLastImport = DateTime.Parse(lastImport);
+				DateTime result = dtLastImport.AddMinutes(-int.Parse(config["DUP_FETCH_MINUTES"]));
 
-			DateTime result = dtLastImport.AddMinutes(-int.Parse(config["DUP_FETCH_MINUTES"]));
-
-			return result;
+				return result;
+			}
+			catch
+			{
+				throw new BC9L09919Exception(Constant.EXIT_CODE.NO_CONFIG_LAST_IMPORT_ERR, dealerCode + "." + tableId + "前回連携日時登録なし");
+			}
 		}
 
 		/// <summary>
@@ -325,44 +336,68 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		{
 			try
 			{
-				string startTime = _startTime.ToString();
-				string endTime = nowJst.ToString();
-				httpClient.DefaultRequestHeaders.Clear();
-				httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bealer" + azureToken.ToString());
+				string startTime = _startTime.ToString("yyyy-MM-ddTHH:mm:ss");
+				string endTime = nowJst.ToString("yyyy-MM-ddTHH:mm:ss");
 				string restApiUrl = ConfigurationManager.AppSettings["REST_API_URL"];
 
-				string requestUrl = $"{restApiUrl}/dealers/{dealerCode}/tables/{targetTbl}/files?start={startTime}/end={endTime}";
+				string requestUrl = $"{restApiUrl}/dealers/{dealerCode}/tables/AI21.{targetTbl}/files?start={startTime}&end={endTime}";
+
+				Log.Info(requestUrl);
 
 				const int maxAttempts = 3;
 
-				for (int attempt = 1; attempt < maxAttempts; attempt++)
+				for (int attempt = 1; attempt <= maxAttempts; attempt++)
 				{
-					HttpResponseMessage response = await httpClient.GetAsync(requestUrl);
-
-					if (response.StatusCode == HttpStatusCode.NotFound)
+					using (var req = new HttpRequestMessage(HttpMethod.Get, requestUrl))
 					{
-						Log.Info("差分取得APIステータスコード：" + response.StatusCode);
-						return Array.Empty<string>();
-					}
+						req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", azureToken.Token);
+						req.Headers.Accept.ParseAdd("application/json");
 
-					if (response.StatusCode == HttpStatusCode.InternalServerError)
-					{
-						Log.Info("差分取得APIステータスコード：" + response.StatusCode);
-						if (attempt < maxAttempts)
+						using (HttpResponseMessage response =
+							await httpClient.SendAsync(req))
 						{
-							await Task.Delay(TimeSpan.FromSeconds(3));
-							continue;
+							Log.Info("差分取得APIステータスコード：" + response.StatusCode);
+							if (response.StatusCode == HttpStatusCode.NotFound)
+							{
+								return Array.Empty<string>();
+							}
+
+							if (response.StatusCode == HttpStatusCode.Forbidden)
+							{
+								throw new Exception();
+							}
+
+							if (response.StatusCode == HttpStatusCode.InternalServerError)
+							{
+								if (attempt < maxAttempts)
+								{
+									await Task.Delay(TimeSpan.FromSeconds(3));
+									continue;
+								}
+								throw new Exception();
+							}
+							
+							string json = await response.Content.ReadAsStringAsync();
+							Log.Info("response:" + json);
+
+							string[] fileList = JsonSerializer.Deserialize<string[]>(json) ?? Array.Empty<string>();
+							return fileList;
 						}
-						throw new Exception();
 					}
-					string json = await response.Content.ReadAsStringAsync();
-					string[] fileList = JsonSerializer.Deserialize<string[]>(json);
-					return fileList;
 				}
 				return Array.Empty<string>();
 			}
-			catch
+			catch (Exception ex)
 			{
+				var e = ex;
+				while (e != null)
+				{
+					Log.Error($"{e.GetType().FullName}: {e.Message} (HResult=0x{e.HResult:X8})");
+					if (e is HttpRequestException hre && hre.InnerException != null)
+						Log.Error($"Inner: {hre.InnerException.GetType().FullName}: {hre.InnerException.Message} (0x{hre.InnerException.HResult:X8})");
+					if (e is WebException we) Log.Error($"WebExceptionStatus={we.Status}");
+					e = e.InnerException;
+				}
 				throw new BC9L09919Exception(Constant.EXIT_CODE.PUBSUB_API_ERR, "差分ファイル名取得エラー");
 			}
 		}
@@ -374,6 +409,7 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		{
 			try
 			{
+				Log.Info("getDeltaData開始");
 				var results = new List<JsonElement>();
 				foreach (string fileName in fileList)
 				{
@@ -392,6 +428,7 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 						results.Add(elem);
 					}
 				}
+				Log.Info("getDeltaData終了：result=" + results);
 				return results;
 			}
 			catch
@@ -403,8 +440,9 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		/// <summary>
 		/// 差分データ取込
 		/// </summary>
-		public void executeImportSql(List<SqlBuildResult> sqlBuildResults, DateTime startTime, DateTime endTime,string tableId)
+		public void executeImportSql(List<SqlBuildResult> sqlBuildResults, DateTime startTime, DateTime endTime, string tableId)
 		{
+			Log.Info("差分データ取込開始：SQL＝"+ sqlBuildResults);
 			foreach (var result in sqlBuildResults)
 			{
 				try
@@ -430,6 +468,9 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 				{
 					throw new BC9L09919Exception(Constant.EXIT_CODE.IMPORT_DB_ERR, "差分データ取込エラー");
 				}
+				finally {
+					Log.Info("差分データ取込終了");
+				}
 			}
 		}
 
@@ -443,7 +484,9 @@ namespace Lexus.Omotenashi.BC9L09919Biz.Service
 		/// </summary>
 		public void updateLastImport(string dealerCode, string tableId, DateTime nowJst)
 		{
+			Log.Info("ai21定期取込管理マスタの更新、新規追加開始");
 			DbContext.BC9L09919Repository.updateTVWL048M(dealerCode, tableId, IMPORT_FUNC_ID, nowJst);
+			Log.Info("ai21定期取込管理マスタの更新、新規追加終了");
 		}
 	}
 }

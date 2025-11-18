@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Threading;
@@ -78,6 +78,8 @@ namespace Lexus.Omotenashi.BC9L09919Biz
 									// 差分ファイルが空の場合は処理をスキップ
 									if (deltaFileList.Length == 0)
 									{
+										// ai21定期取込管理マスタの更新、新規追加
+										servicePerTask.updateLastImport(dealerCode, targetTbl, endTime);
 										continue;
 									}
 
@@ -100,10 +102,10 @@ namespace Lexus.Omotenashi.BC9L09919Biz
 								serviceContextPerTask.Abort();
 								throw new BC9L09919Exception(Constant.EXIT_CODE.TIMEOUT_ERR, "PubSub差分取り込み処理タイムアウト");
 							}
-							catch (Exception)
+							catch (Exception ex)
 							{
 								serviceContextPerTask.Abort();
-								throw;
+								throw ex;
 							}
 							finally
 							{

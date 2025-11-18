@@ -79,7 +79,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919
 				// 非同期タスクの実行
 				await BC9L09919TaskHelper.RunPerDealerTasks(targetHanbaiten, targetTblList, maxTask,options, nowJst, ct,azureCredential ,azureToken, configs);
 
-				return Constant.EXIT_CODE.SUCCESS;
+				code = Constant.EXIT_CODE.SUCCESS;
+				return code;
 			}
 			catch (BC9L09919Exception ex)
 			{

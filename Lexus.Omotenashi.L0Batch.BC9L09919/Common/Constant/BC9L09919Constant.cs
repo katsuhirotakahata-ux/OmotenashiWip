@@ -99,6 +99,11 @@ namespace Lexus.Omotenashi.BC9L09919Common.Constant
             public static readonly Int32 NO_CONFIG_TBLG_ERR = 2013;
 
             /// <summary>
+            /// 前回取込日時未登録
+            /// </summary>
+            public static readonly Int32 NO_CONFIG_LAST_IMPORT_ERR = 2014;
+
+            /// <summary>
             /// Azure認証エラー
             /// </summary>
             public static readonly Int32 AZURE_AUTH_ERR = 3000;
