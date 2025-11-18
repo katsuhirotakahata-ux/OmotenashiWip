@@ -108,7 +108,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
             this.Model.IsLexus = new L0ServiceContext(FuncId, cdHanbaiten).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
-            this.Model.PushUserId = FuncId + "@" + cdKaisya + cdTenpo;
+            this.Model.PushUserId = FuncId + "@" + cdHanbaiten + cdKaisya + cdTenpo;
             this.Model.CdKaisya = cdKaisya;
             this.Model.CdTenpo = cdTenpo;
             this.Model.CdSyain = string.Format("{0, -6}", cdSyain);

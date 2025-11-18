@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             if (this.Model != null)
             {
                 // プッシュID
-                this.Model.PushUserId = "SC9L10101@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                this.Model.PushUserId = "SC9L10101@" + UserInfo.CdHanbaiten + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 // 設定値マスタから洗車管理区分取得
                 this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                                  L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,

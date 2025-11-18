@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // プッシュID登録
                 if (this.Model != null)
                 {
-                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdHanbaiten + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
                 //引数：画面表示モード
