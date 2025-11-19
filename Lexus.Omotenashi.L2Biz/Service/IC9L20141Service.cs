@@ -349,7 +349,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
                 // 販売店コード
-                WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
                 // 会社コード
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -384,14 +384,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdSntagyme, ItemID.CdSntagyme, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdSntagyme, WebServiceUtil.ValueType.OTHER);
 
                 // 販売店コードをコンテキストに設定する
-                if (!string.IsNullOrEmpty(xmlData.Detail.CdHanbaiten))
-                {
-                    this.DbContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
-                }
-                else
-                {
-                    this.DbContext.SetCdHanbaitenFunc(() => ConfigurationManager.AppSettings["CD_HANBAITEN"]);
-                }
+                this.DbContext.SetCdHanbaitenFunc(() => xmlData.Detail.CdHanbaiten);
 
                 // 排他チェック
                 // 来店通知情報を取得

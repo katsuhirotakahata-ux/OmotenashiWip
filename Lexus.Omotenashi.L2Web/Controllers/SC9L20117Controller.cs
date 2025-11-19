@@ -73,7 +73,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     this.Model.CdKaisya = UserInfo.CdKaisya;
                     this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdHanbaiten + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
 
                     //洗車待ち時間情報を取得する
                     this.Model.detail = this.Context.SC9L20117Service.GetWashCarInfo();

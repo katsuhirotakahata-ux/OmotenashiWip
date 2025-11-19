@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 return null;
             }
 
-            return dt.Rows[0].Field<decimal?>(0);
+            return decimal.Parse(dt.Rows[0]["CD_YOYAKU"].ToString());
         }
         #endregion
     }

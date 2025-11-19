@@ -76,6 +76,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 担当顧客のみ通知選択フラグ
             /// </summary>
             public static readonly string OwnAssignedOnlyNotification = "009";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "010";
         }
 
         /// <summary>
@@ -127,6 +132,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 担当顧客のみ通知選択フラグ
             /// </summary>
             public static readonly int OwnAssignedOnlyNotification = 1;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
         }
 
         /// <summary>
@@ -257,6 +267,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdShain, ItemID.ShainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ShainCode, WebServiceUtil.ValueType.OTHER);

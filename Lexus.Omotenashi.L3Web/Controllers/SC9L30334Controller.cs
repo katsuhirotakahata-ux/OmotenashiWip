@@ -62,6 +62,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     Request.ApplicationPath.TrimEnd('/');
 
                 // 会社コード、店舗コード取得
+                ViewBag.HanbaitenCd = UserInfo.CdHanbaiten;
                 ViewBag.CdKaisya = CommonParam.cdKaisya;
                 ViewBag.CdTenpo = CommonParam.cdTenpo;
 

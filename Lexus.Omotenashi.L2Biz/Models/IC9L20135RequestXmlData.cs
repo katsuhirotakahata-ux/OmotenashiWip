@@ -36,6 +36,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         public string ShainCode { get; private set; }
 
+        /// <summary>
+        /// 販売店コード
+        /// </summary>
+        public string HanbaitenCode { get; private set; }
+
         #endregion
 
         #region コンストラクタ
@@ -76,6 +81,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// 社員コード
             /// </summary>
             public static readonly string ShainCode = "004";
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly string HanbaitenCode = "005";
         }
 
         /// <summary>
@@ -102,6 +112,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// 社員コード
             /// </summary>
             public static readonly int ShainCode = 6;
+
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            public static readonly int HanbaitenCode = 5;
         }
         #endregion
 
@@ -122,6 +137,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             KaisyaCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKaisya"));
             TenpoCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo"));
             ShainCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdShain"));
+            HanbaitenCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdHanbaiten"));
         }
 
         /// <summary>
@@ -132,6 +148,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             // 送信日付
             WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+            // 販売店コード
+            WebServiceUtil.CheckItemValue(HanbaitenCode, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
             // 会社コード
             WebServiceUtil.CheckItemValue(KaisyaCode, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);

@@ -601,7 +601,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 try
                 {
                     // 販売店コード
-                    WebServiceUtil.CheckItemValue(info.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
+                    WebServiceUtil.CheckItemValue(info.CdHanbaiten, ItemID.HanbaitenCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.HanbaitenCode, WebServiceUtil.ValueType.OTHER);
 
                     // 会社コード
                     WebServiceUtil.CheckItemValue(info.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -632,7 +632,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
 
                     // 販売店コードをコンテキストに設定する
-                    string cdHanbaiten = string.IsNullOrEmpty(info.CdHanbaiten) ? ConfigurationManager.AppSettings["CD_HANBAITEN"] : info.CdHanbaiten;
+                    string cdHanbaiten = info.CdHanbaiten;
                     this.ServiceContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     this.DbContext.SetCdHanbaitenFunc(() => cdHanbaiten);
                     l0ServiceContent.SetCdHanbaitenFunc(() => cdHanbaiten);

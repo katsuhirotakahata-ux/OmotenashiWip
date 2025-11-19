@@ -82,6 +82,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class RootDetail
         {
             /// <summary>
+            /// CdHanbaitenタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            private String outCdHanbaiten;
+
+            /// <summary>
+            /// CdHanbaitenタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdHanbaiten", IsNullable = false)]
+            public String CdHanbaiten
+            {
+                get { return outCdHanbaiten; }
+                set { outCdHanbaiten = value; }
+            }
+
+            /// <summary>
             /// CdKaisyaタグの定義
             /// </summary>
             /// <remarks></remarks>

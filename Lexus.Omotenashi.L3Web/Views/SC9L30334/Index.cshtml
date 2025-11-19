@@ -27,12 +27,13 @@
     @Html.Js("~/Scripts/SC9L00254.js")
     @Html.Js("~/Scripts/SC9L00254PopUp.js")
 
-    <script type="text/javascript">
+<script type="text/javascript">
 
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         SC9L00254.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00254")');
 
         // 変数
+        L30334Model.Setting.HanbaitenCd = '@ViewBag.HanbaitenCd'
         L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
         L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
         L30334Model.Setting.ErrMsg = '@ViewBag.ErrMsg'
@@ -46,7 +47,7 @@
 
         // タブ
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
-    </script>
+</script>
 }
 
 

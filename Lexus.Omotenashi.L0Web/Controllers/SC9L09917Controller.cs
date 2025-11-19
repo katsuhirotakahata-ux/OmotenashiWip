@@ -1,14 +1,15 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using System;
 using System.Configuration;
 using System.Diagnostics;
 using System.Reflection;
+using System.Security.Policy;
 using System.Web.Mvc;
 using System.Web.Security;
-using Lexus.Omotenashi.Common.Constant;
-using System.Security.Policy;
+using System.Xml.Linq;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -56,7 +57,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             string methodName = MethodBase.GetCurrentMethod().Name;
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-            var l0ServiceContext = new L0ServiceContext(FUNC_ID, ConfigurationManager.AppSettings["CD_HANBAITEN"]);
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
             var loginService = new LoginService(l0ServiceContext);
 
             try
@@ -64,6 +65,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string password = "";
                 // ログイン認証
                 UserInfo userInfo = this.Context.Login.Authenticate(loginId, password);
+
+                // 販売店コードをコンテキストに設定する
+                l0ServiceContext.SetCdHanbaitenFunc(() => userInfo.CdHanbaiten);
 
                 // 設定値マスタから「蓋フラグ」取得
                 SettingMasterModel FgFuta = l0ServiceContext.SettingMaster.GetSettingMaster(userInfo.CdKaisya, userInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);

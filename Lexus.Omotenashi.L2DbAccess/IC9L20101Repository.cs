@@ -164,13 +164,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     AND T04.CD_OKYAKU = VHC.ID_CSTMR  ");
             sql.AppendLine("   LEFT JOIN  ");
             sql.AppendLine("      ( ");
-            sql.AppendLine("         SELECT T.CD_KAISYA  ");
+            sql.AppendLine("         SELECT T.CD_HANBAITEN  ");
+            sql.AppendLine("              , T.CD_KAISYA  ");
             sql.AppendLine("              , T.CD_OKYAKU  ");
             sql.AppendLine("              , T.CD_STAFFTEN ");
             sql.AppendLine("              , T.CD_STAFF ");
             sql.AppendLine("           FROM  ");
             sql.AppendLine("           ( ");
-            sql.AppendLine("            SELECT UT.CD_KAISYA  ");
+            sql.AppendLine("            SELECT UT.CD_HANBAITEN  ");
+            sql.AppendLine("                 , UT.CD_KAISYA  ");
             sql.AppendLine("                 , UT.CD_OKYAKU  ");
             sql.AppendLine("                 , UT.CD_STAFFTEN , UT.CD_STAFF  ");
             sql.AppendLine("                 , ROW_NUMBER() OVER ( ");
