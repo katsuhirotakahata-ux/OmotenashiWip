@@ -334,8 +334,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 System.Net.ServicePointManager.SecurityProtocol =
                     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
 
-                string username = ConfigurationManager.AppSettings["SFDCUserID"];
-                string password = ConfigurationManager.AppSettings["SFDCPassword"];
+                // サービスコンテキスト生成
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+
+                Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("SFDCPASSWORD,CD_SFDCUSERID");
+
+                string username = data["SFDCPASSWORD"].ToString();
+                string password = data["CD_SFDCUSERID"].ToString();
 
                 if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
                 {
@@ -389,8 +394,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (recordId != "")
                 {
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
-                    Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_JIKIJDOMAIN");
+                    data = new Dictionary<string, object>();
+                    data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_JIKIJDOMAIN");
                     string JikiJDomain = data["MJ_JIKIJDOMAIN"].ToString();
                     if (String.IsNullOrEmpty(JikiJDomain)) {
                         Log.Info(string.Format("GetReservationBatchEnd. No JikiJDomain"));
