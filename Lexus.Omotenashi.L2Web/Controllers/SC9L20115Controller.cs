@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (this.Model != null)
                 {
                     // プッシュID
-                    this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    this.Model.PushUserId = FuncId + "@" + UserInfo.CdHanbaiten + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
 
                     // カメラ設定画面表示フラグを取得する
                     this.Model.isDispGKSetting = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
