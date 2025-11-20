@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09919.Biz.Helper
 			string operationType = row.GetProperty("optype").GetString().Trim().ToUpperInvariant();
 
 			DateTime? timestamp = null;
-			if (row.TryGetProperty("timestamp", out var timestampElement) && DateTime.TryParse(timestampElement.GetString(), out var parsedTimestamp))
+			if (row.TryGetProperty("currenttimestamp", out var timestampElement) && DateTime.TryParse(timestampElement.GetString(), out var parsedTimestamp))
 				timestamp = parsedTimestamp;
 
 			var importColumns = GetImportColumnsFromConfig(tableId);
