@@ -3303,6 +3303,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // パラメータ構築
             DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
             command.Add(":CD_HANBAITEN", this.HanbaitenCd);
             command.Add(":CD_KAISYA", kaisyaCd);
 

@@ -956,12 +956,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 #region 取得対象テーブル情報の取得
                 // ai客の判定結果を取得
                 string isAiKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsAiKyaku(kaisyaCd, isDcstmr.cdDcstmr);
-                DataTable dtAiKyaku = (DataTable)GetFuriwakeData(isAiKyakuSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                DataTable dtAiKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isAiKyakuSql, RetDataTypes.DataTable)).Result;
                 bool isAiKyaku = dtAiKyaku.Rows.Count > 0;
 
                 // J客の判定結果を取得
                 string isJKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsJKyaku(kaisyaCd, isDcstmr.cdDcstmr);
-                DataTable dtJKyaku = (DataTable)GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                DataTable dtJKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable)).Result;
                 bool isJKyaku = dtJKyaku.Rows.Count > 0;
 
                 // ai21レプリカDBの顧客基本DB（ai客）または顧客管理DB（J客）にデータなしの場合はエラー
@@ -979,7 +979,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 車両基本の有無判定結果を取得
                 string isExistVehicleInfoSql = this.DbContext.PurposeRepository.CreateSqlForIsExistVehicleInfo(kaisyaCd, isDcstmr.cdDcstmr);
-                DataTable dtVehicleInfo = (DataTable)GetFuriwakeData(isExistVehicleInfoSql, RetDataTypes.DataTable).GetAwaiter().GetResult();
+                DataTable dtVehicleInfo = (DataTable)Task.Run(() => GetFuriwakeData(isExistVehicleInfoSql, RetDataTypes.DataTable)).Result;
                 bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
@@ -1030,7 +1030,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // ai21レプリカDB更新日時取得
                 string getMjDtTargetSql = this.DbContext.PurposeRepository.CreateSqlForGetMjDtTarget();
-                var arrMjDtTarget = JArray.Parse((string)GetFuriwakeData(getMjDtTargetSql, RetDataTypes.String).GetAwaiter().GetResult());
+                var arrMjDtTarget = JArray.Parse((string)Task.Run(() => GetFuriwakeData(getMjDtTargetSql, RetDataTypes.String)).Result);
                 if (arrMjDtTarget.Count < 0)
                 {
                     throw new Exception("ai21レプリカDB更新日時取得失敗");
@@ -1056,7 +1056,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
 
                             // ふりわけくんAPIの実行
-                            string furiwakeResData = (string)GetFuriwakeData(selectSql, RetDataTypes.String).GetAwaiter().GetResult();
+                            string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
 
                             // 主キー情報の取得
                             string pkConfig = tableId + ".PK";
@@ -1827,7 +1827,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // レスポンス用の値を作成
             IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
             // 失敗時はエラーを出力
-            if (!(furiwakeResponse.StatusCode == int.Parse(HttpStatusCode.OK.ToString())))
+            if (!(furiwakeResponse.StatusCode == (int)HttpStatusCode.OK))
             {
                 throw new Exception("ふりわけくんデータ取得API失敗");
             }

@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 int count = 0;
                 if (IsExistCdTanto)
                 {
-                    count = (int)GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int).GetAwaiter().GetResult();
+                    count = (int)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int)).Result;
                 }
                 resultCount += count;
                 if (resultCount >= 100)
@@ -198,9 +198,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return resultList;
                 }
                 List<SC9L00225Detail> ai21 = new List<SC9L00225Detail>();
-                DataTable mainDt = (DataTable)GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable).GetAwaiter().GetResult();
-                DataTable leftDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, false);
-                DataTable ai21Dt = LeftJoiner(mainDt, leftDt);
+                DataTable mainDt = (DataTable)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable)).Result;
+                DataTable subDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, false);
+                DataTable ai21Dt = TableJoiner(mainDt, subDt);
                 //ai21を検索する
                 CommonUtil.SetDTOListValueFromDataTable(ai21, ai21Dt);
                 ai21 = ai21
@@ -233,7 +233,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 int count = 0;
                 if (IsExistCdTanto)
                 {
-                    count = (int)GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int).GetAwaiter().GetResult();
+                    count = (int)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int)).Result;
                 }
                 resultCount += count;
                 if (resultCount >= 100)
@@ -246,9 +246,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return resultList;
                 }
                 List<SC9L00225Detail> Icj = new List<SC9L00225Detail>();
-                DataTable mainDt = (DataTable)GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable).GetAwaiter().GetResult();
-                DataTable leftDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, true);
-                DataTable icjDt = LeftJoiner(mainDt, leftDt);
+                DataTable mainDt = (DataTable)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable)).Result;
+                DataTable subDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, true);
+                DataTable icjDt = TableJoiner(mainDt, subDt);
                 CommonUtil.SetDTOListValueFromDataTable(Icj, icjDt);
                 Icj = Icj
                    .OrderBy(icj => icj.CdDcstmr == null)
@@ -1678,7 +1678,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // レスポンス用の値を作成
             IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
             // 失敗時はエラーを出力
-            if (!(furiwakeResponse.StatusCode == int.Parse(HttpStatusCode.OK.ToString())))
+            if (!(furiwakeResponse.StatusCode == (int)HttpStatusCode.OK))
             {
                 throw new Exception("ふりわけくんデータ取得API失敗");
             }
@@ -1708,38 +1708,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// テーブル同士の外部結合
         /// </summary>
         /// <param name="mainDt">ai21（レプリカDB）／i-CROP-J（レプリカDB）の顧客車両情報</param>
-        /// <param name="leftDt">来店予定情報</param>
+        /// <param name="subDt">来店予定情報</param>
         /// <returns>外部結合結果</returns>
-        private DataTable LeftJoiner(DataTable mainDt, DataTable leftDt)
+        private DataTable TableJoiner(DataTable mainDt, DataTable subDt)
         {
-            // mainテーブルとleftテーブルを外部結合
-            var query = from left in leftDt.AsEnumerable()
-                        join main in mainDt.AsEnumerable()
-                        on new
-                        {
-                            Key1 = left.Field<string>("CD_KAISYA"),
-                            Key2 = left.Field<string>("CD_TENPO"),
-                            Key3 = left.Field<string>("CD_OKYAKU")
-                        }
-                        equals new
-                        {
-                            Key1 = main.Field<string>("CD_KAISYA"),
-                            Key2 = main.Field<string>("CD_TENPO"),
-                            Key3 = main.Field<string>("CD_DCSTMR")
-                        }
-                        into temp
-                        from main in temp.DefaultIfEmpty()
-                        select new
-                        {
-                            LEFT_TM_YOTEI = left.Field<string>("TM_YOTEI"),
-                            LEFT_MJ_MOKUP_LIST = left.Field<string>("MJ_MOKUP_LIST"),
-                            RightRow = main
-                        };
+			// mainテーブルとsubテーブルを外部結合
+			var query = from main in mainDt.AsEnumerable()
+						join sub in subDt.AsEnumerable()
+						on new
+						{
+							Key1 = main.Field<string>("cd_kaisya"),
+							Key2 = main.Field<string>("cd_tenpo"),
+							Key3 = main.Field<string>("cd_dcstmr")
+						}
+						equals new
+						{
+							Key1 = sub.Field<string>("CD_KAISYA"),
+							Key2 = sub.Field<string>("CD_TENPO"),
+							Key3 = sub.Field<string>("CD_OKYAKU")
+						}
+						into temp
+						from tt in temp.DefaultIfEmpty()
+						select new
+						{
+							SUB_TM_YOTEI = tt == null ? null : tt.Field<string>("TM_YOTEI"),
+							SUB_MJ_MOKUP_LIST = tt == null ? null : tt.Field<string>("MJ_MOKUP_LIST"),
+							MainRow = main
+						};
 
-            // 返却テーブルを作成
-            DataTable resultTable = new DataTable();
+			// 返却テーブルを作成
+			DataTable resultTable = new DataTable();
 
-            // leftテーブルの対象カラムを追加
+            // subテーブルの対象カラムを追加
             resultTable.Columns.Add("TM_YOTEI", typeof(string));
             resultTable.Columns.Add("MJ_MOKUP_LIST", typeof(string));
 
@@ -1753,14 +1753,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var item in query)
             {
                 DataRow newRow = resultTable.NewRow();
-                newRow["TM_YOTEI"] = item.LEFT_TM_YOTEI;
-                newRow["MJ_MOKUP_LIST"] = item.LEFT_MJ_MOKUP_LIST;
+                newRow["TM_YOTEI"] = item.SUB_TM_YOTEI;
+                newRow["MJ_MOKUP_LIST"] = item.SUB_MJ_MOKUP_LIST;
 
-                if (item.RightRow != null)
+                if (item.MainRow != null)
                 {
                     foreach (DataColumn col in mainDt.Columns)
                     {
-                        newRow[col.ColumnName] = item.RightRow[col.ColumnName];
+                        newRow[col.ColumnName] = item.MainRow[col.ColumnName];
                     }
                 }
                 resultTable.Rows.Add(newRow);

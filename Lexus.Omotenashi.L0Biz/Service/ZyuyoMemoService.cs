@@ -135,11 +135,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListById(string cdKaisya, string cdDcstmr)
         {
-            List<ZyuyoMemoDTO> dtoList = GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr), LogFlgs.Id).GetAwaiter().GetResult();
-            List <ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
+            List<ZyuyoMemoDTO> dtoList = (List<ZyuyoMemoDTO>)Task.Run(() => GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr), LogFlgs.Id)).Result;
+            List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList != null && dtoList.Count > 0)
             {
-                foreach(ZyuyoMemoDTO dto in dtoList)
+                foreach (ZyuyoMemoDTO dto in dtoList)
                 {
                     ZyuyoMemoList.Add(new ZyuyoMemoModel(dto));
                 }
@@ -155,9 +155,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>顧客車両情報</returns>
         private List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
-            List<ZyuyoMemoDTO> dtoList = GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri), LogFlgs.No).GetAwaiter().GetResult();
+            List<ZyuyoMemoDTO> dtoList = (List<ZyuyoMemoDTO>)Task.Run(() => GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri), LogFlgs.No)).Result;
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
-            if (dtoList!=null&&dtoList.Count > 0)
+            if (dtoList != null && dtoList.Count > 0)
             {
                 foreach (ZyuyoMemoDTO dto in dtoList)
                 {
@@ -552,7 +552,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // レスポンス用の値を作成
             IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
             // 失敗時はエラーを出力
-            if (!(furiwakeResponse.StatusCode == int.Parse(HttpStatusCode.OK.ToString())))
+            if (!(furiwakeResponse.StatusCode == (int)HttpStatusCode.OK))
             {
                 throw new Exception("ふりわけくんデータ取得API失敗");
             }
