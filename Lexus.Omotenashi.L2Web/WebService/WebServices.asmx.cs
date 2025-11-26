@@ -142,6 +142,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             public static readonly string OMTNS = "4";
         }
 
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -1506,7 +1511,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         {
             int ret = 0;
             var data = l0ServiceContext. GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = data["CD_LTCFLG"].ToString();
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null ;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');

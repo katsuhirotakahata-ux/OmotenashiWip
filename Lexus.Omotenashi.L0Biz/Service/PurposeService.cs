@@ -56,6 +56,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public const string OUT_NO_TIME = "----";
 
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+
         #endregion
 
         #region 公開関数
@@ -1605,7 +1610,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int ret = 0;
             L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
             var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = data["CD_LTCFLG"].ToString();
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');

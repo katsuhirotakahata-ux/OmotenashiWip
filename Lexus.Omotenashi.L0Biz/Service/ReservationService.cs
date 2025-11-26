@@ -24,6 +24,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+        
+        #region 定数
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+        #endregion
 
         /// <summary>
         /// 予約を元に来店通知を作成します。
@@ -267,7 +274,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int ret = 0;
             L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
             var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = data["CD_LTCFLG"].ToString();
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');

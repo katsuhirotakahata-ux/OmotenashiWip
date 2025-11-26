@@ -59,6 +59,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             "{2}…車番(ナンバーのみ) {3}…車番(すべて) {4}…来店目的 {5}…留意事項"
         };
 
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+
         #endregion
 
         /// <summary>
@@ -85,7 +90,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // LTCフラグの取得
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
                 var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-                Model.LtcFlg = data["CD_LTCFLG"].ToString();
+                Model.LtcFlg = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
 
                 // マスタリストの取得
                 Model.IncomeMasterList = this.Context.SC9L09819.GetIncomeMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, Model.LtcFlg);

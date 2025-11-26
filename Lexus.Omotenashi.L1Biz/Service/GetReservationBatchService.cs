@@ -193,6 +193,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// OracleExceptionエラーコード
         /// </summary>
         const string OracleException_00001 = "ORA-00001";
+
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
         #endregion
 
         /// <summary>
@@ -1716,7 +1721,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             int ret = 0;
             var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = data["CD_LTCFLG"].ToString();
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null ;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');
