@@ -957,12 +957,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // ai客の判定結果を取得
                 string isAiKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsAiKyaku(kaisyaCd, isDcstmr.cdDcstmr);
                 DataTable dtAiKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isAiKyakuSql, RetDataTypes.DataTable)).Result;
-                bool isAiKyaku = dtAiKyaku.Rows.Count > 0;
+                bool isAiKyaku = dtAiKyaku.Rows.Count > 0 && dtAiKyaku.Columns.Count > 0;
 
                 // J客の判定結果を取得
                 string isJKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsJKyaku(kaisyaCd, isDcstmr.cdDcstmr);
                 DataTable dtJKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable)).Result;
-                bool isJKyaku = dtJKyaku.Rows.Count > 0;
+                bool isJKyaku = dtJKyaku.Rows.Count > 0 && dtAiKyaku.Columns.Count > 0;
 
                 // ai21レプリカDBの顧客基本DB（ai客）または顧客管理DB（J客）にデータなしの場合はエラー
                 if (!isAiKyaku && !isJKyaku)
@@ -980,7 +980,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 車両基本の有無判定結果を取得
                 string isExistVehicleInfoSql = this.DbContext.PurposeRepository.CreateSqlForIsExistVehicleInfo(kaisyaCd, isDcstmr.cdDcstmr);
                 DataTable dtVehicleInfo = (DataTable)Task.Run(() => GetFuriwakeData(isExistVehicleInfoSql, RetDataTypes.DataTable)).Result;
-                bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0;
+                bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
                 string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };

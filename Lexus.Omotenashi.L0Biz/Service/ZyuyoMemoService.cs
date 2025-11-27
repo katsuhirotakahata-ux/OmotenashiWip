@@ -560,7 +560,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var list = new List<ZyuyoMemoDTO>();
             DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
             // 重要メモ情報が存在する場合は返却
-            if (dt.Rows.Count > 0)
+            if (dt.Rows.Count > 0 && dt.Columns.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
