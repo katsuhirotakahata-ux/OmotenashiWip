@@ -962,7 +962,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // J客の判定結果を取得
                 string isJKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsJKyaku(kaisyaCd, isDcstmr.cdDcstmr);
                 DataTable dtJKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable)).Result;
-                bool isJKyaku = dtJKyaku.Rows.Count > 0 && dtAiKyaku.Columns.Count > 0;
+                bool isJKyaku = dtJKyaku.Rows.Count > 0 && dtJKyaku.Columns.Count > 0;
 
                 // ai21レプリカDBの顧客基本DB（ai客）または顧客管理DB（J客）にデータなしの場合はエラー
                 if (!isAiKyaku && !isJKyaku)
