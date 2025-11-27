@@ -266,6 +266,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 //    }
                 //}
 
+                // 腹持ちDB更新処理を呼出
+                bool updResult = l0Context.PurposeService.Ai21ImportDBUpdate(model.CdKaisya, model.CdCstmr);
+                if (!updResult)
+                {
+                    Log.Error("登録失敗データ:" + jsonStr);
+                    return Json(new { ResultCode = "NG", Message = "予約登録に失敗しました。<br>再度操作してください。" });
+                }
+
                 // 排他チェック
                 if (model.CdRtt != 0)
                 {
