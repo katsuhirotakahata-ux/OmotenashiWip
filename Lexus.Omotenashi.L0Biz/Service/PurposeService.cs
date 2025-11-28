@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.UI.WebControls;
-using Lexus.Omotenashi.Common.Constant;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -20,7 +10,16 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using ZXing;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -1038,58 +1037,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string mjDtTarget = arrMjDtTarget[0]["mj_dttarget"].ToString();
 
                 // 顧客IDに紐づくおもてなし_車両基本データを取得
-                List< TVWL011TDTO > tVWL011Ts = new List< TVWL011TDTO >();
+                List<TVWL011TDTO> tVWL011Ts = new List<TVWL011TDTO>();
                 tVWL011Ts = this.DbContext.PurposeRepository.GetVehicleInfo(kaisyaCd, cstmrCd);
 
-                #region トランザクション
-                using (var transaction = DbContext.Connection.BeginTransaction())
+                try
                 {
-                    try
+                    foreach (string tableId in results)
                     {
-                        foreach (string tableId in results)
+                        // 取得対象テーブルIDに対応する抽出SQLを生成
+                        string selectSql = this.DbContext.PurposeRepository.CreateSqlForGetTableData(tableId, kaisyaCd, isDcstmr.cdDcstmr, tVWL011Ts, mjDtTarget);
+                        if (string.IsNullOrEmpty(selectSql))
                         {
-                            // 取得対象テーブルIDに対応する抽出SQLを生成
-                            string selectSql = this.DbContext.PurposeRepository.CreateSqlForGetTableData(tableId, kaisyaCd, isDcstmr.cdDcstmr, tVWL011Ts, mjDtTarget);
-                            if (string.IsNullOrEmpty(selectSql))
-                            {
-                                throw new Exception("抽出SQL生成失敗");
-                            }
+                            throw new Exception("抽出SQL生成失敗");
+                        }
 
-                            // ふりわけくんAPIの実行
-                            string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
+                        // ふりわけくんAPIの実行
+                        string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
 
-                            // 主キー情報の取得
-                            string pkConfig = tableId + ".PK";
-                            string tablePk = ConfigurationManager.AppSettings[pkConfig];
-                            if (string.IsNullOrWhiteSpace(tablePk))
-                            {
-                                throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
-                            }
+                        // 主キー情報の取得
+                        string pkConfig = tableId + ".PK";
+                        string tablePk = ConfigurationManager.AppSettings[pkConfig];
+                        if (string.IsNullOrWhiteSpace(tablePk))
+                        {
+                            throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
+                        }
 
-                            // SQL(MERGE)文動的生成
-                            string mergeSql = createMergeSql(tableId, furiwakeResData, tablePk);
+                        // SQL(MERGE)文動的生成
+                        string mergeSql = CreateSql(tableId, furiwakeResData, mjDtTarget);
 
-                            // 腹持ちDBデータ登録
-                            try
-                            {
-                                this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
-                            }
-                            catch (Exception)
-                            {
-                                throw new Exception("腹持ちテーブル取込エラー");
-                            }
+                        // 腹持ちDBデータ登録
+                        try
+                        {
+                            this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+                        }
+                        catch (Exception)
+                        {
+                            throw new Exception("腹持ちテーブル取込エラー");
                         }
                     }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
-
-                    transaction.Commit();
                 }
-                #endregion
-
+                catch (Exception)
+                {
+                    throw;
+                }
                 return true;
             }
             catch (Exception ex)
@@ -1098,6 +1088,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return false;
             }
         }
+
         #endregion
 
         #region 非公開関数
@@ -1931,6 +1922,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (JProperty p in first.Properties())
             {
                 string name = p.Name == null ? string.Empty : p.Name.Trim();
+                string sample = (string)p.Value;
                 if (name.Length == 0) continue;
                 if (seen.Add(name)) columnNames.Add(name);
             }
@@ -1954,5 +1946,406 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return false;
         }
         #endregion
+
+        /// <summary>
+        /// SQL生成振り分け
+        /// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="furiwakeResData">ふりわけくんAPIレスポンスデータ</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        /// <returns></returns>
+        private string CreateSql(string tableId, string furiwakeResData, string mjDtTarget)
+        {
+            switch (tableId)
+            {
+                case "TBAZ000M":
+                    return CreateSqlTBAZ000M(furiwakeResData, mjDtTarget);
+                case "TBAZ001M":
+                    return createSqlTBAZ001M(furiwakeResData, mjDtTarget);
+                default:
+                    return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// SQL(MERGE)文動的生成(TBAZ000M)
+        /// </summary>
+        /// <param name="furiwakeResData">ふりわけくんAPIレスポンスデータ</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        private string CreateSqlTBAZ000M(string furiwakeResData, string mjDtTarget)
+        {
+            // JSON → DataTable
+            DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResData);
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                throw new ArgumentException("JSONからDataTableが作成できないか、データが0件です。");
+            }
+
+            DataRow row = dt.Rows[0];
+
+            // キー（大文字化したカラム名）→ 値
+            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (DataColumn col in dt.Columns)
+            {
+                // カラムの小文字を大文字に変換
+                var colName = col.ColumnName.ToUpperInvariant();
+
+                if (row[col] == DBNull.Value)
+                {
+                    values[colName] = null;
+                }
+                else
+                {
+                    values[colName] = row[col].ToString();
+                }
+            }
+
+            // DATE型カラム
+            var dateColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "DD_MASENCYO",
+                "DT_JOHOSAKU",
+                "DT_KOSIN",
+                "TM_JIKKOU",
+                "TM_TORIKOMI"
+            };
+
+            // テーブル定義順
+            string[] cols =
+            {
+            "CD_HANBAITEN",
+            "CD_KAISYA",
+            "CD_OKYAKU",
+            "CD_SETAI",
+            "KN_ASYUKUME",
+            "NO_KEYTEL2",
+            "NO_KEYTEL1",
+            "KN_OKYAKUSE",
+            "KN_OKYAKUME",
+            "KJ_OKYAKUM1",
+            "KJ_OKYAKUM2",
+            "MJ_TANSYUKU",
+            "CD_JTODOFUK",
+            "CD_JSIKUGUN",
+            "CD_JTYOUSNA",
+            "CD_JKOAZA",
+            "CD_JEDABAN",
+            "NO_POST",
+            "KJ_JUSYOKJ1",
+            "KJ_JUSYOKJ2",
+            "KJ_JUSYOKJ3",
+            "NO_TEL",
+            "CD_NAYOSESA",
+            "DD_MASENCYO",
+            "KB_KYAMASYO",
+            "KB_KYAMRIYU",
+            "KB_KYASOBET",
+            "MJ_KYAKMEMF",
+            "MJ_KYAKMEM2",
+            "KB_KYAMLIST",
+            "DT_JOHOSAKU",
+            "CD_JOHOSAKU",
+            "CD_KOSINKAI",
+            "CD_KOSINSYA",
+            "DT_KOSIN",
+            "TM_JIKKOU",
+            "TM_TORIKOMI"
+            };
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("MERGE INTO TBAZ000M T");
+            sb.AppendLine("USING (");
+            sb.AppendLine("    SELECT");
+
+            for (int i = 0; i < cols.Length; i++)
+            {
+                string col = cols[i];
+                string literal;
+
+                if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
+                {
+                    // TM_TORIKOMI は引数使用
+                    literal = BuildLiteral(col, values, dateColumns, mjDtTarget);
+                }
+                else
+                {
+                    literal = BuildLiteral(col, values, dateColumns, null);
+                }
+
+                sb.Append("        ");
+                sb.Append(literal);
+                sb.Append(" AS ");
+                sb.Append(col);
+
+                sb.AppendLine(i < cols.Length - 1 ? "," : "");
+            }
+
+            sb.AppendLine("    FROM dual");
+            sb.AppendLine(") S");
+            sb.AppendLine("ON (");
+            sb.AppendLine("       T.CD_HANBAITEN = S.CD_HANBAITEN");
+            sb.AppendLine("   AND T.CD_KAISYA   = S.CD_KAISYA");
+            sb.AppendLine("   AND T.CD_OKYAKU   = S.CD_OKYAKU");
+            sb.AppendLine(")");
+            sb.AppendLine("WHEN MATCHED THEN");
+            sb.AppendLine("    UPDATE SET");
+            sb.AppendLine("        T.CD_SETAI     = S.CD_SETAI,");
+            sb.AppendLine("        T.KN_ASYUKUME  = S.KN_ASYUKUME,");
+            sb.AppendLine("        T.NO_KEYTEL2   = S.NO_KEYTEL2,");
+            sb.AppendLine("        T.NO_KEYTEL1   = S.NO_KEYTEL1,");
+            sb.AppendLine("        T.KN_OKYAKUSE  = S.KN_OKYAKUSE,");
+            sb.AppendLine("        T.KN_OKYAKUME  = S.KN_OKYAKUME,");
+            sb.AppendLine("        T.KJ_OKYAKUM1  = S.KJ_OKYAKUM1,");
+            sb.AppendLine("        T.KJ_OKYAKUM2  = S.KJ_OKYAKUM2,");
+            sb.AppendLine("        T.MJ_TANSYUKU  = S.MJ_TANSYUKU,");
+            sb.AppendLine("        T.CD_JTODOFUK  = S.CD_JTODOFUK,");
+            sb.AppendLine("        T.CD_JSIKUGUN  = S.CD_JSIKUGUN,");
+            sb.AppendLine("        T.CD_JTYOUSNA  = S.CD_JTYOUSNA,");
+            sb.AppendLine("        T.CD_JKOAZA    = S.CD_JKOAZA,");
+            sb.AppendLine("        T.CD_JEDABAN   = S.CD_JEDABAN,");
+            sb.AppendLine("        T.NO_POST      = S.NO_POST,");
+            sb.AppendLine("        T.KJ_JUSYOKJ1  = S.KJ_JUSYOKJ1,");
+            sb.AppendLine("        T.KJ_JUSYOKJ2  = S.KJ_JUSYOKJ2,");
+            sb.AppendLine("        T.KJ_JUSYOKJ3  = S.KJ_JUSYOKJ3,");
+            sb.AppendLine("        T.NO_TEL       = S.NO_TEL,");
+            sb.AppendLine("        T.CD_NAYOSESA  = S.CD_NAYOSESA,");
+            sb.AppendLine("        T.DD_MASENCYO  = S.DD_MASENCYO,");
+            sb.AppendLine("        T.KB_KYAMASYO  = S.KB_KYAMASYO,");
+            sb.AppendLine("        T.KB_KYAMRIYU  = S.KB_KYAMRIYU,");
+            sb.AppendLine("        T.KB_KYASOBET  = S.KB_KYASOBET,");
+            sb.AppendLine("        T.MJ_KYAKMEMF  = S.MJ_KYAKMEMF,");
+            sb.AppendLine("        T.MJ_KYAKMEM2  = S.MJ_KYAKMEM2,");
+            sb.AppendLine("        T.KB_KYAMLIST  = S.KB_KYAMLIST,");
+            sb.AppendLine("        T.DT_JOHOSAKU  = S.DT_JOHOSAKU,");
+            sb.AppendLine("        T.CD_JOHOSAKU  = S.CD_JOHOSAKU,");
+            sb.AppendLine("        T.CD_KOSINKAI  = S.CD_KOSINKAI,");
+            sb.AppendLine("        T.CD_KOSINSYA  = S.CD_KOSINSYA,");
+            sb.AppendLine("        T.DT_KOSIN     = S.DT_KOSIN,");
+            sb.AppendLine("        T.TM_JIKKOU    = S.TM_JIKKOU,");
+            sb.AppendLine("        T.TM_TORIKOMI  = S.TM_TORIKOMI");
+            sb.AppendLine("WHEN NOT MATCHED THEN");
+            sb.AppendLine("    INSERT (");
+            sb.AppendLine("        CD_HANBAITEN, CD_KAISYA, CD_OKYAKU, CD_SETAI, KN_ASYUKUME,");
+            sb.AppendLine("        NO_KEYTEL2, NO_KEYTEL1, KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM1,");
+            sb.AppendLine("        KJ_OKYAKUM2, MJ_TANSYUKU, CD_JTODOFUK, CD_JSIKUGUN, CD_JTYOUSNA,");
+            sb.AppendLine("        CD_JKOAZA, CD_JEDABAN, NO_POST, KJ_JUSYOKJ1, KJ_JUSYOKJ2,");
+            sb.AppendLine("        KJ_JUSYOKJ3, NO_TEL, CD_NAYOSESA, DD_MASENCYO, KB_KYAMASYO,");
+            sb.AppendLine("        KB_KYAMRIYU, KB_KYASOBET, MJ_KYAKMEMF, MJ_KYAKMEM2, KB_KYAMLIST,");
+            sb.AppendLine("        DT_JOHOSAKU, CD_JOHOSAKU, CD_KOSINKAI, CD_KOSINSYA, DT_KOSIN,");
+            sb.AppendLine("        TM_JIKKOU, TM_TORIKOMI");
+            sb.AppendLine("    )");
+            sb.AppendLine("    VALUES (");
+            sb.AppendLine("        S.CD_HANBAITEN, S.CD_KAISYA, S.CD_OKYAKU, S.CD_SETAI, S.KN_ASYUKUME,");
+            sb.AppendLine("        S.NO_KEYTEL2, S.NO_KEYTEL1, S.KN_OKYAKUSE, S.KN_OKYAKUME, S.KJ_OKYAKUM1,");
+            sb.AppendLine("        S.KJ_OKYAKUM2, S.MJ_TANSYUKU, S.CD_JTODOFUK, S.CD_JSIKUGUN, S.CD_JTYOUSNA,");
+            sb.AppendLine("        S.CD_JKOAZA, S.CD_JEDABAN, S.NO_POST, S.KJ_JUSYOKJ1, S.KJ_JUSYOKJ2,");
+            sb.AppendLine("        S.KJ_JUSYOKJ3, S.NO_TEL, S.CD_NAYOSESA, S.DD_MASENCYO, S.KB_KYAMASYO,");
+            sb.AppendLine("        S.KB_KYAMRIYU, S.KB_KYASOBET, S.MJ_KYAKMEMF, S.MJ_KYAKMEM2, S.KB_KYAMLIST,");
+            sb.AppendLine("        S.DT_JOHOSAKU, S.CD_JOHOSAKU, S.CD_KOSINKAI, S.CD_KOSINSYA, S.DT_KOSIN,");
+            sb.AppendLine("        S.TM_JIKKOU, S.TM_TORIKOMI");
+            sb.AppendLine("    )");
+
+            return sb.ToString();
+        }
+
+        private string createSqlTBAZ001M(string furiwakeResData, string mjDtTarget)
+        {
+            // JSON → DataTable
+            DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResData);
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                throw new ArgumentException("JSONからDataTableが作成できないか、データが0件です。");
+            }
+
+            DataRow row = dt.Rows[0];
+
+            // キー（大文字化したカラム名）→ 値
+            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (DataColumn col in dt.Columns)
+            {
+                var colName = col.ColumnName.ToUpperInvariant();
+                if (row[col] == DBNull.Value)
+                {
+                    values[colName] = null;
+                }
+                else
+                {
+                    values[colName] = row[col].ToString();
+                }
+            }
+
+            // DATE 型カラム
+            var dateColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "DD_KYASAISI",
+                "DT_KOSIN",
+                "TM_JIKKOU",
+                "TM_TORIKOMI"
+            };
+
+            // テーブル定義順
+            string[] cols =
+            {
+            "CD_HANBAITEN",
+            "CD_KAISYA",
+            "CD_OKYAKU",
+            "KB_SEIBETU",
+            "NO_HOYUDAIS",
+            "CD_GYOUSYU",
+            "CD_OGUTIGRP",
+            "CD_OGUTIKAI",
+            "CD_OGUTITEN",
+            "NO_KEITAI",
+            "NO_FAX",
+            "MJ_EMAIL",
+            "DD_SEINEN",
+            "DD_TANJYTUK",
+            "CD_SYOKUGYO",
+            "KI_YOSINWAK",
+            "KB_KOTEIKYA",
+            "DD_KYASAISI",
+            "NO_TEL2",
+            "DT_KOSIN",
+            "NO_GAZOO",
+            "CD_KYASAISI",
+            "MJ_TAHEMAIL",
+            "KB_RKYAKU",
+            "CD_RTEN",
+            "CD_RTENKYAK",
+            "KB_KYJISHAN",
+            "TM_JIKKOU",
+            "TM_TORIKOMI"
+            };
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("MERGE INTO TBAZ001M T");
+            sb.AppendLine("USING (");
+            sb.AppendLine("    SELECT");
+
+            for (int i = 0; i < cols.Length; i++)
+            {
+                string col = cols[i];
+                string literal;
+
+                if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
+                {
+                    literal = BuildLiteral(col, values, dateColumns, mjDtTarget);
+                }
+                else
+                {
+                    literal = BuildLiteral(col, values, dateColumns, null);
+                }
+
+                sb.Append("        ");
+                sb.Append(literal);
+                sb.Append(" AS ");
+                sb.Append(col);
+
+                sb.AppendLine(i < cols.Length - 1 ? "," : "");
+            }
+
+            sb.AppendLine("    FROM dual");
+            sb.AppendLine(") S");
+            sb.AppendLine("ON (");
+            sb.AppendLine("       T.CD_HANBAITEN = S.CD_HANBAITEN");
+            sb.AppendLine("   AND T.CD_KAISYA   = S.CD_KAISYA");
+            sb.AppendLine("   AND T.CD_OKYAKU   = S.CD_OKYAKU");
+            sb.AppendLine(")");
+            sb.AppendLine("WHEN MATCHED THEN");
+            sb.AppendLine("    UPDATE SET");
+
+            // UPDATE句生成（主キー以外すべて）
+            for (int i = 3; i < cols.Length; i++)
+            {
+                sb.Append("        T.");
+                sb.Append(cols[i]);
+                sb.Append(" = S.");
+                sb.Append(cols[i]);
+
+                sb.AppendLine(i < cols.Length - 1 ? "," : "");
+            }
+
+            // INSERT句
+            sb.AppendLine("WHEN NOT MATCHED THEN");
+            sb.AppendLine("    INSERT (");
+
+            for (int i = 0; i < cols.Length; i++)
+            {
+                sb.Append("        ");
+                sb.Append(cols[i]);
+                sb.AppendLine(i < cols.Length - 1 ? "," : "");
+            }
+
+            sb.AppendLine("    )");
+            sb.AppendLine("    VALUES (");
+
+            for (int i = 0; i < cols.Length; i++)
+            {
+                sb.Append("        S.");
+                sb.Append(cols[i]);
+                sb.AppendLine(i < cols.Length - 1 ? "," : "");
+            }
+
+            sb.AppendLine("    )");
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        ///  日付を変換
+        /// </summary>
+        /// <param name="columnName">カラム名</param>
+        /// <param name="values">カラムに対する値</param>
+        /// <param name="dateColumns">DATE型カラム</param>
+        /// <param name="overrideRaw">ai21レプリカDB更新日時</param>
+        /// <returns></returns>
+        private string BuildLiteral(string columnName, Dictionary<string, string> values, HashSet<string> dateColumns, string overrideRaw)
+        {
+            string raw = overrideRaw;
+            if (string.IsNullOrEmpty(raw))
+            {
+                values.TryGetValue(columnName, out raw);
+            }
+
+            if (dateColumns.Contains(columnName))
+            {
+                if (string.IsNullOrWhiteSpace(raw))
+                    return "NULL";
+
+                var norm = NormalizeDate(raw).Replace("'", "''");
+                return "TO_DATE('" + norm + "', 'YYYY/MM/DD HH24:MI:SS')";
+            }
+            else
+            {
+                if (raw == null)
+                    return "NULL";
+
+                return "'" + raw.Replace("'", "''") + "'";
+            }
+        }
+
+        /// <summary>
+        ///  日付文字列を変換
+        /// </summary>
+        /// <param name="raw">ai21レプリカDB更新日時</param>
+        /// <returns></returns>
+        private string NormalizeDate(string raw)
+        {
+            var s = Regex.Replace(raw.Trim(), "\\s+", " ");
+
+            DateTime dt;
+            if (DateTime.TryParse(s, out dt))
+            {
+                return dt.ToString("yyyy/MM/dd HH:mm:ss");
+            }
+
+            return s;
+        }
     }
 }
