@@ -2003,7 +2003,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return CreateSqlTBTEC12G(furiwakeResData, mjDtTarget);
                 case "TBTEC13G":
                     return CreateSqlTBTEC13G(furiwakeResData, mjDtTarget);
-                case "TBTEC41G":
+                case "TBTLC41G":
                     return CreateSqlTBTLC41G(furiwakeResData, mjDtTarget);
                 default:
                     return string.Empty;
