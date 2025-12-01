@@ -70,6 +70,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string DtKenti { get; set; }
 
             /// <summary>
+            /// 来店日（ゲートカメラ検知時間）
+            /// </summary>
+            public string DtKentiDate { get; set; }
+
+            /// <summary>
             /// 来店時間(ゲートカメラ検知時間)(画面保持用データ)
             /// </summary>
             public string DtKentiFull { get; set; }
@@ -142,6 +147,21 @@ namespace Lexus.Omotenashi.L3Biz.Models
         }
 
         /// <summary>
+        /// 日付選択範囲
+        /// </summary>
+        public string DtDisplay { get; set; }
+
+        /// <summary>
+        /// 逆転メッセージ
+        /// </summary>
+        public string GyakutenMessage { get; set; }
+
+        ///<summary>
+        /// カレンダー過去日付選択不可期間
+        /// </summary>
+        public string CalendarNotSelectDate { get; set; }
+
+        /// <summary>
         /// エラーメッセージ(ローカル用)
         /// </summary>
         public Dictionary<string, string> errMsg { get; set; }
@@ -165,8 +185,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtKenti = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
-                                      : visitor.DtKenti.ToString("M/dd");
+                    data.DtKentiDate = (visitor.DtKenti.ToString("yyyy/MM/dd"));
+                    data.DtKenti = (visitor.DtKenti.ToString("H:mm"));
                     data.DtKentiFull = visitor.DtKenti.ToString();
                     data.DispName = visitor.KjOkyaku;
                     data.MjWtanto = visitor.MjWtanto;
@@ -180,7 +200,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
-                    data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
+                    data.DdTaiten = (visitor.DdTaiten.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DdTaiten.ToString("H:mm")
+                  : visitor.DdTaiten.ToString("yyyy/MM/dd HH:mm");
                     if (visitor.CdCstmr != 0)
                     {
                         L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");

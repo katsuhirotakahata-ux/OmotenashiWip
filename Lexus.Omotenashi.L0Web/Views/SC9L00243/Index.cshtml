@@ -14,9 +14,9 @@
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/css")
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css?202502260000")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css?202502260000")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?202404241600")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?202510230000")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
@@ -27,7 +27,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108261700")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?202503060000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?202404241700")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?202511062100")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201709041700")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
     <script>
@@ -65,7 +65,7 @@
 
         // 来店者情報、呈茶情報やり取り用
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
-        
+
         // ご用命、申し送り、留意事項読み込み
         SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.modeG, SC9L00243.modeT, SC9L00243.modeR);
 
@@ -84,11 +84,9 @@
         <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
     </div>
     <!-- End Loading -->
-
     <!-- Overlay -->
     <div id="overlay"></div>
     <!-- End Overlay -->
-
     <!-- MainArea -->
     <div id="mainArea" class="main">
 

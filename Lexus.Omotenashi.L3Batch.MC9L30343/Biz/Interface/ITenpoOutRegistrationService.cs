@@ -60,5 +60,13 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Interface
         /// TVWL310Tのデータを削除
         /// </summary>
         void DeleteTVWL310T();
+
+        /// <summary>
+        /// 最終来店日登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>終了コード</returns>
+        int SetLraiten(string cdKaisya, string cdTenpo);
     }
 }

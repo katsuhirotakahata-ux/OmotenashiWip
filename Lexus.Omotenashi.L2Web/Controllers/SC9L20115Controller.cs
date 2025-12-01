@@ -21,6 +21,7 @@ using Lexus.Omotenashi.L2Biz.Service;
 using Microsoft.VisualBasic;
 using static Lexus.Omotenashi.Common.Constant.L0Constant;
 using Lexus.Omotenashi.L0DbAccess;
+using System.Data;
 
 
 
@@ -440,6 +441,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (origNotifyVisitModel != null)
                 {
+                    //車両の紐付け処理
+                    //車両情報を更新
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, UserInfo.CdHanbaiten);
+                    string cdNogyotaiZenkaku = origNotifyVisitModel.CdNogyotai;
+                    if (Regex.IsMatch(origNotifyVisitModel.CdNogyotai, @"^[\u3040-\u309F]+$"))
+                    {
+                        cdNogyotaiZenkaku = Strings.StrConv(origNotifyVisitModel.CdNogyotai, VbStrConv.Katakana, 0x411);
+                    }
+                    string cdNogyotai = Strings.StrConv(cdNogyotaiZenkaku, VbStrConv.Narrow, 0x411);
+                    l0ServiceContext.ReservationService.UpdateVehicleInfo(origReservation.CdVcl, origReservation.CdCstmr, origNotifyVisitModel.KjRikusim, origNotifyVisitModel.KbNosyasyu, cdNogyotai, origNotifyVisitModel.CdNogyotai);
                     //予約候補と来店通知の紐づけ処理
                     result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(origNotifyVisitModel, origReservation);
                     if (result == "9006")
@@ -1379,6 +1390,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                                                                                     raitenTutiPurpose.CdCstmr,
                                                                                     raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"));
 
+                if (visitPurposes.Count > 0)
+                {
+                    // 仮登録解除
+                    VisitPurposeModel firstVisitPurposess = visitPurposes.FirstOrDefault();
+                    // おもてなし_車両情報と顧客情報から仮コードを削除
+                    l0SvcCon.ReservationService.UpdateUserInfo(firstVisitPurposess.CdVcl, firstVisitPurposess.CdCstmr);
+                    foreach (VisitPurposeModel visitPurpose in visitPurposes)
+                    {
+                        l0SvcCon.ReservationService.UpdateReservationKbTemp(visitPurpose.CdYoyaku);
+                    }
+                }
+
                 // 洗車来店
                 VisitPurposeModel carWashVisitPurpose = visitPurposes.FirstOrDefault(IsCarWashVisit);
 
@@ -2259,7 +2282,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 notifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(notifyVisitModel.NoNoseiri,
                                                 Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
                                                 0x411);
-
+                
+                l0ServiceContext.ReservationService.UpdateVehicleInfo(notifyVisitModel.CdVcl, notifyVisitModel.CdCstmr, null, null, null, null);
+                
                 //登録した車両番号と顧客番号
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;

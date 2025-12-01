@@ -115,6 +115,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Model.CdKaisya = UserInfo.CdKaisya;
                 this.Model.CdTenpo = UserInfo.CdSyozoTen;
 
+                // メッセージマスタからメッセージを取得
+                Model.LimitMessage = Message[Msg.MSG00230002];
+
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 

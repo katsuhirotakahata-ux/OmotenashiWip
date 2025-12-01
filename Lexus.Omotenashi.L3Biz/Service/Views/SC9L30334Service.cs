@@ -55,8 +55,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, name: お名前, responsible: 担当SC, model: 車種, registrationNumber: 登録NO, visitPurpose: 来店目的, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, DateTime dateFrom, DateTime dateTo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -84,7 +86,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo, sortTarget, order);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -103,8 +105,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="searchTarget">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, DateTime dateFrom, DateTime dateTo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -147,7 +151,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, isKanji);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, isKanji, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -168,8 +172,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="word">検索条件</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
+        /// <param name="dateFrom">開始日</param>
+        /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, DateTime dateFrom, DateTime dateTo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -211,7 +217,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);

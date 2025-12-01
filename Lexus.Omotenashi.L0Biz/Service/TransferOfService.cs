@@ -99,6 +99,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             item.KbTuti = dto.KbTuti;
                             item.DdTutied = dto.DdTutied;
                             item.DtSakusei = dto.DtSakusei.ToString();
+                            item.DtKosin = dto.DtKosin.ToString();
                             item.KbSelect = 1;
                         }
                     }

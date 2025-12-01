@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Globalization;
+using System.Reflection;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -55,19 +58,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             Log.Trace(CommonParam.TraceStart("Index"));
 
+            var model = new SC9L30334Model();
+
             try
             {
                 // アプリケーションパス
                 ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                     Request.ApplicationPath.TrimEnd('/');
 
+                // リクエストパラメータより表示対象日を取得
+                string displayDate = Request["displayDate"];
+
+                if (string.IsNullOrEmpty(displayDate))
+                {
+                    // パラメータ未設定時
+                    // 表示対象日を本日とする。
+                    this.Model.DtDisplay = DateTime.Now.ToString("yyyy/MM/dd");
+                }
+                else
+                {
+                    this.Model.DtDisplay = displayDate;
+                }
+
                 // 会社コード、店舗コード取得
                 ViewBag.HanbaitenCd = UserInfo.CdHanbaiten;
                 ViewBag.CdKaisya = CommonParam.cdKaisya;
                 ViewBag.CdTenpo = CommonParam.cdTenpo;
 
-                // エラーメッセージ
-                ViewBag.ErrMsg = Message[Msg.MSG30303341];
+                // 各種設定値取得
+                this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L3.CdGmBlock,
+                       L0Constant.TVWL003MConst.L3.CalendarNotSelectDate.CdSetting, "14");
+
+                // メッセージマスタからメッセージを取得
+                this.Model.GyakutenMessage = Message[Msg.MSG30334001];
             }
             catch (Exception ex)
             {
@@ -75,7 +98,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(CommonParam.TraceEnd());
-            return View();
+            return View(this.Model);
         }
 
         /// <summary>
@@ -83,7 +106,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetClosedCustomerData(string sortTarget, string order)
+        public ActionResult GetClosedCustomerData(string sortTarget, string order, string dateFrom, string dateTo)
         {
             Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
 
@@ -92,7 +115,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order);
+
+                DateTime stDate;
+                DateTime.TryParseExact(dateFrom, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
+
+                // 取得終了日付
+                DateTime edDate;
+                DateTime.TryParseExact(dateTo, "yyyy/MM/dd", null, DateTimeStyles.None, out edDate);
+                edDate = new DateTime(edDate.Year, edDate.Month, edDate.Day, 23, 59, 59);
+
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, stDate, edDate);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
@@ -110,7 +142,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word)
+        public ActionResult GetSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word, string dateFrom, string dateTo)
         {
             Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
 
@@ -118,8 +150,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+
+                DateTime stDate;
+                DateTime.TryParseExact(dateFrom, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
+
+                // 取得終了日付
+                DateTime edDate;
+                DateTime.TryParseExact(dateTo, "yyyy/MM/dd", null, DateTimeStyles.None, out edDate);
+                edDate = new DateTime(edDate.Year, edDate.Month, edDate.Day, 23, 59, 59);
+
                 Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word);
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, stDate, edDate);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
@@ -145,8 +186,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+
+                // 取得開始日付（今日の 00:00:00）
+                DateTime stDate = DateTime.Today;
+                // 取得終了日付（今日の 23:59:59）
+                DateTime edDate = new DateTime(stDate.Year, stDate.Month, stDate.Day, 23, 59, 59);
+
+
                 Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo);
+                DateTime today = DateTime.Today;
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, stDate, edDate);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
@@ -248,6 +297,29 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(CommonParam.TraceEnd());
 
             return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FUNC_ID);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
         }
     }
 }

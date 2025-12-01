@@ -1,6 +1,7 @@
 ﻿<script>
   $(function() {
     OC9L00230.calendarIconPath = '@Url.Content("~/Image/OC9L00230_calendar.png")';
+    OC9L00230.MSG00230002 = '@Model.LimitMessage';
   });
 </script>
 <div class="OC9L00230-pop">
@@ -51,14 +52,14 @@
     </div>
 </div>
 <div class="detailsbox-acceptance02">
-	<div class="tit infoIconShin">メモ</div>
+    <div class="tit infoIconShin" id="infoIconemo02"><div class="countmemo">メモ</div></div>
 	<div class="inner">
 	    <ul>
         </ul>
 	</div>
 </div>
 <div class="detailsbox-attention03">
-	<div class="tit infoIcon">留意事項</div>
+    <div class="tit infoIcon" id="infoIconemo03"><div class="countmemo">留意事項</div></div>
 	<div class="inner">
 		<ul>
 	    </ul>
@@ -70,5 +71,18 @@
     <div class="inner">
         <ul>
         </ul>
+    </div>
+</div>
+
+<div class="csv-error-overlay"></div>
+<div class="csv-error-popup">
+    <div class="csv-error-popup-header">優先表示 入力エラー</div>
+    <div class="csv-error-popup-content">
+        <p id="csv-error-popup-message"></p>
+        <div class="csv-error-popup-btn-container">
+            <div class="csv-error-popup-btn">
+                <p>閉じる</p>
+            </div>
+        </div>
     </div>
 </div>

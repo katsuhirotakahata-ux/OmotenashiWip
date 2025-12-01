@@ -73,6 +73,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             item.CdRyui = dto.CdRyui;
                             item.KbSelect = 1;
                             item.DtSakusei = dto.DtSakusei.ToString();
+                            item.DtKosin = dto.DtKosin.ToString();
+                            item.NoPriority = dto.NoPriority;
                             break;
                         }
                     }
@@ -114,12 +116,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
 
                             // 選択フラグが1の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, code, model.DtSakusei, model.DtKosin);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, code, model.DtSakusei, model.DtKosin, model.NoPriority);
                         }
                         else if (model.CdRyui != 0 && model.KbSelect == 0)
                         {
                             // 留意事項IDが0以外で、削除フラグが1の場合は削除
                             this.DbContext.Caution.DeleteCautionList(model.CdRyui);
+                        }
+                        else if (model.CdRyui != 0 && model.KbEdit == 1)
+                        {
+                            // 留意事項IDが0以外で、編集フラグが1の場合は更新
+                            // 留意事項入力マスタを取得
+                            string code = null;
+                            CautionMasterDTO mstData =
+                                this.DbContext.CautionMaster.GetCautionMaster(modelList.CdKaisya, modelList.CdTenpo, model.CdRyuui);
+                            if (mstData != null)
+                            {
+                                // マスタに存在する場合は、該当の留意事項コードにて作成
+                                code = model.MjValue;
+                            }
+                            this.DbContext.Caution.UpdateCautionList(code, model.CdRyui, model.DtKosin, model.NoPriority);
                         }
                     }
                     foreach (CautionModel model in modelList.CautionList)
@@ -132,7 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdRyui == 0 && model.KbDelete == 0)
                         {
                             // 留意事項IDが0、削除フラグが0の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui, null, model.DtSakusei, model.DtKosin);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui, null, model.DtSakusei, model.DtKosin, model.NoPriority);
                         }
                         else if (model.CdRyui != 0 && model.KbDelete == 1)
                         {
@@ -142,7 +158,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdRyui != 0 && model.KbEdit == 1)
                         {
                             // 留意事項IDが0以外で、編集フラグが1の場合は更新
-                            this.DbContext.Caution.UpdateCautionList(model.MjRyuui, model.CdRyui, model.DtKosin);
+                            this.DbContext.Caution.UpdateCautionList(model.MjRyuui, model.CdRyui, model.DtKosin, model.NoPriority);
                         }
                     }
                 }

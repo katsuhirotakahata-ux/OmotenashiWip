@@ -5,6 +5,10 @@
         <thead class="scrollHead">
             <tr>
                 <!--<th style="width:100px;">チップNo</th>-->
+                <th class="visitingdate">
+                    来店日
+                    <span id="visit" class="sortBtn" data-sort="">▼</span>
+                </th>
                 <th class="visitingtime">
                     来店時間
                     <span id="visit" class="sortBtn" data-sort="">▼</span>
@@ -53,6 +57,7 @@
                         }
                         <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr"   style="@ltcStyle">
                             <!--<td >@item.NoRchip</td>-->
+                            <td class="visitingdate" data-dt="@item.DtKentiFull">@item.DtKentiDate</td>
                             <td class="visitingtime" data-dt="@item.DtKentiFull">@item.DtKenti</td>
                             <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
                             <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</td>

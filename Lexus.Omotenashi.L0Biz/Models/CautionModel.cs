@@ -23,6 +23,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdRyui = dto.CdRyui;
             CdRyuui = dto.CdRyuui;
             MjRyuui = dto.MjRyuui;
+            NoPriority = dto.NoPriority;
             DtSakusei = dto.DtSakusei.ToString();
             DtKosin = dto.DtKosin.ToString();
             KbDelete = 0;
@@ -62,5 +63,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 編集フラグ
         /// </summary>
         public int KbEdit { get; set; }
+
+        /// <summary>
+        /// 優先表示NO
+        /// </summary>
+        public string NoPriority { get; set; }
     }
 }

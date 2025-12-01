@@ -60,6 +60,18 @@ var app = {
             ACTIVE: 1,
             NON_ACTIVE: 0
         },
+
+        /**
+         * 1ページあたりの最大表示件数
+         * @type {number}
+         */
+        ROWS_PER_PAGE: 100,
+
+        /**
+         * 先頭ページ
+         * @type {number}
+         */
+        FIRST_PAGE: 1,
     }
 
     /////////
@@ -155,7 +167,17 @@ var app = {
              * チップ番号
              * @type {number}
              */
-            chipNo: ''
+            chipNo: '',
+            /**
+             * 開始日
+             * @type {string}
+             */
+            dateFrom: formatDateForCSharp(new Date()),
+             /**
+             * 終了日
+             * @type {string}
+             */
+            dateTo: formatDateForCSharp(new Date())
         },
 
         /**
@@ -207,6 +229,12 @@ var app = {
 
     }
 
+    function formatDateForCSharp(date) {
+        const yyyy = date.getFullYear();
+        const mm = String(date.getMonth() + 1).padStart(2, '0'); // 月は0始まり
+        const dd = String(date.getDate()).padStart(2, '0');
+        return `${yyyy}/${mm}/${dd}`;
+    }
 
     /////////
     // ビジネスロジック
@@ -221,16 +249,21 @@ var app = {
 
             var dfd = $.Deferred();
 
+            const dateFrom = $("#SC9L30336-datepicker-from").val();
+            const dateTo = $("#SC9L30336-datepicker-to").val();
+
             //キャッシュ
             var sInfo = L30334Model.SearchInfo; //検索情報
             var sStat = L30334Model.SortInfo;   //並び替え情報
+            sInfo.dateFrom = dateFrom; //開始日
+            sInfo.dateTo = dateTo; //終了日
 
             //検索状態によって引数を変更
             var p = (sInfo.status)
                     ? (sInfo.rttId)
                     ? L30334Biz.getAssignClosedCustomerData(sStat, sInfo)
                     : L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
-                    : L30334Biz.getClosedCustomerData(sStat);
+                    : L30334Biz.getClosedCustomerData(sStat, sInfo);
 
             //通信完了時
             p.done(function (response) {
@@ -240,6 +273,10 @@ var app = {
                     updateTag = $("#chip-customer-info-board-listbox");
 
                     updateTag.html(response);
+
+                    // ページャー更新処理
+                    currentPage = L30334Const.FIRST_PAGE;
+                    updateTablePage();
 
                     //表示対象0件時、メッセージを表示
                     $(".dispNoBodyRow").removeClass("dispNone");
@@ -310,12 +347,15 @@ var app = {
          * 退店リスト並び替え結果取得
          * 
          * @param {object} sStat - 並び替え情報
+         * @param {object} sInfo   - 検索情報
          */
-        getClosedCustomerData: function (sStat) {
+        getClosedCustomerData: function (sStat, sInfo) {
             //非同期通信で対象顧客を検索
             var p = L3Common.getPartialView(L30334Model.Setting.Action.GetClosedCustomerData, {
                 sortTarget: sStat.currentSort,
                 order: sStat[sStat.currentSort],
+                dateFrom: sInfo.dateFrom,
+                dateTo: sInfo.dateTo
             });
             return p;
         },
@@ -332,7 +372,9 @@ var app = {
                 sortTarget: sStat.currentSort,
                 order: sStat[sStat.currentSort],
                 searchTarget: sInfo.target,
-                word: sInfo.word
+                word: sInfo.word,
+                dateFrom: sInfo.dateFrom,
+                dateTo: sInfo.dateTo
             });
             return p;
         },
@@ -614,6 +656,11 @@ var app = {
             //検索情報初期化
             L30334Biz.clearSearchInfo();
 
+            // 開始日と終了日をリセット
+            const today = formatDateForCSharp(new Date());
+            $("#SC9L30336-datepicker-from").val(today).datepicker("setDate", today);
+            $("#SC9L30336-datepicker-to").val(today).datepicker("setDate", today);
+
             //並び替え情報初期化
             L30334Biz.clearSortStatus();
 
@@ -726,7 +773,11 @@ var app = {
                 //来店通知ID
                 rttId: '',
                 //チップ番号
-                chipNo: ''
+                chipNo: '',
+                //検索開始日
+                dateFrom: '',
+                //検索終了日
+                dateTo: ''
             }
         },
 
@@ -967,7 +1018,7 @@ var app = {
             // 来店通知IDを取得
             var rttId = $(self).parents().eq(1).attr("rttid");
             // 来店日を取得
-            var dtMove = $(self).parents().eq(2).find("td.visitingtime").attr("data-dt");
+            var dtMove = $(self).parents().eq(1).find("td.visitingtime").attr("data-dt");
             // yyyyMMdd形式に変換
             var formatDate = dtMove.split(' ')[0].replace(/\//g, '');
 
@@ -1077,4 +1128,63 @@ $(function () {
         L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
     })
 
+});
+
+/////////
+// ページャー
+/////////
+
+/**
+ * 現在のページ番号（1始まり）
+ * @type {number}
+ */
+let currentPage = 1;
+
+function updateTablePage() {
+
+    //退店リストの顧客情報数/1ページ当たりの最大表示件数(100件)を切り上げ
+    const rows = $('#resultTblDetail tbody tr.customerRow');
+    let totalPages = Math.ceil(rows.length / L30334Const.ROWS_PER_PAGE);
+
+    if (totalPages === 0) totalPages = L30334Const.FIRST_PAGE;
+
+    //取得結果を非表示
+    rows.hide();
+
+    console.log(typeof L30334Const.ROWS_PER_PAGE);
+
+    //現在のページで何件目から表示されるか計算する(例：currentPage ROWS_PER_PAGE 10→start 0, end 10→index 0〜9番目が表示される)
+    const start = (currentPage - 1) * L30334Const.ROWS_PER_PAGE;
+    const end = start + L30334Const.ROWS_PER_PAGE;
+
+    // 表示する範囲
+    rows.slice(start, end).show();
+
+    // ページカウンターを更新
+    $('#pager-counter').text(`(${currentPage} / ${totalPages})`);
+
+    // 前・次ボタンの活性／非活性制御を更新
+    $('#pager-prev').toggleClass('disabled', currentPage === L30334Const.FIRST_PAGE);
+    $('#pager-next').toggleClass('disabled', currentPage === totalPages || totalPages === L30334Const.FIRST_PAGE);
+}
+
+//------------------------------
+//前ページャー　クリック処理
+//------------------------------
+$(document).on('click', '#pager-prev', function () {
+    if (currentPage > 1) {
+        currentPage--;
+        updateTablePage();
+    }
+});
+//------------------------------
+//次ページャー　クリック処理
+//------------------------------
+$(document).on('click', '#pager-next', function () {
+    const totalRows = $('#resultTblDetail tbody tr.customerRow').length;
+    const totalPages = Math.ceil(totalRows / L30334Const.ROWS_PER_PAGE);
+    if (currentPage < totalPages) {
+        currentPage++;
+        updateTablePage();
+    }
 });

@@ -457,7 +457,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  AND T1.KB_NOSYASYU = :KB_NOSYASYU");
             sql.AppendLine("  AND T1.CD_NOGYOTAID = :CD_NOGYOTAID");
             sql.AppendLine("  AND T1.NO_NOSEIRI = :NO_NOSEIRI");
-            sql.AppendLine("ORDER BY T1.DT_SAKUSEI DESC");
+            sql.AppendLine("ORDER BY T1.DT_KOSIN DESC");
 
             command.CommandText = sql.ToString();
 

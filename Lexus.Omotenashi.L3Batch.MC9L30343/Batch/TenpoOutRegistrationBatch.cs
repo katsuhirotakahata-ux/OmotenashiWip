@@ -115,6 +115,7 @@ namespace Lexus.Omotenashi.L3Batch
                     // 対象の子を退店登録
                     TaitenToroku(kaisyaCode, tenpoCode, model.list[i]);
                 }
+                ServiceContext.TenpoOut.SetLraiten(kaisyaCode, tenpoCode);
             }
             catch (Exception ex)
             {
@@ -157,6 +158,8 @@ namespace Lexus.Omotenashi.L3Batch
                     // NSKのAPI呼出
                     l0context.ReservationsCustomer.Leave(target.cdRtt);
                     l0context.NotifyVisitInfomationService.Leave(target.cdRtt, DateTime.Today.AddSeconds(-1), PgConst.UketsukeTaitenCancel.TAITEN);
+
+
                 }
 
                 // コミット

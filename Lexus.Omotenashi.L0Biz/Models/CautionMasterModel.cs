@@ -61,6 +61,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public int KbSelect { get; set; }
 
+        /// <summary>
+        /// 編集フラグ
+        /// </summary>
+        public int KbEdit { get; set; }
 
+        /// <summary>
+        /// 優先表示NO
+        /// </summary>
+        public string NoPriority { get; set; }
     }
 }

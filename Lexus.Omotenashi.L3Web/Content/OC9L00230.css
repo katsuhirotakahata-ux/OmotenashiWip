@@ -108,6 +108,17 @@
   width: 64px;
   margin-left: 70px;
 }
+
+.countmemo4 {
+  width: 30%;
+  padding-left: 30px;
+}
+
+.countmemo5 {
+  width: 30%;
+  padding-left: 30px;
+}
+
 .countmemofont {
   height: 40px;
   background-repeat: no-repeat;
@@ -271,6 +282,18 @@
   font-size: 23px;
   padding-left: 8px;
 }
+.OC9L00230-pop .edit-textarea {
+  width: 389px;
+  min-height: 36px;
+  ime-mode: active;
+  border-radius: 4px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgba(0, 0, 0, 30);
+  background-color: rgba(255, 255, 255, 0.85);
+  font-size: 23px;
+  padding-left: 8px;
+}
 .OC9L00230-pop .edit .next {
   border: none;
   background: none;
@@ -283,7 +306,7 @@
 }
 
 .OC9L00230-pop .memo-edit-text {
-  width: 346px;
+  width: 326px;
   height: 35px;
   ime-mode: active;
   border-radius: 4px;
@@ -293,6 +316,36 @@
   background-color: rgba(255, 255, 255, 0.85);
   font-size: 23px;
   margin-left: 8px;
+  margin-right: 5px;
+}
+
+.priority-button {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  font-size:20px;
+  font-weight: bold;/* フォントの太さ指定 */
+  color: #Ffffff; /* 文字色指定 */
+}
+
+.p-button {
+  float: right;
+  margin-top: 5px;
+}
+
+.p-icon {
+  float: left;
+  margin-top: 2.5px;
+  transform: translateX(-1em);
+  text-align: center;
+  text-indent: 0em;
+  line-height: 23px;
+  font-family: Arial;
+  padding-inline: 6px;
+  padding-block: 1px;
+  border-color: black;
+  border-style: outset;
+  border-width: 2px;
 }
 
 .edit-button {
@@ -371,4 +424,74 @@
   margin-right: 9px;
   margin-left: auto;
   transform: scale(0.9);
+}
+
+/* エラーポップアップ */
+.csv-error-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.csv-error-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 1000;
+}
+
+.csv-error-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.csv-error-popup-content {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    text-shadow: 0px 0px;
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 32px;
+    color: black;
+}
+
+.csv-error-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.csv-error-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

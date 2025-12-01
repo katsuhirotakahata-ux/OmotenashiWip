@@ -598,9 +598,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 			    /**** 申し送り ******/			
              LEFT JOIN			
          (			
-            SELECT  T22.CD_HANBAITEN		
+            SELECT  T22.CD_HANBAITEN
                 ,   CASE WHEN COUNT(T22.CD_MSOKLIST) > 0 THEN 1 ELSE 0 END CNT --申し送り有無（※旧TODOリストID）			
-                ,   LISTAGG( REPLACE(T22.MJ_VALUE,',','&#44;') , ',' ) WITHIN GROUP( ORDER BY T22.CD_MOUSI , T22.CD_MSOKLIST )  MJ_MOUSI --申し送り事項（カンマ区切り）			
+                ,   LISTAGG( REPLACE(T22.MJ_VALUE,',','&#44;') , ',' ) WITHIN GROUP( 
+                        ORDER BY 
+                            CASE
+                                WHEN  T22.CD_MOUSI IS NOT NULL
+                                    THEN 0
+                                ELSE 1
+                                END
+                            , T22.DT_KOSIN DESC
+                            , T22.DT_SAKUSEI DESC
+                            , T22.CD_MSOKLIST 
+                )  MJ_MOUSI --申し送り事項（カンマ区切り）			
                 , NVL(MAX(CASE WHEN T22.CD_MOUSI = '90' THEN 1 ELSE 0 END), 0) AS -- 通知禁止フラグ 			
             ,     T25.CD_RTT			
             FROM    TVWL022T T22			

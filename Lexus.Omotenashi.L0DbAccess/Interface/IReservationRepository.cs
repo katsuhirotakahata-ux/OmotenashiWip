@@ -91,5 +91,35 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="updatelist">更新用来店通知エンティティ</param>
         /// <returns></returns>
         int UpdateOptionReservationInfo(TVWL225TDTO updatelist);
+
+        /// <summary>
+        /// おもてなし_車両基本を更新します
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="cdNorikusi"></param>
+        /// <param name="kbNosyasyu"></param>
+        /// <param name="cdNogyotai"></param>
+        /// <param name="cdNogyotaiId"></param>
+        int UpdateVehicleInfo(decimal cdVcl, decimal cdCstmr, string cdNorikusi, string kbNosyasyu, string cdNogyotai, string cdNogyotaiId);
+
+        /// <summary>
+        /// おもてなし_車両基本から仮コードを0に変更
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        int UpdateVehicleInfoRegist(decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// おもてなし_顧客基本から仮コードを0に変更
+        /// </summary>
+        /// <param name="cdCstmr"></param>
+        int UpdateCustomerInfo(decimal cdCstmr);
+
+        /// <summary>
+        /// 来店予定リストDBから仮コードを0に変更
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        int UpdateReservationKbTemp(decimal cdYoyaku);
     }
 }

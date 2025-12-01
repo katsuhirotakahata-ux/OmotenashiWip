@@ -610,5 +610,163 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// おもてなし_車両基本に車両情報を更新
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="cdNorikusi"></param>
+        /// <param name="kbNosyasyu"></param>
+        /// <param name="cdNogyotai"></param>
+        /// <param name="cdNogyotaiId"></param>
+        public int UpdateVehicleInfo(decimal cdVcl, decimal cdCstmr,string cdNorikusi, string kbNosyasyu, string cdNogyotai, string cdNogyotaiId)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE ");
+                sql.AppendLine(" TVWL011T T ");
+                sql.AppendLine(" SET ");
+                sql.AppendLine("  T.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("  , T.KB_NOSYASYU = :KB_NOSYASYU ");
+                sql.AppendLine("  , T.CD_NOGYOTAI = :CD_NOGYOTAI");
+                sql.AppendLine("  , T.CD_NOGYOTAID = :CD_NOGYOTAID");
+                sql.AppendLine("  , T.CD_NORIKUSI = ");
+                sql.AppendLine("  ( ");
+                sql.AppendLine("    SELECT ");
+                sql.AppendLine("      M.CD_RIKUSI ");
+                sql.AppendLine("    FROM ");
+                sql.AppendLine("      TBV0213M M ");
+                sql.AppendLine("    WHERE ");
+                sql.AppendLine("      M.CD_KAISYA = T.CD_KAISYA ");
+                sql.AppendLine("      AND RTRIM(M.KJ_RIKUSIM, ' 　') = RTRIM(:KJ_RIKUSIM,' 　') ");
+                sql.AppendLine("  ) ");
+                sql.AppendLine("  , T.DT_KOSIN = SYSDATE ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  T.CD_VCL = :CD_VCL ");
+                sql.AppendLine("  AND T.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("  AND T.CD_HANBAITEN = :CD_HANBAITEN ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":KJ_RIKUSIM", cdNorikusi);
+                command.Add(":KB_NOSYASYU", kbNosyasyu);
+                command.Add(":CD_NOGYOTAI", cdNogyotai);
+                command.Add(":CD_NOGYOTAID", cdNogyotaiId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本から仮コードを0に変更
+        /// </summary>
+        /// <param name="cdCstmr"></param>
+        public int UpdateCustomerInfo(decimal cdCstmr)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE ");
+                sql.AppendLine(" TVWL010T ");
+                sql.AppendLine(" SET ");
+                sql.AppendLine("  KB_TEMP = :KB_TEMP");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("  AND CD_HANBAITEN = :CD_HANBAITEN ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":KB_TEMP", 0);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// おもてなし_車両基本から仮コードを0に変更
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        public int UpdateVehicleInfoRegist(decimal cdVcl, decimal cdCstmr)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE ");
+                sql.AppendLine(" TVWL011T ");
+                sql.AppendLine(" SET ");
+                sql.AppendLine("  KB_TEMP = :KB_TEMP");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  CD_VCL = :CD_VCL ");
+                sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("  AND CD_HANBAITEN = :CD_HANBAITEN ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":KB_TEMP", 0);
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店予定リストDBから仮コードを0に変更
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        public int UpdateReservationKbTemp(decimal cdYoyaku)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE ");
+                sql.AppendLine(" TVWL101T ");
+                sql.AppendLine(" SET ");
+                sql.AppendLine("  KB_TEMP = :KB_TEMP");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("  CD_YOYAKU = :CD_YOYAKU ");
+                sql.AppendLine("  AND CD_HANBAITEN = :CD_HANBAITEN ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":KB_TEMP", 0);
+                command.Add(":CD_YOYAKU", cdYoyaku);
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
     }
 }

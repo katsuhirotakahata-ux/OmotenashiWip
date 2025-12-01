@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 登録最大件数(初期値)
         /// </summary>
-        private const string MaxDefaultValue = "16";
+        private const string MaxDefaultValue = "99";
 
         #endregion
 

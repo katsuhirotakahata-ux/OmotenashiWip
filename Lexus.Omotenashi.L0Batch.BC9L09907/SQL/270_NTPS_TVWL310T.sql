@@ -1,5 +1,5 @@
---TVWL310T (—ˆ“XŽÒ_“X“àî•ñƒe[ƒuƒ‹)
---íœðŒF—ˆ“Xƒe[ƒuƒ‹(225T)‚Ì‘Þ“XÏ‚Ý(Žó•tƒXƒe[ƒ^ƒX = 60)‚ÅŠŽ‚Â‘Þ“X“ú‚ªŽw’è“úˆÈ‘O‚Ì—ˆ“X’Ê’mID‚ðKey‚Æ‚µ‚Ä—ˆ“XŽÒ_“X“àî•ñƒe[ƒuƒ‹(310T)‚Ìƒf[ƒ^‚ðíœ
+--TVWL310T (ï¿½ï¿½ï¿½Xï¿½ï¿½_ï¿½Xï¿½ï¿½ï¿½ï¿½ï¿½eï¿½[ï¿½uï¿½ï¿½)
+--ï¿½íœï¿½ï¿½ï¿½ï¿½ï¿½Fï¿½ï¿½ï¿½Xï¿½eï¿½[ï¿½uï¿½ï¿½(225T)ï¿½Ì‘Þ“Xï¿½Ï‚ï¿½(ï¿½ï¿½tï¿½Xï¿½eï¿½[ï¿½^ï¿½X = 60)ï¿½ÅŠï¿½ï¿½Â‘Þ“Xï¿½ï¿½ï¿½ï¿½ï¿½wï¿½ï¿½ï¿½ï¿½È‘Oï¿½Ì—ï¿½ï¿½Xï¿½Ê’mIDï¿½ï¿½Keyï¿½Æ‚ï¿½ï¿½Ä—ï¿½ï¿½Xï¿½ï¿½_ï¿½Xï¿½ï¿½ï¿½ï¿½ï¿½eï¿½[ï¿½uï¿½ï¿½(310T)ï¿½Ìƒfï¿½[ï¿½^ï¿½ï¿½ï¿½íœ
 DELETE FROM TVWL310T 
 WHERE CD_HANBAITEN = :CD_HANBAITEN 
 AND CD_KAISYA = :CD_KAISYA 
@@ -10,7 +10,7 @@ AND (CD_HANBAITEN, CD_RTT) IN (SELECT CD_HANBAITEN, CD_RTT
                   AND CD_KAISYA = :CD_KAISYA 
                   AND CD_TENPO  = :CD_TENPO 
                   AND (
-                            ( CD_UKEST  = '60' AND TO_CHAR(DT_TAITEN,'YYYYMMDD') < TO_CHAR(SYSDATE - (SELECT MJ_SETVALUE FROM TVWL003M WHERE CD_HANBAITEN = :CD_HANBAITEN AND CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GMBLOCK = 'L03' AND CD_SETTING = '0036'),'YYYYMMDD'))
+                            ( CD_UKEST  = '60' AND TO_CHAR(DT_TAITEN,'YYYYMMDD') <= TO_CHAR(SYSDATE - (SELECT MJ_SETVALUE FROM TVWL003M WHERE CD_HANBAITEN = :CD_HANBAITEN AND CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GMBLOCK = 'L03' AND CD_SETTING = '0037'),'YYYYMMDD'))
                          OR (                      TO_CHAR(DT_KENTI ,'YYYYMMDD') < TO_CHAR(SYSDATE - (SELECT MJ_SETVALUE FROM TVWL003M WHERE CD_HANBAITEN = :CD_HANBAITEN AND CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GMBLOCK = 'L00' AND CD_SETTING = '0035'),'YYYYMMDD'))
                       )
               )

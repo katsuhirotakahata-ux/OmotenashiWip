@@ -141,5 +141,20 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
         {
             this.DbContext.TenpoOut.DeleteTVWL310T();
         }
+
+        /// <summary>
+        /// 最終来店日登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>終了コード</returns>
+        public int SetLraiten(string cdKaisya, string cdTenpo)
+        {
+            List<string> cstmrIdList =this.DbContext.TenpoOut.GetCstmrIdList(cdKaisya, cdTenpo);
+            if (cstmrIdList != null && cstmrIdList.Count > 0) { 
+                return this.DbContext.TenpoOut.UpdateLraiten(cdKaisya,cstmrIdList);
+            }
+            return 0;
+        }
     }
 }

@@ -121,5 +121,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 次期Jアクセス失敗時のメッセージ
         /// </summary>
         public string JikiJErrorMessage;
+
+        /// <summary>
+        /// 優先表示項目上限のエラーメッセージ
+        /// </summary>
+        public string LimitMessage;
     }
 }

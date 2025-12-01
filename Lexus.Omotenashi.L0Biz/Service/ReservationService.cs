@@ -289,5 +289,66 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return ret;
         }
+
+        /// <summary>
+        /// おもてなし_車両情報に車両情報を追加
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="cdNorikusi"></param>
+        /// <param name="kbNosyasyu"></param>
+        /// <param name="cdNogyotai"></param>
+        /// <param name="cdNogyotaiId"></param>
+        public void UpdateVehicleInfo(decimal cdVcl, decimal cdCstmr, string cdNorikusi, string kbNosyasyu, string cdNogyotai, string cdNogyotaiId)
+        {
+            try
+            {
+                L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+                l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
+                l0DbAccessContext.ReservationRepository.UpdateVehicleInfo(cdVcl, cdCstmr, cdNorikusi, kbNosyasyu, cdNogyotai, cdNogyotaiId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 来店予定リストDBから仮コードを0に変更
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        public void UpdateReservationKbTemp(decimal cdYoyaku)
+        {
+            try
+            {
+                L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+                l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
+                l0DbAccessContext.ReservationRepository.UpdateReservationKbTemp(cdYoyaku);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// おもてなし_車両情報と顧客情報仮コードを0に変更
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        public void UpdateUserInfo(decimal cdVcl, decimal cdCstmr)
+        {
+            try
+            {
+                L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+                l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
+                l0DbAccessContext.ReservationRepository.UpdateVehicleInfoRegist(cdVcl, cdCstmr);
+                l0DbAccessContext.ReservationRepository.UpdateCustomerInfo(cdCstmr);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }
