@@ -1,16 +1,17 @@
-﻿using Lexus.Omotenashi.Common.Constant;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Data.OracleClient;
+using System.Linq;
+using System.Text;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
-using System.Data.OracleClient;
-using System.Linq;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
@@ -431,40 +432,46 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
-                cmd.CommandText =
-                    @"-- 洗車予約有無確認
-                      SELECT
-                        L240V.CD_RTT,
-                        L315T.CD_VCL,
-                        L315T.DD_WASHPLAN,
-                        L315T.NO_WASH
-                      FROM
-                        TVWL240V L240V
-                      LEFT JOIN
-                        TVWL315T L315T
-                      ON
-                            L315T.CD_KAISYA   = L240V.CD_KAISYA
-                        AND L315T.CD_TENPO    = L240V.CD_TENPO
-                        AND L315T.CD_RTT      = L240V.CD_RTT
-                      LEFT JOIN
-                        TVWL313T L313T
-                      ON    
-                            L313T.CD_KAISYA  = L240V.CD_KAISYA
-                        AND L313T.CD_VCL = L240V.CD_VCL
-                        AND L313T.CD_TENPO   = L240V.CD_TENPO
-                        AND L313T.CD_RTT     = L240V.CD_RTT
-                      WHERE
-                            L240V.CD_KAISYA    = :kaisya
-                        AND L240V.CD_TENPO     = :tenpo
-                        AND L240V.CD_RTT     IN (" + rttId + @")
-                        AND L315T.KB_LINK      = :omotenashi
-                        AND L315T.KB_DELETE    = :noDel
-                        AND L313T.CD_WASHSTAT  = :wait";
-                cmd.Add(":kaisya", kaisyaCd);
-                cmd.Add(":tenpo", tenpoCd);
-                cmd.Add(":omotenashi", L3Constant.DB.KB_LINK.OMOTENASHI);
-                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("/* 洗車予約有無確認 */");
+                sb.AppendLine("SELECT");
+                sb.AppendLine("      L225T.CD_RTT");
+                sb.AppendLine("    , L315T.CD_VCL");
+                sb.AppendLine("    , L315T.DD_WASHPLAN");
+                sb.AppendLine("    , L315T.NO_WASH");
+                sb.AppendLine("FROM");
+                // TVWL240Vを解体して必要な項目／条件のみに絞込み
+                //sb.AppendLine("    TVWL240V L240V");
+                // 来店通知
+                sb.AppendLine("    TVWL225T L225T");
+                sb.AppendLine("LEFT JOIN");
+                sb.AppendLine("    TVWL315T L315T");
+                sb.AppendLine("  ON L315T.CD_KAISYA   = L225T.CD_KAISYA");
+                sb.AppendLine(" AND L315T.CD_TENPO    = L225T.CD_TENPO");
+                sb.AppendLine(" AND L315T.CD_RTT      = L225T.CD_RTT");
+                sb.AppendLine("LEFT JOIN");
+                sb.AppendLine("    TVWL313T L313T");
+                sb.AppendLine("  ON L313T.CD_KAISYA   = L225T.CD_KAISYA");
+                sb.AppendLine(" AND L313T.CD_VCL      = L225T.CD_VCL");
+                sb.AppendLine(" AND L313T.CD_TENPO    = L225T.CD_TENPO");
+                sb.AppendLine(" AND L313T.CD_RTT      = L225T.CD_RTT");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("     L225T.CD_RTT    IN (" + rttId + @")");
+                sb.AppendLine(" AND L225T.CD_KAISYA   = :CD_KAISYA");
+                sb.AppendLine(" AND L225T.CD_TENPO    = :CD_TENPO");
+                sb.AppendLine(" AND L225T.DT_KENTI   >= TRUNC(SYSDATE - 90)");
+                sb.AppendLine(" AND L315T.KB_LINK     = :KB_LINK_OMOTENASHI");
+                sb.AppendLine(" AND L315T.KB_DELETE   = :KB_DELETE_NO");
+                sb.AppendLine(" AND L313T.CD_WASHSTAT = :CD_WASHSTAT");
+
+                cmd.CommandText = sb.ToString();
+
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
+                cmd.Add(":KB_DELETE_NO", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":CD_WASHSTAT", L3Constant.DB.CD_WASHSTAT.WAIT);
 
                 Fill(dt, cmd);
                 if (dt.Rows.Count > 0)
