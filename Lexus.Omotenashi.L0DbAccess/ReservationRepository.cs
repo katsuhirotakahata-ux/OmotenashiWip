@@ -641,7 +641,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    FROM ");
                 sql.AppendLine("      TBV0213M M ");
                 sql.AppendLine("    WHERE ");
-                sql.AppendLine("      M.CD_KAISYA = T.CD_KAISYA ");
+                sql.AppendLine("      M.CD_HANBAITEN = T.CD_HANBAITEN ");
+                sql.AppendLine("      AND M.CD_KAISYA = T.CD_KAISYA ");
                 sql.AppendLine("      AND RTRIM(M.KJ_RIKUSIM, ' 　') = RTRIM(:KJ_RIKUSIM,' 　') ");
                 sql.AppendLine("  ) ");
                 sql.AppendLine("  , T.DT_KOSIN = SYSDATE ");

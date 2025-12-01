@@ -3309,7 +3309,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ) MJ_RYUUI--留意事項（カンマ区切り） ");
             sb.AppendLine("    FROM TVWL012T L012T");
             sb.AppendLine("    WHERE L012T.CD_HANBAITEN = L315V.CD_HANBAITEN");
-            sb.AppendLine("    L012T.CD_KAISYA = L315V.CD_KAISYA");
+            sb.AppendLine("    AND L012T.CD_KAISYA = L315V.CD_KAISYA");
             sb.AppendLine("    AND L012T.CD_TENPO = L315V.CD_TENPO");
             sb.AppendLine("    AND L012T.CD_CSTMR = L315V.Y_CD_CSTMR");
             sb.AppendLine("    AND L012T.CD_VCL = L315V.P_CD_VCL");
