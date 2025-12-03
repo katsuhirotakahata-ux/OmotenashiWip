@@ -915,6 +915,7 @@ SC9L10101.openSmbWindow = function (smbUrl, cdHanbaiten) {
         if (!SC9L10101.smbWindow || SC9L10101.smbWindow.closed) {
             var cdStr = ('00000' + cdHanbaiten).slice(-5);
             let smbUrlFull = smbUrl.replace('{0}', cdStr);
+            smbUrlFull = smbUrlFull.replace('{1}', cdStr);
             SC9L10101.smbWindow = window.open(smbUrlFull, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
             SC9L10101.interval = setInterval(SC9L10101.smbCheck, 1000);
         } else {
