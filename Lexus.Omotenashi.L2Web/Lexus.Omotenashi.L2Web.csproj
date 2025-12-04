@@ -1165,6 +1165,7 @@
     <Content Include="Views\SC9L20115\_VisitHistoryList.cshtml" />
     <Content Include="Views\SC9L20218\_Andon.cshtml" />
     <Content Include="Views\SC9L20115\_ReservationList.cshtml" />
+    <Content Include="Views\DummyLogin\LoginError.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

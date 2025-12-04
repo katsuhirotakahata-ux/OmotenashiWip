@@ -50,32 +50,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string TENPO_CODE = "TenpoCode";
 
         /// <summary>
-        /// ATSC認証であるか判定します。
-        /// </summary>
-        private bool IsAtsc
-        {
-            get { return ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] == LOGIN_TYPE_ATSC; }
-        }
-
-        /// <summary>
-        /// ブランド販売店コードに対応した会社コードを取得します。
-        /// </summary>
-        private string GetKaisyaCode(string dealer)
-        {
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
-            Dictionary<string, object> data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_KAISYA");
-            foreach (string kaisyaDealer in data["CD_KAISYA"].ToString().Split(','))
-            {
-                var t = kaisyaDealer.Split('@');
-                if (t.Length == 2 && t[1] == dealer)
-                {
-                    return t[0];
-                }
-            }
-            return null;
-        }
-
-        /// <summary>
         /// 店舗コードを取得します。
         /// </summary>
         private string[] TenpoCodes(string CdHanbaiten)
@@ -97,60 +71,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info("ProgramId(before login).." + this.ProgramId);
             Log.Info("UserId(before login).." + this.UserId);
 
-            if (IsAtsc)
-            {
-                return AuthenticateAtsc(userId);
-            }
-            else
-            {
-                return AuthenticateDummyLogin(userId, password);
-            }
-        }
-
-        /// <summary>
-        /// ATSCでの認証を行います。
-        /// </summary>
-        /// <param name="userId"></param>
-        /// <returns></returns>
-        private UserInfo AuthenticateAtsc(string userId)
-        {
-            // ログインIDは「ユーザID@ATSC会社コード」なので、分割する。
-            string[] splited = userId.Split('@');
-            if (splited.Length != 2)
-            {
-                return null;
-            }
-
-            string kaisyaCode = GetKaisyaCode(splited[1]);
-            if (kaisyaCode == null)
-            {
-                return null;
-            }
-
-            LoginDTO dto = this.DbContext.AtscLogin.Authenticate(splited[0], kaisyaCode);
-            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
-            {
-                return null;
-            }
-
-            // おもてなし-1004 y.abe 2019/06/04 START
-            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
-            // おもてなし-1004 y.abe 2019/06/04 END
-
-            UserInfo userInfo = new UserInfo
-            {
-                CdKaisya = dto.CdKaisya,
-                CdSyain = dto.CdSyain,
-                KjSyainMei = dto.KjSyainMei,
-                CdSyozoTen = dto.CdSyozoTen,
-                CdDealer = splited[1],
-
-                // おもてなし-1004 y.abe 2019/06/04 START
-                IsLexus = isLexus
-                // おもてなし-1004 y.abe 2019/06/04 END
-
-            };
-            return userInfo;
+            return AuthenticateDummyLogin(userId, password);
         }
 
         /// <summary>
@@ -207,61 +128,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info("ProgramId(after login).." + this.ProgramId);
             Log.Info("UserId(after login).." + this.UserId);
 
-            if (IsAtsc)
-            {
-                return GetUserInfoAtsc(userId);
-            }
-            else
-            {
-                return GetUserInfoDummyLogin(userId);
-            }
-        }
-
-        /// <summary>
-        /// ATSC認証でのユーザ情報を取得します。
-        /// </summary>
-        /// <param name="userId"></param>
-        /// <returns></returns>
-        private UserInfo GetUserInfoAtsc(string userId)
-        {
-            // ログインIDは「ユーザID@ATSC会社コード」なので、分割する。
-            string[] splited = userId.Split('@');
-            if (splited.Length != 2)
-            {
-                return null;
-            }
-
-            string kaisyaCode = GetKaisyaCode(splited[1]);
-            if (kaisyaCode == null)
-            {
-                return null;
-            }
-
-            LoginDTO dto = this.DbContext.AtscLogin.GetUserInfo(splited[0], kaisyaCode);
-            if (dto == null || TenpoCodes(dto.CdHanbaiten).Contains(dto.CdSyozoTen) == false)
-            {
-                return null;
-            }
-
-            // おもてなし-1004 y.abe 2019/06/04 START
-            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
-            // おもてなし-1004 y.abe 2019/06/04 END
-
-            UserInfo userInfo = new UserInfo
-            {
-                CdKaisya = dto.CdKaisya,
-                CdSyain = dto.CdSyain,
-                KjSyainMei = dto.KjSyainMei,
-                CdSyozoTen = dto.CdSyozoTen,
-                CdDealer = splited[1],
-                DdSaisinUp = dto.DdSaisinUp,
-
-                // おもてなし-1004 y.abe 2019/06/04 START
-                IsLexus = isLexus
-                // おもてなし-1004 y.abe 2019/06/04 END
-
-            };
-            return userInfo;
+            return GetUserInfoDummyLogin(userId);
         }
 
         /// <summary>

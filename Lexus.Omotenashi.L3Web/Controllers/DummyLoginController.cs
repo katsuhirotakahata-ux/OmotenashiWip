@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
@@ -34,35 +35,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private const string Ai21UnavailablePageUrl = "/SC9L09912";
 
+        private const string TopPageUrl = "/SC9L30302";
+
         /// <summary>
-        /// ダミーログイン画面を表示
+        /// ログイン処理
         /// </summary>
         /// <returns></returns>
         [HttpGet]
         public ActionResult Login()
         {
-            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
+            string loginId;
+
+            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] == LOGIN_TYPE_DUMMY)
             {
-                Log.Info("Login end.(Error loginType)");
-                return View("Error");
+                // 開発用ログインID
+                loginId = ConfigurationManager.AppSettings["DummyLoginUserId"];
             }
-
-            string returnUrl = Request.QueryString["ReturnUrl"];
-            Model.ReturnUrl = returnUrl ?? "/SC9L30302";
-            return View(Model);
-        }
-
-        /// <summary>
-        /// POSTされたログインID、パスワードでログイン処理
-        /// </summary>
-        /// <param name="loginId">ログインID</param>
-        /// <param name="password">パスワード</param>
-        /// <param name="returnUrl">遷移先URL</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult Login(string loginId, string password, string returnUrl)
-        {
-            Log.Info(string.Format("Login start:id..{0}, password..{1}", loginId, password));
+            else
+            {
+                // ATSCログイン認証
+                loginId = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
+            }
+            Log.Info(string.Format("Login start:id..{0}", loginId));
 
             L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
             IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
@@ -77,25 +71,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return Redirect(Url.Content(WebUtil.PathPrefix + Ai21UnavailablePageUrl + "/index"));
             }
 
-            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
-            {
-                Log.Info("Login end.(Error loginType)");
-                return View("Error");
-            }
+            string returnUrl = WebUtility.UrlDecode(Request.QueryString["ReturnUrl"]);
 
-            UserInfo userInfo = l0Context.Login.Authenticate(loginId, password);
+            UserInfo userInfo = l0Context.Login.Authenticate(loginId, null);
             if (userInfo == null)
             {
-                Log.Info("Login end(Error userInfo)");
+                Log.Error("Login end(Error userInfo)");
                 Model.ReturnUrl = returnUrl;
-                return View(Model);
+                return View("LoginError");
             }
             else if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
             {
                 Model.Id = loginId;
                 Model.Message = "ログインに失敗しました。";
-                Model.ReturnUrl = returnUrl;
-                return View(Model);
+                Model.ReturnUrl = TopPageUrl;
+                return View("LoginError");
             }
             else
             {
@@ -113,7 +103,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (string.IsNullOrEmpty(returnUrl))
                 {
                     Log.Info("Login end(Index)");
-                    return Redirect("~/DummyLoginTest");
+                    return Redirect(TopPageUrl);
                 }
                 else
                 {

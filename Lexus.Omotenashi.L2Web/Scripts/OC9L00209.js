@@ -1308,8 +1308,11 @@ OC9L00209.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown
  * SMBのメイン画面を開きます。
  * @param {string} smbUrl - SMBのメイン画面URL
  */
-OC9L00209.openSmbWindow = function(smbUrl) {
-  if (smbUrl) {
-    window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
-  }
+OC9L00209.openSmbWindow = function (smbUrl, cdHanbaiten) {
+    if (smbUrl) {
+        var cdStr = ('00000' + cdHanbaiten).slice(-5);
+        let smbUrlFull = smbUrl.replace('{0}', cdStr);
+        smbUrlFull = smbUrlFull.replace('{1}', cdStr);
+        window.open(smbUrlFull, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
+    }
 };

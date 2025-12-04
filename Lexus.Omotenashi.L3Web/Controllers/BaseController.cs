@@ -42,12 +42,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// ATSC認証されたユーザIDのHTTPヘッダ名
         /// </summary>
-        protected const string AtscUserIdName = "X-Iw-User-Id";
+        protected const string AtscUserIdName = "X-Am-User-Id";
 
         /// <summary>
         /// ATSC認証されたATSC会社コードのHTTPヘッダ名
         /// </summary>
-        protected const string AtscCompanyCodeName = "X-Iw-Company-Code";
+        protected const string AtscCompanyCodeName = "X-Am-Company-Code";
 
         /// <summary>
         /// ユーザIDのクッキー名

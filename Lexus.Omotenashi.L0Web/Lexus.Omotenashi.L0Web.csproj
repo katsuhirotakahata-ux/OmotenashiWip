@@ -713,6 +713,7 @@
     <Content Include="Views\SC9L09913\Index.cshtml" />
     <Content Include="Views\SC9L09914\Index.cshtml" />
     <Content Include="Views\SC9L09915\Index.cshtml" />
+    <Content Include="Views\DummyLogin\LoginError.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -755,7 +756,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>60254</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:60254</IISUrl>
+          <IISUrl>https://localhost:60254/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -426,6 +426,7 @@
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Views\SC9L40101\Index.cshtml" />
     <Content Include="Views\SC9L40102\Index.cshtml" />
+    <Content Include="Views\DummyLogin\LoginError.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

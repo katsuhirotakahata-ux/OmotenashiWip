@@ -892,6 +892,7 @@
     <Content Include="Views\Shared\_SC9L30342.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_Small.cshtml" />
     <Content Include="Views\Shared\_SC9L30918.cshtml" />
+    <Content Include="Views\DummyLogin\LoginError.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

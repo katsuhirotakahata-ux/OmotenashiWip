@@ -40,41 +40,26 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         private const string LOGIN_TYPE_DUMMY = "dummy";
 
         /// <summary>
-        /// ダミーログイン画面を表示
+        /// ログイン処理
         /// </summary>
         /// <returns></returns>
         [HttpGet]
         public ActionResult Login()
         {
-            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
+            string loginId;
+
+            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] == LOGIN_TYPE_DUMMY)
             {
-                Log.Info("Login end.(Error loginType)");
-                return View("Error");
-            }
-            string[] expects = { "/L0", "/L0/", "/L1", "/L1/", "/L2", "/L2/", "/L3", "/L3/", "/L4", "/L4/", };
-            string returnUrl = WebUtility.UrlDecode(Request.QueryString["ReturnUrl"]);
-            if (string.IsNullOrWhiteSpace(returnUrl) || expects.Contains(returnUrl))
-            {
-                Model.ReturnUrl = TopPageUrl;
+                // 開発用ログインID
+                loginId = ConfigurationManager.AppSettings["DummyLoginUserId"];
             }
             else
             {
-                Model.ReturnUrl = returnUrl;
+                // ATSCログイン認証
+                loginId = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
             }
-            return View(Model);
-        }
 
-        /// <summary>
-        /// POSTされたログインID、パスワードでログイン処理
-        /// </summary>
-        /// <param name="loginId">ログインID</param>
-        /// <param name="password">パスワード</param>
-        /// <param name="returnUrl">遷移先URL</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult Login(string loginId, string password, string returnUrl)
-        {
-            Log.Info(string.Format("Login start:id..{0}, password..{1}", loginId, password));
+            Log.Info(string.Format("Login start:id..{0}", loginId));
 
             L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
             IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
@@ -89,26 +74,22 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return Redirect(Url.Content(WebUtil.PathPrefix + Ai21UnavailablePageUrl + "/index"));
             }
 
-            if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
-            {
-                Log.Info("Login end.(Error loginType)");
-                return View("Error");
-            }
+            string returnUrl = WebUtility.UrlDecode(Request.QueryString["ReturnUrl"]);
 
-            UserInfo userInfo = this.Context.Login.Authenticate(loginId, password);
+            UserInfo userInfo = this.Context.Login.Authenticate(loginId, null);
             if (userInfo == null)
             {
                 Log.Info("Login end(Error userInfo)");
                 Model.Id = loginId;
                 Model.ReturnUrl = returnUrl ?? TopPageUrl;
-                return View(Model);
+                return View("LoginError");
             }
             else if (string.IsNullOrEmpty(userInfo.CdHanbaiten))
             {
                 Model.Id = loginId;
                 Model.Message = "ログインに失敗しました。";
                 Model.ReturnUrl = TopPageUrl;
-                return View(Model);
+                return View("LoginError");
             }
             else
             {
@@ -125,16 +106,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Session[UserInfoSessionName] = userInfo;
                 FormsAuthentication.SetAuthCookie(loginId, false);
 
-                if (string.IsNullOrEmpty(returnUrl))
+                string[] expects = { "/L0", "/L0/", "/L1", "/L1/", "/L2", "/L2/", "/L3", "/L3/", "/L4", "/L4/", };
+
+                if (string.IsNullOrWhiteSpace(returnUrl) || expects.Contains(returnUrl))
                 {
-                    Log.Info("Login end(Index)");
-                    return Redirect("~/DummyLoginTest");
+                    Log.Info("Login end.(Login)");
+                    Model.ReturnUrl = TopPageUrl;
                 }
                 else
                 {
                     Log.Info("Login end.(" + returnUrl + ")");
-                    return Redirect(returnUrl);
+                    Model.ReturnUrl = returnUrl;
                 }
+                return Redirect(Model.ReturnUrl);
             }
         }
     }
