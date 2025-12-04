@@ -181,7 +181,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetRikushiCd(string kaisyaCd, string rikusimKj);
 
         /// <summary>
-        /// ai21の顧客車両情報を取得
+        /// ai21（レプリカDB）の顧客車両情報取得SQLを生成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -197,14 +197,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdTantoSc">担当SC</param>
         /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
-        /// <returns>顧客車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForAi21Search(string kaisyaCd, string tenpoCd, string rikusimKj,
+        /// <returns>顧客車両情報取得SQL</returns>
+        string GetCarAndCostomerInfoListForAi21Search(string kaisyaCd, string tenpoCd, string rikusimKj,
            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
            string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
         /// <summary>
-        /// i-CROP-Jの顧客車両情報を取得
+        /// i-CROP-J（レプリカDB）の顧客車両情報取得SQLを生成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -220,13 +220,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdTantoSc">担当SC</param>
         /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
-        /// <returns>顧客車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForICJSearch(string kaisyaCd, string tenpoCd, string rikusimKj,
+        /// <returns>顧客車両情報取得SQL</returns>
+        string GetCarAndCostomerInfoListForICJSearch(string kaisyaCd, string tenpoCd, string rikusimKj,
             string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
             string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
         /// <summary>
-        /// ai21顧客の該当件数を取得
+        /// ai21（レプリカDB）顧客の該当件数取得元SQLを生成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -242,14 +242,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdTantoSc">担当SC</param>
         /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
-        /// <returns>件数</returns>
-        int GetCarAndCostomerInfoListForAi21Count(string kaisyaCd, string tenpoCd, string rikusimKj,
-   string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-   string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
-   string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+        /// <returns>件数取得元SQL</returns>
+        string GetCarAndCostomerInfoListForAi21Count(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+            string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
         /// <summary>
-        /// i-CROP-J顧客の該当件数を取得
+        /// i-CROP-J（レプリカDB）顧客の該当件数取得元SQLを生成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -265,8 +265,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdTantoSc">担当SC</param>
         /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
-        /// <returns>件数</returns>
-        int GetCarAndCostomerInfoListForICJCount(string kaisyaCd, string tenpoCd, string rikusimKj,
+        /// <returns>件数取得元SQL</returns>
+        string GetCarAndCostomerInfoListForICJCount(string kaisyaCd, string tenpoCd, string rikusimKj,
             string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
             string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
@@ -291,5 +291,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>件数</returns>
         int GetCarAndCustomerInfoListForOmtnsCount(string kaisyaCd, string tenpoCd, string rikusimKj, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1");
 
+        /// <summary>
+        /// 来店予定情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="setFlg">J客設定フラグ</param>
+        /// <returns>来店予定情報</returns>
+        DataTable GetReservationList(string kaisyaCd, string tenpoCd, bool setFlg);
     }
 }

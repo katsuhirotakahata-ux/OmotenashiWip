@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Configuration;
+using System.Web;
 using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.Common.Util
@@ -77,6 +78,15 @@ namespace Lexus.Omotenashi.Common.Util
             retMessage += " " + para2;
 
             return retMessage;
+        }
+        /// <summary>
+        /// Cookie設定(L0～L4共通部品)
+        /// </summary>
+        public static void CookieSettings(HttpCookie cookie)
+        {
+            cookie.Secure = true;
+            cookie.HttpOnly = false;
+            cookie.SameSite = SameSiteMode.Strict;
         }
     }
 }

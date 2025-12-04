@@ -31,6 +31,7 @@ using Lexus.Omotenashi.L0Biz.Api;
 using System.Net;
 using System.Collections.Specialized;
 using System.Web;
+using System.Net.Http;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {

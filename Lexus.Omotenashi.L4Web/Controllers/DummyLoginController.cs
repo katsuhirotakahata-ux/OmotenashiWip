@@ -92,8 +92,14 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             }
             else
             {
-                Response.Cookies[UserIdCookieName].Value = loginId;
-                Response.Cookies[CdHanbaitenCookieName].Value = userInfo.CdHanbaiten;
+                var cookieUserId = Response.Cookies[UserIdCookieName];
+                cookieUserId.Value = loginId;
+                WebUtil.CookieSettings(cookieUserId);
+
+                var cookieHanbaitenCd = Response.Cookies[CdHanbaitenCookieName];
+                cookieHanbaitenCd.Value = userInfo.CdHanbaiten;
+                WebUtil.CookieSettings(cookieHanbaitenCd);
+
                 Session[UserInfoSessionName] = userInfo;
                 FormsAuthentication.SetAuthCookie(loginId, false);
 

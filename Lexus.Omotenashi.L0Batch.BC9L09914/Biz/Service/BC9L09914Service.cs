@@ -92,8 +92,6 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         /// <param name="filePath">ファイルパス</param>
         public void Upload(string blobName,string filePath)
         {
-            System.Net.ServicePointManager.SecurityProtocol =
-    System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
             string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
             string proxyFlg = ProxyFlg;
@@ -112,7 +110,13 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
                 {
                     BypassProxyOnLocal = false
                 };
-                WebRequest.DefaultWebProxy = proxy;
+
+                HttpClientHandler hander = new HttpClientHandler()
+                {
+                    Proxy = proxy,
+                    UseProxy = true
+                };
+                
                 blobClient.DefaultRequestOptions = new BlobRequestOptions
                 {
                     RetryPolicy = new Microsoft.WindowsAzure.Storage.RetryPolicies.ExponentialRetry(TimeSpan.FromSeconds(3), 3)

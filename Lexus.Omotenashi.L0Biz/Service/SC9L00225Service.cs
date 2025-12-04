@@ -1,18 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.Util;
-using System.Reflection;
-using System.Diagnostics;
-using System.Configuration;
+using Newtonsoft.Json;
+using static Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -99,6 +105,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 列挙体
+        private enum RetDataTypes
+        {
+            Int,
+            DataTable
+        }
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -176,7 +190,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 int count = 0;
                 if (IsExistCdTanto)
                 {
-                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                    count = (int)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int)).Result;
                 }
                 resultCount += count;
                 if (resultCount >= 100)
@@ -189,7 +203,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return resultList;
                 }
                 List<SC9L00225Detail> ai21 = new List<SC9L00225Detail>();
-                DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                DataTable mainDt = (DataTable)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable)).Result;
+                DataTable subDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, false);
+                DataTable ai21Dt = TableJoiner(mainDt, subDt);
                 //ai21を検索する
                 CommonUtil.SetDTOListValueFromDataTable(ai21, ai21Dt);
                 ai21 = ai21
@@ -222,7 +238,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 int count = 0;
                 if (IsExistCdTanto)
                 {
-                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                    count = (int)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.Int)).Result;
                 }
                 resultCount += count;
                 if (resultCount >= 100)
@@ -235,7 +251,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return resultList;
                 }
                 List<SC9L00225Detail> Icj = new List<SC9L00225Detail>();
-                DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                DataTable mainDt = (DataTable)Task.Run(() => GetFuriwakeData(this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg), RetDataTypes.DataTable)).Result;
+                DataTable subDt = this.DbContext.SC9L00225.GetReservationList(kaisyaCd, tenpoCd, true);
+                DataTable icjDt = TableJoiner(mainDt, subDt);
                 CommonUtil.SetDTOListValueFromDataTable(Icj, icjDt);
                 Icj = Icj
                    .OrderBy(icj => icj.CdDcstmr == null)
@@ -1647,6 +1665,117 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return ret;
         }
+
+        /// <summary>
+        /// ふりわけくんAPIの実行
+        /// </summary>
+        /// <param name="sqlText">SQLテキスト</param>
+        /// <param name="type">返却するデータ種別</param>
+        /// <returns>引数で指定したデータ種別</returns>
+        private async Task<object> GetFuriwakeData(string sqlText, RetDataTypes type)
+        {
+            // サービス処理を呼び出し
+            IC9L09914Service furiwakeService = new IC9L09914Service(new AppSettingsProvider(), new HttpClient());
+            // リクエスト内容を作成
+            IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.DbContext.HanbaitenCd
+            };
+            // レスポンス用の値を作成
+            IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
+            // 失敗時はエラーを出力
+            if (!(furiwakeResponse.StatusCode == (int)HttpStatusCode.OK))
+            {
+                throw new Exception("ふりわけくんデータ取得API失敗");
+            }
+
+            // 配列の準備
+            DataTable dt = new DataTable();
+
+            // 引数で指定したデータ種別に加工
+            switch (type)
+            {
+                case RetDataTypes.Int:
+                    // Jsonデータをデシリアライズ
+                    dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
+                    // 取得データから件数（最初行の最初列）を取得
+                    int count = -1;
+                    count = Convert.ToInt32(dt.Rows[0][0]);
+                    return count;
+                case RetDataTypes.DataTable:
+                default:
+                    // Jsonデータをデシリアライズ
+                    dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResponse.Data);
+                    return dt;
+            }
+        }
+
+        /// <summary>
+        /// テーブル同士の外部結合
+        /// </summary>
+        /// <param name="mainDt">ai21（レプリカDB）／i-CROP-J（レプリカDB）の顧客車両情報</param>
+        /// <param name="subDt">来店予定情報</param>
+        /// <returns>外部結合結果</returns>
+        private DataTable TableJoiner(DataTable mainDt, DataTable subDt)
+        {
+			// mainテーブルとsubテーブルを外部結合
+			var query = from main in mainDt.AsEnumerable()
+						join sub in subDt.AsEnumerable()
+						on new
+						{
+							Key1 = main.Field<string>("cd_kaisya"),
+							Key2 = main.Field<string>("cd_tenpo"),
+							Key3 = main.Field<string>("cd_dcstmr")
+						}
+						equals new
+						{
+							Key1 = sub.Field<string>("CD_KAISYA"),
+							Key2 = sub.Field<string>("CD_TENPO"),
+							Key3 = sub.Field<string>("CD_OKYAKU")
+						}
+						into temp
+						from tt in temp.DefaultIfEmpty()
+						select new
+						{
+							SUB_TM_YOTEI = tt == null ? null : tt.Field<string>("TM_YOTEI"),
+							SUB_MJ_MOKUP_LIST = tt == null ? null : tt.Field<string>("MJ_MOKUP_LIST"),
+							MainRow = main
+						};
+
+			// 返却テーブルを作成
+			DataTable resultTable = new DataTable();
+
+            // subテーブルの対象カラムを追加
+            resultTable.Columns.Add("TM_YOTEI", typeof(string));
+            resultTable.Columns.Add("MJ_MOKUP_LIST", typeof(string));
+
+            // mainテーブルの全カラムを追加
+            foreach (DataColumn col in mainDt.Columns)
+            {
+                resultTable.Columns.Add(col.ColumnName, col.DataType);
+            }
+
+            // LINQ結果を返却テーブルに追加
+            foreach (var item in query)
+            {
+                DataRow newRow = resultTable.NewRow();
+                newRow["TM_YOTEI"] = item.SUB_TM_YOTEI;
+                newRow["MJ_MOKUP_LIST"] = item.SUB_MJ_MOKUP_LIST;
+
+                if (item.MainRow != null)
+                {
+                    foreach (DataColumn col in mainDt.Columns)
+                    {
+                        newRow[col.ColumnName] = item.MainRow[col.ColumnName];
+                    }
+                }
+                resultTable.Rows.Add(newRow);
+            }
+
+            return resultTable;
+        }
+
         #endregion
     }
 }

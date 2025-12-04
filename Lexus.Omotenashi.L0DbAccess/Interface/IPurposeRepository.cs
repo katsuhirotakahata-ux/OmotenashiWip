@@ -209,5 +209,78 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>True/False</returns>
         bool IsSmbReservation(decimal cdRtt);
+
+        /// <summary>
+        /// 基幹顧客IDの有無を判定し、判定結果と基幹顧客IDを返却する。 <br />
+        /// データ取得先：おもてなし_顧客基本テーブル（TVWL010T）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>
+        /// res：True/False               <br />
+        /// cdDcstmr：基幹顧客ID/空文字列
+        /// </returns>
+        (bool res, string cdDcstmr) IsDcstmr(string cdKaisya, decimal cdCstmr);
+
+        /// <summary>
+        /// ai客判定用SQLを生成する。                           <br />
+        /// データ取得先：ai21レプリカDB_顧客基本DB（TBAZ000M）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>ai客判定用SQL</returns>
+        string CreateSqlForIsAiKyaku(string cdKaisya, string cdDcstmr);
+
+        /// <summary>
+        /// J客判定用SQLを生成する。                            <br />
+        /// データ取得先：ai21レプリカDB_顧客管理DB（TBTEC04G）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>J客判定用SQL</returns>
+        string CreateSqlForIsJKyaku(string cdKaisya, string cdDcstmr);
+
+        /// <summary>
+        /// 車両基本判定用SQLを生成する。                       <br />
+        /// データ取得先：ai21レプリカDB_車両基本DB（TBAZ017M）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>車両基本判定用SQL</returns>
+        string CreateSqlForIsExistVehicleInfo(string cdKaisya, string cdDcstmr);
+
+        /// <summary>
+		/// ai21レプリカDB更新日時取得用SQLを生成する。          <br />
+        /// データ取得先：ai21レプリカDB_「C##GGADMIN.TBLAGMON」
+		/// </summary>
+        /// <returns>ai21レプリカDB更新日時取得用SQL</returns>
+        string CreateSqlForGetMjDtTarget();
+
+        /// <summary>
+        /// 顧客IDに紐づくおもてなし_車両基本データを返却する。 <br />
+        /// データ取得先：おもてなし_車両基本テーブル（TVWL011T）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>顧客IDに紐づくおもてなし_車両基本データ</returns>
+        List<TVWL011TDTO> GetVehicleInfo(string cdKaisya, decimal cdCstmr);
+
+        /// <summary>
+        /// テーブルデータ抽出SQLを生成する。        <br />
+        /// データ取得先：ai21レプリカDBの各テーブル
+        /// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="tVWL011Ts">顧客IDに紐づくおもてなし_車両基本データ</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        /// <returns>テーブルデータ抽出SQL</returns>
+        string CreateSqlForGetTableData(string tableId, string cdKaisya, string cdDcstmr, List<TVWL011TDTO> tVWL011Ts, string mjDtTarget);
+
+        /// <summary>
+		/// 腹持ちテーブルの更新
+		/// </summary>
+        /// <param name="mergeSql">SQLテキスト</param>
+		void mergeWorkTable(string mergeSql);
     }
 }

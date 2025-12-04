@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // アプリケーションパス
-                ViewBag.BaseUrl = "http://" + Request.Url.Authority +
+                ViewBag.BaseUrl = "https://" + Request.Url.Authority +
                     Request.ApplicationPath.TrimEnd('/');
 
                 // リクエストパラメータより表示対象日を取得
