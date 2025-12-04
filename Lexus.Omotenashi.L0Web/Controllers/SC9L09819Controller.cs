@@ -8,6 +8,7 @@ using System.Configuration;
 using System.Collections.Generic;
 using System.Reflection;
 using System;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -58,6 +59,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             "{2}…車番(ナンバーのみ) {3}…車番(すべて) {4}…来店目的 {5}…留意事項"
         };
 
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+
         #endregion
 
         /// <summary>
@@ -82,7 +88,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // LTCフラグの取得
-                Model.LtcFlg = ConfigurationManager.AppSettings["LtcValue"];
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
+                var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+                Model.LtcFlg = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
 
                 // マスタリストの取得
                 Model.IncomeMasterList = this.Context.SC9L09819.GetIncomeMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, Model.LtcFlg);
@@ -118,7 +126,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 // LTCフラグの取得
-                var LtcFlg = ConfigurationManager.AppSettings["LtcValue"];
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
+                var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+                var LtcFlg = data["CD_LTCFLG"].ToString();
 
                 // データ登録
                 this.Context.SC9L09819.SetIncomeMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, LtcFlg, FuncId , updateList);

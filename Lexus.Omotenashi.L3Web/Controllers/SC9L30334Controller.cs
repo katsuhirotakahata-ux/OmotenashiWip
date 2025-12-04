@@ -91,6 +91,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // メッセージマスタからメッセージを取得
                 this.Model.GyakutenMessage = Message[Msg.MSG30334001];
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
+                var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
+                ViewBag.commonSvName = data["MJ_COMMONSVNAME"].ToString();
+
             }
             catch (Exception ex)
             {

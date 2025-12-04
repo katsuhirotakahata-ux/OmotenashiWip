@@ -92,6 +92,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string ChoOn = "ｰ";
         }
 
+        /// <summary>
+        /// LTCフラグ(ON)
+        /// </summary>
+        private const string LTCFLG = "1";
+
         #endregion
 
         #region 公開関数
@@ -1620,7 +1625,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateLtcFlg(string kaisyaCd, string cdDcstmr, decimal cdCstmr)
         {
             int ret = 0;
-            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ServiceContext.ProgramId, this.ServiceContext.HanbaitenCd);
+            var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
             if (!String.IsNullOrEmpty(ltcValue) && cdCstmr != 0)
             {
                 string[] ltcValues = ltcValue.Split(',');

@@ -117,6 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICreateCopyReservationRepository _CreateCopyReservationRepository;
         private IZyuyoMemoRepository _ZyuyoMemoRepository;
         private IHanbaitenCheckerRepository _HanbaitenCheckerRepository;
+        private IGetRiyouHanbaitenMasterRepository _GetRiyouHanbaitenMasterRepository;
 
         #region テーブル
         private ITVWL101TRepository _TVWL101T;
@@ -526,6 +527,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IHanbaitenCheckerRepository HanbaitenCheckerRepository
         {
             get { return _HanbaitenCheckerRepository ?? (_HanbaitenCheckerRepository = DbProxy<IHanbaitenCheckerRepository>.Create(new HanbaitenCheckerRepository(this))); }
+        }
+
+        public IGetRiyouHanbaitenMasterRepository GetRiyouHanbaitenMasterRepository
+        {
+            get { return _GetRiyouHanbaitenMasterRepository ?? (_GetRiyouHanbaitenMasterRepository = DbProxy<IGetRiyouHanbaitenMasterRepository>.Create(new GetRiyouHanbaitenMasterRepository(this))); }
         }
 
         #region テーブルアクセス

@@ -116,6 +116,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICreateCopyReservationService _CreateCopyReservationService;
         private IZyuyoMemoService _ZyuyoMemoService;
         private IHanbaitenCheckerService _HanbaitenCheckerService;
+        private IGetRiyouHanbaitenMasterService _GetRiyouHanbaitenMasterService;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -776,6 +777,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IHanbaitenCheckerService HanbaitenCheckerService
         {
             get { return _HanbaitenCheckerService ?? (_HanbaitenCheckerService = BizProxy<IHanbaitenCheckerService>.Create(new HanbaitenCheckerService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 販売店コードのチェック
+        /// </summary>
+        public IGetRiyouHanbaitenMasterService GetRiyouHanbaitenMasterService
+        {
+            get { return _GetRiyouHanbaitenMasterService ?? (_GetRiyouHanbaitenMasterService = BizProxy<IGetRiyouHanbaitenMasterService>.Create(new GetRiyouHanbaitenMasterService((L0ServiceContext)this))); }
         }
 
         #region テーブル

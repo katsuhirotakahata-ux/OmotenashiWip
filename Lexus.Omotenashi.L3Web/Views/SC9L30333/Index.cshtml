@@ -80,7 +80,7 @@
 
 @section scripts {
     @Html.Js("~/Scripts/SessionStorage.js")
-    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    <script>var PUSH_SERVER_IP = "@Model.commonSvName";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
     @Html.Js("~/Scripts/SC9L30918.js")

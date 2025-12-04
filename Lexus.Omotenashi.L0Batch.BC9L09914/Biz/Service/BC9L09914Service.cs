@@ -51,7 +51,14 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
         {
         }
         #endregion
-    
+
+        #region 定数
+        /// <summary>
+        /// 文字コード
+        /// </summary>
+        private const string ProxyFlg = "0";
+        #endregion
+
         /// <summary>
         /// 連携データを取得する
         /// </summary>
@@ -89,7 +96,7 @@ namespace Lexus.Omotenashi.BC9L09914Biz.Service
     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
             string sasToken = ConfigurationManager.AppSettings["SASToken"];
             string blobServiceUri= ConfigurationManager.AppSettings["SASUrl"];
-            string proxyFlg = ConfigurationManager.AppSettings["ProxyFlg"];
+            string proxyFlg = ProxyFlg;
             string containerName = "omotenashi"; // コンテナ名
             StorageCredentials credentials = new StorageCredentials(sasToken);
             CloudStorageAccount storageAccount = new CloudStorageAccount(credentials, new StorageUri(new Uri(blobServiceUri)), null, null, null);

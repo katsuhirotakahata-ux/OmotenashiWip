@@ -92,6 +92,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 設定値を保持
             ViewBag.Setting0005 = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
+            var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
+            this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
+
             Log.Trace(cp.TraceEnd());
             return View(this.Model);
 

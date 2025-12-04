@@ -62,6 +62,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                                  L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                                                                  L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
+                var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
+                this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
             }
 
             return View(this.Model);

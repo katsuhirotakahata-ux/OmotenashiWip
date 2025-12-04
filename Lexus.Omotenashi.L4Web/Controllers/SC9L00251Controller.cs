@@ -66,7 +66,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             try
             {
-                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 Model.CdHanbaiten = cdHanbaiten;
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
@@ -101,7 +100,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
-                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 l0.SetCdHanbaitenFunc(() =>cdHanbaiten);
@@ -153,7 +151,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 Model.CdKaisya = cdKaisya;
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
-                cdHanbaiten = cdHanbaiten ?? ConfigurationManager.AppSettings["CD_HANBAITEN"];
                 this.Context.SetCdHanbaitenFunc(() => cdHanbaiten);
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 l0.SetCdHanbaitenFunc(() => cdHanbaiten);

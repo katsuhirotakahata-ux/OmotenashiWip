@@ -18,6 +18,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         public string PushUserId { get; set; }
 
+        /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
+
+
         #endregion
 
         #region 定数

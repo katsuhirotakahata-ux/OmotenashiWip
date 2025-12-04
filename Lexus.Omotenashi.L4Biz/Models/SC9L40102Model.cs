@@ -59,5 +59,10 @@ namespace Lexus.Omotenashi.L4Biz.Models
         /// </summary>
         /// <remarks>True:レクサス店 False:レクサス店以外</remarks>
         public bool IsLexus { get; set; }
+
+        /// <summary>
+        /// 共通通知基板サーバ
+        /// </summary>
+        public string commonSvName { get; set; }
     }
 }

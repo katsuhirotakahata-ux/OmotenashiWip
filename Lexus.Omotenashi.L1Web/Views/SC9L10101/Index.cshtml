@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?202505080000")" />
 
     <script>
-      var PUSH_SERVER_IP = '@WebUtil.PushServer';
+        var PUSH_SERVER_IP = '@Model.commonSvName';
     </script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?202505020000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?202507010000")"></script>
@@ -19,7 +19,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709041500")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?202505070000")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?202511131759")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201709041500")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108PopUp.js?201709041500")"></script>
 
@@ -101,7 +101,7 @@
             </div>
         </div>
         <div class="button-box">
-            <div id="smb-button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');">
+            <div id="smb-button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]',parseInt('@Model.CdHanbaiten',10));">
                 <div class="button-title">SMB</div>
             </div>
             <div id="newButton">
