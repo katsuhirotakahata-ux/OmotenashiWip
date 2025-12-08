@@ -2990,7 +2990,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                FROM");
             sb.AppendLine("                    TVWL101T T101");
             sb.AppendLine("                WHERE");
-            sb.AppendLine("                    T101.DT_YOYAKU = TO_CHAR(SYSDATE,'YYYYMMDD')");
+            sb.AppendLine("                    T101.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("                AND T101.CD_TENPO = :CD_TENPO");
+            sb.AppendLine("                AND T101.DT_YOYAKU = TO_CHAR(SYSDATE,'YYYYMMDD')");
             sb.AppendLine("                AND T101.CD_STATUS = '01'");
             sb.AppendLine("                AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL)");
             sb.AppendLine("                GROUP BY");
