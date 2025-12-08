@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8 d17.14
+VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.Common", "Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj", "{9E8C32D3-0E9C-4389-A15B-DE7909175FFD}"
 EndProject
@@ -93,6 +93,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09918", "Lexus.Omotenashi.L0Batch.BC9L09918\Lexus.Omotenashi.L0Batch.BC9L09918.csproj", "{A7310F9E-9CC5-4B56-B96A-550A3C1F13CB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09913", "Lexus.Omotenashi.L0Batch.BC9L09913\Lexus.Omotenashi.L0Batch.BC9L09913.csproj", "{D6F10CA8-B04B-4209-8951-D19F9C677B08}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09919", "Lexus.Omotenashi.L0Batch.BC9L09919\Lexus.Omotenashi.L0Batch.BC9L09919.csproj", "{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -671,6 +673,22 @@ Global
 		{D6F10CA8-B04B-4209-8951-D19F9C677B08}.Release|x64.Build.0 = Release|Any CPU
 		{D6F10CA8-B04B-4209-8951-D19F9C677B08}.Release|x86.ActiveCfg = Release|Any CPU
 		{D6F10CA8-B04B-4209-8951-D19F9C677B08}.Release|x86.Build.0 = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|x64.Build.0 = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Debug|x86.Build.0 = Debug|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|x64.ActiveCfg = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|x64.Build.0 = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|x86.ActiveCfg = Release|Any CPU
+		{CDE95E94-B073-487F-8AD6-11BBFD05FAC9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
