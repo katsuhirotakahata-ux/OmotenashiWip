@@ -39,6 +39,13 @@
                     SC9L00248PopUp.hideLoading();
                 });
             });
+
+            $('.edit-text').on('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                }
+            });
+
         });
     </script>
 </head>
@@ -73,7 +80,7 @@
                 </div>
             </div>
             <div class="edit">
-                <textarea class="edit-text" maxlength="50" cols="25" rows="2"/>
+                <textarea class="edit-text" maxlength="50" cols="25" rows="2"></textarea>
                 <div>
                     <input class="next" type="button" />
                 </div>
