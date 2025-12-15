@@ -886,78 +886,24 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" S.DT_NYUUKOYT");                                                //ストール予約DB.入庫予定日時
-            sb.AppendLine(",CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOED ELSE S.DT_SYUKOYT END DT_SYUKOYT"); //ストール予約DB.出庫予定日時
-            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S.DT_NYUUKOYT END,'YYYYMMDD') DD_YOTEI");  //ストール予約DB.来店予定日
-            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S.DT_NYUUKOYT END,'HH24MI') TM_YOTEI");    //ストール予約DB.来店予定時間
-            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S4.DT_SIYOST END ,'YYYYMMDD') DD_SIYOST"); //ストール予約明細ＤＢ.使用開始日
-            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S4.DT_SIYOST END ,'HH24MI')   TM_SIYOST"); //ストール予約明細ＤＢ.使用開始日時間
-            sb.AppendLine(",SR.CD_JISEKIST ");                                              //ストール予約明細ＤＢ.実績ステータス
-            sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
-            sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
-            sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");                                     //コード区分DB.納車名称
-            sb.AppendLine(",SR.NO_SAGYJUN");                                                //ストール予約明細ＤＢ.作業順
-            sb.AppendLine(",SR.KB_KOUTEI");                                                 //ストール予約明細ＤＢ.工程区分
-            sb.AppendLine(",R.KB_SNYUUKO");                                                 //来店予定DB.サービス入庫区分
-            sb.AppendLine(",SR.KB_NYUUKO");                                                 //ストール予約明細ＤＢ.
-            sb.AppendLine(",SR.NO_SYOHIN");                                                 //ストール予約明細ＤＢ.
-            sb.AppendLine(",TSM.KJ_SYOHINM");                                               //店舗整備マスタＤＢ.商品名称
-            sb.AppendLine(",SR.CD_TEITENSB");                                               //ストール予約明細ＤＢ.定点整備コード
-            sb.AppendLine(",TSB.KJ_SEIBIMEI");                                              //定点整備名称ＤＢ.整備名称
-            sb.AppendLine(",D.DT_YOYAKSTA");                                                //代車予約DB.
-            sb.AppendLine(",DM.MJ_DAISYAME");                                               //代車マスタ.代車名
-            sb.AppendLine(",S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見顧客名漢字
-            sb.AppendLine(",S.MJ_ICHKKKN");                                                 //ストール予約DB.一見顧客名カナ
-            sb.AppendLine(",S.CD_NORIKUSI");                                                //ストール予約DB.登録NO陸支コード
-            sb.AppendLine(",RKD.KJ_RIKUSIM");                                               //陸支コードDB.登録NO陸支名称
-            sb.AppendLine(",S.KB_NOSYASYU");                                                //ストール予約DB.登録NO車種コード
-            sb.AppendLine(",S.CD_NOGYOTAI");                                                //ストール予約DB.登録NO業態コード
-            sb.AppendLine(",S.NO_NOSEIRI");                                                 //ストール予約DB.登録NO整理番号
-
-            sb.AppendLine(",DM.CD_NORIKUSI AS CD_DNORIKUSI");                               //代車マスタDB.登録ＮＯ陸支コード
-            sb.AppendLine(",RKD2.KJ_RIKUSIM AS KJ_DRIKUSIM");                               //陸支コードDB.登録NO陸支名称
-            sb.AppendLine(",DM.KB_NOSYASYU AS KB_DNOSYASYU");                               //代車マスタDB.登録ＮＯ車種区分
-            sb.AppendLine(",DM.CD_NOGYOTAI AS CD_DNOGYOTAI");                               //代車マスタDB.登録ＮＯ業態コード
-            sb.AppendLine(",DM.NO_NOSEIRI AS NO_DNOSEIRI");                                 //代車マスタDB.登録ＮＯ整理番号
-
-            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");                          //社員DB.ストール社員名(エンジニア単位）
-            sb.AppendLine(",SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
-            // 取得値が未使用であるため、外部結合は不要												
-            //sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
-            sb.AppendLine(",TM.KJ_TENPOMEI");                                               //共通店舗DB.店舗名
-            sb.AppendLine(",S.CD_KAISYA");                                                  //ストール予約DB.会社コード
-            sb.AppendLine(",S.CD_TENPO");                                                   //ストール予約DB.店舗コード
-            sb.AppendLine(",S.NO_YOYAKUID");                                                //ストール予約DB.予約ID
-            sb.AppendLine(",S.CD_OKYAKU");                                                  //ストール予約DB.お客様コード
-            sb.AppendLine(",SR.CD_YOYKMSAI");                                               //ストール予約明細ＤＢ.予約明細コード
-            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
-            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
-            sb.AppendLine(",SR.MJ_GYME");                                                   //ストール予約明細ＤＢ.ご用命
-            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約DB.予約ID または 来店予定DB.来店ID
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.引取予定日(開始)
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.引取予定時間(開始)
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'YYYYMMDD') HE_DATE");                     //ストール予約明細ＤＢ.引取予定日(終了)
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'HH24MI') HE_TIME");                       //ストール予約明細ＤＢ.引取予定時間(終了)
-            sb.AppendLine(",S2.CD_JISEKIST H_CD_JISEKIST");                                 //ストール予約明細ＤＢ.引取実績ステータス
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");                      //ストール予約明細ＤＢ.納車予定日(開始)
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");                        //ストール予約明細ＤＢ.納車予定時間(開始)
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'YYYYMMDD') NE_DATE");                     //ストール予約明細ＤＢ.納車予定日(終了)
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'HH24MI') NE_TIME");                       //ストール予約明細ＤＢ.納車予定時間(終了)
-            sb.AppendLine(",S3.CD_JISEKIST N_CD_JISEKIST");                                 //ストール予約明細ＤＢ.納車実績ステータス
-            sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD') W_DATE");                      //ストール予約DB.出庫予定日
-            sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'HH24MI') W_TIME");                        //ストール予約DB.出庫予定時間
-            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
-            sb.AppendLine("     THEN TSA.CD_SVKATEGR");
-            sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
-            sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.CD_SVKATEGR");
-            sb.AppendLine("          ELSE TSA2.CD_SVKATEGR");
+            sb.AppendLine("      CASE WHEN S.KB_NOUSYA = '0'");
+            sb.AppendLine("           THEN S5.DT_SIYOED");
+            sb.AppendLine("           ELSE S.DT_SYUKOYT");
+            sb.AppendLine("      END DT_SYUKOYT");                                               //ストール予約DB.出庫予定日時
+            sb.AppendLine("    , TO_CHAR(");
+            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '3'");
+            sb.AppendLine("                   THEN S.DT_SYUKOYT");
+            sb.AppendLine("               WHEN S.KB_NOUSYA = '0'");
+            sb.AppendLine("                   THEN S5.DT_SIYOST");
+            sb.AppendLine("               ELSE S.DT_NYUUKOYT");
             sb.AppendLine("          END");
-            sb.AppendLine(" END CD_SVKATEGR");                                              //サービスカテゴリマスタＤＢ.カテゴリコード
-            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
-            sb.AppendLine("     THEN TSA.MJ_KATEGRME");
-            sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
-            sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.MJ_KATEGRME");
-            sb.AppendLine("          ELSE TSA2.MJ_KATEGRME");
+            sb.AppendLine("      , 'YYYYMMDD') DD_YOTEI");                                       //ストール予約DB.来店予定日
+            sb.AppendLine("    , TO_CHAR(");
+            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '3'");
+            sb.AppendLine("                   THEN S.DT_SYUKOYT");
+            sb.AppendLine("               WHEN S.KB_NOUSYA = '0'");
+            sb.AppendLine("                   THEN S5.DT_SIYOST");
+            sb.AppendLine("               ELSE S.DT_NYUUKOYT");
             sb.AppendLine("          END");
             sb.AppendLine(" END MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
             sb.AppendLine(" ,GREATEST( ");

@@ -3323,7 +3323,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("  L315V.Y_DD_HKYOTEI DD_HKYOTEI, -- 引渡予定日");
             sb.AppendLine("  L315V.Y_TM_HKYOTEI TM_HKYOTEI, -- 引渡予定時間");
-            sb.AppendLine("  L315V.Y_MJ_NYUSYUKKO MJ_MATIGAISYUTSU, -- 待ち外出区分名称");
+            sb.AppendLine("  ( ");
+            sb.AppendLine("      SELECT ");
+            sb.AppendLine("          L105M.MJ_NYUSYUKKO ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("          TVWL105M L105M ");
+            sb.AppendLine("      WHERE ");
+            sb.AppendLine("           L105M.CD_KAISYA = L315V.CD_KAISYA ");
+            sb.AppendLine("       AND L105M.CD_TENPO = L315V.CD_TENPO ");
+            sb.AppendLine("       AND L105M.CD_NYUSYUKKO = L315V.CD_NYUSYUKKO ");
+            sb.AppendLine("  ) MJ_MATIGAISYUTSU, -- 待ち外出区分名称 ");
             sb.AppendLine("  '' FG_SEISO, -- 室内清掃のみフラグ");
             sb.AppendLine("  '1' FG_SERVICE, -- サービス判断フラグ");
             sb.AppendLine("  NULL DT_KENTI, -- 検知日時");
@@ -3386,7 +3395,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      L101T.CD_NOGYOTAID AS Y_CD_NOGYOTAID,");
             sb.AppendLine("      L101T.NO_NOSEIRI AS Y_NO_NOSEIRI,");
             sb.AppendLine("      L101T.MJ_MOKUP AS Y_MJ_UMOKUTEKI,");
-            sb.AppendLine("      L105M.MJ_NYUSYUKKO AS Y_MJ_NYUSYUKKO,");
+            sb.AppendLine("      L101T.CD_NYUSYUKKO,");
             sb.AppendLine("      L101T.MJ_SNTAGYME AS Y_MJ_SNTAGYME,");
             sb.AppendLine("      L101T.DD_HKYOTEI AS Y_DD_HKYOTEI,");
             sb.AppendLine("      L101T.TM_HKYOTEI AS Y_TM_HKYOTEI,");
