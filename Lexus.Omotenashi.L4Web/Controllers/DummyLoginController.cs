@@ -56,6 +56,13 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 // ATSCログイン認証
                 loginId = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
             }
+
+            if (string.IsNullOrEmpty(loginId) || loginId.StartsWith("@") || loginId.EndsWith("@"))
+            {
+                Log.Error("ユーザーIDの取得に失敗しています");
+                return View("Error");
+            }
+
             Log.Info(string.Format("Login start:id..{0}", loginId));
 
             L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
@@ -78,7 +85,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 Log.Info("Login end(Error userInfo)");
                 Model.ReturnUrl = returnUrl;
-                return View("Error");
+                return View("LoginError");
             }
             else
             {
