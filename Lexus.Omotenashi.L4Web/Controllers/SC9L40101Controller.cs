@@ -103,8 +103,12 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdSyain">社員コード</param>
         /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, string cdSyain, string cdHanbaiten)
+        public ActionResult Index()
         {
+            var cdHanbaiten = UserInfo.CdHanbaiten;
+            var cdKaisya = UserInfo.CdKaisya;
+            var cdTenpo = UserInfo.CdSyozoTen;
+            var cdSyain = UserInfo.CdSyain;
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, cdHanbaiten:{3}", cdKaisya, cdTenpo, cdSyain, cdHanbaiten));
             this.Model.IsLexus = new L0ServiceContext(FuncId, cdHanbaiten).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
             this.Model.PushUserId = FuncId + "@" + cdHanbaiten + cdKaisya + cdTenpo;

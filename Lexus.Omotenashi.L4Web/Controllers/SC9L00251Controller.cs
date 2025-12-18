@@ -51,6 +51,11 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         private const string FUNC_ID = "SC9L00251";
 
+        /// <summary>
+        /// 洗車管理ボードURL
+        /// </summary>
+        private const string BACKURL = "/SC9L40101";
+
         #endregion
 
         #region 公開関数
@@ -62,14 +67,14 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="backUrl">キャンセル時の戻り先URL(encodeURIComponent済み)</param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, string cdHanbaiten, string backUrl)
+        public ActionResult Index()
         {
             try
             {
-                Model.CdHanbaiten = cdHanbaiten;
-                Model.CdKaisya = cdKaisya;
-                Model.CdTenpo = cdTenpo.PadRight(3, ' ');
-                Model.BackURL = backUrl;
+                Model.CdHanbaiten = UserInfo.CdHanbaiten;
+                Model.CdKaisya = UserInfo.CdKaisya;
+                Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
+                Model.BackURL = BACKURL;
                 return View(Model);
             }
             catch (Exception e)
