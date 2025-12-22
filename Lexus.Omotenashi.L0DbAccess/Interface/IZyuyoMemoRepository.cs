@@ -101,5 +101,33 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
         /// <returns>重要メモ情報</returns>
         ZyuyoMemoDTO GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
+
+        /// <summary>
+        /// ai21レプリカDB更新日時取得用SQLを生成する。          <br />
+        /// データ取得先：ai21レプリカDB_「C##GGADMIN.TBLAGMON」
+        /// </summary>
+        /// <returns>ai21レプリカDB更新日時取得用SQL</returns>
+        string CreateSqlForGetMjDtTarget();
+
+        /// <summary>
+        /// テーブルデータ抽出SQLを生成する。        <br />
+        /// データ取得先：ai21レプリカDBの各テーブル
+        /// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="CdNoRikusi">登録ＮＯ陸支コード</param>
+        /// <param name="KbNoSyasyu">登録ＮＯ車種区分</param>
+        /// <param name="CdNoGyotai">登録ＮＯ業態コード</param>
+        /// <param name="NoNoSeiri">登録ＮＯ整理番号</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        /// <returns>テーブルデータ抽出SQL</returns>
+        string CreateSqlForGetTableData(string tableId, string cdKaisya, string cdDcstmr, string CdNoRikusi, string KbNoSyasyu, string CdNoGyotai, string NoNoSeiri, string mjDtTarget);
+
+        /// <summary>
+        /// 腹持ちテーブルの更新
+        /// </summary>
+        /// <param name="mergeSql">SQLテキスト</param>
+        void MergeWorkTable(string mergeSql);
     }
 }

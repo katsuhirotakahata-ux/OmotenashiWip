@@ -1675,7 +1675,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQLパラメータ置換
                 sql.Replace(":CD_HANBAITEN", $"'{this.HanbaitenCd}'");
                 sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
-                sql.Replace(":TM_TORIKOMI", $"'{mjDtTarget}'");
+                sql.Replace(":TM_TORIKOMI", $"TO_DATE('{mjDtTarget}', 'YYYY/MM/DD HH24:MI:SS')");
             }
             else
             {

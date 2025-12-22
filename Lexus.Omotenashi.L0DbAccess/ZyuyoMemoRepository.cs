@@ -549,5 +549,134 @@ namespace Lexus.Omotenashi.L0DbAccess
             return zyuyoMemoDTO;
         }
 
+        /// <summary>
+		/// ai21レプリカDB更新日時取得用SQLを生成する。          <br />
+        /// データ取得先：ai21レプリカDB_「C##GGADMIN.TBLAGMON」
+		/// </summary>
+        /// <returns>ai21レプリカDB更新日時取得用SQL</returns>
+        public string CreateSqlForGetMjDtTarget()
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT MJ_DTTARGET ");
+            sql.Append("  FROM C##GGADMIN.TBLAGMON ");
+            sql.Append(" WHERE CD_ID = ");
+            sql.Append("               ( ");
+            sql.Append("                 SELECT MAX(CD_ID) ");
+            sql.Append("                 FROM C##GGADMIN.TBLAGMON ");
+            sql.Append("               ) ");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// テーブルデータ抽出SQLを生成する。        <br />
+        /// データ取得先：ai21レプリカDBの各テーブル
+        /// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="CdNoRikusi">登録ＮＯ陸支コード</param>
+        /// <param name="KbNoSyasyu">登録ＮＯ車種区分</param>
+        /// <param name="CdNoGyotai">登録ＮＯ業態コード</param>
+        /// <param name="NoNoSeiri">登録ＮＯ整理番号</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        /// <returns>テーブルデータ抽出SQL</returns>
+        public string CreateSqlForGetTableData(string tableId, string cdKaisya, string cdDcstmr, string CdNoRikusi, string KbNoSyasyu, string CdNoGyotai, string NoNoSeiri, string mjDtTarget)
+        {
+            StringBuilder sql = new StringBuilder();
+            switch (tableId)
+            {
+                case "TBTLC41G": // 登録ＮＯのみ客重要メモDB
+                    sql.Append("SELECT ");
+                    sql.Append("    :CD_HANBAITEN AS CD_HANBAITEN ");
+                    sql.Append("  , CD_KAISYA ");
+                    sql.Append("  , CD_NORIKUSI ");
+                    sql.Append("  , KB_NOSYASYU ");
+                    sql.Append("  , CD_NOGYOTAI ");
+                    sql.Append("  , NO_NOSEIRI ");
+                    sql.Append("  , CD_ZYUYOMEM ");
+                    sql.Append("  , MJ_ZYUYOMEM ");
+                    sql.Append("  , DD_JYMTKYMD ");
+                    sql.Append("  , TM_SAKUSEI ");
+                    sql.Append("  , CD_WRITESTF ");
+                    sql.Append("  , DT_SAKUSEI ");
+                    sql.Append("  , DT_KOSIN ");
+                    sql.Append("  , CD_SKSISYA ");
+                    sql.Append("  , CD_KSNSYA ");
+                    sql.Append("  , CD_SKSIAPP ");
+                    sql.Append("  , CD_KSNAPP ");
+                    sql.Append("  , SYSDATE AS TM_JIKKOU ");
+                    sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
+                    sql.Append("  FROM TBTLC41G ");
+                    sql.Append(" WHERE ");
+                    sql.Append("       CD_HANBAITEN = :CD_HANBAITEN ");
+                    sql.Append("       AND CD_KAISYA = :CD_KAISYA ");
+                    sql.Append($"     AND CD_NORIKUSI = '{CdNoRikusi}' ");
+                    sql.Append($"     AND KB_NOSYASYU = '{KbNoSyasyu}' ");
+                    sql.Append($"     AND CD_NOGYOTAI = '{CdNoGyotai}' ");
+                    sql.Append($"     AND NO_NOSEIRI = '{NoNoSeiri}' ");
+                    sql.Append(" ORDER BY CD_HANBAITEN ");
+                    sql.Append("        , CD_KAISYA ");
+                    sql.Append("        , CD_NORIKUSI ");
+                    sql.Append("        , KB_NOSYASYU ");
+                    sql.Append("        , CD_NOGYOTAI ");
+                    sql.Append("        , NO_NOSEIRI ");
+                    sql.Append("        , CD_ZYUYOMEM ");
+                    break;
+                case "TBTEC00G": // 重要メモDB
+                    sql.Append("SELECT ");
+                    sql.Append("    :CD_HANBAITEN AS CD_HANBAITEN ");
+                    sql.Append("  , CD_KAISYA ");
+                    sql.Append("  , CD_OKYAKU ");
+                    sql.Append("  , CD_ZYUYOMEM ");
+                    sql.Append("  , MJ_ZYUYOMEM ");
+                    sql.Append("  , DD_JYMTKYMD ");
+                    sql.Append("  , TM_SAKUSEI ");
+                    sql.Append("  , CD_WRITESTF ");
+                    sql.Append("  , CD_KYUOKYAK ");
+                    sql.Append("  , MJ_NAYOMASY ");
+                    sql.Append("  , DT_SAKUSEI ");
+                    sql.Append("  , DT_KOSIN ");
+                    sql.Append("  , CD_SKSISYA ");
+                    sql.Append("  , CD_KSNSYA ");
+                    sql.Append("  , CD_SKSIAPP ");
+                    sql.Append("  , CD_KSNAPP ");
+                    sql.Append("  , SYSDATE AS TM_JIKKOU ");
+                    sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
+                    sql.Append("  FROM TBTEC00G ");
+                    sql.Append(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
+                    sql.Append("   AND CD_KAISYA = :CD_KAISYA ");
+                    sql.Append($" AND CD_OKYAKU = '{cdDcstmr}' ");
+                    sql.Append(" ORDER BY CD_HANBAITEN ");
+                    sql.Append("        , CD_KAISYA ");
+                    sql.Append("        , CD_OKYAKU ");
+                    sql.Append("        , CD_ZYUYOMEM ");
+                    break;
+                default:
+                    // 対象テーブルID以外の場合は空のSQLを返却
+                    sql.Clear();
+                    return sql.ToString();
+            }
+            // SQLパラメータ置換
+            sql.Replace(":CD_HANBAITEN", $"'{this.HanbaitenCd}'");
+            sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
+            sql.Replace(":TM_TORIKOMI", $"TO_DATE('{mjDtTarget}', 'YYYY/MM/DD HH24:MI:SS')");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 腹持ちテーブルの更新
+        /// </summary>
+        /// <param name="mergeSql">SQLテキスト</param>
+        public void MergeWorkTable(string mergeSql)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                command.CommandText = mergeSql;
+                // 実行
+                this.ExecuteNonQuery(command);
+            }
+        }
     }
 }
