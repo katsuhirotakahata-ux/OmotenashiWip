@@ -799,8 +799,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T25.CD_UKEST IN ('00','10','20')");
                 sql.AppendLine("  WHERE");
                 sql.AppendLine("    -- ワークに無いものに絞る");
-                sql.AppendLine("    TW.CD_HANBAITEN = :CD_HANBAITEN");
-                sql.AppendLine("    AND TW.CD_YOYAKU IS NULL");
+                sql.AppendLine("    TW.CD_YOYAKU IS NULL");
                 sql.AppendLine("    AND T25.CD_KAISYA IS NULL");
                 sql.AppendLine("    AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL)");
                 sql.AppendLine("    AND T101.CD_STATUS <> '04'");
