@@ -41,14 +41,6 @@ html, body {
     padding: 1px 6px;
 }
 
-.logout {
-    margin-left: auto;
-    font-size: 15px;
-    background: none;
-    border: none;
-    color: #3399FF;
-}
-
 .username {
     position: absolute;
     text-align: center;

@@ -8,7 +8,6 @@
  *  6) UI調整 (details/lock, single-open, ドラムロール, 並び替え)
  *  7) 登録 & イベント通知 (emit & register)
  *  8) 初回イベント通知 (emit)
- *  9) 共通ログアウト
  * ======================================================= */
 
 /* ---------- 1) 設定 ---------- */
@@ -919,29 +918,4 @@ $(function () {
         emitToApp("05", { GATECAMERA_INFO: buildGatecameraInfoList() });
         emitToApp("06", { SORT_INFO: buildSortInfoList() });
     }, 0);
-});
-
-
-
-/* ---------- 9) 共通ログアウト ---------- */
-$(document).ready(function () {
-
-    // OKボタン押下時の処理
-    okBtn = function () {
-        // iPhone側に渡すパラメータ
-        var parameter = {
-            "CD_ACTION": "99"
-        }
-        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ToApp) {
-            // iPhone側でログアウトポップアップ表示
-            window.webkit.messageHandlers.ToApp.postMessage(parameter);
-        }
-    };
-
-    // ログアウト押下時処理
-    $(".logout").on("click", function () {
-        const message = $(this).data("message");
-        // ログアウトポップアップ表示
-        SC9L09916.Show("ログアウト", message, okBtn);
-    });
 });

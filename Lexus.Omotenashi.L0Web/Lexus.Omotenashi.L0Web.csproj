@@ -179,6 +179,7 @@
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\IC9L09913Controller.cs" />
+    <Compile Include="Controllers\IphoneDummyLoginController.cs" />
     <Compile Include="Controllers\OC9L00102Controller.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
@@ -608,7 +609,6 @@
     <Content Include="Sound\Income\chime8.wav" />
     <Content Include="Sound\Income\chime9.wav" />
     <Content Include="Sound\Income\initial_trigger.wav" />
-    <Content Include="Scripts\SC9L09913.js" />
     <Content Include="Scripts\SC9L09916.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />

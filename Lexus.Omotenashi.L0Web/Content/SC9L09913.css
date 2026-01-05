@@ -36,13 +36,6 @@ html, body {
     font-size: 25px;
 }
 
-.logout {
-    margin-left: auto;
-    font-size: 15px;
-    background: none;
-    border: none;
-    color: #3399FF;
-}
 
 .buttonArea {
     display: flex;

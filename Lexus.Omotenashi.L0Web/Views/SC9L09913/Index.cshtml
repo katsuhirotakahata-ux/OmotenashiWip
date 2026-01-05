@@ -17,14 +17,12 @@
     @Html.Js("~/Scripts/jquery-2.2.4.min.js")
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
-    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09913.js")
     @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
 </head>
 
 <body>
     <div class="header">
         <div class="menu">メニュー</div>
-        <button class="logout" data-message="@Model.LogOutMessage">ログアウト</button>
     </div>
     <div class="buttonArea">
         <button class="buttonNotificationList" onclick="location.href='/L0/SC9L09914'">通知一覧</button>

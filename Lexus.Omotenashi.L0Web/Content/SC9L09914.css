@@ -46,14 +46,6 @@ html, body {
     font-size: 25px;
 }
 
-.logout {
-    margin-left: auto;
-    font-size: 15px;
-    background: none;
-    border: none;
-    color: #3399FF;
-}
-
 .notificationAreaOutLine {
     border-top: 1px solid #000000;
     border-bottom: 1px solid #000000;
