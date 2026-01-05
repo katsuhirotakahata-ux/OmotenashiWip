@@ -157,6 +157,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     data.ExternalMenuInformationList = l0Context.SC9L00401.GetExternalMenuInformationList(SC9L00401Service.CommonCode.KaisyaCode, SC9L00401Service.CommonCode.TenpoCode);
 
                     data.ResultCode = ResultCode.Success;
+
+                    data.IsLexus = UserInfo.IsLexus;
                 }
             }
             catch (Exception e)

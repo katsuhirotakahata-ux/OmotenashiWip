@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // 来店目的(SMB)情報取得
-                data.SmbRaitenMokutekiList = this.Context.SC9L09816.GetRaitenMokutekiList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                data.SmbRaitenMokutekiList = this.Context.SC9L09816.GetRaitenMokutekiList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdHanbaiten);
 
                 data.ResultCode = ResultCode.Success;
             }

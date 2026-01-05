@@ -28,12 +28,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
         /// <returns>True:レクサス店 False:レクサス店以外</returns>
-        public bool IsLexus(string cdKaisya, string cdTenpo)
+        public bool IsLexus(string cdKaisya, string cdTenpo, string cdHanbaiten)
         {
             try
             {
-                TBV0201MDTO dto = this.DbContext.Syamei.GetKyotuTenpoDb(cdKaisya, cdTenpo);
+                TBV0201MDTO dto = this.DbContext.Syamei.GetKyotuTenpoDb(cdKaisya, cdTenpo, cdHanbaiten);
 
                 if (dto == null) return false;
 

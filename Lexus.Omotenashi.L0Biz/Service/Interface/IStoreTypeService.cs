@@ -17,6 +17,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>True:レクサス店 False:レクサス店以外</returns>
-        bool IsLexus(string cdKaisya, string cdTenpo);
+        bool IsLexus(string cdKaisya, string cdTenpo, string cdHanbaiten);
     }
 }

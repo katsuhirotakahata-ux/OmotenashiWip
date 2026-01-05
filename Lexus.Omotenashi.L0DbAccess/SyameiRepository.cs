@@ -71,8 +71,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdHanbaiten">店舗コード</param>
         /// <returns>共通店舗DB</returns>
-        public TBV0201MDTO GetKyotuTenpoDb(string kaisyaCd, string tenpoCd)
+        public TBV0201MDTO GetKyotuTenpoDb(string kaisyaCd, string tenpoCd, string cdHanbaiten)
         {
             DataTable dt = new DataTable();
 
@@ -90,7 +91,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_HANBAITEN", cdHanbaiten);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
 

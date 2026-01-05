@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // おもてなし-1004 y.abe 2019/06/04 START
-            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen, dto.CdHanbaiten);
             // おもてなし-1004 y.abe 2019/06/04 END
 
 
@@ -152,7 +152,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // おもてなし-1004 y.abe 2019/06/04 START
-            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen, dto.CdHanbaiten);
             // おもてなし-1004 y.abe 2019/06/04 END
 
             UserInfo userInfo = new UserInfo

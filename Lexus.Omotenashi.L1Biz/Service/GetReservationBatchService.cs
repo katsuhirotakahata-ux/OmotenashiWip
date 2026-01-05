@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
 		    Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
                         // レクサス店フラグの取得
-                        isLexus = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd).StoreTypeService.IsLexus(tempKaisya, tempTenpo);
+                        isLexus = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd).StoreTypeService.IsLexus(tempKaisya, tempTenpo, this.ServiceContext.HanbaitenCd);
                         // 項目編集してDBに書き込む
                         //重要メモ取得
                         foreach (GetReservationBatchDTO dto in getTargetList)

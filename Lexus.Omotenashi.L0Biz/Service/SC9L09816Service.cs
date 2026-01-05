@@ -40,13 +40,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">店舗コード</param>
         /// <returns>来店目的(SMB)情報リスト</returns>
-        public List<SC9L09816SmbRaitenMokuteki> GetRaitenMokutekiList(string cdKaisya, string cdTenpo)
+        public List<SC9L09816SmbRaitenMokuteki> GetRaitenMokutekiList(string cdKaisya, string cdTenpo, string cdHanbaiten)
         {
             var dataList = new List<SC9L09816SmbRaitenMokuteki>();
 
             // レクサス店フラグの取得
-            bool isLexus = ServiceContext.StoreTypeService.IsLexus(cdKaisya, cdTenpo);
+            bool isLexus = ServiceContext.StoreTypeService.IsLexus(cdKaisya, cdTenpo, cdHanbaiten);
 
             // 来店目的(SMB)情報取得
             List<VisitPurposeInfoDTO> raitenMokutekiDto = this.DbContext.SC9L09816.GetRaitenMokutekiInfoList(cdKaisya, cdTenpo, isLexus);

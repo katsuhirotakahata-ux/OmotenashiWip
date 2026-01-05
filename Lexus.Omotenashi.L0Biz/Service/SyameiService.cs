@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // レクサスか判定
             // おもてなし-1004 y.abe 2019/06/04 START
             //bool isLexus = IsLexus(kaisyaCd, tenpoCd);
-            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(kaisyaCd, tenpoCd);
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(kaisyaCd, tenpoCd, this.ServiceContext.HanbaitenCd);
             // おもてなし-1004 y.abe 2019/06/04 END
 
             // DBアクセス層の呼び出し
