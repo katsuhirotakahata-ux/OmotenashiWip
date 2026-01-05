@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 Model.CdHanbaiten = UserInfo.CdHanbaiten;
                 Model.CdKaisya = UserInfo.CdKaisya;
                 Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-                Model.BackURL = Request.UrlReferrer.ToString();
+                Model.BackURL = Request.UrlReferrer?.ToString();
                 return View(Model);
             }
             catch (Exception e)
