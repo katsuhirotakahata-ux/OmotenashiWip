@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// </summary>
         private const string Ai21UnavailablePageUrl = "/SC9L09912";
 
-        private const string TopPageUrl = "/SC9L40101";
+        private const string TopPageUrl = "~/SC9L40101";
 
         /// <summary>
         /// ログイン処理
