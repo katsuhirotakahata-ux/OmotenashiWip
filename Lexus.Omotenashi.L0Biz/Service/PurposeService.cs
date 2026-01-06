@@ -1059,6 +1059,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // ふりわけくんAPIの実行
                         string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
 
+                        // ふりわけくんのレスポンスデータがない場合
+                        if (furiwakeResData == "[ ]")
+                        {
+                            continue;
+                        }
+
                         // 主キー情報の取得
                         string pkConfig = tableId + ".PK";
                         string tablePk = ConfigurationManager.AppSettings[pkConfig];
