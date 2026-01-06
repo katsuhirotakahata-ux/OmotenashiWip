@@ -609,8 +609,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
                     sql.Append("  FROM TBTLC41G ");
                     sql.Append(" WHERE ");
-                    sql.Append("       CD_HANBAITEN = :CD_HANBAITEN ");
-                    sql.Append("       AND CD_KAISYA = :CD_KAISYA ");
+                    sql.Append("       CD_KAISYA = :CD_KAISYA ");
                     sql.Append($"     AND CD_NORIKUSI = '{CdNoRikusi}' ");
                     sql.Append($"     AND KB_NOSYASYU = '{KbNoSyasyu}' ");
                     sql.Append($"     AND CD_NOGYOTAI = '{CdNoGyotai}' ");
@@ -644,8 +643,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.Append("  , SYSDATE AS TM_JIKKOU ");
                     sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
                     sql.Append("  FROM TBTEC00G ");
-                    sql.Append(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
-                    sql.Append("   AND CD_KAISYA = :CD_KAISYA ");
+                    sql.Append(" WHERE");
+                    sql.Append("   CD_KAISYA = :CD_KAISYA ");
                     sql.Append($" AND CD_OKYAKU = '{cdDcstmr}' ");
                     sql.Append(" ORDER BY CD_HANBAITEN ");
                     sql.Append("        , CD_KAISYA ");
