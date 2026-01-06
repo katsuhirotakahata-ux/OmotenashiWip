@@ -1467,7 +1467,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         break;
                     case "TBFJ002G": // リコール管理DB
                         sql.Append("SELECT ");
-                        sql.Append("    :CD_HANBAITEN AS J002G.CD_HANBAITEN ");
+                        sql.Append("    :CD_HANBAITEN AS CD_HANBAITEN ");
                         sql.Append("  , J002G.CD_KAISYA ");
                         sql.Append("  , J002G.NO_SEIRI ");
                         sql.Append("  , J002G.NO_TOGOSEI ");
@@ -1490,8 +1490,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         sql.Append("  , J002G.DD_WARNINGS ");
                         sql.Append("  , J002G.DD_MLSOYUKO ");
                         sql.Append("  , J002G.DD_SYSKOSIN ");
-                        sql.Append("  , SYSDATE AS J002G.TM_JIKKOU ");
-                        sql.Append("  , :TM_TORIKOMI AS J002G.TM_TORIKOMI ");
+                        sql.Append("  , SYSDATE AS TM_JIKKOU ");
+                        sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
                         sql.Append("  FROM TBFJ002G J002G ");
                         sql.Append(" INNER JOIN TBFJ001G J001G ");
                         sql.Append("        ON J002G.CD_KAISYA = J001G.CD_KAISYA ");
@@ -1527,7 +1527,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         break;
                     case "TBFY205M": // リコール展開名称DB
                         sql.Append("SELECT ");
-                        sql.Append("    :CD_HANBAITEN AS Y205M.CD_HANBAITEN ");
+                        sql.Append("    :CD_HANBAITEN AS CD_HANBAITEN ");
                         sql.Append("  , Y205M.CD_KAISYA ");
                         sql.Append("  , Y205M.NO_SEIRI ");
                         sql.Append("  , Y205M.KB_SIHARAI ");
@@ -1565,8 +1565,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         sql.Append("  , Y205M.DD_WARNINGS ");
                         sql.Append("  , Y205M.DD_PRINTSTR ");
                         sql.Append("  , Y205M.DD_SAISINUP ");
-                        sql.Append("  , SYSDATE AS Y205M.TM_JIKKOU ");
-                        sql.Append("  , :TM_TORIKOMI AS Y205M.TM_TORIKOMI ");
+                        sql.Append("  , SYSDATE AS TM_JIKKOU ");
+                        sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
                         sql.Append("  FROM TBFY205M Y205M ");
                         sql.Append(" INNER JOIN TBFJ001G J001G ");
                         sql.Append("        ON Y205M.CD_KAISYA = J001G.CD_KAISYA ");
