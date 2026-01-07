@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.UserInfo.CdHanbaiten);
                 var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
-                this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
+                model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
 
 
                 return View(model);
