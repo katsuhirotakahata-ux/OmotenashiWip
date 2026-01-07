@@ -1521,7 +1521,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                             }
                         }
                         sql.Append("     ) ");
-                        sql.Append(" ORDER BY J002G.CD_HANBAITEN ");
+                        sql.Append(" ORDER BY CD_HANBAITEN ");
                         sql.Append("        , J002G.CD_KAISYA ");
                         sql.Append("        , J002G.NO_SEIRI ");
                         break;
@@ -1597,7 +1597,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                             }
                         }
                         sql.Append("     ) ");
-                        sql.Append(" ORDER BY Y205M.CD_HANBAITEN ");
+                        sql.Append(" ORDER BY CD_HANBAITEN ");
                         sql.Append("        , Y205M.CD_KAISYA ");
                         sql.Append("        , Y205M.NO_SEIRI ");
                         sql.Append("        , Y205M.KB_SIHARAI ");
@@ -2214,8 +2214,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         sql.Append("  , SYSDATE AS TM_JIKKOU ");
                         sql.Append("  , :TM_TORIKOMI AS TM_TORIKOMI ");
                         sql.Append("  FROM TBTEC00G ");
-                        sql.Append(" WHERE CD_HANBAITEN = :CD_HANBAITEN ");
-                        sql.Append("   AND CD_KAISYA = :CD_KAISYA ");
+                        sql.Append(" WHERE ");
+                        sql.Append("   CD_KAISYA = :CD_KAISYA ");
                         sql.Append("   AND CD_OKYAKU = :CD_OKYAKU ");
                         sql.Append(" ORDER BY CD_HANBAITEN ");
                         sql.Append("        , CD_KAISYA ");
