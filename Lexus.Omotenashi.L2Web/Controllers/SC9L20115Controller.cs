@@ -224,6 +224,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.AvatarIconList =
                         l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
+                    Context.SetCdHanbaitenFunc(() => UserInfo.CdHanbaiten);
+
                     // アンドン
                     this.Model.AndonData =
                         this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
@@ -628,7 +630,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                     L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                     L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
-
+                Log.Info("アンドンエリアリロード", Context.HanbaitenCd);
                 this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             }
             catch (Exception e)
