@@ -25,14 +25,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             var watch = Stopwatch.StartNew();
             string methodName = MethodBase.GetCurrentMethod().Name;
-            Log.Error(string.Format("{0} start.", MethodBase.GetCurrentMethod().Name));
+            Log.Info(string.Format("{0} start.", MethodBase.GetCurrentMethod().Name));
 
             string token = "";
             try
             {
                 token = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
                 var url = "atscAuth://auth?token=" + HttpUtility.UrlEncode(token);
-                Log.Error(string.Format($"Login start:id..{0},ATSCトークン{url}"));
+                Log.Info(string.Format($"Login start:id..{0},ATSCトークン{url}"));
                 return Redirect(url);
             }
             catch (Exception e)
