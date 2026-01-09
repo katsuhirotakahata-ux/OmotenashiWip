@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
 
                 var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("SFDCPASSWORD,CD_SFDCUSERID");
 
-                string username = data["CD_SFDCUSERID"].ToString();
+                string username = (data["CD_SFDCUSERID"].ToString()).Trim();
                 string password = (data["SFDCPASSWORD"].ToString()).Trim();
 
                 if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
