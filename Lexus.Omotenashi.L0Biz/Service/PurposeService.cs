@@ -1065,30 +1065,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             continue;
                         }
 
-                        // 主キー情報の取得
-                        string pkConfig = tableId + ".PK";
-                        string tablePk = ConfigurationManager.AppSettings[pkConfig];
-                        if (string.IsNullOrWhiteSpace(tablePk))
+                        var list = JsonConvert.DeserializeObject<List<dynamic>>(furiwakeResData);
+                        for (int i = 0; i < list.Count; i++)
                         {
-                            throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
-                        }
+                            var item = list[i];
+                            // 主キー情報の取得
+                            string pkConfig = tableId + ".PK";
+                            string tablePk = ConfigurationManager.AppSettings[pkConfig];
+                            if (string.IsNullOrWhiteSpace(tablePk))
+                            {
+                                throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
+                            }
 
-                        // SQL(MERGE)文動的生成
-                        string mergeSql = CreateSql(tableId, furiwakeResData, mjDtTarget);
+                            string jsonFormat = "[" + JsonConvert.SerializeObject(item) + "]";
 
-                        if (string.IsNullOrWhiteSpace(mergeSql))
-                        {
-                            throw new Exception(string.Format("テーブルID:{0}がマージSQL対象にありません", tableId));
-                        }
+                            // SQL(MERGE)文動的生成
+                            string mergeSql = CreateSql(tableId, jsonFormat, mjDtTarget);
 
-                        // 腹持ちDBデータ登録
-                        try
-                        {
-                            this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
-                        }
-                        catch (Exception)
-                        {
-                            throw new Exception("腹持ちテーブル取込エラー");
+                            if (string.IsNullOrWhiteSpace(mergeSql))
+                            {
+                                throw new Exception(string.Format("テーブルID:{0}がマージSQL対象にありません", tableId));
+                            }
+
+                            // 腹持ちDBデータ登録
+                            try
+                            {
+                                this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+                            }
+                            catch (Exception)
+                            {
+                                throw new Exception("腹持ちテーブル取込エラー");
+                            }
                         }
                     }
                 }
