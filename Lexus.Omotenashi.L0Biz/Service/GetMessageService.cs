@@ -21,12 +21,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        private static Dictionary<string, Dictionary<string, Dictionary<string, string>>> messages = null;
+        private  Dictionary<string, Dictionary<string, Dictionary<string, string>>> messages = null;
 
         /// <summary>
         /// ロック用オブジェクト
         /// </summary>
-        private static Object lockObject = new Object();
+        private  Object lockObject = new Object();
 
         public string GetMessage(Msg message, string cdKaisya, string cdTenpo)
         {
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
-        private static void GetAllMessages(L0DbAccessContext dbContext)
+        private void GetAllMessages(L0DbAccessContext dbContext)
         {
             try
             {
