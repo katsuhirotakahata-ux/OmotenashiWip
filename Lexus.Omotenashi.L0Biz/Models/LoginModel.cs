@@ -152,6 +152,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgFuta", IsNullable = false)]
             public string FgFuta { get; set; }
+
+            /// <summary>
+            /// Cookiesタグ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Cookies", IsNullable = false)]
+            public string Cookies { get; set; }
         }
     }
 }

@@ -3,137 +3,165 @@
     Layout = null;
 }
 
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <title>通知一覧画面</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- CSS -->
-    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09914.css")
-    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+<script>
+    // 初期値(外部JSが読む前に必ず定義)
+    window.__stopInit = false;
 
-    <!-- JavaScript -->
-    @Html.Js("~/Scripts/jquery-2.2.4.min.js")
-    @Scripts.Render("~/bundles/modernizr")
-    @Scripts.Render("~/bundles/jquery")
-    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09914.js")
-    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
-</head>
+    var cookies = '@Model.Cookies';
+    var parameter = {
+        "CD_ACTION": "27",
+        "COOKIES": cookies,
+        "URL": "L0/SC9L09914"
+    }
+    if (cookies && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ToApp) {
+        // クッキー再発行
+        window.webkit.messageHandlers.ToApp.postMessage(parameter);
 
-<body>
-    <div class="header">
-        <button class="backPage" onclick="location.href='/L0/SC9L09913'">＜</button>
-        <div class="menu">通知一覧</div>
-    </div>
-    <div class="notifaicationListArea">
-        @{
-            if (Model.NotificationHistory == null || Model.NotificationHistory.Count == 0)
-            {
-                return;
-            }
+        // ここで以降の画面初期化処理を止める
+        window.__stopInit = true;
+    }
+</script>
 
-            for (int i = 0; i < Model.NotificationHistory.Count; i++)
-            {
-                string[] mjRyuui = new string[0];
-                if (!string.IsNullOrEmpty(@Model.NotificationHistory[i].MjRyuui))
+@if (string.IsNullOrEmpty(Model.Cookies))
+{
+    <!DOCTYPE html>
+    <html lang="">
+    <head>
+        <meta charset="UTF-8">
+        <title>通知一覧画面</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- CSS -->
+        @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09914.css")
+        @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+
+        <!-- クッキー情報を外部JS用にセット -->
+        <script>
+            window.__cookies = '@Model.Cookies';
+            window.__stopInit = false; // 外部JSで使う初期化停止フラグ
+        </script>
+
+        <!-- JavaScript -->
+        @Html.Js("~/Scripts/jquery-2.2.4.min.js")
+        @Scripts.Render("~/bundles/modernizr")
+        @Scripts.Render("~/bundles/jquery")
+        @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09914.js")
+        @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
+    </head>
+
+    <body>
+        <div class="header">
+            <button class="backPage" onclick="location.href='/L0/SC9L09913'">＜</button>
+            <div class="menu">通知一覧</div>
+        </div>
+        <div class="notifaicationListArea">
+            @{
+                if (Model.NotificationHistory == null || Model.NotificationHistory.Count == 0)
                 {
-                    mjRyuui = @Model.NotificationHistory[i].MjRyuui.Split(',');
+                    return;
                 }
 
-                int maxMjRyuuiPrint = 3;
-                string titleBackgroundColor = string.Empty; // タイトルの背景色
-                string noneOutLine = string.Empty; // 外枠のスタイル
-
-                if (maxMjRyuuiPrint < mjRyuui.Length)
+                for (int i = 0; i < Model.NotificationHistory.Count; i++)
                 {
-                    noneOutLine = " border-bottom: none;";
-                }
+                    string[] mjRyuui = new string[0];
+                    if (!string.IsNullOrEmpty(@Model.NotificationHistory[i].MjRyuui))
+                    {
+                        mjRyuui = @Model.NotificationHistory[i].MjRyuui.Split(',');
+                    }
 
-                <div class="notificationAreaOutLine" style="@noneOutLine">
-                    <div class="notificationArea">
-                        <!-- 作業遅延通知と再呈茶通知の場合はタイトルと通知時間の背景色を赤色にする -->
-                        @if (Model.NotificationHistory[i].TutiId == "4310" && (Model.NotificationHistory[i].OtaiKbn == "2" || Model.NotificationHistory[i].OtaiKbn == "3"))
-                        {
-                            titleBackgroundColor = "background-color: red; color: white;";
-                        }
-                        <div class="tutiTitleName" style="@titleBackgroundColor">
-                            <div class="tutiTitle">@Model.NotificationHistory[i].TutiTitle</div>
-                            <div class="tutiTime">@Model.NotificationHistory[i].TutiTime</div>
-                        </div>
-                        <div class="name">@Model.NotificationHistory[i].Name</div>
-                        <!-- 車種または色または車両情報が取得できない場合は表示しない -->
-                        @if (!string.IsNullOrEmpty(Model.NotificationHistory[i].Syasyu) || !string.IsNullOrEmpty(Model.NotificationHistory[i].Iro) || !string.IsNullOrWhiteSpace(Model.NotificationHistory[i].CarInfo))
-                        {
-                            <div class="carInfo">
-                                <div class="syasyuIro">
-                                    <div class="syasyu">@Model.NotificationHistory[i].Syasyu</div>
-                                    <div class="iro">@Model.NotificationHistory[i].Iro</div>
+                    int maxMjRyuuiPrint = 3;
+                    string titleBackgroundColor = string.Empty; // タイトルの背景色
+                    string noneOutLine = string.Empty; // 外枠のスタイル
+
+                    if (maxMjRyuuiPrint < mjRyuui.Length)
+                    {
+                        noneOutLine = " border-bottom: none;";
+                    }
+
+                    <div class="notificationAreaOutLine" style="@noneOutLine">
+                        <div class="notificationArea">
+                            <!-- 作業遅延通知と再呈茶通知の場合はタイトルと通知時間の背景色を赤色にする -->
+                            @if (Model.NotificationHistory[i].TutiId == "4310" && (Model.NotificationHistory[i].OtaiKbn == "2" || Model.NotificationHistory[i].OtaiKbn == "3"))
+                            {
+                                titleBackgroundColor = "background-color: red; color: white;";
+                            }
+                            <div class="tutiTitleName" style="@titleBackgroundColor">
+                                <div class="tutiTitle">@Model.NotificationHistory[i].TutiTitle</div>
+                                <div class="tutiTime">@Model.NotificationHistory[i].TutiTime</div>
+                            </div>
+                            <div class="name">@Model.NotificationHistory[i].Name</div>
+                            <!-- 車種または色または車両情報が取得できない場合は表示しない -->
+                            @if (!string.IsNullOrEmpty(Model.NotificationHistory[i].Syasyu) || !string.IsNullOrEmpty(Model.NotificationHistory[i].Iro) || !string.IsNullOrWhiteSpace(Model.NotificationHistory[i].CarInfo))
+                            {
+                                <div class="carInfo">
+                                    <div class="syasyuIro">
+                                        <div class="syasyu">@Model.NotificationHistory[i].Syasyu</div>
+                                        <div class="iro">@Model.NotificationHistory[i].Iro</div>
+                                    </div>
+                                    <div class="carNumber">@Model.NotificationHistory[i].CarInfo</div>
                                 </div>
-                                <div class="carNumber">@Model.NotificationHistory[i].CarInfo</div>
-                            </div>
-                        }
-                        <!-- 再呈茶通知の以外の場合、来店目的と担当SCを表示 -->
-                        @if (!(Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "3"))
-                        {
-                            <div class="flexBetweenCenter">
-                                <div class="mokuteki">@Model.NotificationHistory[i].MjMokuteki</div>
-                                <div class="tantoSc">@Model.NotificationHistory[i].MjTanto</div>
-                            </div>
-                        }
-                        <!-- 店内移動通知の場合、所在を左側で表示 -->
-                        @if (Model.NotificationHistory[i].TutiId == "4260")
-                        {
-                            <div>@Model.NotificationHistory[i].Shozai</div>
-                        }
-                        <!-- 作業完了通知の場合、作業完了時刻と所在を表示 -->
-                        @if (Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "1")
-                        {
-                            <div class="flexBetweenCenter">
-                                <div>@Model.NotificationHistory[i].DtWipeed</div>
+                            }
+                            <!-- 再呈茶通知の以外の場合、来店目的と担当SCを表示 -->
+                            @if (!(Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "3"))
+                            {
+                                <div class="flexBetweenCenter">
+                                    <div class="mokuteki">@Model.NotificationHistory[i].MjMokuteki</div>
+                                    <div class="tantoSc">@Model.NotificationHistory[i].MjTanto</div>
+                                </div>
+                            }
+                            <!-- 店内移動通知の場合、所在を左側で表示 -->
+                            @if (Model.NotificationHistory[i].TutiId == "4260")
+                            {
                                 <div>@Model.NotificationHistory[i].Shozai</div>
-                            </div>
-                        }
-                        <!-- 作業遅延通知と作業完了前通知の場合、作業完了予定時刻と所在を表示 -->
-                        @if ((Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "2") || Model.NotificationHistory[i].TutiId == "4410")
+                            }
+                            <!-- 作業完了通知の場合、作業完了時刻と所在を表示 -->
+                            @if (Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "1")
+                            {
+                                <div class="flexBetweenCenter">
+                                    <div>@Model.NotificationHistory[i].DtWipeed</div>
+                                    <div>@Model.NotificationHistory[i].Shozai</div>
+                                </div>
+                            }
+                            <!-- 作業遅延通知と作業完了前通知の場合、作業完了予定時刻と所在を表示 -->
+                            @if ((Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "2") || Model.NotificationHistory[i].TutiId == "4410")
+                            {
+                                <div class="flexBetweenCenter">
+                                    <div>@Model.NotificationHistory[i].DtWorkComp</div>
+                                    <div>@Model.NotificationHistory[i].Shozai</div>
+                                </div>
+                            }
+                            <!-- 再呈茶通知の場合、前回呈茶と経過時間と所在を表示 -->
+                            @if (Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "3")
+                            {
+                                <div class="flexBetweenCenter">
+                                    <div>@Model.NotificationHistory[i].DtTjisseki</div>
+                                    <div>@Model.NotificationHistory[i].JissekiTeaName</div>
+                                </div>
+                                <div class="flexBetweenCenter">
+                                    <div>@Model.NotificationHistory[i].DtTimeTea</div>
+                                    <div>@Model.NotificationHistory[i].Shozai</div>
+                                </div>
+                            }
+                            <!-- 留意事項表示処理 -->
+                            @if (mjRyuui.Length != 0)
+                            {
+                                <ul>
+                                    @for (int j = 0; j < mjRyuui.Length; j++)
+                                    {
+                                        var hiddenClass = maxMjRyuuiPrint <= j ? "hiddenMjRyuui" : "";
+                                        <li class="@hiddenClass textEllipsis">@mjRyuui[j]</li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                        <!-- 留意事項が3つより多い場合、アコーディオンボタンを表示 -->
+                        @if (maxMjRyuuiPrint < mjRyuui.Length)
                         {
-                            <div class="flexBetweenCenter">
-                                <div>@Model.NotificationHistory[i].DtWorkComp</div>
-                                <div>@Model.NotificationHistory[i].Shozai</div>
-                            </div>
-                        }
-                        <!-- 再呈茶通知の場合、前回呈茶と経過時間と所在を表示 -->
-                        @if (Model.NotificationHistory[i].TutiId == "4310" && Model.NotificationHistory[i].OtaiKbn == "3")
-                        {
-                            <div class="flexBetweenCenter">
-                                <div>@Model.NotificationHistory[i].DtTjisseki</div>
-                                <div>@Model.NotificationHistory[i].JissekiTeaName</div>
-                            </div>
-                            <div class="flexBetweenCenter">
-                                <div>@Model.NotificationHistory[i].DtTimeTea</div>
-                                <div>@Model.NotificationHistory[i].Shozai</div>
-                            </div>
-                        }
-                        <!-- 留意事項表示処理 -->
-                        @if (mjRyuui.Length != 0)
-                        {
-                            <ul>
-                                @for (int j = 0; j < mjRyuui.Length; j++)
-                                {
-                                    var hiddenClass = maxMjRyuuiPrint <= j ? "hiddenMjRyuui" : "";
-                                    <li class="@hiddenClass textEllipsis">@mjRyuui[j]</li>
-                                }
-                            </ul>
+                            <button class="showMoreButton"><span class="showMoreButtonArrow">＞</span></button>
                         }
                     </div>
-                    <!-- 留意事項が3つより多い場合、アコーディオンボタンを表示 -->
-                    @if (maxMjRyuuiPrint < mjRyuui.Length)
-                    {
-                        <button class="showMoreButton"><span class="showMoreButtonArrow">＞</span></button>
-                    }
-                </div>
+                }
             }
-        }
-    </div>
-</body>
+        </div>
+    </body>
 </html>
+}

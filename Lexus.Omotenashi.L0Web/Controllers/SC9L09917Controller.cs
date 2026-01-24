@@ -10,6 +10,7 @@ using System.Security.Policy;
 using System.Web.Mvc;
 using System.Web.Security;
 using System.Xml.Linq;
+using WebGrease.Activities;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -62,6 +63,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
+                var authCookie = Request.Cookies[".WVSESS"];
+                var cookie = l0ServiceContext.IphoneCookiesService.CheckWebViewCookie(authCookie);
+                if (!cookie)
+                {
+                    throw new Exception("WebViewのクッキーが存在しません");
+                }
+
                 string password = "";
                 // ログイン認証
                 UserInfo userInfo = this.Context.Login.Authenticate(loginId, password);

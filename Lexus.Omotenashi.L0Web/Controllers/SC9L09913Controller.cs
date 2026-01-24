@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         #endregion
+
+
+        private const string FUNC_ID = "SC9L09913";
+
         #region 公開関数
 
         public ActionResult Index()
@@ -35,11 +40,36 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-            // メッセージマスタからメッセージを取得
-            this.Model.LogOutMessage = Message[Msg.MSG09916001];
+            // サービス初期化
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID, this.Context.HanbaitenCd);
 
-            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return View(this.Model);
+            try
+            {
+                var authCookie = Request.Cookies[".WVSESS"];
+                var cookie = l0ServiceContext.IphoneCookiesService.CheckWebViewCookie(authCookie);
+                if (!cookie)
+                {
+                    Log.Info("クッキー再発行");
+
+                    var userId = UserInfo.CdSyain + "@" + UserInfo.CdDealer;
+
+                    this.Model.Cookies = l0ServiceContext.IphoneCookiesService.SetCookies(userId);
+
+                    return View(Model);
+                }
+
+                // メッセージマスタからメッセージを取得
+                this.Model.LogOutMessage = Message[Msg.MSG09916001];
+
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
         }
 
         #endregion

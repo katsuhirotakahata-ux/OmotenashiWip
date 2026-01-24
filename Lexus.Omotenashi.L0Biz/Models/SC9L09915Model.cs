@@ -30,6 +30,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
         //蓋フラグ
         public string KbFuta { get; set; }
 
+        // クッキー情報
+        public string Cookies { get; set; }
 
 
         //Appleデバイス用通知設定情報

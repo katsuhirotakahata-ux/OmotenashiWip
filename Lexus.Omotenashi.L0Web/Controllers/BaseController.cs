@@ -49,6 +49,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         protected const string AtscCompanyCodeName = "X-Am-Company-Code";
 
         /// <summary>
+        /// ATSC認証されたユーザIDのHTTPヘッダ名
+        /// </summary>
+        protected const string AtscExpiration = "Shib-Authentication-Instant";
+
+        /// <summary>
         /// ユーザIDのクッキー名
         /// </summary>
         protected const string UserIdCookieName = "LOmotenashiUserId";

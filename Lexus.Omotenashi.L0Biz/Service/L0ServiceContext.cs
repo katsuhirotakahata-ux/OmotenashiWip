@@ -117,6 +117,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IZyuyoMemoService _ZyuyoMemoService;
         private IHanbaitenCheckerService _HanbaitenCheckerService;
         private IGetRiyouHanbaitenMasterService _GetRiyouHanbaitenMasterService;
+        private ITokenService _TokenService;
+        private IStartupService _StartupService;
+        private IIphoneCookiesService _IphoneCookiesService;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -785,6 +788,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IGetRiyouHanbaitenMasterService GetRiyouHanbaitenMasterService
         {
             get { return _GetRiyouHanbaitenMasterService ?? (_GetRiyouHanbaitenMasterService = BizProxy<IGetRiyouHanbaitenMasterService>.Create(new GetRiyouHanbaitenMasterService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// トークン発行
+        /// </summary>
+        public ITokenService TokenService
+        {
+            get { return _TokenService ?? (_TokenService = BizProxy<ITokenService>.Create(new TokenService((L0ServiceContext)this))); }
+        }
+
+        public IIphoneCookiesService IphoneCookiesService
+        {
+            get { return _IphoneCookiesService ?? (_IphoneCookiesService = BizProxy<IIphoneCookiesService>.Create(new IphoneCookiesService((L0ServiceContext)this))); }
         }
 
         #region テーブル

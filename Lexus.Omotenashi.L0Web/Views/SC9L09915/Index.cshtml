@@ -3,31 +3,51 @@
     Layout = null;
 }
 
-<!-- CSS -->
-@Html.Css("~/Content/SC9L09915.css")
-@Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+<script>
+    // 初期値(外部JSが読む前に必ず定義)
+    window.__stopInit = false;
 
-<!-- JavaScript -->
-@Html.Js("~/Scripts/jquery-2.2.4.min.js")
-@Scripts.Render("~/bundles/modernizr")
-@Scripts.Render("~/bundles/jquery")
-@Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09915.js")
-@Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    var cookies = '@Model.Cookies';
+    var parameter = {
+        "CD_ACTION": "27",
+        "COOKIES": cookies,
+        "URL": "L0/SC9L09915"
+    }
+    if (cookies && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ToApp) {
+        // クッキー再発行
+        window.webkit.messageHandlers.ToApp.postMessage(parameter);
 
-<!-- Controller エンドポイント -->
-<script type="text/javascript">
-    L09915Model.Setting.Action.RegistMasterTable = '@Url.Action("RegisterProcessList")';
-    L09915Model.Setting.Action.RegisterInStoreAreaWatchDisplaySelection = '@Url.Action("RegisterInStoreAreaWatchDisplaySelection")';
-    L09915Model.Setting.Action.RegisterWorkNotificationWatchDisplaySelection = '@Url.Action("RegisterWorkNotificationWatchDisplaySelection")';
-    L09915Model.Setting.Action.RegisterGateCameraWatchDisplaySelection = '@Url.Action("RegisterGateCameraWatchDisplaySelection")';
-    L09915Model.Setting.Action.RegisterDetailSortSelection = '@Url.Action("RegisterDetailSortSelection")';
+        // ここで以降の画面初期化処理を止める
+        window.__stopInit = true;
+    }
 </script>
 
+@if (string.IsNullOrEmpty(Model.Cookies)) { 
+    <!-- CSS -->
+    @Html.Css("~/Content/SC9L09915.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+
+    <!-- JavaScript -->
+    @Html.Js("~/Scripts/jquery-2.2.4.min.js")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09915.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+    <!-- Controller エンドポイント -->
+    <script type="text/javascript">
+        L09915Model.Setting.Action.RegistMasterTable = '@Url.Action("RegisterProcessList")';
+        L09915Model.Setting.Action.RegisterInStoreAreaWatchDisplaySelection = '@Url.Action("RegisterInStoreAreaWatchDisplaySelection")';
+        L09915Model.Setting.Action.RegisterWorkNotificationWatchDisplaySelection = '@Url.Action("RegisterWorkNotificationWatchDisplaySelection")';
+        L09915Model.Setting.Action.RegisterGateCameraWatchDisplaySelection = '@Url.Action("RegisterGateCameraWatchDisplaySelection")';
+        L09915Model.Setting.Action.RegisterDetailSortSelection = '@Url.Action("RegisterDetailSortSelection")';
+    </script>
+
 <!-- 蓋フラグ取得 -->
-@{
+@*@{*@
     var isFuta = (@Model.KbFuta == "1");
-}
+@*}*@
 <script>window.IS_FUTA = @(isFuta.ToString().ToLower());</script>
 
 <!-- ヘッダー -->
@@ -511,6 +531,7 @@
     </div>
 
 </div>
+}
 
 
 

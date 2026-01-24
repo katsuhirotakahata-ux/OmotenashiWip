@@ -1,23 +1,22 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0Biz.Util;
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.Diagnostics;
-using System.Reflection;
-using System.IO;
 using System.Xml;
-using System.Xml.Serialization;
-using System.Configuration;
 using System.Xml.Linq;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.Common.Constant;
+using System.Xml.Serialization;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -1069,6 +1068,9 @@ namespace Lexus.Omotenashi.L0Web.WebService
                         // 設定値マスタから「蓋フラグ」取得
                         SettingMasterModel FgFuta = l0ServiceContext.SettingMaster.GetSettingMaster(userInfo.CdKaisya, userInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting);
 
+                        // クッキー発行
+                        var cookies = l0ServiceContext.IphoneCookiesService.SetCookies(loginId);
+
                         // 成功時
                         resData.Head = new AC9L09902ResponseXmlData.RootHead
                         {
@@ -1087,6 +1089,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                             CdDealer = userInfo.CdDealer,
                             CdHanbaiten = userInfo.CdHanbaiten,
                             FgFuta = FgFuta.SettingValue,
+                            Cookies = cookies,
                         };
                     }
                 }

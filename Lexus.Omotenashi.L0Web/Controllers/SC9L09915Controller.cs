@@ -74,6 +74,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
+                var authCookie = Request.Cookies[".WVSESS"];
+                var cookie = l0ServiceContext.IphoneCookiesService.CheckWebViewCookie(authCookie);
+                if (!cookie)
+                {
+                    Log.Info("クッキー再発行");
+
+                    var userId = UserInfo.CdSyain + "@" + UserInfo.CdDealer;
+
+                    Model.Cookies = l0ServiceContext.IphoneCookiesService.SetCookies(userId);
+
+                    return View(Model);
+                }
+
                 //蓋フラグ情報
                 Model.KbFuta = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.KbFuta.CdSetting, "0");
 

@@ -15,5 +15,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ログアウトメッセージ
         /// </summary>
         public string LogOutMessage { get; set; }
+
+        /// <summary>
+        /// クッキー情報
+        /// </summary>
+        public string Cookies { get; set; }
     }
 }

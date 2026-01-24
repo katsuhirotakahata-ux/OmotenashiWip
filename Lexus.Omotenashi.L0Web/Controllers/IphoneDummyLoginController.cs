@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Diagnostics;
 using System.Reflection;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -27,18 +28,25 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             string methodName = MethodBase.GetCurrentMethod().Name;
             Log.Info(string.Format("{0} start.", MethodBase.GetCurrentMethod().Name));
 
-            string token = "";
+            string userId = "";
             try
             {
-                token = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
-                var url = "atscAuth://auth?token=" + HttpUtility.UrlEncode(token);
-                Log.Info(string.Format($"Login start:id..{0},ATSCトークン{url}"));
+                userId = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
+
+                var atscExpiration = Request.Headers[AtscExpiration];
+
+                L0ServiceContext l0Context = new L0ServiceContext(methodName, this.UserInfo.CdHanbaiten);
+
+                var token = l0Context.TokenService.IssueToken(userId, atscExpiration);
+
+                var url = "atscAuth://auth?userId=" + HttpUtility.UrlEncode(userId) + "&token=" + HttpUtility.UrlEncode(token);
+                Log.Info(string.Format($"Login start:id..{userId},ATSCトークン{url}"));
                 return Redirect(url);
             }
             catch (Exception e)
             {
                 Log.Error(e);
-                Log.Error($"{methodName} ATSCトークンエラー.{token} elapsed:{watch.Elapsed.ToString("s'.'ffff")}");
+                Log.Error($"{methodName} ATSCトークンエラー.{userId} elapsed:{watch.Elapsed.ToString("s'.'ffff")}");
                 throw;
             }
         }

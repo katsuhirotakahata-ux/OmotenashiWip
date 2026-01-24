@@ -3,30 +3,52 @@
     Layout = null;
 }
 
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <title>メニュー画面</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- CSS -->
-    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09913.css")
-    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+<script>
+    // 初期値(外部JSが読む前に必ず定義)
+    window.__stopInit = false;
 
-    <!-- JavaScript -->
-    @Html.Js("~/Scripts/jquery-2.2.4.min.js")
-    @Scripts.Render("~/bundles/modernizr")
-    @Scripts.Render("~/bundles/jquery")
-    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
-</head>
+    var cookies = '@Model.Cookies';
+    var parameter = {
+        "CD_ACTION": "27",
+        "COOKIES": cookies,
+        "URL": "L0/SC9L09913"
+    }
+    if (cookies && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ToApp) {
+        // クッキー再発行
+        window.webkit.messageHandlers.ToApp.postMessage(parameter);
 
-<body>
-    <div class="header">
-        <div class="menu">メニュー</div>
-    </div>
-    <div class="buttonArea">
-        <button class="buttonNotificationList" onclick="location.href='/L0/SC9L09914'">通知一覧</button>
-        <button class="buttonSetting" onclick="location.href='/L0/SC9L09915'">設定</button>
-    </div>
-</body>
+        // ここで以降の画面初期化処理を止める
+        window.__stopInit = true;
+    }
+</script>
+
+@if (string.IsNullOrEmpty(Model.Cookies))
+{
+    <!DOCTYPE html>
+    <html lang="">
+    <head>
+        <meta charset="UTF-8">
+        <title>メニュー画面</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- CSS -->
+        @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09913.css")
+        @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09916.css")
+
+        <!-- JavaScript -->
+        @Html.Js("~/Scripts/jquery-2.2.4.min.js")
+        @Scripts.Render("~/bundles/modernizr")
+        @Scripts.Render("~/bundles/jquery")
+        @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09916.js")
+    </head>
+
+    <body>
+        <div class="header">
+            <div class="menu">メニュー</div>
+        </div>
+        <div class="buttonArea">
+            <button class="buttonNotificationList" onclick="location.href='/L0/SC9L09914'">通知一覧</button>
+            <button class="buttonSetting" onclick="location.href='/L0/SC9L09915'">設定</button>
+        </div>
+    </body>
 </html>
+}
