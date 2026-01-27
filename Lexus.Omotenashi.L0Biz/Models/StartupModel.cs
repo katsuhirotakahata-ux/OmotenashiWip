@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 /// ResultCodeタグ
                 /// </summary>
                 [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
-                public int ResultCode { get; set; }
+                public string ResultCode { get; set; }
 
                 /// <summary>
                 /// Tokenタグ

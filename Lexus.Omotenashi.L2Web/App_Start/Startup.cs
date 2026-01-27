@@ -1,3 +1,4 @@
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Owin;
@@ -5,8 +6,12 @@ using Owin;
 using System;
 using System.Configuration;
 using System.IdentityModel.Tokens.Jwt;
+using System.IO;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Xml;
+using System.Xml.Serialization;
 using static Lexus.Omotenashi.L0Biz.Models.StartupModel;
 
 [assembly: OwinStartup(typeof(Lexus.Omotenashi.L2Web.Startup))]
@@ -23,12 +28,12 @@ namespace Lexus.Omotenashi.L2Web
         /// <summary>
         /// ATSCトークン有効期限切れ(エラーコード)
         /// </summary>
-        private const int ATSC_TOKEN_ERROR = 9991;
+        private const string ATSC_TOKEN_ERROR = "9991";
 
         /// <summary>
         /// 独自トークン有効期限切れ(エラーコード)
         /// </summary>
-        private const int CUSTOM_TOKEN_ERROR = 9992;
+        private const string CUSTOM_TOKEN_ERROR = "9992";
 
         public void ConfigureAuth(IAppBuilder app)
         {
@@ -161,7 +166,8 @@ namespace Lexus.Omotenashi.L2Web
                             var resData = CreateResponseXml(idFunction, ATSC_TOKEN_ERROR, string.Empty, string.Empty);
 
                             // ATSC有効期限切れ
-                            await ctx.Response.WriteAsync(SerializeToXml(resData));
+                            var bytes = SerializeToXmlUtf8(resData);
+                            await ctx.Response.WriteAsync(Encoding.UTF8.GetString(bytes));
                             return;
                         }
                     }
@@ -192,7 +198,8 @@ namespace Lexus.Omotenashi.L2Web
 
                         // レスポンス用XML作成
                         var resData = CreateResponseXml(idFunction, CUSTOM_TOKEN_ERROR, atscExpClaim, subClaim);
-                        await ctx.Response.WriteAsync(SerializeToXml(resData));
+                        var bytes = SerializeToXmlUtf8(resData);
+                        await ctx.Response.WriteAsync(Encoding.UTF8.GetString(bytes));
                         return;
                     }
                 }
@@ -202,7 +209,7 @@ namespace Lexus.Omotenashi.L2Web
             });
         }
 
-        private StartupResponseXmlData CreateResponseXml(string idFunction, int resultCode, string atscExpClaim, string userId)
+        private StartupResponseXmlData CreateResponseXml(string idFunction, string resultCode, string atscExpClaim, string userId)
         {
             // サービス初期化
             var l0ServiceContext = new L0ServiceContext(idFunction);
@@ -231,6 +238,7 @@ namespace Lexus.Omotenashi.L2Web
             }
             else
             {
+                Log.Info("独自トークン再発行");
                 // 独自トークン再発行
                 var token = l0ServiceContext.TokenService.IssueToken(idFunction, atscExpClaim);
 
@@ -249,13 +257,25 @@ namespace Lexus.Omotenashi.L2Web
             return resData;
         }
 
-        private string SerializeToXml<T>(T obj)
+        private byte[] SerializeToXmlUtf8<T>(T obj)
         {
-            var serializer = new System.Xml.Serialization.XmlSerializer(typeof(T));
-            using (var sw = new System.IO.StringWriter())
+            var serializer = new XmlSerializer(typeof(T));
+
+            using (var ms = new MemoryStream())
             {
-                serializer.Serialize(sw, obj);
-                return sw.ToString();
+                var settings = new XmlWriterSettings
+                {
+                    Encoding = Encoding.UTF8,
+                    Indent = true,
+                    OmitXmlDeclaration = false
+                };
+
+                using (var writer = XmlWriter.Create(ms, settings))
+                {
+                    serializer.Serialize(writer, obj);
+                }
+
+                return ms.ToArray();
             }
         }
     }
