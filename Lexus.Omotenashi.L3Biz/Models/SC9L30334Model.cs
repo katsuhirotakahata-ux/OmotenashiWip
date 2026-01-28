@@ -40,6 +40,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public TaitenCustomers[] taitenCustomers { get; set; }
 
+        /// <summary>
+        /// 退店者総件数
+        /// </summary>
+        public int CountClosedCustomer { get; set; }
+
         #endregion
 
 

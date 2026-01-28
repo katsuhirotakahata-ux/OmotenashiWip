@@ -68,6 +68,12 @@ var app = {
         ROWS_PER_PAGE: 100,
 
         /**
+         * 最大ページ数
+         * @type {number}
+         */
+        TOTAL_COUNT: 0,
+
+        /**
          * 先頭ページ
          * @type {number}
          */
@@ -106,6 +112,11 @@ var app = {
              */
             ErrMsg: '',
 
+            /**
+             * ページ
+             * @type {number}
+             */
+            currentPage: 1
         },
 
         /** PUSH通知No情報
@@ -253,13 +264,14 @@ var app = {
             var sStat = L30334Model.SortInfo;   //並び替え情報
             sInfo.dateFrom = dateFrom; //開始日
             sInfo.dateTo = dateTo; //終了日
+            var page = L30334Model.Setting.currentPage; //現在ページ
 
             //検索状態によって引数を変更
             var p = (sInfo.status)
                     ? (sInfo.rttId)
-                    ? L30334Biz.getAssignClosedCustomerData(sStat, sInfo)
-                    : L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
-                    : L30334Biz.getClosedCustomerData(sStat, sInfo);
+                    ? L30334Biz.getAssignClosedCustomerData(sStat, sInfo, page)
+                    : L30334Biz.getSearchClosedCustomerData(sStat, sInfo, page)
+                : L30334Biz.getClosedCustomerData(sStat, sInfo, page);
 
             //通信完了時
             p.done(function (response) {
@@ -270,8 +282,9 @@ var app = {
 
                     updateTag.html(response);
 
-                    // ページャー更新処理
-                    currentPage = L30334Const.FIRST_PAGE;
+                    //退店客リスト情報の総件数取得
+                    L30334Const.TOTAL_COUNT = parseInt($('#pager-total-count').val(), 10) || 0;
+                    
                     updateTablePage();
 
                     //表示対象0件時、メッセージを表示
@@ -344,14 +357,16 @@ var app = {
          * 
          * @param {object} sStat - 並び替え情報
          * @param {object} sInfo   - 検索情報
+         * @param {object} page   - ページ
          */
-        getClosedCustomerData: function (sStat, sInfo) {
+        getClosedCustomerData: function (sStat, sInfo, page) {
             //非同期通信で対象顧客を検索
             var p = L3Common.getPartialView(L30334Model.Setting.Action.GetClosedCustomerData, {
                 sortTarget: sStat.currentSort,
                 order: sStat[sStat.currentSort],
                 dateFrom: sInfo.dateFrom,
-                dateTo: sInfo.dateTo
+                dateTo: sInfo.dateTo,
+                page: page
             });
             return p;
         },
@@ -362,7 +377,7 @@ var app = {
          * @param {object} sStat   - 並び替え情報
          * @param {object} sInfo   - 検索情報
          */
-        getSearchClosedCustomerData: function (sStat, sInfo) {
+        getSearchClosedCustomerData: function (sStat, sInfo, page) {
             //非同期通信で対象顧客を検索
             var p = L3Common.getPartialView(L30334Model.Setting.Action.GetSearchClosedCustomerData, {
                 sortTarget: sStat.currentSort,
@@ -370,7 +385,8 @@ var app = {
                 searchTarget: sInfo.target,
                 word: sInfo.word,
                 dateFrom: sInfo.dateFrom,
-                dateTo: sInfo.dateTo
+                dateTo: sInfo.dateTo,
+                page: page
             });
             return p;
         },
@@ -382,7 +398,7 @@ var app = {
          * @param {object} sStat   - 並び替え情報
          * @param {object} sInfo   - 検索情報
          */
-        getAssignClosedCustomerData: function (sStat, sInfo) {
+        getAssignClosedCustomerData: function (sStat, sInfo, page) {
             //非同期通信で対象顧客を検索
             var p = L3Common.getPartialView(L30334Model.Setting.Action.GetAssignClosedCustomerData, {
                 sortTarget: sStat.currentSort,
@@ -390,7 +406,8 @@ var app = {
                 searchTarget: sInfo.target,
                 word: sInfo.word,
                 rttId: sInfo.rttId,
-                chipNo: sInfo.chipNo
+                chipNo: sInfo.chipNo,
+                page: page
             });
             return p;
         },
@@ -602,6 +619,8 @@ var app = {
             //並び替え情報初期化処理
             L30334Biz.clearSortStatus();
 
+            L30334Model.Setting.currentPage = L30334Const.FIRST_PAGE;
+
             //検索条件チェック
             if (word != "") {
                 //テキストボックスに記述あり
@@ -662,6 +681,8 @@ var app = {
 
             //SessionStorage情報をクリア
             L3Common.clearSessionStorage();
+
+            L30334Model.Setting.currentPage = L30334Const.FIRST_PAGE;
 
             $.when(
                 //データ全件表示
@@ -740,6 +761,8 @@ var app = {
             //並び順切り替え
             sortStat.currentSort = btnId;
             sortStat[btnId] = (sortStat[btnId] == "ASC") ? "DESC" : "ASC";
+
+            L30334Model.Setting.currentPage = L30334Const.FIRST_PAGE;
 
             $.when(
                 //並び替え後リスト取得
@@ -1129,58 +1152,35 @@ $(function () {
 /////////
 // ページャー
 /////////
-
-/**
- * 現在のページ番号（1始まり）
- * @type {number}
- */
-let currentPage = 1;
-
 function updateTablePage() {
 
-    //退店リストの顧客情報数/1ページ当たりの最大表示件数(100件)を切り上げ
-    const rows = $('#resultTblDetail tbody tr.customerRow');
-    let totalPages = Math.ceil(rows.length / L30334Const.ROWS_PER_PAGE);
-
-    if (totalPages === 0) totalPages = L30334Const.FIRST_PAGE;
-
-    //取得結果を非表示
-    rows.hide();
-
-    console.log(typeof L30334Const.ROWS_PER_PAGE);
-
-    //現在のページで何件目から表示されるか計算する(例：currentPage ROWS_PER_PAGE 10→start 0, end 10→index 0〜9番目が表示される)
-    const start = (currentPage - 1) * L30334Const.ROWS_PER_PAGE;
-    const end = start + L30334Const.ROWS_PER_PAGE;
-
-    // 表示する範囲
-    rows.slice(start, end).show();
+    //退店客リスト情報の総件数/1ページ当たりの最大表示件数(100件)　を切り上げ(例：101件なら2ページ)
+    let totalPages = Math.ceil(L30334Const.TOTAL_COUNT / L30334Const.ROWS_PER_PAGE);
+    if (totalPages === 0) totalPages = 1;
 
     // ページカウンターを更新
-    $('#pager-counter').text(`(${currentPage} / ${totalPages})`);
-
+    $('#pager-counter').text(`(${L30334Model.Setting.currentPage} / ${totalPages})`);
     // 前・次ボタンの活性／非活性制御を更新
-    $('#pager-prev').toggleClass('disabled', currentPage === L30334Const.FIRST_PAGE);
-    $('#pager-next').toggleClass('disabled', currentPage === totalPages || totalPages === L30334Const.FIRST_PAGE);
+    $('#pager-prev').toggleClass('disabled', L30334Model.Setting.currentPage === 1);
+    $('#pager-next').toggleClass('disabled', L30334Model.Setting.currentPage >= totalPages);
 }
 
 //------------------------------
 //前ページャー　クリック処理
 //------------------------------
 $(document).on('click', '#pager-prev', function () {
-    if (currentPage > 1) {
-        currentPage--;
-        updateTablePage();
+    if (L30334Model.Setting.currentPage > 1) {
+        L30334Model.Setting.currentPage--;
+        L30334Biz.GetData();
     }
 });
 //------------------------------
 //次ページャー　クリック処理
 //------------------------------
 $(document).on('click', '#pager-next', function () {
-    const totalRows = $('#resultTblDetail tbody tr.customerRow').length;
-    const totalPages = Math.ceil(totalRows / L30334Const.ROWS_PER_PAGE);
-    if (currentPage < totalPages) {
-        currentPage++;
-        updateTablePage();
+    const totalPages = Math.max(1, Math.ceil(L30334Const.TOTAL_COUNT / L30334Const.ROWS_PER_PAGE));
+    if (L30334Model.Setting.currentPage < totalPages) {
+        L30334Model.Setting.currentPage++;
+        L30334Biz.GetData();
     }
 });

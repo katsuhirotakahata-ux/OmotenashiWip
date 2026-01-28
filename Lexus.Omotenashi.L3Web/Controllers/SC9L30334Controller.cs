@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Reflection;
 using System.Web.Mvc;
+using System.Web.UI;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -86,7 +87,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 各種設定値取得
                 this.Model.CalendarNotSelectDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L3.CdGmBlock,
-                       L0Constant.TVWL003MConst.L3.CalendarNotSelectDate.CdSetting, "14");
+                       L0Constant.TVWL003MConst.L3.CalendarNotSelectDate.CdSetting, "30");
 
                 // メッセージマスタからメッセージを取得
                 this.Model.GyakutenMessage = Message[Msg.MSG30334001];
@@ -105,7 +106,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetClosedCustomerData(string sortTarget, string order, string dateFrom, string dateTo)
+        public ActionResult GetClosedCustomerData(string sortTarget, string order, string dateFrom, string dateTo, int page)
         {
             Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
 
@@ -123,7 +124,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 DateTime.TryParseExact(dateTo, "yyyy/MM/dd", null, DateTimeStyles.None, out edDate);
                 edDate = new DateTime(edDate.Year, edDate.Month, edDate.Day, 23, 59, 59);
 
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, stDate, edDate);
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, stDate, edDate, page);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
@@ -141,7 +142,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word, string dateFrom, string dateTo)
+        public ActionResult GetSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word, string dateFrom, string dateTo, int page)
         {
             Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
 
@@ -159,7 +160,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 edDate = new DateTime(edDate.Year, edDate.Month, edDate.Day, 23, 59, 59);
 
                 Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, stDate, edDate);
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, stDate, edDate, page);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
@@ -177,7 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetAssignClosedCustomerData(string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        public ActionResult GetAssignClosedCustomerData(string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, int page)
         {
             Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
 
@@ -194,7 +195,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
                 DateTime today = DateTime.Today;
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, stDate, edDate);
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, stDate, edDate, page);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
