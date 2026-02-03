@@ -47,7 +47,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09913
                 // LTC対象販売店チェック
                 if (ltcFlg != LTC_HANBAITEN)
                 {
-                    throw new Exception("LTC対象外の販売店です");
+                    Log.Info("LTC対象外の販売店です");
+                    return;
                 }
 
                 try
