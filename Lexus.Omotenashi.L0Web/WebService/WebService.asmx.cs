@@ -12,6 +12,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Xml;
@@ -87,6 +88,12 @@ namespace Lexus.Omotenashi.L0Web.WebService
         private const string FIELD_KEY_NAME = "key";
 
         private const string FIELD_VALUE_NAME = "value";
+
+        public const int HTTP_STATUS_BAD_REQUEST = 400;
+
+        public const int HTTP_STATUS_NOT_FOUND = 404;
+
+        public const int HTTP_STATUS_SERVER_ERROR = 500;
 
         #endregion
 
@@ -1111,6 +1118,82 @@ namespace Lexus.Omotenashi.L0Web.WebService
             }
 
             return resData;
+        }
+
+        /// <summary>
+        /// iPhone用画像取得API
+        /// </summary>
+        /// <param name="para">Request</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public void AC9L09903(string para)
+        {
+            var methodName = nameof(AC9L09903);
+            Log.Info($"{methodName} Begin. Request={para}");
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(para))
+                {
+                    HttpContext.Current.Response.StatusCode = HTTP_STATUS_BAD_REQUEST;
+                    return;
+                }
+
+                var virtualPath = para;
+
+                // 物理パス作成
+                var physicalPath = HttpContext.Current.Server.MapPath(virtualPath);
+
+                if (string.IsNullOrEmpty(physicalPath) || !File.Exists(physicalPath))
+                {
+                    HttpContext.Current.Response.StatusCode = HTTP_STATUS_NOT_FOUND;
+                    return;
+                }
+
+                var contentType = GuessContentType(physicalPath);
+                var fi = new FileInfo(physicalPath);
+
+                var res = HttpContext.Current.Response;
+                res.Clear();
+                res.ContentType = contentType;
+                res.AddHeader("Content-Disposition", $"inline; filename=\"{Path.GetFileName(physicalPath)}\"");
+                res.AddHeader("Content-Length", fi.Length.ToString());
+
+                // キャッシュ
+                res.Cache.SetCacheability(HttpCacheability.Private);
+                res.Cache.SetMaxAge(TimeSpan.FromHours(6));
+                res.Cache.SetLastModified(File.GetLastWriteTimeUtc(physicalPath));
+
+                // バイナリを書き込む
+                using (var fs = File.OpenRead(physicalPath))
+                {
+                    fs.CopyTo(res.OutputStream);
+                }
+
+                res.Flush();
+                HttpContext.Current.ApplicationInstance.CompleteRequest();
+
+                Log.Info($"{methodName} End. contentType={contentType}, size={fi.Length}");
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                HttpContext.Current.Response.StatusCode = HTTP_STATUS_SERVER_ERROR;
+            }
+        }
+        private string GuessContentType(string path)
+        {
+            var ext = Path.GetExtension(path)?.ToLowerInvariant();
+            switch (ext)
+            {
+                case ".jpg":
+                case ".jpeg": return "image/jpeg";
+                case ".png": return "image/png";
+                case ".gif": return "image/gif";
+                case ".webp": return "image/webp";
+                default: return "application/octet-stream";
+            }
         }
         #endregion
     }
