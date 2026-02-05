@@ -1170,8 +1170,15 @@ function updateTablePage() {
 //------------------------------
 $(document).on('click', '#pager-prev', function () {
     if (L30334Model.Setting.currentPage > 1) {
+        /* 処理中パネル表示 */
+        L3Common.Loading();
+
         L30334Model.Setting.currentPage--;
-        L30334Biz.GetData();
+        $.when(L30334Biz.GetData())
+            .always(function () {
+                /* 処理中パネル非表示 */
+                L3Common.LoadComplete();
+            });
     }
 });
 //------------------------------
@@ -1180,7 +1187,15 @@ $(document).on('click', '#pager-prev', function () {
 $(document).on('click', '#pager-next', function () {
     const totalPages = Math.max(1, Math.ceil(L30334Const.TOTAL_COUNT / L30334Const.ROWS_PER_PAGE));
     if (L30334Model.Setting.currentPage < totalPages) {
+        /* 処理中パネル表示 */
+        L3Common.Loading();
+
         L30334Model.Setting.currentPage++;
-        L30334Biz.GetData();
+
+        $.when(L30334Biz.GetData())
+            .always(function () {
+                /* 処理中パネル非表示 */
+                L3Common.LoadComplete();
+            });
     }
 });
