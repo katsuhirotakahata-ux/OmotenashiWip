@@ -886,326 +886,199 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine("      CASE WHEN S.KB_NOUSYA = '0'");
-            sb.AppendLine("           THEN S5.DT_SIYOED");
-            sb.AppendLine("           ELSE S.DT_SYUKOYT");
-            sb.AppendLine("      END DT_SYUKOYT");                                               //ストール予約DB.出庫予定日時
-            sb.AppendLine("    , TO_CHAR(");
-            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '3'");
-            sb.AppendLine("                   THEN S.DT_SYUKOYT");
-            sb.AppendLine("               WHEN S.KB_NOUSYA = '0'");
-            sb.AppendLine("                   THEN S5.DT_SIYOST");
-            sb.AppendLine("               ELSE S.DT_NYUUKOYT");
-            sb.AppendLine("          END");
-            sb.AppendLine("      , 'YYYYMMDD') DD_YOTEI");                                       //ストール予約DB.来店予定日
-            sb.AppendLine("    , TO_CHAR(");
-            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '3'");
-            sb.AppendLine("                   THEN S.DT_SYUKOYT");
-            sb.AppendLine("               WHEN S.KB_NOUSYA = '0'");
-            sb.AppendLine("                   THEN S5.DT_SIYOST");
-            sb.AppendLine("               ELSE S.DT_NYUUKOYT");
-            sb.AppendLine("          END");
-            sb.AppendLine("      , 'HH24MI') TM_YOTEI");                                         //ストール予約DB.来店予定時間
-            sb.AppendLine("    , TO_CHAR(");
-            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '0'");
-            sb.AppendLine("               THEN S5.DT_SIYOST");
-            sb.AppendLine("               ELSE S4.DT_SIYOST");
-            sb.AppendLine("          END");
-            sb.AppendLine("      , 'YYYYMMDD') DD_SIYOST");                                      //ストール予約明細ＤＢ.使用開始日
-            sb.AppendLine("    , TO_CHAR(");
-            sb.AppendLine("          CASE WHEN S.KB_NOUSYA = '0'");
-            sb.AppendLine("               THEN S5.DT_SIYOST");
-            sb.AppendLine("               ELSE S4.DT_SIYOST");
-            sb.AppendLine("          END");
-            sb.AppendLine("      , 'HH24MI') TM_SIYOST");                                        //ストール予約明細ＤＢ.使用開始日時間
-            sb.AppendLine("    , SR.CD_JISEKIST");                                               //ストール予約明細ＤＢ.実績ステータス
-            sb.AppendLine("    , R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
-            sb.AppendLine("    , S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
-            sb.AppendLine("    , SR.NO_SAGYJUN");                                                //ストール予約明細ＤＢ.作業順
-            sb.AppendLine("    , SR.KB_KOUTEI");                                                 //ストール予約明細ＤＢ.工程区分
-            sb.AppendLine("    , R.KB_SNYUUKO");                                                 //来店予定DB.サービス入庫区分
-            sb.AppendLine("    , SR.NO_SYOHIN");                                                 //ストール予約明細ＤＢ.
-            sb.AppendLine("    , SR.CD_TEITENSB");                                               //ストール予約明細ＤＢ.定点整備コード
-            sb.AppendLine("    , DM.MJ_DAISYAME");                                               //代車マスタ.代車名
-            sb.AppendLine("    , S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見顧客名漢字
-            sb.AppendLine("    , S.MJ_ICHKKKN");                                                 //ストール予約DB.一見顧客名カナ
-            sb.AppendLine("    , S.CD_NORIKUSI");                                                //ストール予約DB.登録NO陸支コード
-            sb.AppendLine("    , RKD.KJ_RIKUSIM");                                               //陸支コードDB.登録NO陸支名称
-            sb.AppendLine("    , S.KB_NOSYASYU");                                                //ストール予約DB.登録NO車種コード
-            sb.AppendLine("    , S.CD_NOGYOTAI");                                                //ストール予約DB.登録NO業態コード
-            sb.AppendLine("    , S.NO_NOSEIRI");                                                 //ストール予約DB.登録NO整理番号
-            sb.AppendLine("    , DM.CD_NORIKUSI AS CD_DNORIKUSI");                               //代車マスタDB.登録ＮＯ陸支コード
-            sb.AppendLine("    , RKD2.KJ_RIKUSIM AS KJ_DRIKUSIM");                               //陸支コードDB.登録NO陸支名称
-            sb.AppendLine("    , DM.KB_NOSYASYU AS KB_DNOSYASYU");                               //代車マスタDB.登録ＮＯ車種区分
-            sb.AppendLine("    , DM.CD_NOGYOTAI AS CD_DNOGYOTAI");                               //代車マスタDB.登録ＮＯ業態コード
-            sb.AppendLine("    , DM.NO_NOSEIRI AS NO_DNOSEIRI");                                 //代車マスタDB.登録ＮＯ整理番号
-            sb.AppendLine("    , SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");                          //社員DB.ストール社員名(エンジニア単位）
-            sb.AppendLine("    , SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
-            sb.AppendLine("    , S.CD_KAISYA");                                                  //ストール予約DB.会社コード
-            sb.AppendLine("    , S.CD_TENPO");                                                   //ストール予約DB.店舗コード
-            sb.AppendLine("    , S.NO_YOYAKUID");                                                //ストール予約DB.予約ID
-            sb.AppendLine("    , S.CD_OKYAKU");                                                  //ストール予約DB.お客様コード
-            sb.AppendLine("    , SR.CD_YOYKMSAI");                                               //ストール予約明細ＤＢ.予約明細コード
-            sb.AppendLine("    , SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
-            sb.AppendLine("    , NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約DB.予約ID または 来店予定DB.来店ID
-            sb.AppendLine("    , TO_CHAR(S2.DT_SIYOST_H,'YYYYMMDD') H_DATE");                    //ストール予約明細ＤＢ.引取予定日(開始)
-            sb.AppendLine("    , TO_CHAR(S2.DT_SIYOST_H,'HH24MI') H_TIME");                      //ストール予約明細ＤＢ.引取予定時間(開始)
-            sb.AppendLine("    , TO_CHAR(S2.DT_SIYOED_N,'YYYYMMDD') NE_DATE");                   //ストール予約明細ＤＢ.納車予定日(終了)
-            sb.AppendLine("    , TO_CHAR(S2.DT_SIYOED_N,'HH24MI') NE_TIME");                     //ストール予約明細ＤＢ.納車予定時間(終了)
-            sb.AppendLine("    , CASE WHEN TRIM(TM.CD_LEXHAN) IS NOT NULL AND TM.KB_DUOTENPO = '6'");
-            sb.AppendLine("           THEN TSA.MJ_KATEGRME");
-            sb.AppendLine("           ELSE");
-            sb.AppendLine("                CASE SR.CD_TEITENSB");
-            sb.AppendLine("                     WHEN :CD_TEITENSB_NOT_SET");
-            sb.AppendLine("                          THEN TSA.MJ_KATEGRME");
-            sb.AppendLine("                          ELSE TSA2.MJ_KATEGRME");
-            sb.AppendLine("                END");
-            sb.AppendLine("      END MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
-            sb.AppendLine("    , GREATEST(");
-            sb.AppendLine("            NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine("          , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine("      ) DT_KOSIN");                                                   //ストール予約DB.更新年月日
-            sb.AppendLine("    , S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
-            sb.AppendLine("    , CASE WHEN S.KB_NOUSYA='0'");
-            sb.AppendLine("           THEN S5.DT_SIYOED");
-            sb.AppendLine("           ELSE S4.DT_SIYOED");
-            sb.AppendLine("      END DT_SIYOED");                                                //ストール予約明細DB.使用終了日時
-            sb.AppendLine("    , SR.NO_STALL");                                                  //ストール予約明細DB.ストール番号
-            sb.AppendLine("    , SR.KB_DUO");                                                    //ストール予約明細DB.DUO区分
-            sb.AppendLine("    ,S.KB_SENSHA");                                                   //ストール予約DB.洗車区分
-            sb.AppendLine(" FROM");
-            // ストール予約DB
-            sb.AppendLine("     TBSA001G S");
-            // ストール予約明細DB(納入区分：待ち、作業工程：通常／最終)
-            sb.AppendLine(" LEFT JOIN (");
-            sb.AppendLine("     SELECT");
-            sb.AppendLine("           G001.CD_KAISYA");
-            sb.AppendLine("         , G001.CD_TENPO");
-            sb.AppendLine("         , G001.NO_YOYAKUID");
-            sb.AppendLine("         , MIN(G005.NO_SAGYJUN) NO_SAGYJUN");
-            sb.AppendLine("         , MIN(G005.DT_SIYOST) DT_SIYOST");
-            sb.AppendLine("         , MAX(G005.DT_SIYOED) DT_SIYOED");
-            sb.AppendLine("     FROM");
-            sb.AppendLine("         TBSA001G G001");
-            sb.AppendLine("     INNER JOIN");
-            sb.AppendLine("         TBSA005G G005");
-            sb.AppendLine("       ON G005.CD_KAISYA = G001.CD_KAISYA");
-            sb.AppendLine("      AND G005.CD_TENPO = G001.CD_TENPO");
-            sb.AppendLine("      AND G005.NO_YOYAKUID = G001.NO_YOYAKUID");
-            sb.AppendLine("      AND G005.MJ_SAKUJYO = '0'");
-            sb.AppendLine("      AND G001.MJ_SAKUJYO = '0'");
-            sb.AppendLine("     WHERE");
-            sb.AppendLine("           G001.KB_NOUSYA = '0'");
-            sb.AppendLine("     GROUP BY");
-            sb.AppendLine("           G001.CD_KAISYA");
-            sb.AppendLine("         , G001.CD_TENPO");
-            sb.AppendLine("         , G001.NO_YOYAKUID");
-            sb.AppendLine("         , TRUNC(G005.DT_SIYOST)");  // 使用開始日時
-            sb.AppendLine(" ) S5");
-            sb.AppendLine("   ON S5.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND S5.CD_TENPO = S.CD_TENPO");
-            sb.AppendLine("  AND S5.NO_YOYAKUID = S.NO_YOYAKUID");
-            // ストール予約明細DB（作業順の最小と結合、NULLなら'1'を）
-            // ※WHERE句でレコードなしなら除外
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA005G SR");
-            sb.AppendLine("   ON SR.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND SR.CD_TENPO = S.CD_TENPO");
-            sb.AppendLine("  AND SR.NO_YOYAKUID = S.NO_YOYAKUID");
-            sb.AppendLine("  AND SR.MJ_SAKUJYO = '0'");
-            sb.AppendLine("  AND SR.NO_SAGYJUN = NVL(S5.NO_SAGYJUN, '1')");
-            // ストール予約明細DB(作業工程：通常／最終)
-            sb.AppendLine(" LEFT JOIN (");
-            sb.AppendLine("     SELECT");
-            sb.AppendLine("           S1.CD_KAISYA");
-            sb.AppendLine("         , S1.CD_TENPO");
-            sb.AppendLine("         , S1.NO_YOYAKUID");
-            sb.AppendLine("         , MIN(G5.DT_SIYOST) DT_SIYOST");
-            sb.AppendLine("         , MAX(G5.DT_SIYOED) DT_SIYOED");
-            sb.AppendLine("     FROM");
-            sb.AppendLine("         TBSA001G S1");
-            sb.AppendLine("     INNER JOIN");
-            sb.AppendLine("         TBSA005G G5");
-            sb.AppendLine("       ON G5.CD_KAISYA = S1.CD_KAISYA");
-            sb.AppendLine("      AND G5.CD_TENPO = S1.CD_TENPO");
-            sb.AppendLine("      AND G5.NO_YOYAKUID = S1.NO_YOYAKUID");
-            sb.AppendLine("      AND G5.MJ_SAKUJYO = '0'");
-            sb.AppendLine("      AND S1.MJ_SAKUJYO = '0'");
-            sb.AppendLine("     WHERE");
-            sb.AppendLine("           G5.KB_KOUTEI IN('0', '1')");
-            sb.AppendLine("     GROUP BY");
-            sb.AppendLine("           S1.CD_KAISYA");
-            sb.AppendLine("         , S1.CD_TENPO");
-            sb.AppendLine("         , S1.NO_YOYAKUID");
-            sb.AppendLine(" ) S4");
-            sb.AppendLine("   ON S.CD_KAISYA = S4.CD_KAISYA");
-            sb.AppendLine("  AND S.CD_TENPO = S4.CD_TENPO");
-            sb.AppendLine("  AND S.NO_YOYAKUID = S4.NO_YOYAKUID");
-            // ストール予約明細DB(作業工程：引取／納車)
-            sb.AppendLine(" LEFT JOIN (");
-            sb.AppendLine("     SELECT");
-            sb.AppendLine("           S1.CD_KAISYA");
-            sb.AppendLine("         , S1.CD_TENPO");
-            sb.AppendLine("         , S1.NO_YOYAKUID");
-            sb.AppendLine("         , MAX(");
-            sb.AppendLine("               CASE WHEN G5.KB_KOUTEI = '2'");
-            sb.AppendLine("                    THEN G5.DT_SIYOST");
-            sb.AppendLine("                    ELSE NULL");
-            sb.AppendLine("               END");
-            sb.AppendLine("           ) DT_SIYOST_H");
-            sb.AppendLine("         , MAX(");
-            sb.AppendLine("               CASE WHEN G5.KB_KOUTEI = '3'");
-            sb.AppendLine("                    THEN G5.DT_SIYOED");
-            sb.AppendLine("                    ELSE NULL");
-            sb.AppendLine("               END");
-            sb.AppendLine("           ) DT_SIYOED_N");
-            sb.AppendLine("         , MAX(G5.DT_KOSIN) DT_KOSIN");
-            sb.AppendLine("     FROM");
-            sb.AppendLine("         TBSA001G S1");
-            sb.AppendLine("     INNER JOIN");
-            sb.AppendLine("         TBSA005G G5");
-            sb.AppendLine("       ON G5.CD_KAISYA = S1.CD_KAISYA");
-            sb.AppendLine("      AND G5.CD_TENPO = S1.CD_TENPO");
-            sb.AppendLine("      AND G5.NO_YOYAKUID = S1.NO_YOYAKUID");
-            sb.AppendLine("      AND G5.MJ_SAKUJYO = '0'");
-            sb.AppendLine("      AND S1.MJ_SAKUJYO = '0'");
-            sb.AppendLine("     WHERE");
-            sb.AppendLine("           G5.KB_KOUTEI IN('2', '3')");
-            sb.AppendLine("     GROUP BY");
-            sb.AppendLine("           S1.CD_KAISYA");
-            sb.AppendLine("         , S1.CD_TENPO");
-            sb.AppendLine("         , S1.NO_YOYAKUID");
-            sb.AppendLine(" ) S2");
-            sb.AppendLine("   ON S.CD_KAISYA = S2.CD_KAISYA");
-            sb.AppendLine("  AND S.CD_TENPO = S2.CD_TENPO");
-            sb.AppendLine("  AND S.NO_YOYAKUID = S2.NO_YOYAKUID");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBTLC14G R");
-            sb.AppendLine("   ON R.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND R.CD_TENPO = S.CD_TENPO");
-            sb.AppendLine("  AND R.NO_YOYAKUID = S.NO_YOYAKUID");
-            sb.AppendLine("  AND R.KB_SNYUUKO <> '9'");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA003G SD");
-            sb.AppendLine("   ON SD.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND SD.CD_TENPO = S.CD_TENPO");
-            sb.AppendLine("  AND SD.NO_YOYAKUID = S.NO_YOYAKUID");
-            sb.AppendLine("  AND SD.MJ_SAKUJYO = '0'");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBTPK00G D");
-            sb.AppendLine("   ON D.CD_KAISYA = SD.CD_KAISYA");
-            sb.AppendLine("  AND D.CD_SYUTENPO = SD.CD_TENPO");
-            sb.AppendLine("  AND D.NO_DAIYOYAK = SD.CD_DASYYOYK");
-            sb.AppendLine(" LEFT JOIN (");
-            sb.AppendLine("     SELECT");
-            sb.AppendLine("           CD_KAISYA");
-            sb.AppendLine("         , CD_TENPO");
-            sb.AppendLine("         , NO_YOYAKUID");
-            sb.AppendLine("         , CD_YOYKMSAI");
-            sb.AppendLine("         , MIN(CD_SYAIN) CD_SYAIN");
-            sb.AppendLine("         , MAX(DT_KOSIN) DT_KOSIN");
-            sb.AppendLine("     FROM");
-            sb.AppendLine("         TBSA012G");
-            sb.AppendLine("     GROUP BY");
-            sb.AppendLine("           CD_KAISYA");
-            sb.AppendLine("         , CD_TENPO");
-            sb.AppendLine("         , NO_YOYAKUID");
-            sb.AppendLine("         , CD_YOYKMSAI");
-            sb.AppendLine(" ) EP");
-            sb.AppendLine("   ON EP.CD_KAISYA = SR.CD_KAISYA");
-            sb.AppendLine("  AND EP.CD_TENPO = SR.CD_TENPO");
-            sb.AppendLine("  AND EP.NO_YOYAKUID = SR.NO_YOYAKUID");
-            sb.AppendLine("  AND EP.CD_YOYKMSAI = SR.CD_YOYKMSAI");
-            sb.AppendLine(" LEFT JOIN (");
-            sb.AppendLine("     SELECT");
-            sb.AppendLine("           CD_KAISYA");
-            sb.AppendLine("         , CD_TENPO");
-            sb.AppendLine("         , DT_SAGYO");
-            sb.AppendLine("         , NO_STALL");
-            sb.AppendLine("         , MIN(CD_SYAIN) CD_SYAIN");
-            sb.AppendLine("         , MAX(DT_KOSIN) DT_KOSIN");
-            sb.AppendLine("     FROM");
-            sb.AppendLine("         TBSA011G");
-            sb.AppendLine("     GROUP BY");
-            sb.AppendLine("           CD_KAISYA");
-            sb.AppendLine("         , CD_TENPO");
-            sb.AppendLine("         , DT_SAGYO");
-            sb.AppendLine("         , NO_STALL");
-            sb.AppendLine(" ) SSW");
-            sb.AppendLine("   ON SSW.CD_KAISYA = SR.CD_KAISYA");
-            sb.AppendLine("  AND SSW.CD_TENPO = SR.CD_TENPO");
-            sb.AppendLine("  AND SSW.NO_STALL = SR.NO_STALL");
-            sb.AppendLine("  AND TRUNC(SSW.DT_SAGYO) = TRUNC(SR.DT_SIYOST)");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA015M TSM");
-            sb.AppendLine("   ON TSM.CD_KAISYA = SR.CD_KAISYA");
-            sb.AppendLine("  AND TSM.CD_TENPO = SR.CD_TENPO");
-            sb.AppendLine("  AND TSM.NO_SYOHIN = SR.NO_SYOHIN");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA006M TSA");
-            sb.AppendLine("   ON TSA.CD_KAISYA = TSM.CD_KAISYA");
-            sb.AppendLine("  AND TSA.CD_SVKATEGR = TSM.CD_SVKATEGR");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA014M KSM");
-            sb.AppendLine("   ON KSM.CD_KAISYA = SR.CD_KAISYA");
-            sb.AppendLine("  AND KSM.CD_TEITENSB = SR.CD_TEITENSB");
-            sb.AppendLine("  AND KSM.KB_DUO = SR.KB_DUO");
-            sb.AppendLine("  AND SR.CD_TEITENSB <> :CD_TEITENSB_NOT_SET");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBSA006M TSA2");
-            sb.AppendLine("   ON TSA2.CD_KAISYA = KSM.CD_KAISYA");
-            sb.AppendLine("  AND TSA2.CD_SVKATEGR = KSM.CD_SVKATEGR");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBTPK01M DM");
-            sb.AppendLine("   ON DM.CD_KAISYA = D.CD_KAISYA");
-            sb.AppendLine("  AND DM.CD_SYUTENPO = D.CD_SYUTENPO");
-            sb.AppendLine("  AND DM.NO_DAISYA = D.NO_DAISYA");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBV0201M TM");
-            sb.AppendLine("   ON TM.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND TM.CD_TENPO = S.CD_TENPO");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBV0214M SYND2");
-            sb.AppendLine("   ON SYND2.CD_KAISYA = EP.CD_KAISYA");
-            sb.AppendLine("  AND SYND2.CD_SYAIN = EP.CD_SYAIN");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBV0214M SYNS");
-            sb.AppendLine("   ON SYNS.CD_KAISYA = SSW.CD_KAISYA");
-            sb.AppendLine("  AND SYNS.CD_SYAIN = SSW.CD_SYAIN");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBV0213M RKD");
-            sb.AppendLine("   ON RKD.CD_KAISYA = S.CD_KAISYA");
-            sb.AppendLine("  AND RKD.CD_RIKUSI = S.CD_NORIKUSI");
-            sb.AppendLine(" LEFT JOIN");
-            sb.AppendLine("     TBV0213M RKD2");
-            sb.AppendLine("   ON RKD2.CD_KAISYA = DM.CD_KAISYA");
-            sb.AppendLine("  AND RKD2.CD_RIKUSI = DM.CD_NORIKUSI");
-            sb.AppendLine(" WHERE");
-            sb.AppendLine("       (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
-            sb.AppendLine("   AND GREATEST(");
-            sb.AppendLine("         NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine("       , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine("       ) BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo, 'YYYY/MM/DD HH24:MI:SS')");
-            sb.AppendLine("   AND (S.DT_NYUUKOYT >= TO_DATE(:DD_CurrentDate, 'YYYY/MM/DD HH24:MI:SS')");
-            sb.AppendLine("     OR S.DT_SYUKOYT >= TO_DATE(:DD_CurrentDate, 'YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine("   AND S.MJ_SAKUJYO = '0'");
-            sb.AppendLine("   AND S.KB_NOUSYA <> '9'");
-            sb.AppendLine("   AND S.KB_CANCEL='0'");
-            sb.AppendLine("   AND (S.KB_NOUSYA <> '4'");
-            sb.AppendLine("     OR (S.KB_NOUSYA = '4' AND (R.CD_KATUMOKU = '13' OR R.CD_KATUMOKU IS NULL)))");
-            sb.AppendLine("   AND S.DT_NYUUKOYT <= TO_DATE(:DT_NyuukoYt_NextMonth, 'YYYY/MM/DD HH24:MI:SS')");
-            sb.AppendLine("   AND SR.CD_YOYKMSAI IS NOT NULL");
-            sb.AppendLine(" ORDER BY");
-            sb.AppendLine("       S.DT_KOSIN");
+            sb.AppendLine(" S.DT_NYUUKOYT");                                                //ストール予約DB.入庫予定日時
+            sb.AppendLine(",CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOED ELSE S.DT_SYUKOYT END DT_SYUKOYT"); //ストール予約DB.出庫予定日時
+            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S.DT_NYUUKOYT END,'YYYYMMDD') DD_YOTEI");  //ストール予約DB.来店予定日
+            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S.DT_NYUUKOYT END,'HH24MI') TM_YOTEI");    //ストール予約DB.来店予定時間
+            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S4.DT_SIYOST END ,'YYYYMMDD') DD_SIYOST"); //ストール予約明細ＤＢ.使用開始日
+            sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOST ELSE S4.DT_SIYOST END ,'HH24MI')   TM_SIYOST"); //ストール予約明細ＤＢ.使用開始日時間
+            sb.AppendLine(",SR.CD_JISEKIST ");                                              //ストール予約明細ＤＢ.実績ステータス
+            sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
+            sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
+            sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");                                     //コード区分DB.納車名称
+            sb.AppendLine(",SR.NO_SAGYJUN");                                                //ストール予約明細ＤＢ.作業順
+            sb.AppendLine(",SR.KB_KOUTEI");                                                 //ストール予約明細ＤＢ.工程区分
+            sb.AppendLine(",R.KB_SNYUUKO");                                                 //来店予定DB.サービス入庫区分
+            sb.AppendLine(",SR.KB_NYUUKO");                                                 //ストール予約明細ＤＢ.
+            sb.AppendLine(",SR.NO_SYOHIN");                                                 //ストール予約明細ＤＢ.
+            sb.AppendLine(",TSM.KJ_SYOHINM");                                               //店舗整備マスタＤＢ.商品名称
+            sb.AppendLine(",SR.CD_TEITENSB");                                               //ストール予約明細ＤＢ.定点整備コード
+            sb.AppendLine(",TSB.KJ_SEIBIMEI");                                              //定点整備名称ＤＢ.整備名称
+            sb.AppendLine(",D.DT_YOYAKSTA");                                                //代車予約DB.
+            sb.AppendLine(",DM.MJ_DAISYAME");                                               //代車マスタ.代車名
+            sb.AppendLine(",S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見顧客名漢字
+            sb.AppendLine(",S.MJ_ICHKKKN");                                                 //ストール予約DB.一見顧客名カナ
+            sb.AppendLine(",S.CD_NORIKUSI");                                                //ストール予約DB.登録NO陸支コード
+            sb.AppendLine(",RKD.KJ_RIKUSIM");                                               //陸支コードDB.登録NO陸支名称
+            sb.AppendLine(",S.KB_NOSYASYU");                                                //ストール予約DB.登録NO車種コード
+            sb.AppendLine(",S.CD_NOGYOTAI");                                                //ストール予約DB.登録NO業態コード
+            sb.AppendLine(",S.NO_NOSEIRI");                                                 //ストール予約DB.登録NO整理番号
 
+            sb.AppendLine(",DM.CD_NORIKUSI AS CD_DNORIKUSI");                               //代車マスタDB.登録ＮＯ陸支コード
+            sb.AppendLine(",RKD2.KJ_RIKUSIM AS KJ_DRIKUSIM");                               //陸支コードDB.登録NO陸支名称
+            sb.AppendLine(",DM.KB_NOSYASYU AS KB_DNOSYASYU");                               //代車マスタDB.登録ＮＯ車種区分
+            sb.AppendLine(",DM.CD_NOGYOTAI AS CD_DNOGYOTAI");                               //代車マスタDB.登録ＮＯ業態コード
+            sb.AppendLine(",DM.NO_NOSEIRI AS NO_DNOSEIRI");                                 //代車マスタDB.登録ＮＯ整理番号
+
+            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");                          //社員DB.ストール社員名(エンジニア単位）
+            sb.AppendLine(",SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
+            sb.AppendLine(",TM.KJ_TENPOMEI");                                               //共通店舗DB.店舗名
+            sb.AppendLine(",S.CD_KAISYA");                                                  //ストール予約DB.会社コード
+            sb.AppendLine(",S.CD_TENPO");                                                   //ストール予約DB.店舗コード
+            sb.AppendLine(",S.NO_YOYAKUID");                                                //ストール予約DB.予約ID
+            sb.AppendLine(",S.CD_OKYAKU");                                                  //ストール予約DB.お客様コード
+            sb.AppendLine(",SR.CD_YOYKMSAI");                                               //ストール予約明細ＤＢ.予約明細コード
+            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
+            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
+            sb.AppendLine(",SR.MJ_GYME");                                                   //ストール予約明細ＤＢ.ご用命
+            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約DB.予約ID または 来店予定DB.来店ID
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.引取予定日(開始)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.引取予定時間(開始)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'YYYYMMDD') HE_DATE");                     //ストール予約明細ＤＢ.引取予定日(終了)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'HH24MI') HE_TIME");                       //ストール予約明細ＤＢ.引取予定時間(終了)
+            sb.AppendLine(",S2.CD_JISEKIST H_CD_JISEKIST");                                 //ストール予約明細ＤＢ.引取実績ステータス
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");                      //ストール予約明細ＤＢ.納車予定日(開始)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");                        //ストール予約明細ＤＢ.納車予定時間(開始)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'YYYYMMDD') NE_DATE");                     //ストール予約明細ＤＢ.納車予定日(終了)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'HH24MI') NE_TIME");                       //ストール予約明細ＤＢ.納車予定時間(終了)
+            sb.AppendLine(",S3.CD_JISEKIST N_CD_JISEKIST");                                 //ストール予約明細ＤＢ.納車実績ステータス
+            sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD') W_DATE");                      //ストール予約DB.出庫予定日
+            sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'HH24MI') W_TIME");                        //ストール予約DB.出庫予定時間
+            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
+            sb.AppendLine("     THEN TSA.CD_SVKATEGR");
+            sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
+            sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.CD_SVKATEGR");
+            sb.AppendLine("          ELSE TSA2.CD_SVKATEGR");
+            sb.AppendLine("          END");
+            sb.AppendLine(" END CD_SVKATEGR");                                              //サービスカテゴリマスタＤＢ.カテゴリコード
+            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
+            sb.AppendLine("     THEN TSA.MJ_KATEGRME");
+            sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
+            sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.MJ_KATEGRME");
+            sb.AppendLine("          ELSE TSA2.MJ_KATEGRME");
+            sb.AppendLine("          END");
+            sb.AppendLine(" END MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
+            sb.AppendLine(" ,GREATEST( ");
+            sb.AppendLine("       NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine(" ) DT_KOSIN ");                                                   //ストール予約DB.更新年月日
+            sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
+            sb.AppendLine(",CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOED ELSE S4.DT_SIYOED END DT_SIYOED");     //ストール予約明細DB.使用終了日時
+            sb.AppendLine(",SR.NO_STALL");                                                  //ストール予約明細DB.ストール番号
+            sb.AppendLine(",SR.KB_DUO");                                                    //ストール予約明細DB.DUO区分
+            sb.AppendLine(",S.KB_SENSHA");                                                  //ストール予約DB.洗車区分
+            sb.AppendLine(" FROM TBSA001G S ");
+            sb.AppendLine(" LEFT JOIN TBSA003G SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
+            sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G WHERE KB_KOUTEI='2' AND MJ_SAKUJYO='0') S2 ON S2.CD_KAISYA=S.CD_KAISYA AND S2.CD_TENPO=S.CD_TENPO AND S2.NO_YOYAKUID=S.NO_YOYAKUID");
+            sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G WHERE KB_KOUTEI='3' AND MJ_SAKUJYO='0') S3 ON S3.CD_KAISYA=S.CD_KAISYA AND S3.CD_TENPO=S.CD_TENPO AND S3.NO_YOYAKUID=S.NO_YOYAKUID");
+            sb.AppendLine(" LEFT JOIN ");
+            sb.AppendLine("     ( ");
+            sb.AppendLine("         SELECT ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("         ,    MIN(G005.DT_SIYOST) DT_SIYOST ");
+            sb.AppendLine("         ,    MAX(G005.DT_SIYOED) DT_SIYOED ");
+            sb.AppendLine("         FROM ");
+            sb.AppendLine("             TBSA005G G005 ");
+            sb.AppendLine("         WHERE ");
+            sb.AppendLine("             G005.MJ_SAKUJYO = '0' ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G005.KB_KOUTEI <> '2' ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G005.KB_KOUTEI <> '3' ");
+            sb.AppendLine("         GROUP BY ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("     ) S4 ");
+            sb.AppendLine(" ON ");
+            sb.AppendLine("     S4.CD_KAISYA = S.CD_KAISYA ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S4.CD_TENPO = S.CD_TENPO ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S4.NO_YOYAKUID = S.NO_YOYAKUID ");
+            sb.AppendLine(" LEFT JOIN ");
+            sb.AppendLine("     ( ");
+            sb.AppendLine("         SELECT ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("         ,    MIN(G005.NO_SAGYJUN) NO_SAGYJUN ");
+            sb.AppendLine("         ,    MIN(G005.DT_SIYOST) DT_SIYOST ");
+            sb.AppendLine("         ,    MAX(G005.DT_SIYOED) DT_SIYOED ");
+            sb.AppendLine("         FROM ");
+            sb.AppendLine("             TBSA001G G001 left join TBSA005G G005 ");
+            sb.AppendLine("         ON ");
+            sb.AppendLine("             G001.CD_KAISYA = G005.CD_KAISYA  ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G001.CD_TENPO = G005.CD_TENPO  ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G001.NO_YOYAKUID = G005.NO_YOYAKUID  ");
+            sb.AppendLine("         WHERE ");
+            sb.AppendLine("             G001.KB_NOUSYA = '0'  ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G001.MJ_SAKUJYO = '0'  ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G005.MJ_SAKUJYO = '0'  ");
+            sb.AppendLine("         GROUP BY ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("         ,    TO_CHAR(G005.DT_SIYOST,'YYYYMMDD') ");
+            sb.AppendLine("     ) S5 ");
+            sb.AppendLine(" ON ");
+            sb.AppendLine("     S5.CD_KAISYA = S.CD_KAISYA ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S5.CD_TENPO = S.CD_TENPO ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S5.NO_YOYAKUID = S.NO_YOYAKUID ");
+            sb.AppendLine(" LEFT JOIN TBSA005G SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO ");
+            sb.AppendLine("  AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' ");
+            sb.AppendLine("  AND SR.NO_SAGYJUN=NVL(S5.NO_SAGYJUN,'1')");
+            sb.AppendLine(" LEFT JOIN TBTLC14G R ON R.CD_KAISYA=S.CD_KAISYA AND R.CD_TENPO=S.CD_TENPO AND R.NO_YOYAKUID=S.NO_YOYAKUID AND R.KB_SNYUUKO <> '9'");
+            sb.AppendLine(" LEFT JOIN TBTLC14G R2 ON R2.CD_KAISYA=S.CD_KAISYA AND R2.CD_TENPO=S.CD_TENPO AND R2.NO_YOYAKUID=S.NO_YOYAKUID AND R2.KB_SNYUUKO <> '9' AND R2.CD_KATUMOKU='14'");
+            sb.AppendLine(" LEFT JOIN TBV0231M CM ON CM.CD_KAISYA=S.CD_KAISYA AND CM.MJ_KUBUNID='0030' AND CM.MJ_BLOCKID='09' AND CM.CD_KUBUN=S.KB_NOUSYA");
+            sb.AppendLine(" LEFT JOIN TBSA015M TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
+            sb.AppendLine(" LEFT JOIN TBSA006M TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR");
+            sb.AppendLine(" LEFT JOIN TBSA015M TSM1 ON TSM1.CD_KAISYA=SR.CD_KAISYA AND TSM1.CD_TENPO=SR.CD_TENPO AND TSM1.NO_SYOHIN=SR.NO_SYOHIN AND SR.CD_TEITENSB=:CD_TEITENSB_NOT_SET");
+            sb.AppendLine(" LEFT JOIN TBSA006M TSA1 ON TSA1.CD_KAISYA=TSM.CD_KAISYA AND TSA1.CD_SVKATEGR=TSM.CD_SVKATEGR");
+            sb.AppendLine(" LEFT JOIN TBSA014M KSM ON KSM.CD_KAISYA=SR.CD_KAISYA AND KSM.CD_TEITENSB=SR.CD_TEITENSB AND KSM.KB_DUO=SR.KB_DUO AND SR.CD_TEITENSB<>:CD_TEITENSB_NOT_SET");
+            sb.AppendLine(" LEFT JOIN TBSA006M TSA2 ON TSA2.CD_KAISYA=KSM.CD_KAISYA AND TSA2.CD_SVKATEGR=KSM.CD_SVKATEGR");
+            sb.AppendLine(" LEFT JOIN TBFY222M TSB ON TSB.CD_KAISYA=SR.CD_KAISYA AND TSB.CD_TEITENSB=SR.CD_TEITENSB AND TSB.KB_DUO='6'");
+            sb.AppendLine(" LEFT JOIN TBTPK00G D ON D.CD_KAISYA=SD.CD_KAISYA AND D.CD_SYUTENPO=SD.CD_TENPO AND D.NO_DAIYOYAK=SD.CD_DASYYOYK ");
+            sb.AppendLine(" LEFT JOIN TBTPK01M DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
+            sb.AppendLine(" LEFT JOIN TBV0201M TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(" LEFT JOIN TBAZ032M NYKR ON NYKR.CD_KAISYA=S.CD_KAISYA AND NYKR.CD_OKYAKU=S.CD_OKYAKU AND NYKR.CD_NORIKUSI=S.CD_NORIKUSI AND NYKR.KB_NOSYASYU=S.KB_NOSYASYU AND NYKR.CD_NOGYOTAI=S.CD_NOGYOTAI AND NYKR.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,MIN(CD_SYAIN) CD_SYAIN, MAX(DT_KOSIN) DT_KOSIN FROM TBSA012G GROUP BY CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP ON EP.CD_KAISYA=SR.CD_KAISYA AND EP.CD_TENPO=SR.CD_TENPO AND EP.NO_YOYAKUID=SR.NO_YOYAKUID AND EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
+            sb.AppendLine(" LEFT JOIN TBV0214M SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBSA011G SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
+            sb.AppendLine(" LEFT JOIN TBV0214M SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBV0213M RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
+            sb.AppendLine(" LEFT JOIN TBV0213M RKD2 ON RKD2.CD_KAISYA=DM.CD_KAISYA AND RKD2.CD_RIKUSI=DM.CD_NORIKUSI");
+            sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
+            sb.AppendLine(" AND GREATEST( ");
+            sb.AppendLine("       NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     ) BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND (S.DT_NYUUKOYT >= TO_DATE(:DD_CurrentDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine("   OR S.DT_SYUKOYT >= TO_DATE(:DD_CurrentDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ) ");
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
+            sb.AppendLine(" AND S.MJ_SAKUJYO='0' AND S.KB_NOUSYA <> '9' AND S.KB_CANCEL='0' AND (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' AND (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
+            sb.AppendLine(" AND SR.CD_YOYKMSAI IS NOT NULL");
+            sb.AppendLine(" ORDER BY S.DT_KOSIN");
             // SQLコマンドの置換
             sb.Replace(":DD_LastupdateFrom", $"'{DD_LastupdateFrom}'");
             sb.Replace(":DD_LastupdateTo", $"'{DD_LastupdateTo}'");
-            // 処理当日("yyyyMMdd")を変換
-            DateTime ddCurrentDate = DateTime.ParseExact(DD_CurrentDate, "yyyyMMdd", null);
-            sb.Replace(":DD_CurrentDate", $"'{ddCurrentDate.Date.ToString()}'");
-            // 処理当日の翌月の月末
-            sb.Replace(":DT_NyuukoYt_NextMonth", $"'{new DateTime(ddCurrentDate.Year, ddCurrentDate.Month, 1).AddMonths(2).AddDays(-1).ToString()}'");
+            sb.Replace(":DD_CurrentDate", $"'{DD_CurrentDate}'");
             sb.Replace(":CD_TEITENSB_NOT_SET", $"'{L1Constant.TVWL103MConst.CD_TEITENSB.NotSet}'");
             string sbText = sb.ToString();
 
