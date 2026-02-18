@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 var atscExpiration = Request.Headers[AtscExpiration];
 
-                L0ServiceContext l0Context = new L0ServiceContext(methodName, this.UserInfo.CdHanbaiten);
+                L0ServiceContext l0Context = new L0ServiceContext(methodName);
 
                 var token = l0Context.TokenService.IssueToken(userId, atscExpiration);
 
