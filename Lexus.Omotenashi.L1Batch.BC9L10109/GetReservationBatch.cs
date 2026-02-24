@@ -45,11 +45,6 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
         /// </summary>
         private const string COMMON_CD_KAISYA_TENPO = "*";
 
-        /// <summary>
-        /// DB更新対象テーブル名
-        /// </summary>
-        private const string UPDATE_DB = "TBSA001G,TBSA005G,TBTEC04G,TBTEC08G,TBTEC13G,TBTEC05G,TBTEC12G,TBTEC10G,TBAZ000M,TBAZ001M,TBAZ006M,TBAZ015M,TBAZ016M,TBAZ017M,TBAZ018M,TBAZ020M";
-
         #endregion
 
         #region 公開関数
@@ -103,17 +98,6 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 LoginResult lr;
                 // SFDCログイン
                 lr = client.login(null, null, username, password);
-
-                // 腹持ちDBの更新を行う
-                string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
-
-                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
-                Process proc = new Process();
-                proc.StartInfo.FileName = furiwakeKunPath;
-                proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
-                proc.Start();
-                proc.WaitForExit();
-                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
 
                 // configから設定値を取得
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];

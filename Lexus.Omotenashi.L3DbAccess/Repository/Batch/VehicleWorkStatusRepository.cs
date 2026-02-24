@@ -77,12 +77,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("           TBSA005G.KB_KOUTEI");
                 sb.AppendLine("      FROM TBSA001G TBSA001G");
                 sb.AppendLine("     INNER JOIN TBSA005G TBSA005G");
-                sb.AppendLine("        ON TBSA001G.CD_HANBAITEN = TBSA005G.CD_HANBAITEN");
-                sb.AppendLine("       AND TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+                sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
-                sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("       AND TBSA005G.KB_KOUTEI IN(:LAST_SAGYO,:NORMAL_SAGYO)	");
+                sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
+                sb.AppendLine("       AND TBSA005G.KB_KOUTEI IN(" + "'" + L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO + "'" + "," + "'" + L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO + "'" + ")	");
                 sb.AppendLine("     WHERE (");
                 var list = new List<string>(cdSMBYoyakuList);
                 var lines = new List<string>();
@@ -95,23 +94,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("           )");
-                sb.AppendLine("       AND TBSA001G.CD_HANBAITEN  = :CD_HANBAITEN");
-                sb.AppendLine("       AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
-                sb.AppendLine("       AND TBSA001G.CD_TENPO   = :CD_TENPO");
-                sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
-                cmd.CommandText = sb.ToString();
-
-                // パラメータ設定
-                cmd.Add(":CD_HANBAITEN", this.HanbaitenCd);
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
-                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
+                sb.AppendLine("       AND TBSA001G.CD_KAISYA  = " + "'" + kaisyaCd + "'");
+                sb.AppendLine("       AND TBSA001G.CD_TENPO   = " + "'" + tenpoCd + "'");
+                sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = " + "'" + L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE + "'");
 
                 // コマンド実行
                 var dt = new DataTable();
-                this.Fill(dt, cmd);
+
+                dt = GetFuriwakeData(sb.ToString()).GetAwaiter().GetResult();
 
                 if (dt.Rows.Count == 0)
                 {
