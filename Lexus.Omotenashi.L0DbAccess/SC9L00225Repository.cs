@@ -2514,7 +2514,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sql = new StringBuilder();
 
             sql.AppendLine("    SELECT");
-            sql.AppendLine("      COUNT(*) ");
+            sql.AppendLine("      LEAST(COUNT(1), 101) AS CNT ");
             sql.AppendLine("    FROM");
             sql.AppendLine("    TVWL010T T10 /* おもてなし_顧客基本 */");
             if (!string.IsNullOrEmpty(rikusimKj) || !string.IsNullOrEmpty(noSyasyuKb) || !string.IsNullOrEmpty(noGyotaiCd) || !string.IsNullOrEmpty(noSeiriNo))
@@ -2563,12 +2563,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
-            if (!string.IsNullOrEmpty(KnOkyakuse) || !string.IsNullOrEmpty(KnOkyakume))
+            if (!string.IsNullOrEmpty(KnOkyakuse))
             {
                 KnOkyakuse = KnOkyakuse == null ? "" : KnOkyakuse.Trim();
-                KnOkyakume = KnOkyakume == null ? "" : KnOkyakume.Trim();
-                string KnOkyaku = KnOkyakuse + KnOkyakume;
-                sql.AppendLine("      AND   (T10.KN_OKYAKUSE||''||T10.KN_OKYAKUME LIKE :KN_OKYAKU ||'%')");
+                sql.AppendLine("          AND T10.KN_OKYAKUSE LIKE :KN_OKYAKUSE ||'%' ");
+
                 // 2026/01/27 SQL改善
                 //sql.AppendLine("         OR (T10_2.KN_OKYAKUSE||''||T10_2.KN_OKYAKUME LIKE :KN_OKYAKU ||'%' ))");
 
@@ -2577,12 +2576,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
 
                 // おもてなし-1123 sh.ka 2019/09/18 END
-                command.Add(":KN_OKYAKU", KnOkyaku);
+                command.Add(":KN_OKYAKUSE", KnOkyakuse);
+            }
+            if (!string.IsNullOrEmpty(KnOkyakume))
+            {
+                KnOkyakume = KnOkyakume == null ? "" : KnOkyakume.Trim();
+                sql.AppendLine("          AND T10.KN_OKYAKUME LIKE :KN_OKYAKUME ||'%'  ");
+                command.Add(":KN_OKYAKUME", KnOkyakume);
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND (T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%' OR T10_2.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%')");
-
+                sql.AppendLine("          AND T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%'  ");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
             if (!string.IsNullOrEmpty(NoTel))
