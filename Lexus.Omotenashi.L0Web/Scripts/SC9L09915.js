@@ -120,7 +120,7 @@ function collectInitProcessList() {
         var noSend = $("input[name='Process[" + i + "].NoSendoff']").val();
         list.push({
             CdProcess: cd,
-            FlSelection: "1",
+            FlSelection: (cd === "10") ? "0" : "1",
             FlNotification: "1",
             FlOwnAssignedOnly: "0",
             FlReference: Util.digitsOr(flRef, "0"),
@@ -691,9 +691,9 @@ $(document).on("click", "#Processreset", function () {
     var message = $(this).data("message");
     SC9L09916.Show("初期化", message, function () {
         emitToApp("07");
-        $("input[name^='Process'][name$='.FlSelection']").prop("checked", true);
-        $("input[name^='Process'][name$='.FlNotification']").prop("checked", true);
-        $("input[name^='Process'][name$='.FlOwnAssignedOnly']").prop("checked", false);
+        $("input[name^='Process'][name$='.FlSelection']:not(:disabled)").prop("checked", true);
+        $("input[name^='Process'][name$='.FlNotification']:not(:disabled)").prop("checked", true);
+        $("input[name^='Process'][name$='.FlOwnAssignedOnly']:not(:disabled)").prop("checked", false);
         if (IS_FUTA == true) {
             $("input[type='checkbox'][name='Process[5].FlSelection']").prop("checked", false);
             $("input[type='checkbox'][name='Process[5].FlNotification']").prop("checked", false);

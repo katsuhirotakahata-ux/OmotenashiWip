@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, DateTime dateFrom, DateTime dateTo);
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, DateTime dateFrom, DateTime dateTo, int page);
 
         /// <summary>
         /// 退店客リスト取得（検索）
@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, DateTime dateFrom, DateTime dateTo);
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, DateTime dateFrom, DateTime dateTo, int page);
 
         /// <summary>
         /// 退店客リスト取得（お客様検索からの遷移）
@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, DateTime dateFrom, DateTime dateTo);
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, DateTime dateFrom, DateTime dateTo, int page);
 
         /// <summary>
         /// 退店登録API呼び出し
