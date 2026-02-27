@@ -65,7 +65,7 @@ var app = {
              * 1ページあたりの最大表示件数
              * @type {number}
              */
-            ROWS_PER_PAGE: 5,
+            ROWS_PER_PAGE: 100,
 
             /**
              * 最大ページ数

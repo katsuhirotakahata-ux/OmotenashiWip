@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         private List<SC9L30334_Visitor_DTO> ExcuteClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int? searchTarget, string word, decimal? rttId, decimal? chipNo, bool? isKanji, DateTime dateFrom, DateTime dateTo, int page)
         {
             //ページャー設定
-            var limit = 5;
+            var limit = 100;
             var offset = (page - 1) * limit;
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
