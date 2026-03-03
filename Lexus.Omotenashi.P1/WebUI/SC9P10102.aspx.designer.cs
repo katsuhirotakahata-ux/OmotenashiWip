@@ -2,50 +2,52 @@
 // <自動生成>
 //     このコードはツールによって生成されました。
 //
-//     このファイルへの変更は、以下の状況下で不正な動作の原因になったり、
+//     このファイルへの変更は、正しくない動作の原因になる可能性があり、
 //     コードが再生成されるときに損失したりします。 
 // </自動生成>
 //------------------------------------------------------------------------------
 
-namespace OmotenashiPortalSite.WebUI {
-    
-    
-    public partial class DownloadManual {
-        
+namespace OmotenashiPortalSite.WebUI
+{
+
+
+    public partial class SC9P10109
+    {
+
         /// <summary>
-        /// lbl_DownloadTitle コントロール。
+        /// Label1 コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_DownloadTitle;
-        
+        protected global::System.Web.UI.WebControls.Label Label1;
+
         /// <summary>
-        /// DlList_Header コントロール。
+        /// Label2 コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlTable DlList_Header;
-        
+        protected global::System.Web.UI.WebControls.Label Label2;
+
         /// <summary>
-        /// dgv_DlList コントロール。
+        /// Label3 コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView dgv_DlList;
-        
+        protected global::System.Web.UI.WebControls.Label Label3;
+
         /// <summary>
-        /// lbl_message コントロール。
+        /// rptTenpu コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_message;
+        protected global::System.Web.UI.WebControls.Repeater rptTenpu;
     }
 }

@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Master.master.cs" Inherits="OmotenashiPortalSite.WebUI.Master" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="SC9P19901.Master.cs" Inherits="OmotenashiPortalSite.WebUI.SC9P19901" %>
 
 <!DOCTYPE html>
         <style type="text/css">
@@ -128,7 +128,7 @@
     <form id="form2" runat="server" style="height:calc(100% - 56px)">
             <div class="titleBar" style="display:table;height:56px;width:100%;margin:0;">
                 <div class="titleBarLeft" style="display:table-row;background-color:#0e0d6a;color:white;">
-                    <div class="" style="display:table-cell;font-size:24pt;padding:5px 5px 10px 20px;">おもてなしシステムポータルサイト</div>
+                    <div class="" style="display:table-cell;font-size:24pt;padding:5px 5px 10px 20px;"><asp:Label ID="titleBarLabel" runat="server" Text="おもてなしシステムポータルサイト" /></div>
                 </div>
                 <div class="titleBarRight" style="display:table-row;">
                     <div class="" style="display:table-cell;">
@@ -146,7 +146,7 @@
             <div class="sideMenuArea">
                 <div class="sideMenuAreaBody" >
                     <div style="margin-top:5px;margin-left:10px">
-                        <p class="sideMenuContents"><asp:HyperLink ID="Lbl_FAQ" runat="server" Font-Size="12pt" NavigateUrl="./Home.aspx">ホーム</asp:HyperLink></p>
+                        <p class="sideMenuContents"><asp:HyperLink ID="Lbl_FAQ" runat="server" Font-Size="12pt" NavigateUrl="./SC9P10101.aspx">ホーム</asp:HyperLink></p>
                         <p class="sideMenuContents"><asp:HyperLink ID="HyperLink2" runat="server" Font-Size="12pt" NavigateUrl="./DownloadFileList.aspx">申請書類ダウンロード</asp:HyperLink></p>
                         <p class="sideMenuContents"><asp:HyperLink ID="HyperLink1" runat="server" Font-Size="12pt" NavigateUrl="./DownloadManual.aspx">マニュアルダウンロード</asp:HyperLink></p>
                     </div>

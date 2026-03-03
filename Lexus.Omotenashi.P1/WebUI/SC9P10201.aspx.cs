@@ -14,7 +14,7 @@ namespace OmotenashiPortalSite.WebUI
     /// <summary>
     /// マニュアルダウンロード画面
     /// </summary>
-    public partial class DownloadManual : System.Web.UI.Page
+    public partial class SC9P10201 : BasePage
     {
 
         private BL_DownloadManual bl_DownloadManual;
@@ -43,7 +43,27 @@ namespace OmotenashiPortalSite.WebUI
 
                 if (dt.Rows.Count > 0)
                 {
-                    dgv_DlList.DataSource = dt;
+
+                    if(UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
+                    {
+                        // 販売店利用
+                        btnSignup.Visible = false;
+                        divSignupArea.Visible = false;
+                        tdEditheaderTop.Visible = false;
+                        tdEditheader.Visible = false;
+                        dgv_DlList.Columns[6].Visible = false;
+                    } else
+                    {
+                        // マスタメンテ
+                        tdUpdateHeaderTop.Width = "80";
+                        tdUpdateHeader.Width = "80";
+                        dgv_DlList.Width = Unit.Pixel(1037);
+                        ((TemplateField)dgv_DlList.Columns[0]).ItemStyle.Width = Unit.Pixel(255);
+                        ((TemplateField)dgv_DlList.Columns[1]).ItemStyle.Width = Unit.Pixel(427);
+                        ((TemplateField)dgv_DlList.Columns[5]).ItemStyle.Width = Unit.Pixel(85);
+                    }
+
+                        dgv_DlList.DataSource = dt;
                     dgv_DlList.DataBind();
                     Session["data"] = bl_DownloadManual.GetDownloadManualList();
                     this.DlList_Header.Attributes.Add("Style", "width:1090px");
@@ -109,6 +129,47 @@ namespace OmotenashiPortalSite.WebUI
                     lblSENSYA.Text = CommonConstants.Taisyo_FLG.ON;
                 }
             }
+        }
+
+        /// <summary>
+        /// グリッドビューのボタンがクリックした時に発生するイベント
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void dgv_DlList_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Hensyu")
+            {
+                //ファイルアップロード画面に遷移する為、対象行の通知コードを取得
+                int index = Convert.ToInt32(e.CommandArgument);
+                GridView gridView = (GridView)e.CommandSource;
+                GridViewRow row = gridView.Rows[index];
+                Label lblFileCD = row.FindControl("Lbl_CD_FILE") as Label;
+                try
+                {
+                    //遷移元情報設定
+                    Session["TRANSITION_MOTO"] = CommonConstants.GamenInfo.DOWNLOADMANUAL;
+                    //ファイルアップロード画面に遷移
+                    Response.Redirect("./FileUpload.aspx?id=" + lblFileCD.Text);
+                }
+                catch
+                {
+
+                }
+            }
+        }
+
+        /// <summary>
+        /// 新規登録ボタンをクリックした時に発生するイベント
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnSignup_Click(object sender, EventArgs e)
+        {
+            //遷移元情報設定
+            Session["TRANSITION_MOTO"] = CommonConstants.GamenInfo.DOWNLOADMANUAL;
+            //ファイルアップロード画面に遷移
+            Response.Redirect("./FileUpload.aspx");
         }
     }
 }

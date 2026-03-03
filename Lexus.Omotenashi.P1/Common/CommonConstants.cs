@@ -49,5 +49,20 @@ namespace OmotenashiPortalSite.Common
             public static readonly string ON = "〇";
         }
 
+        /// <summary>
+        /// 画面情報
+        /// </summary>
+        public static class GamenInfo
+        {
+            /// <summary>ポータルホーム</summary>
+            public static readonly string HOME = "Home";
+
+            /// <summary>申請書類ダウンロード</summary>
+            public static readonly string DOWNLOADFILELIST = "DownloadFileList";
+
+            /// <summary>マニュアルダウンロード</summary>
+            public static readonly string DOWNLOADMANUAL = "DownloadManual";
+        }
+
     }
 }

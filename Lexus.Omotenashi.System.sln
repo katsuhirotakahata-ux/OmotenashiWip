@@ -98,6 +98,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.P1", "Lexus.Omotenashi.P1\Lexus.Omotenashi.P1.csproj", "{BC7CC8A2-70BC-4A6B-8AF4-8668583A2DDE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.P1Batch.BC9P10103", "Lexus.Omotenashi.L0Batch.BC9P10103\Lexus.Omotenashi.P1Batch.BC9P10103.csproj", "{5DF07809-4518-4BBE-869F-B0D75934D379}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -707,6 +709,22 @@ Global
 		{BC7CC8A2-70BC-4A6B-8AF4-8668583A2DDE}.Release|x64.Build.0 = Release|Any CPU
 		{BC7CC8A2-70BC-4A6B-8AF4-8668583A2DDE}.Release|x86.ActiveCfg = Release|Any CPU
 		{BC7CC8A2-70BC-4A6B-8AF4-8668583A2DDE}.Release|x86.Build.0 = Release|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|x64.ActiveCfg = Debug|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|x64.Build.0 = Debug|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Debug|x86.Build.0 = Debug|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|Mixed Platforms.Build.0 = Release|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|x64.ActiveCfg = Release|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|x64.Build.0 = Release|x64
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|x86.ActiveCfg = Release|Any CPU
+		{5DF07809-4518-4BBE-869F-B0D75934D379}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
