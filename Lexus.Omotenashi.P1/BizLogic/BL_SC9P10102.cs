@@ -31,6 +31,23 @@ namespace OmotenashiPortalSite.BizLogic
 
         #region 画面処理
         /// <summary>
+        /// 既読フラグを既読にする
+        /// </summary>
+        /// <param name="id">通知コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public Boolean UpdateKidoku(string id, string cdHanbaiten, string cdKaisya, string cdSyain)
+        {
+            DBA_SC9P10102 dbaSC9P10102 = new DBA_SC9P10102();
+            Boolean result;
+
+            result = dbaSC9P10102.UpdateKidoku(bbl.GetConnection, id, cdHanbaiten, cdKaisya, cdSyain);
+
+            return result;
+        }
+
+        /// <summary>
         /// お知らせ詳細情報を取得
         /// </summary>
         /// <returns>お知らせ一覧DT</returns>

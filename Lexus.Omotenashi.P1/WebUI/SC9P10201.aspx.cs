@@ -17,7 +17,7 @@ namespace OmotenashiPortalSite.WebUI
     public partial class SC9P10201 : BasePage
     {
 
-        private BL_DownloadManual bl_DownloadManual;
+        private BL_SC9P10201 bl_DownloadManual;
         const string areaMessage = "現在、マニュアルはありません。";
 
 
@@ -38,7 +38,7 @@ namespace OmotenashiPortalSite.WebUI
             }
             else
             {
-                bl_DownloadManual = new BL_DownloadManual(new Common.BaseBizLogic());
+                bl_DownloadManual = new BL_SC9P10201(new Common.BaseBizLogic());
                 dt = bl_DownloadManual.GetDownloadManualList();
 
                 if (dt.Rows.Count > 0)
@@ -52,18 +52,16 @@ namespace OmotenashiPortalSite.WebUI
                         tdEditheaderTop.Visible = false;
                         tdEditheader.Visible = false;
                         dgv_DlList.Columns[6].Visible = false;
+                        dgv_DlList.Columns[7].Visible = false;
                     } else
                     {
                         // マスタメンテ
                         tdUpdateHeaderTop.Width = "80";
                         tdUpdateHeader.Width = "80";
                         dgv_DlList.Width = Unit.Pixel(1037);
-                        ((TemplateField)dgv_DlList.Columns[0]).ItemStyle.Width = Unit.Pixel(255);
-                        ((TemplateField)dgv_DlList.Columns[1]).ItemStyle.Width = Unit.Pixel(427);
-                        ((TemplateField)dgv_DlList.Columns[5]).ItemStyle.Width = Unit.Pixel(85);
                     }
 
-                        dgv_DlList.DataSource = dt;
+                    dgv_DlList.DataSource = dt;
                     dgv_DlList.DataBind();
                     Session["data"] = bl_DownloadManual.GetDownloadManualList();
                     this.DlList_Header.Attributes.Add("Style", "width:1090px");
@@ -86,6 +84,12 @@ namespace OmotenashiPortalSite.WebUI
         protected void dgv_DlList_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
             dgv_DlList.PageIndex = e.NewPageIndex;
+
+            if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
+            {
+                dgv_DlList.Columns[6].Visible = false;
+                dgv_DlList.Columns[7].Visible = false;
+            }
             dgv_DlList.DataSource = Session["data"];
             dgv_DlList.DataBind();
         }
@@ -128,6 +132,18 @@ namespace OmotenashiPortalSite.WebUI
                 {
                     lblSENSYA.Text = CommonConstants.Taisyo_FLG.ON;
                 }
+
+                if (UserInfo.FlgHanbaiten == CommonConstants.FLG.OFF)
+                {
+                    // マスタメンテ利用
+                    var lblFileTitle = (Label)e.Row.FindControl("lbl_fileTitle");
+                    var lblFileYouto = (Label)e.Row.FindControl("lbl_fileYouto");
+                    var lblKoshinDate = (Label)e.Row.FindControl("lbl_koshinDate");
+
+                    lblFileTitle.Style["width"] = "255px";
+                    lblFileYouto.Style["width"] = "427px";
+                    lblKoshinDate.Style["width"] = "85px";
+                }
             }
         }
 
@@ -150,7 +166,7 @@ namespace OmotenashiPortalSite.WebUI
                     //遷移元情報設定
                     Session["TRANSITION_MOTO"] = CommonConstants.GamenInfo.DOWNLOADMANUAL;
                     //ファイルアップロード画面に遷移
-                    Response.Redirect("./FileUpload.aspx?id=" + lblFileCD.Text);
+                    Response.Redirect("./SC9P10501.aspx?id=" + lblFileCD.Text);
                 }
                 catch
                 {
@@ -169,7 +185,7 @@ namespace OmotenashiPortalSite.WebUI
             //遷移元情報設定
             Session["TRANSITION_MOTO"] = CommonConstants.GamenInfo.DOWNLOADMANUAL;
             //ファイルアップロード画面に遷移
-            Response.Redirect("./FileUpload.aspx");
+            Response.Redirect("./SC9P10501.aspx");
         }
     }
 }

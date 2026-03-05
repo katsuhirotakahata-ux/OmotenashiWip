@@ -8,14 +8,14 @@ using OmotenashiPortalSite.Common;
 
 namespace OmotenashiPortalSite.BizLogic
 {
-    public class BL_DownloadManual
+    public class BL_SC9P10201
     {
         #region 初期処理
         /// <summary>
         /// コンストラクタ
         /// </summary>
         /// <param name="baseBiz"></param>
-        public BL_DownloadManual(BaseBizLogic baseBiz)
+        public BL_SC9P10201(BaseBizLogic baseBiz)
         {
             _bbl = baseBiz;
         }
@@ -37,7 +37,7 @@ namespace OmotenashiPortalSite.BizLogic
         /// <returns>FAQ一覧DT</returns>
         public DataTable GetDownloadManualList()
         {
-            DBA_DownloadManual dbaDownloadManualList = new DBA_DownloadManual();
+            DBA_SC9P10201 dbaDownloadManualList = new DBA_SC9P10201();
             DataTable dt = new DataTable();
 
             dt = dbaDownloadManualList.GetDownloadManualListData(bbl.GetConnection);

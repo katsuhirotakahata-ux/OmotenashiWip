@@ -2,104 +2,79 @@
 // <自動生成>
 //     このコードはツールによって生成されました。
 //
-//     このファイルへの変更は、以下の状況下で不正な動作の原因になったり、
+//     このファイルへの変更は、正しくない動作の原因になる可能性があり、
 //     コードが再生成されるときに損失したりします。 
 // </自動生成>
 //------------------------------------------------------------------------------
 
-namespace OmotenashiPortalSite.WebUI {
-    
-    
-    public partial class Syosai {
-        
+namespace OmotenashiPortalSite.WebUI
+{
+
+
+    public partial class SC9P10503
+    {
+
         /// <summary>
-        /// form1 コントロール。
+        /// lbl_DownloadTitle コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        
+        protected global::System.Web.UI.WebControls.Label lbl_DownloadTitle;
+
         /// <summary>
-        /// lblBunrui コントロール。
+        /// MSG コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblBunrui;
-        
+        protected global::System.Web.UI.WebControls.Label MSG;
+
         /// <summary>
-        /// chkSyogai コントロール。
+        /// DlList_Header コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton chkSyogai;
-        
+        protected global::System.Web.UI.HtmlControls.HtmlTable DlList_Header;
+
         /// <summary>
-        /// chkKinkyu コントロール。
+        /// dgv_DlList コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton chkKinkyu;
-        
+        protected global::System.Web.UI.WebControls.GridView dgv_DlList;
+
         /// <summary>
-        /// chkInfo コントロール。
+        /// lbl_message コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton chkInfo;
-        
+        protected global::System.Web.UI.WebControls.Label lbl_message;
+
         /// <summary>
-        /// chkSystem コントロール。
+        /// SaveBtn コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton chkSystem;
-        
+        protected global::System.Web.UI.WebControls.Button SaveBtn;
+
         /// <summary>
-        /// chkFAQ コントロール。
+        /// ErrMsg コントロール。
         /// </summary>
         /// <remarks>
         /// 自動生成されたフィールド。
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton chkFAQ;
-        
-        /// <summary>
-        /// lbl_ErrInfo_Item コントロール。
-        /// </summary>
-        /// <remarks>
-        /// 自動生成されたフィールド。
-        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_ErrInfo_Item;
-        
-        /// <summary>
-        /// btnTempu コントロール。
-        /// </summary>
-        /// <remarks>
-        /// 自動生成されたフィールド。
-        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnTempu;
-        
-        /// <summary>
-        /// lbl_Kinkyu_Item コントロール。
-        /// </summary>
-        /// <remarks>
-        /// 自動生成されたフィールド。
-        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_Kinkyu_Item;
+        protected global::System.Web.UI.WebControls.Label ErrMsg;
     }
 }

@@ -32,6 +32,14 @@ namespace OmotenashiPortalSite.WebUI
                 string cdKaisya = Request.QueryString["CdKaisya"];
                 string cdSyain = Request.QueryString["CdSyain"];
 
+                if (string.IsNullOrEmpty(cdHanbaiten) || string.IsNullOrEmpty(cdKaisya) || string.IsNullOrEmpty(cdSyain))
+                {
+                    this.ErrMsg.Text = "パラメータが設定されていません。おもてなしシステムの管理者へお問い合わせください。";
+                    chkSelectMidoku.Visible = false;
+                    btnSignup.Visible = false;
+                    return;
+                }
+
                 string tcCdHanbaiten = ConfigurationManager.AppSettings["tc_cdHanbaiten"];
 
                 string flgHanbaiten;
@@ -193,15 +201,19 @@ namespace OmotenashiPortalSite.WebUI
                     }
                 }
 
-                // ===== 既読フラグ制御 =====
-                string flKidoku = DataBinder.Eval(e.Row.DataItem, "FL_KIDOKU").ToString();
-
-                CheckBox chk = e.Row.FindControl("chkKidoku") as CheckBox;
-
-                // FL_KIDOKU が "1" の場合はチェックON、"0" はOFF
-                if (chk != null)
+                // 販売店の場合
+                if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
                 {
-                    chk.Checked = flKidoku == CommonConstants.FLG.ON;
+                    // ===== 既読フラグ制御 =====
+                    string flKidoku = DataBinder.Eval(e.Row.DataItem, "FL_KIDOKU").ToString();
+
+                    CheckBox chk = e.Row.FindControl("chkKidoku") as CheckBox;
+
+                    // FL_KIDOKU が "1" の場合はチェックON、"0" はOFF
+                    if (chk != null)
+                    {
+                        chk.Checked = flKidoku == CommonConstants.FLG.ON;
+                    }
                 }
 
                 // HyperLink を取得
@@ -294,7 +306,7 @@ namespace OmotenashiPortalSite.WebUI
         protected void btnSignup_Click(object sender, EventArgs e)
         {
             //お知らせ登録画面に遷移
-            Response.Redirect("./NoticeRegister.aspx");
+            Response.Redirect("./SC9P10401.aspx");
         }
 
         /// <summary>
@@ -317,7 +329,7 @@ namespace OmotenashiPortalSite.WebUI
                 try
                 {
                     //お知らせ一覧登録画面に遷移
-                    Response.Redirect("./NoticeRegister.aspx?id=" + cdTuti);
+                    Response.Redirect("./SC9P10401.aspx?id=" + cdTuti);
                 }
                 catch
                 {

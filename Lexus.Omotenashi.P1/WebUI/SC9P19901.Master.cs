@@ -28,16 +28,23 @@ namespace OmotenashiPortalSite.WebUI
             if (basePage != null)
             {
                 var userInfo = basePage.UserInfo;
-                if (userInfo.FlgHanbaiten == CommonConstants.FLG.OFF)
+                
+                if (userInfo == null)
                 {
-                    // マスタメンテ利用の場合
-                    titleBarLabel.Text = "おもてなしシステムサイトマスタメンテナンス";
+                    titleBarLabel.Text = "おもてなしシステムポータルサイト";
+                }else
+                {
+                    if (userInfo.FlgHanbaiten == CommonConstants.FLG.OFF)
+                    {
+                        // マスタメンテ利用の場合
+                        titleBarLabel.Text = "おもてなしシステムサイトマスタメンテナンス";
+                    }
+
+                    // URL生成
+                    string url = $"~/WebUI/SC9P10101.aspx?CdHanbaiten={userInfo.CdHanbaiten}&CdKaisya={userInfo.CdKaisya}&CdSyain={userInfo.CdSyain}";
+                    Lbl_FAQ.NavigateUrl = ResolveUrl(url);
                 }
 
-                // URL生成
-                string url = $"~/WebUI/SC9P10101.aspx?CdHanbaiten={userInfo.CdHanbaiten}&CdKaisya={userInfo.CdKaisya}&CdSyain={userInfo.CdSyain}";
-
-                Lbl_FAQ.NavigateUrl = ResolveUrl(url);
             }
             lbladdress.Text = StrAddress;
             lblTelNo.Text = ConfigurationManager.AppSettings["tell_No"];

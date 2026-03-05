@@ -8,8 +8,9 @@
         <p style="border-bottom:groove;width:1090px;text-align:center;margin-bottom:0px;padding-bottom:0px;padding-left:10px;margin-top:20px;display:flex;justify-content:space-between;align-items:center">
             <asp:Label ID="Label1" runat="server" Font-Size="20px"></asp:Label>
         </p>
+        <div style="overflow-y: auto; overflow-x: hidden; height: 100%">
         <div style="height: 1.5em;"></div>
-        <asp:Label ID="Label2" runat="server" Font-Size="16px"></asp:Label>
+        <asp:Label ID="Label2" runat="server" Font-Size="16px" style="white-space: pre-line;"></asp:Label>
         <div style="height: 1.5em;"></div>
         <asp:Label ID="Label3" runat="server" Font-Size="16px" Text="詳細は以下リンクより" Visible="false"></asp:Label>
         <asp:Repeater ID="rptTenpu" runat="server">
@@ -22,5 +23,7 @@
                 </div>
             </ItemTemplate>
         </asp:Repeater>
+            </div>
+        <asp:Label ID="ErrMsg" Text="" runat="server" Font-Size="12pt" style="text-align:left;padding-left:5%;padding-top:1%" />
     </div>
 </asp:Content>

@@ -66,8 +66,25 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="css\Form.css" />
+    <Content Include="css\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="css\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="css\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="css\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="css\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="css\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="css\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="css\jquery-ui-1.10.4.custom.css" />
+    <Content Include="jsc\FileUpload.js" />
+    <Content Include="jsc\jquery-1.10.2.js" />
+    <Content Include="jsc\jquery-1.10.2.min.js" />
+    <Content Include="jsc\jquery-ui-1.10.4.custom.js" />
+    <Content Include="jsc\jquery-ui-1.10.4.custom.min.js" />
+    <Content Include="jsc\jquery-ui-1.12.1.js" />
     <Content Include="Web.config" />
     <Content Include="WebUI\DownloadFileList.aspx" />
+    <Content Include="WebUI\SC9P10503.aspx" />
+    <Content Include="WebUI\SC9P10501.aspx" />
     <Content Include="WebUI\images\icon_new.gif" />
     <Content Include="WebUI\images\icon_clip.png" />
     <Content Include="WebUI\images\icon_exclamation.png" />
@@ -75,21 +92,27 @@
     <Content Include="WebUI\SC9P10101.aspx" />
     <Content Include="WebUI\SC9P10102.aspx" />
     <Content Include="WebUI\SC9P10201.aspx" />
-    <Content Include="WebUI\Syosai.aspx" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BizLogic\BL_DownloadManual.cs" />
+    <Compile Include="BizLogic\BL_CommonDdl.cs" />
+    <Compile Include="BizLogic\BL_SC9P10201.cs" />
     <Compile Include="BizLogic\BL_DownloadFileList.cs" />
+    <Compile Include="BizLogic\BL_SC9P10501.cs" />
     <Compile Include="BizLogic\BL_SC9P10101.cs" />
     <Compile Include="BizLogic\BL_SC9P10102.cs" />
     <Compile Include="BizLogic\BL_Syosai.cs" />
     <Compile Include="Common\BaseBizLogic.cs" />
     <Compile Include="Common\CommonConstants.cs" />
+    <Compile Include="Common\DropDownItem.cs" />
     <Compile Include="Common\Logger.cs" />
+    <Compile Include="Common\TVWL702T.cs" />
+    <Compile Include="Common\TVWL703T.cs" />
     <Compile Include="Common\TVWL704T.cs" />
     <Compile Include="DataAccess\DBA_Common.cs" />
-    <Compile Include="DataAccess\DBA_DownloadManual.cs" />
+    <Compile Include="DataAccess\DBA_CommonDdl.cs" />
+    <Compile Include="DataAccess\DBA_SC9P10201.cs" />
     <Compile Include="DataAccess\DBA_DownloadFileList.cs" />
+    <Compile Include="DataAccess\DBA_SC9P10501.cs" />
     <Compile Include="DataAccess\DBA_SC9P10101.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -106,6 +129,20 @@
     </Compile>
     <Compile Include="WebUI\DownloadFileList.aspx.designer.cs">
       <DependentUpon>DownloadFileList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebUI\SC9P10503.aspx.cs">
+      <DependentUpon>SC9P10503.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebUI\SC9P10503.aspx.designer.cs">
+      <DependentUpon>SC9P10503.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebUI\SC9P10501.aspx.cs">
+      <DependentUpon>SC9P10501.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebUI\SC9P10501.aspx.designer.cs">
+      <DependentUpon>SC9P10501.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebUI\SC9P19901.Master.cs">
       <DependentUpon>SC9P19901.Master</DependentUpon>
@@ -134,13 +171,6 @@
     </Compile>
     <Compile Include="WebUI\SC9P10201.aspx.designer.cs">
       <DependentUpon>SC9P10201.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="WebUI\Syosai.aspx.cs">
-      <DependentUpon>Syosai.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="WebUI\Syosai.aspx.designer.cs">
-      <DependentUpon>Syosai.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

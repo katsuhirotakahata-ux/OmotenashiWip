@@ -9,12 +9,12 @@ using System.Text;
 
 namespace OmotenashiPortalSite.DataAccess
 {
-    public class DBA_DownloadManual
+    public class DBA_SC9P10201
     {
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DBA_DownloadManual()
+        public DBA_SC9P10201()
         {
 
         }

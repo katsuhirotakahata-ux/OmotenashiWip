@@ -41,7 +41,11 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append("     THEN 'すべて' ");
             sb.Append("     ELSE TO_CHAR(REGEXP_COUNT(T701.MJ_TAISHOHANBAITEN, ',')) ");
             sb.Append("   END AS HANBAITEN_COUNT ");
-            sb.Append(" , T704.FL_KIDOKU ");
+            // 販売店の場合
+            if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
+            {
+                sb.Append(" , T704.FL_KIDOKU ");
+            }
             sb.Append(" , ( ");
             sb.Append("    SELECT ");
             sb.Append("     COUNT(CD_TUTI)");
@@ -53,24 +57,32 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append(" , M705.MJ_TUTIBUNIMG ");
             sb.Append("FROM ");
             sb.Append(" TVWL701T T701 ");
-            sb.Append(" INNER JOIN TVWL704T T704 ");
-            sb.Append("  ON T704.CD_TUTI = T701.CD_TUTI ");
+
+            // 販売店の場合
+            if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
+            {
+                sb.Append(" INNER JOIN TVWL704T T704 ");
+                sb.Append("  ON T704.CD_TUTI = T701.CD_TUTI ");
+                sb.Append("  AND ',' || T701.MJ_TAISHOHANBAITEN || ',' LIKE '%,' || T704.CD_HANBAITEN || ',%' ");
+            }
+
             sb.Append(" INNER JOIN TVWL705M M705 ");
             sb.Append("  ON M705.KB_TUTIBUN = T701.KB_TUTIBUN ");
             sb.Append("WHERE ");
             sb.Append(" T701.MJ_DELFLG = :MJ_DELFLG ");
-            sb.Append(" AND T704.CD_HANBAITEN = :CD_HANBAITEN ");
-            sb.Append(" AND T704.CD_KAISYA = :CD_KAISYA ");
-            sb.Append(" AND T704.CD_SYAIN = :CD_SYAIN ");
+
             // 販売店の場合
             if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
             {
+                sb.Append(" AND T704.CD_HANBAITEN = :CD_HANBAITEN ");
+                sb.Append(" AND T704.CD_KAISYA = :CD_KAISYA ");
+                sb.Append(" AND T704.CD_SYAIN = :CD_SYAIN ");
                 sb.Append(" AND TRUNC(T701.DD_TUTIFROM) <= TRUNC(SYSDATE) ");
                 sb.Append(" AND TRUNC(T701.DD_TUTITO)   >= TRUNC(SYSDATE) ");
             }
 
             // 未読のみ
-            if (flgMidoku == CommonConstants.FLG.ON)
+            if (flgMidoku == CommonConstants.FLG.ON && UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
             {
                 sb.Append(" AND T704.FL_KIDOKU = :FL_KIDOKU ");
             }
@@ -80,12 +92,16 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append(" , T701.CD_TUTI ");
 
             cmd.Parameters.Add("MJ_DELFLG", OracleDbType.Char).Value = CommonConstants.FLG.OFF;
-            cmd.Parameters.Add("CD_HANBAITEN", OracleDbType.Char).Value = cdHanbaiten;
-            cmd.Parameters.Add("CD_KAISYA", OracleDbType.Char).Value = cdKaisya;
-            cmd.Parameters.Add("CD_SYAIN", OracleDbType.Char).Value = cdSyain;
+            // 販売店の場合
+            if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
+            {
+                cmd.Parameters.Add("CD_HANBAITEN", OracleDbType.Char).Value = cdHanbaiten;
+                cmd.Parameters.Add("CD_KAISYA", OracleDbType.Char).Value = cdKaisya;
+                cmd.Parameters.Add("CD_SYAIN", OracleDbType.Char).Value = cdSyain;
+            }
 
             // 未読のみ
-            if (flgMidoku == CommonConstants.FLG.ON)
+            if (flgMidoku == CommonConstants.FLG.ON && UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
             {
                 cmd.Parameters.Add("FL_KIDOKU", OracleDbType.Char).Value = CommonConstants.FLG.OFF;
             }

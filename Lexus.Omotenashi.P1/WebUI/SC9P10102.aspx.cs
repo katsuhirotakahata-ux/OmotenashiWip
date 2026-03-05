@@ -16,6 +16,8 @@ namespace OmotenashiPortalSite.WebUI
     {
         private BL_SC9P10102 bl_SC9P10102;
 
+        private string MESS = "現在、お知らせはありません。";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack)
@@ -27,16 +29,24 @@ namespace OmotenashiPortalSite.WebUI
                 // 通知コード
                 string id = Request.QueryString["id"];
 
+                if (string.IsNullOrEmpty(id))
+                {
+                    this.ErrMsg.Text = "パラメータが設定されていません。おもてなしシステムの管理者へお問い合わせください。";
+                    return;
+                }
+
                 bl_SC9P10102 = new BL_SC9P10102(new Common.BaseBizLogic());
                 DataTable oshiraseDt = new DataTable();
                 DataTable tenpFileDt = new DataTable();
+
+                // 詳細画面を開いた人の既読フラグを既読に更新
+                bl_SC9P10102.UpdateKidoku(id, UserInfo.CdHanbaiten, UserInfo.CdKaisya, UserInfo.CdSyain);
 
                 // お知らせ詳細を取得
                 oshiraseDt = bl_SC9P10102.GetShosai(id);
                 // 添付ファイル情報を取得
                 tenpFileDt = bl_SC9P10102.GetTenpFileData(id);
 
-                // TODO テーブルからタイトルを取得
                 if (oshiraseDt.Rows.Count > 0)
                 {
                     Label1.Text = oshiraseDt.Rows[0]["MJ_TUTITLE"].ToString();
@@ -49,6 +59,9 @@ namespace OmotenashiPortalSite.WebUI
                         rptTenpu.DataBind();
                     }
 
+                } else
+                {
+                    this.ErrMsg.Text = MESS;
                 }
             }
         }

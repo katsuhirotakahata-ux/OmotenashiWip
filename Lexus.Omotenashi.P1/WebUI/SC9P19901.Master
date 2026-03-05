@@ -147,8 +147,8 @@
                 <div class="sideMenuAreaBody" >
                     <div style="margin-top:5px;margin-left:10px">
                         <p class="sideMenuContents"><asp:HyperLink ID="Lbl_FAQ" runat="server" Font-Size="12pt" NavigateUrl="./SC9P10101.aspx">ホーム</asp:HyperLink></p>
-                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink2" runat="server" Font-Size="12pt" NavigateUrl="./DownloadFileList.aspx">申請書類ダウンロード</asp:HyperLink></p>
-                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink1" runat="server" Font-Size="12pt" NavigateUrl="./DownloadManual.aspx">マニュアルダウンロード</asp:HyperLink></p>
+                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink2" runat="server" Font-Size="12pt" NavigateUrl="./SC9P10301.aspx">申請書類ダウンロード</asp:HyperLink></p>
+                        <p class="sideMenuContents"><asp:HyperLink ID="HyperLink1" runat="server" Font-Size="12pt" NavigateUrl="./SC9P10201.aspx">マニュアルダウンロード</asp:HyperLink></p>
                     </div>
                 </div>
 

@@ -63,7 +63,7 @@
                 <Columns>
                     <asp:TemplateField>
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="掲載日" style="font-weight:normal;"></asp:Label>
+                            <asp:Label runat="server" Text="掲載日" style="font-weight:normal;" Font-Size="14px"></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                             <div style="display:flex; align-items:center; justify-content:flex-start; flex-direction: column">
@@ -76,7 +76,7 @@
 
                     <asp:TemplateField>
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="分類" style="font-weight:normal;"></asp:Label>
+                            <asp:Label runat="server" Text="分類" style="font-weight:normal;" Font-Size="14px"></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                             <div style="display:flex; align-items:center; justify-content:center;">
@@ -88,7 +88,7 @@
                     
                     <asp:TemplateField>
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="添付" style="font-weight:normal;"></asp:Label>
+                            <asp:Label runat="server" Text="添付" style="font-weight:normal;" Font-Size="14px"></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                                 <asp:Image ID="Image1" runat="server" Height="18px" Width="18px" ImageUrl="~/WebUI/images/icon_clip.png"/>
@@ -98,18 +98,18 @@
 
                     <asp:TemplateField>
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="件名" style="font-weight:normal; padding-left: 10px;"></asp:Label>
+                            <asp:Label runat="server" Text="件名" Font-Size="14px" style="font-weight:normal; padding-left: 10px; "></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                             <div style="text-align:left;padding-left:10px;word-wrap: break-word;">
                                 <asp:HyperLink ID="Link_SYOSAI" runat="server" Text='<%# DataBinder.Eval(Container.DataItem, "MJ_TUTITLE")%>' Font-Size="10pt" />
                             </div>
                         </ItemTemplate>
-                        <ItemStyle Width="190px"　VerticalAlign="Top" />
+                        <ItemStyle Width="340px"　VerticalAlign="Top" />
                     </asp:TemplateField>
                     <asp:TemplateField>
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="内容" style="font-weight:normal; padding-left: 10px;"></asp:Label>
+                            <asp:Label runat="server" Text="内容" Font-Size="14px" style="font-weight:normal; padding-left: 10px;"></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                                 <asp:Label ID="Label2" CssClass="contentLabel" Text='<%# DataBinder.Eval(Container.DataItem, "MJ_TUTIMESSAGE")%>' runat="server" Font-Size="10pt" />
@@ -118,7 +118,7 @@
                     </asp:TemplateField>
                     <asp:TemplateField >
                         <HeaderTemplate>
-                            <asp:Label runat="server" Text="対象販売店" style="font-weight:normal;"></asp:Label>
+                            <asp:Label runat="server" Text="対象販売店" Font-Size="14px" style="font-weight:normal;"></asp:Label>
                         </HeaderTemplate>
                         <ItemTemplate>
                                 <asp:Label ID="Lbl_HANBAITEN_COUNT" runat="server" Text='<%# DataBinder.Eval(Container.DataItem, "HANBAITEN_COUNT")%>'  Font-Size="10pt" style="padding-right: 16px"/>
