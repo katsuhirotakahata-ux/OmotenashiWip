@@ -113,7 +113,6 @@ namespace OmotenashiPortalSite.WebUI
                 // TODO テーブルからタイトルを取得
                 if (oshiraseDt.Rows.Count > 0)
                 {
-
                     dgv_OshiraseArea.DataSource = oshiraseDt;
                     dgv_OshiraseArea.DataBind();
                     Session["data"] = bl_Home.GetOshiraseList(UserInfo.CdHanbaiten, UserInfo.CdKaisya, UserInfo.CdSyain, CommonConstants.FLG.ON);
@@ -351,12 +350,15 @@ namespace OmotenashiPortalSite.WebUI
             // TODO テーブルからタイトルを取得
             if (oshiraseDt.Rows.Count > 0)
             {
+                this.ErrMsg.Text = "";
                 dgv_OshiraseArea.DataSource = oshiraseDt;
                 dgv_OshiraseArea.DataBind();
                 Session["data"] = bl_Home.GetOshiraseList(UserInfo.CdHanbaiten, UserInfo.CdKaisya, UserInfo.CdSyain, midoku);
             }
             else
             {
+                dgv_OshiraseArea.DataSource = null;
+                dgv_OshiraseArea.DataBind();
                 this.ErrMsg.Text = Mess;
             }
         }
