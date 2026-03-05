@@ -74,46 +74,22 @@ namespace Lexus.Omotenashi.P1Batch
             // 削除対象
             string sourceDir = Path.Combine(attachmentPath, cdTuti);
 
-            string tempRoot = Path.Combine(Path.GetDirectoryName(attachmentPath), "temp");
-            string destDir = Path.Combine(tempRoot, cdTuti);
-
-            bool moved = false;
-
             try
             {
-                // tempフォルダ作成
-                Directory.CreateDirectory(tempRoot);
-
-                // 存在チェック
-                if (Directory.Exists(sourceDir))
-                {
-                    // 削除対象フォルダをtempフォルダに移動
-                    Directory.Move(sourceDir, destDir);
-                    moved = true;
-                }
-
                 // DB削除
                 ServiceContext.NoticeDeleteService.DeleteTable(days);
 
                 // 成功したらtempファイルを削除
-                if (Directory.Exists(destDir))
+                if (Directory.Exists(sourceDir))
                 {
-                    Directory.Delete(tempRoot, true);
+                    Directory.Delete(sourceDir, true);
                 }
             }
             catch (Exception ex)
             {
                 Log.Error("NoticeDelete 失敗: " + ex.Message);
+                Log.Error("NoticeDelete 通知コード: " + cdTuti);
                 Log.Error(ex.StackTrace);
-
-                // ロールバック
-                if (moved && Directory.Exists(destDir))
-                {
-                    // 元のフォルダに移動
-                    Directory.Move(destDir, sourceDir);
-                    // tempフォルダ削除
-                    Directory.Delete(tempRoot, true);
-                }
             }
         }
     }
