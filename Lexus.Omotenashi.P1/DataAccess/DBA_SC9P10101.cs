@@ -152,7 +152,12 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append(" :CD_SKSIAPP, ");
             sb.Append(" :CD_KSNAPP ");
             sb.Append("FROM TVWL701T T701 ");
-            sb.Append("WHERE NOT EXISTS (");
+            sb.Append("WHERE ',' || NVL(T701.MJ_TAISHOHANBAITEN,'') || ',' ");
+            sb.Append(" LIKE '%,' || :CD_HANBAITEN || ',%'");
+            sb.Append(" AND TRUNC(T701.DD_TUTIFROM) <= TRUNC(SYSDATE)");
+            sb.Append(" AND TRUNC( T701.DD_TUTITO) >= TRUNC(SYSDATE)");
+            sb.Append(" AND T701.MJ_DELFLG = :MJ_DELFLG");
+            sb.Append(" AND NOT EXISTS (");
             sb.Append(" SELECT 1 ");
             sb.Append(" FROM TVWL704T T704");
             sb.Append(" WHERE T704.CD_HANBAITEN = :CD_HANBAITEN ");
@@ -170,6 +175,7 @@ namespace OmotenashiPortalSite.DataAccess
             cmd.Parameters.Add("CD_KSNSYA", OracleDbType.Char).Value = pTVWL704T.CD_KSNSYA;
             cmd.Parameters.Add("CD_SKSIAPP", OracleDbType.Char).Value = pTVWL704T.CD_SKSIAPP;
             cmd.Parameters.Add("CD_KSNAPP", OracleDbType.Char).Value = pTVWL704T.CD_KSNAPP;
+            cmd.Parameters.Add("MJ_DELFLG", OracleDbType.Char).Value = CommonConstants.FLG.OFF;
 
             cmd.CommandText = sb.ToString();
 
