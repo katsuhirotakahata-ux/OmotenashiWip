@@ -11,11 +11,11 @@ using OmotenashiPortalSite.Common;
 
 namespace OmotenashiPortalSite.WebUI
 {
-    public partial class SC9P10301_Conf : System.Web.UI.Page
+    public partial class SC9P10502 : BasePage
     {
 
         private BL_DownloadFileList bl_DownloadFileList;
-        private static BL_FileUpload bl_FileUpload;
+        private static BL_SC9P10501 bl_FileUpload;
 
         /// <summary>TVWL702Tクラス</summary>
         private static TVWL702T argpTVWL702T;
@@ -181,7 +181,7 @@ namespace OmotenashiPortalSite.WebUI
             Boolean result;
             if (bl_FileUpload == null)
             {
-                bl_FileUpload = new BL_FileUpload(new Common.BaseBizLogic());
+                bl_FileUpload = new BL_SC9P10501(new Common.BaseBizLogic());
             }
             
             if (argUpdFlg == false)
@@ -243,7 +243,7 @@ namespace OmotenashiPortalSite.WebUI
         {
             if (bl_FileUpload == null)
             {
-                bl_FileUpload = new BL_FileUpload(new Common.BaseBizLogic());
+                bl_FileUpload = new BL_SC9P10501(new Common.BaseBizLogic());
             }
             
             return bl_FileUpload.GetFileCd();

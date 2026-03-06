@@ -11,7 +11,7 @@ namespace OmotenashiPortalSite.WebUI
 {
 
 
-    public partial class SC9P10301_Conf
+    public partial class SC9P10502
     {
 
         /// <summary>

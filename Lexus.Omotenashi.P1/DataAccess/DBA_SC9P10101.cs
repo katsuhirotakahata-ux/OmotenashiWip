@@ -36,10 +36,10 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append(" , T701.MJ_TUTIMESSAGE ");
             sb.Append(" , T701.DD_TUTIFROM ");
             sb.Append(" , CASE ");
-            sb.Append("     WHEN (REGEXP_COUNT(T701.MJ_TAISHOHANBAITEN, ',')) = ");
+            sb.Append("     WHEN (REGEXP_COUNT(T701.MJ_TAISHOHANBAITEN, ',') + 1) = ");
             sb.Append("          (SELECT COUNT(*) FROM TVWL049M) ");
             sb.Append("     THEN 'すべて' ");
-            sb.Append("     ELSE TO_CHAR(REGEXP_COUNT(T701.MJ_TAISHOHANBAITEN, ',')) ");
+            sb.Append("     ELSE TO_CHAR(REGEXP_COUNT(T701.MJ_TAISHOHANBAITEN, ',') + 1) ");
             sb.Append("   END AS HANBAITEN_COUNT ");
             // 販売店の場合
             if (UserInfo.FlgHanbaiten == CommonConstants.FLG.ON)
@@ -155,7 +155,10 @@ namespace OmotenashiPortalSite.DataAccess
             sb.Append("WHERE NOT EXISTS (");
             sb.Append(" SELECT 1 ");
             sb.Append(" FROM TVWL704T T704");
-            sb.Append(" WHERE T704.CD_TUTI = T701.CD_TUTI ");
+            sb.Append(" WHERE T704.CD_HANBAITEN = :CD_HANBAITEN ");
+            sb.Append("  AND T704.CD_KAISYA = :CD_KAISYA ");
+            sb.Append("  AND T704.CD_SYAIN = :CD_SYAIN ");
+            sb.Append("  AND T704.CD_TUTI = T701.CD_TUTI ");
             sb.Append(" ) ");
 
             // Set Parameter
