@@ -155,10 +155,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
                     data.ExternalMenuInformationList = l0Context.SC9L00401.GetExternalMenuInformationList(SC9L00401Service.CommonCode.KaisyaCode, SC9L00401Service.CommonCode.TenpoCode);
-
+                    if (!string.IsNullOrEmpty(data.ExternalMenuInformationList[0].PortalUrl))
+                    {
+                        data.ExternalMenuInformationList[0].PortalUrl = data.ExternalMenuInformationList[0].PortalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain;
+                    }
                     data.ResultCode = ResultCode.Success;
 
                     data.IsLexus = UserInfo.IsLexus;
+
+                    data.NoticeCount = l0Context.SC9L00401.GetNoticeCountService(UserInfo.CdKaisya, UserInfo.CdSyain);
                 }
             }
             catch (Exception e)

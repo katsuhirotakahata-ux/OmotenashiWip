@@ -27,5 +27,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>外部サイトメニュー追加情報リスト</returns>
         List<SC9L00401ExternalMenuInformation> GetExternalMenuInformationList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 未読のお知らせ件数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        int GetNoticeCountService(string cdKaisya, string cdSyain);
     }
 }

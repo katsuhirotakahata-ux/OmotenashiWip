@@ -32,6 +32,29 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
         }
         #endregion
+        #region 公開定数
+        /// <summary>
+        /// 共通コード
+        /// </summary>
+        public class CommonCode
+        {
+            /// <summary>
+            /// 会社コード(全会社共通)
+            /// </summary>
+            public const string KaisyaCode = "  ";
+
+            /// <summary>
+            /// 店舗コード(全店舗共通)
+            /// </summary>
+            public const string TenpoCode = "   ";
+
+        }
+
+        /// <summary>
+        /// 告知対象判定
+        /// </summary>
+        private const int IS_NOTICE_REDIPIENTS = 1;
+        #endregion
 
         #region 公開関数
 
@@ -59,7 +82,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine(" GROUP BY CD_HANBAITEN ");
                 sql.AppendLine("        , CD_GETO ");
                 sql.AppendLine("        , MJ_GCAMERANM ");
-                sql.AppendLine(" ORDER BY NO_DISPODR "); 
+                sql.AppendLine(" ORDER BY NO_DISPODR ");
 
                 command.CommandText = sql.ToString();
 
@@ -133,7 +156,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         public DataTable GetVisitNoticeList(string kaisyaCd, string tenpoCd, string type, string[] excludedCameraList = null)
         {
             DataTable dt = new DataTable();
-            
+
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -290,13 +313,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                     case "00":
                         // 来店
                         sql.AppendLine("  ORDER BY T1.DT_KENTI DESC ");
-                        sql.AppendLine("         , T1.CD_RTT "); 
+                        sql.AppendLine("         , T1.CD_RTT ");
                         break;
 
                     case "10":
                         // 削除
                         sql.AppendLine("  ORDER BY T1.DT_UKETSIKE DESC ");
-                        sql.AppendLine("         , T1.CD_RTT "); 
+                        sql.AppendLine("         , T1.CD_RTT ");
                         break;
 
                     case "20":
@@ -331,7 +354,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="type">取得区分(00:来店, 10:削除)</param>
         /// <param name="excludedCameraList">除外カメラコードリスト</param>
         /// <returns>来店通知情報</returns>
-        public int GetYoyakuKohoCount(string cdKaisya,string cdTenpo,string dtYoyaku,string NoNoseiri)
+        public int GetYoyakuKohoCount(string cdKaisya, string cdTenpo, string dtYoyaku, string NoNoseiri)
         {
             int count = -1;
             string Noseiri = NoNoseiri.PadLeft(4, '0');
@@ -415,7 +438,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // 実行
                 this.Fill(dt, command);
 
-                CommonUtil.SetDTOValueFromDataTable(ret,dt);
+                CommonUtil.SetDTOValueFromDataTable(ret, dt);
             }
 
             return ret;
@@ -472,7 +495,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>アンドン情報</returns>
-        public DataTable GetAndonInfo(string kaisyaCd, string tenpoCd) {
+        public DataTable GetAndonInfo(string kaisyaCd, string tenpoCd)
+        {
 
             DataTable dt = new DataTable();
 
@@ -512,7 +536,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("        AND T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
                 sql.AppendLine("      GROUP BY ");
                 sql.AppendLine("            T1.CD_RTT ");
-                sql.AppendLine("   ) T3 "); 
+                sql.AppendLine("   ) T3 ");
 
                 command.CommandText = sql.ToString();
 
@@ -640,9 +664,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
-
-
-
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>
@@ -721,7 +742,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="Yoyakuid">予約ID</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>更新件数</returns>
-        public int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId) {
+        public int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId)
+        {
 
             int ret = 0;
 
@@ -1169,7 +1191,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                
+
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -1438,6 +1460,93 @@ namespace Lexus.Omotenashi.L2DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 新着のお知らせの告知対象か判定した値を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public bool GetIsNoticeRecipients(string cdKaisya, string cdSyain)
+        {
+            DataTable dt = new DataTable();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("     CASE WHEN EXISTS( ");
+                sql.AppendLine("         SELECT 1 FROM TVWL701T T1 ");
+                sql.AppendLine("         WHERE T1.DD_TUTIFROM <= SYSDATE ");
+                sql.AppendLine("         AND T1.DD_TUTITO   >= SYSDATE ");
+                sql.AppendLine("         AND T1.MJ_DELFLG    = '0' ");
+                sql.AppendLine("         AND (INSTR(',' || T1.MJ_TAISHOHANBAITEN || ',', ',' || :CD_HANBAITEN || ',') > 0) ");
+                sql.AppendLine("         AND(NOT EXISTS ");
+                sql.AppendLine("             (SELECT 1 FROM TVWL704T T2 ");
+                sql.AppendLine("                 WHERE T1.CD_TUTI = T2.CD_TUTI))) ");
+                sql.AppendLine("     THEN 1 ");
+                sql.AppendLine("     ELSE 0 ");
+                sql.AppendLine("     END AS is_true ");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("     DUAL ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            object val = dt.Rows[0]["is_true"];
+
+            if (val == null || val == DBNull.Value)
+            {
+                return false;
+            }
+
+            return Convert.ToInt32(val) > 0;
+        }
+
+        /// <summary>
+        /// システムURLマスタよりポータルサイトURLを取得
+        /// </summary>
+        public string GetPortalURL()
+        {
+            DataTable dt = new DataTable();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT T1.MJ_URL ");
+                sql.AppendLine("FROM TVWL037M T1 ");
+                sql.AppendLine("WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("  AND T1.MJ_URL IS NOT NULL ");
+                sql.AppendLine("  AND T1.KB_URL = :KB_URL ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", CommonCode.KaisyaCode);
+                command.Add(":CD_TENPO", CommonCode.TenpoCode);
+                command.Add(":KB_URL", L0Constant.TVWL037MConst.KB_URL.PortalUrl);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            if (dt.Rows.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
+            // データの領域確保
+            return dt.Rows[0]["MJ_URL"].ToString();
+        }
         #endregion
 
         #region 非公開関数
@@ -1566,7 +1675,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="RaitenTutiId"></param>
         /// <returns></returns>
-        private bool ExistVisitFaceInfo(DbTransaction tx,decimal RaitenTutiId) {
+        private bool ExistVisitFaceInfo(DbTransaction tx, decimal RaitenTutiId)
+        {
 
             bool ret = false;
             DataTable dt = new DataTable();
@@ -1592,7 +1702,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // 実行
                 this.Fill(dt, command);
 
-                if (dt.Rows.Count > 0) 
+                if (dt.Rows.Count > 0)
                 {
                     ret = true;
                 }

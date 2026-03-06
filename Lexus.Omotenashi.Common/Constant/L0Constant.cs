@@ -345,6 +345,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 車番認識端末URL
                 /// </summary>
                 public static readonly string ShabanNinshikiTanmatuUrl = "04";
+
+                /// <summary>
+                /// ポータルサイトURL
+                /// </summary>
+                public static readonly string PortalUrl = "90";
             }
         }
 

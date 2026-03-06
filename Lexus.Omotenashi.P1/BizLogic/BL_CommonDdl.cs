@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using OmotenashiPortalSite.Common;
@@ -32,11 +33,14 @@ namespace OmotenashiPortalSite.BizLogic
         /// 通知分類を取得する
         /// </summary>
         /// <returns>通知分類</returns>
-        public List<DropDownItem> GetTUTIBUN()
+        public DataTable GetTUTIBUN()
         {
             DBA_CommonDdl dbaCommonDdl = new DBA_CommonDdl();
+            DataTable dt = new DataTable();
 
-            return dbaCommonDdl.GetTUTIBUN();
+            dt = dbaCommonDdl.GetTUTIBUN(bbl.GetConnection);
+
+            return dt;
         }
 
         /// <summary>

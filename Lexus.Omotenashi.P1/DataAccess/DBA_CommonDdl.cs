@@ -12,15 +12,29 @@ namespace OmotenashiPortalSite.DataAccess
     public class DBA_CommonDdl
     {
         /// <summary>
-        /// お知らせ一覧登録画面の分類用、DropDownList作成
+        ///  お知らせ一覧登録画面の分類用、DropDownList作成
         /// </summary>
-        /// <returns>DropDownList</returns>
-        public List<DropDownItem> GetTUTIBUN()
+        /// <param name="con">コネクション</param>
+        /// <param name="TsutiCd">通知コード</param>
+        /// <returns>お知らせ情報DT</returns>
+        public DataTable GetTUTIBUN(OracleConnection con)
         {
-            string[] code = { "0","1", "2", "3", "4", "5" };
-            string[] name = { "",CommonConstants.TUTIBUN_KBNMEI.SYOGAI, CommonConstants.TUTIBUN_KBNMEI.KINKU, CommonConstants.TUTIBUN_KBNMEI.SYSTEM, CommonConstants.TUTIBUN_KBNMEI.FAQ, CommonConstants.TUTIBUN_KBNMEI.OTHER };
-            
-            return GetDropDownList(code, name);
+            StringBuilder sb = new StringBuilder();
+            OracleCommand cmd = new OracleCommand();
+            cmd.Connection = con;
+
+            // SQL Create
+            sb.Append(" SELECT KB_TUTIBUN,MJ_TUTIBUN ");
+            sb.Append(" FROM TVWL705M ");
+            sb.Append(" ORDER BY KB_TUTIBUN ASC ");
+
+            cmd.CommandText = sb.ToString();
+
+            // Return DataTable
+            DBA_Common dbaCommon = new DBA_Common();
+            DataTable dt = dbaCommon.DBSelect(cmd);
+            cmd.Connection.Close();
+            return dt;
         }
 
         /// <summary>

@@ -12,7 +12,7 @@
             margin:0px;
             padding: 0;
             height:100%;
-            overflow: hidden;
+/*            overflow: hidden;*/
         }
 
         .body_area1 {
@@ -23,7 +23,6 @@
         }
        .body_area2 {
             height: 100%;
-            
             width: 1366px;
             float: left;
             clear:right;

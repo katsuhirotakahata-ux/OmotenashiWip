@@ -120,6 +120,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 未読のお知らせ件数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public int GetNoticeCount(string cdKaisya, string cdSyain)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT COUNT(*) ");
+                sql.AppendLine(" FROM TVWL701T T1 ");
+                sql.AppendLine(" WHERE T1.DD_TUTIFROM <= SYSDATE ");
+                sql.AppendLine("   AND T1.DD_TUTITO >= SYSDATE ");
+                sql.AppendLine("   AND T1.MJ_DELFLG = '0' ");
+                sql.AppendLine("   AND ( ");
+                sql.AppendLine("         NOT EXISTS ( ");
+                sql.AppendLine("             SELECT 1 ");
+                sql.AppendLine("             FROM TVWL704T T2 ");
+                sql.AppendLine("             WHERE T2.CD_TUTI = T1.CD_TUTI ) ");
+                sql.AppendLine("         OR EXISTS ( ");
+                sql.AppendLine("             SELECT 1 ");
+                sql.AppendLine("             FROM TVWL704T T2 ");
+                sql.AppendLine("             WHERE T2.CD_TUTI = T1.CD_TUTI ");
+                sql.AppendLine("               AND T2.FL_KIDOKU = '0'  ");
+                sql.AppendLine("               AND T2.CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("               AND T2.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("               AND T2.CD_SYAIN = :CD_SYAIN )) ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                return Convert.ToInt32(this.ExecuteScalar(command));
+            }
+        }
+
         #endregion
 
     }

@@ -160,7 +160,29 @@ namespace OmotenashiPortalSite.Common
         }
 
         /// <summary>
-        /// メッセージ
+        /// 登録時入力内容確認メッセージ
+        /// </summary>
+        public static class InputCheckMessage
+        {
+            public static readonly string MSG001 = "分類が未選択の為、リストから対象となる分類を選択してください。";
+            public static readonly string MSG002 = "件名が空白の為、件名に入力をしてください。";
+            public static readonly string MSG003 = "件名に登録出来る桁数を超えています。入力内容の見直しを実施してください。";
+            public static readonly string MSG004 = "内容が空白の為、内容に入力をしてください。";
+            public static readonly string MSG005 = "内容に登録出来る桁数を超えています。入力内容の見直しを実施してください。";
+            public static readonly string MSG006 = "通知期間の開始日付が未入力です。入力を実施してください。";
+            public static readonly string MSG007 = "通知期間の開始日付が正しくありません。日付の修正をしてください。";
+            public static readonly string MSG008 = "通知期間の終了日付が未入力です。入力を実施してください。";
+            public static readonly string MSG009 = "通知期間の終了日付が正しくありません。日付の修正をしてください。";
+            public static readonly string MSG010 = "通知期間開始日時が通知期間終了日時より未来になっています。";
+            public static readonly string MSG011 = "同じファイルは指定できません。添付ファイルを確認してください。";
+            public static readonly string MSG012 = "販売店を選択してください。";
+            public static readonly string MSG013 = "添付ファイルの上書きを行いますが、よろしいでしょうか。";
+            public static readonly string MSG014 = "指定した添付ファイルが存在しません。添付ファイルの確認をしてください。";
+            public static readonly string MSG015 = "削除のチェックがされているため、今後は登録画面での更新が出来なくなりますが、よろしいでしょうか。";
+        }
+
+        /// <summary>
+        /// 登録時メッセージ
         /// </summary>
         public static class Message
         {
