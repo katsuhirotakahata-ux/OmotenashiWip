@@ -90,8 +90,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 入出庫区分の編集
             foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
             {
-                    //ltcフラグ確認
-                    visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
+                //ltcフラグ確認
+                visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
 
                 if (ret.ZyuyoFlg.Equals("1"))
                 {
@@ -793,6 +793,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return defaultValue;
             }
             return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// 新着のお知らせの告知対象か判定した値を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public bool IsNoticeRecipient(string cdKaisya, string cdSyain)
+        {
+            return this.DbContext.SC9L20115Repository.GetIsNoticeRecipients(cdKaisya, cdSyain);
+        }
+
+        /// <summary>
+        /// システムURLマスタよりポータルサイトURLを取得
+        /// </summary>
+        public string GetPortalURL()
+        {
+            return this.DbContext.SC9L20115Repository.GetPortalURL();
         }
         #endregion
 

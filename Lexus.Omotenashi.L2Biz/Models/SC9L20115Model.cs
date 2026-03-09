@@ -63,12 +63,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 削除/非通知エリアチップデータ
         /// </summary>
         public SC9L20115AreaData DeleteAreaData { get; set; }
-        
+
         /// <summary>
         /// 来店履歴エリアチップデータ
         /// </summary>
         public SC9L20115AreaData VisitHistoryAreaData { get; set; }
-        
+
         /// <summary>
         /// アンドンエリア情報
         /// </summary>
@@ -178,6 +178,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 共通通知基板サーバ
         /// </summary>
         public string commonSvName { get; set; }
+
+        /// <summary>
+        /// ポータルサイトURL
+        /// </summary>
+        public string portalUrl { get; set; }
         #endregion
 
         #region 公開関数

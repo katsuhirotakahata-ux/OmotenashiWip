@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>来店目的情報</returns>
         DataTable GetRaitenmokutekiList(string kaisyaCd, string tenpoCd);
-        
+
         /// <summary>
         /// アンドン情報を取得
         /// <param name="kaisyaCd">会社コード</param>
@@ -197,5 +197,17 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaotorokuId">顔登録ID</param>
         /// <param name="kokyakuId">顧客ID</param>
         int UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId);
+
+        /// <summary>
+        /// 新着のお知らせの告知対象か判定した値を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        bool GetIsNoticeRecipients(string cdKaisya, string cdSyain);
+
+        /// <summary>
+        /// システムURLマスタよりポータルサイトURLを取得
+        /// </summary>
+        string GetPortalURL();
     }
 }

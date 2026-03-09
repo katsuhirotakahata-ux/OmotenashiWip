@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -180,5 +181,17 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kaotorokuId">顔登録ID</param>
         /// <param name="kokyakuId">顧客ID</param>
         void UpdateKokyakuKihonKao(decimal kaotorokuId, decimal kokyakuId);
+
+        /// <summary>
+        /// 新着のお知らせの告知対象か判定した値を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        bool IsNoticeRecipient(string cdKaisya, string cdSyain);
+
+        /// <summary>
+        /// システムURLマスタよりポータルサイトURLを取得
+        /// </summary>
+        string GetPortalURL();
     }
 }
