@@ -12,131 +12,149 @@ namespace OmotenashiPortalSite.WebUI
 {
     public partial class SC9P10401 : System.Web.UI.Page
     {
-        private class ValidationResultEx
-        {
-            public string Bunrui { get; set; }
-            public string Title { get; set; }
-            public string Message { get; set; }
-            public string TutiKikan { get; set; }
-            public string Hanbaiten { get; set; }
-            public string File { get; set; }
+        #region フィールド 
+        private BL_CommonDdl bl_CommonDdl;
+        private BL_SC9P10401 bl_SC9P10401;
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const String FUNC_ID = "SC9P10401";
+        /// <summary>
+        /// 更新者ユーザー
+        /// </summary>
+        private const String FUNC_USER = "helpdesk";
+        /// <summary>
+        /// 新規時に分類DDL先頭へ入れる空文字
+        /// </summary>
+        private const String DEFAULT_BUNRUI = "";
+        #endregion
 
-            public bool HasError =>
-                !string.IsNullOrEmpty(Bunrui) ||
-                !string.IsNullOrEmpty(Title) ||
-                !string.IsNullOrEmpty(Message) ||
-                !string.IsNullOrEmpty(TutiKikan) ||
-                !string.IsNullOrEmpty(Hanbaiten) ||
-                !string.IsNullOrEmpty(File);
+        #region プロパティ
+
+        /// <summary>
+        /// 新規登録か更新かを保持する
+        /// true: 更新 / false: 新規
+        /// </summary>
+        private bool UpdFlg
+        {
+            get { return (bool?)ViewState["UpdFlg"] ?? false; }
+            set { ViewState["UpdFlg"] = value; }
         }
 
-        private String FUNC_ID = "SC9P10401";
-        private String FUNC_USER = "helpdesk";
-        private static BL_CommonDdl bl_CommonDdl;
-        private static BL_SC9P10401 bl_SC9P10401;
-        private static Boolean UpdFlg;
-        private static String StrId;
-        private static DataTable attachedFiles;
-        private static String StrFileName;
-        private static Logger log = Logger.GetInstance(DateTime.Now.ToString("yyyyMMdd") + ".log");
-        private String DEFAULT_BUNRUI = "";
+        /// <summary>
+        /// 更新対象の通知IDを保持する
+        /// 新規時は空文字
+        /// </summary>
+        private string cdTuti
+        {
+            get { return (string)(ViewState["cdTuti"] ?? ""); }
+            set { ViewState["cdTuti"] = value; }
+        }
+        #endregion
 
         /// <summary>
         /// 初期表示(ページロードイベント)
+        /// ・分類設定
+        /// ・販売店取得
+        /// ・新規/更新の判定
+        /// 　・更新時は既存データを画面へ表示
+        /// 　・新規時は初期値を設定
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void Page_Load(object sender, EventArgs e)
         {
+            // ファイルアップロード設定
             if (this.Form != null)
             {
                 this.Form.Enctype = "multipart/form-data";
             }
 
-            if (IsPostBack)
+            // 初回表示時のみ初期化
+            if (!IsPostBack)
             {
-
-            }
-            else
-            {
-                String url1 = Request.RawUrl;
+                // パラメータ(通知コード)
                 string id = Request.QueryString["id"];
-                UpdFlg = new Boolean();
 
-
+                // 分類データ取得
                 bl_CommonDdl = new BL_CommonDdl(new Common.BaseBizLogic());
-
                 DataTable tutibunrui = bl_CommonDdl.GetTUTIBUN();
-
                 ddl_Bunrui.Items.Clear();
                 ddl_Bunrui.DataSource = tutibunrui;
                 ddl_Bunrui.DataTextField = "MJ_TUTIBUN";
                 ddl_Bunrui.DataValueField = "KB_TUTIBUN";
                 ddl_Bunrui.DataBind();
-
-                // 新規時は先頭に空項目を追加
-                if (id == null)
+                // 新規登録時はドロップダウンの先頭に空行を追加
+                if (string.IsNullOrEmpty(id))
                 {
                     ddl_Bunrui.Items.Insert(0, new ListItem(DEFAULT_BUNRUI, ""));
                     ddl_Bunrui.SelectedIndex = 0;
                 }
 
                 bl_SC9P10401 = new BL_SC9P10401(new Common.BaseBizLogic());
-                DataTable riyoMasterDt = new DataTable();
-                riyoMasterDt = bl_SC9P10401.GetRiyoMasterList(id);
+                // 販売店一覧取得
+                DataTable riyoMasterDt = bl_SC9P10401.GetRiyoMasterList(id);
 
-                if (id != null)
+                // 更新画面
+                if (!string.IsNullOrEmpty(id))
                 {
-                    //更新処理
-                    DataTable oshiraseDt = new DataTable();
-                    DataTable attachedFilesDt = new DataTable();
-                    oshiraseDt = bl_SC9P10401.GetOshiraseList(id);
-                    attachedFilesDt = bl_SC9P10401.GetAttachedFilesList(id);
+                    // 通知情報と添付ファイル情報を取得して設定
+                    lblHeader.Text = CommonConstants.GamenHeaderInfo.HOME_HENSYU;
+                    DataTable oshiraseDt = bl_SC9P10401.GetOshiraseList(id);
+                    DataTable attachedFilesDt = bl_SC9P10401.GetAttachedFilesList(id);
+
                     initHanbaiten(oshiraseDt, riyoMasterDt);
                     init(oshiraseDt, attachedFilesDt);
 
-                    this.chk_DelFlg.Style.Add("display", "");
+                    chk_DelFlg.Style.Add("display", "");
                     UpdFlg = true;
-                    StrId = id;
+                    cdTuti = id;
                 }
+                // 新規画面
                 else
                 {
-                    //新規登録
-                    this.chk_DelFlg.Style.Add("display", "none");
+                    // 初期状態を設定
+                    chk_DelFlg.Style.Add("display", "none");
                     lblHeader.Text = CommonConstants.GamenHeaderInfo.HOME_SHINKI;
                     UpdFlg = false;
+                    cdTuti = "";
+
                     initHanbaiten(null, riyoMasterDt);
-                    //通知期間Fromの設定
-                    this.txt_TutiFrom_Hiduke.Text = DateTime.Today.AddDays(1).ToString("yyyy/MM/dd");
-                    //通知期間Toの設定
-                    this.txt_TutiTo_Hiduke.Text = DateTime.Today.AddDays(91).ToString("yyyy/MM/dd");
+
+                    txt_TutiFrom_Hiduke.Text = DateTime.Today.AddDays(1).ToString("yyyy/MM/dd");
+                    txt_TutiTo_Hiduke.Text = DateTime.Today.AddDays(91).ToString("yyyy/MM/dd");
                 }
             }
         }
 
-        /// <summary>UniqueID
-        /// 更新時の画面初期処理
+        /// <summary>
+        /// 更新時の初期表示内容
+        /// ・分類
+        /// ・件名
+        /// ・内容
+        /// ・通知期間
+        /// ・添付ファイル
+        /// ・削除フラグ
         /// </summary>
         private void init(DataTable oshiraseDt, DataTable attachedFilesDt)
         {
-            //分類の設定
+            // 分類の選択状態を設定
             var kb = (oshiraseDt.Rows[0]["KB_TUTIBUN"]?.ToString() ?? "").Trim();
-
             var item = ddl_Bunrui.Items
                 .Cast<ListItem>()
                 .FirstOrDefault(x => (x.Value ?? "").Trim() == kb);
-
             if (item != null)
             {
                 ddl_Bunrui.ClearSelection();
                 item.Selected = true;
             }
+
             //件名の設定
             String strTitle = oshiraseDt.Rows[0]["MJ_TUTITLE"].ToString();
-            this.txt_Title.Text = strTitle.Replace("<br />", "\r\n");
-            // 内容
+            this.txt_Title.Text = NormalizeTitle(strTitle);
+            // 内容を設定
             String strTsutiMessage = oshiraseDt.Rows[0]["MJ_TUTIMESSAGE"].ToString();
-            this.txt_Message.Text = strTsutiMessage.Replace("<br />", "\r\n");
+            this.txt_Message.Text = strTsutiMessage;
             //通知期間Fromの設定
             String strTsutiFrom = oshiraseDt.Rows[0]["DD_TUTIFROM"].ToString();
             String[] arr_TsutiFrom = strTsutiFrom.Split(' ');
@@ -145,9 +163,8 @@ namespace OmotenashiPortalSite.WebUI
             String strTsutiTo = oshiraseDt.Rows[0]["DD_TUTITO"].ToString();
             String[] arr_TsutiTo = strTsutiTo.Split(' ');
             this.txt_TutiTo_Hiduke.Text = arr_TsutiTo[BL_SC9P10401.TUTIKikanDate.HIDUKE];
-            //添付ファイル名
+            //添付ファイル一覧を設定
             rptFiles.DataSource = attachedFilesDt;
-            attachedFiles = attachedFilesDt;
             rptFiles.DataBind();
             //削除フラグの設定
             if (oshiraseDt.Rows[0]["MJ_DELFLG"].ToString() == CommonConstants.FLG.OFF)
@@ -158,90 +175,68 @@ namespace OmotenashiPortalSite.WebUI
             {
                 this.chk_DelFlg.Checked = true;
             }
-            lblHeader.Text = CommonConstants.GamenHeaderInfo.HOME_HENSYU;
         }
 
-        /// <summary>UniqueID
-        /// 販売店リストの画面初期処理
+        /// <summary>
+        /// 販売店一覧の初期表示処理
+        /// ・販売店一覧をバインド
+        /// ・更新時は対象販売店をチェック状態にする
         /// </summary>
         private void initHanbaiten(DataTable oshiraseDt, DataTable riyoMasterDt)
         {
-            if (riyoMasterDt == null) riyoMasterDt = new DataTable();
-
-            var checkedSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (oshiraseDt != null && oshiraseDt.Rows.Count > 0)
+            // 新規
+            if (riyoMasterDt == null)
             {
-                var s = (oshiraseDt.Rows[0]["MJ_TAISHOHANBAITEN"]?.ToString() ?? "");
-                foreach (var x in s.Split(',')) { var c = x.Trim(); if (c.Length > 0) checkedSet.Add(c); }
+                riyoMasterDt = new DataTable();
             }
 
-            if (!riyoMasterDt.Columns.Contains("IsChecked"))
-                riyoMasterDt.Columns.Add("IsChecked", typeof(bool));
+            var checkedSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+            // 更新：対象販売店コードをHashSetへ格納
+            if (oshiraseDt != null && oshiraseDt.Rows.Count > 0)
+            {
+                var taisyoHanbaitenAll = (oshiraseDt.Rows[0]["MJ_TAISHOHANBAITEN"]?.ToString() ?? "");
+                foreach (var x in taisyoHanbaitenAll.Split(','))
+                {
+                    var taisyoHanbaiten = x.Trim();
+                    if (taisyoHanbaiten.Length > 0)
+                    {
+                        checkedSet.Add(taisyoHanbaiten);
+                    }
+                }
+            }
+            // 画面表示用のチェック列を追加する
+            if (!riyoMasterDt.Columns.Contains("IsChecked"))
+            {
+                riyoMasterDt.Columns.Add("IsChecked", typeof(bool));
+            }
+            // 販売店ごとにチェック有無を設定
             foreach (DataRow row in riyoMasterDt.Rows)
             {
                 var cd = (row["CD_HANBAITEN"]?.ToString() ?? "").Trim();
                 row["IsChecked"] = checkedSet.Contains(cd);
             }
-
+            // 一覧表示
             rptHanbaiten.DataSource = riyoMasterDt;
             rptHanbaiten.DataBind();
-
-        }
-
-        private List<HttpPostedFile> GetPostedTempFiles()
-        {
-            var list = new List<HttpPostedFile>();
-
-            for (int i = 0; i < Request.Files.Count; i++)
-            {
-                var key = Request.Files.AllKeys[i] ?? "";
-                var f = Request.Files[i];
-
-                if (f == null || f.ContentLength == 0) continue;
-                if (!key.StartsWith("TempFile", StringComparison.OrdinalIgnoreCase)) continue;
-
-                list.Add(f);
-            }
-
-            return list;
         }
 
         /// <summary>
-        /// 確認ボタンクリックイベント
+        /// 登録ボタン押下処理
+        /// ・入力内容チェック
+        /// ・画面入力値をDTOへ変換
+        /// ・新規/更新の保存処理呼び出し
+        /// ・保存完了後は最新情報を再取得して再表示
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void btnConf_Click(object sender, EventArgs e)
         {
-            List<(string cdLog,string fileName)>　updateFiles = new List<(string cdLog,string fileName)>();
-            var sFile = attachedFiles;
-            foreach (RepeaterItem file in rptFiles.Items)
-            {
-                // HiddenFieldをFindControlで取得
-                HiddenField hfUserId = (HiddenField)file.FindControl("hidCdLog");
-
-                // 最新ファイルを取得
-                HttpPostedFile uploadedFile = Request.Files["TempFile" + file.ItemIndex];
-                if ((uploadedFile != null && uploadedFile.ContentLength > 0) && (hfUserId != null))
-                {
-                    string fileName = System.IO.Path.GetFileName(uploadedFile.FileName);
-                    string userId = hfUserId.Value;
-                    string cdLog = sFile.Rows[file.ItemIndex]["MJ_TENPFILE"].ToString();
-                    String FileName = Path.GetFileName(cdLog);
-
-                    if (!fileName.Equals(FileName))
-                    {
-                        updateFiles.Add((userId, fileName));
-                    }
-                }
-            }
-
             // メッセージ初期化
             lblMessage.Text = "";
             ApplyInputErrors(null);
 
-            // 1：入力内容チェック
+            // 入力内容チェック
             var validation = ValidateInputs();
             if (validation.HasError)
             {
@@ -249,45 +244,67 @@ namespace OmotenashiPortalSite.WebUI
                 return;
             }
 
-            // 2： TVWL701をUPDATE/INSERT
+            // 画面入力値を格納
+            var input = new NoticeEditInput();
             var bl = new BL_SC9P10401(new Common.BaseBizLogic());
-            var now = DateTime.Now;
+            input.IsUpdate = UpdFlg;
+            input.NoticeId = cdTuti;
+            input.Bunrui = ddl_Bunrui.SelectedValue;
+            input.Title = NormalizeTitle(txt_Title.Text);
+            input.Message = txt_Message.Text ?? "";
+            input.TutiFrom = txt_TutiFrom_Hiduke.Text;
+            input.TutiTo = txt_TutiTo_Hiduke.Text;
+            input.DeleteFlag = chk_DelFlg.Checked;
+            input.UpdateUser = FUNC_USER;
+            input.UpdateApp = FUNC_ID;
+            input.TargetHanbaiten = GetSelectedHanbaiten();
+            input.Files = CollectUploadedFiles();
+            // DBへ登録
+            SaveResult result = bl.SaveNotice(input, GetNoticeBaseFolder(Server));
 
-            var p701 = Upsert701(bl, now);
-            if (p701 == null)
+            // 保存失敗時：メッセージ表示して終了
+            if (!result.Success)
             {
-                lblMessage.Text = CommonConstants.Message.MSG_005;
+                lblMessage.Text = result.Message;
                 return;
             }
 
-            // 3： TVWL706をUPDATE/INSERT
-            var ok706 = Upsert706AndSaveFiles(bl, p701.CD_TUTI, now, updateFiles);
-            if (!ok706)
-            {
-                // Upsert706AndSaveFiles内で lblMessage をセットしているなら return だけでもOK
-                if (string.IsNullOrEmpty(lblMessage.Text))
-                    lblMessage.Text = CommonConstants.Message.MSG_010;
-                return;
-            }
+            // 保存成功時：メッセージを表示
+            lblMessage.Text = input.IsUpdate
+                ? CommonConstants.Message.MSG_004
+                : CommonConstants.Message.MSG_003;
 
-            lblMessage.Text = UpdFlg ? CommonConstants.Message.MSG_004 : CommonConstants.Message.MSG_003;
+            // 保存後の最新状態をDBから再取得して画面へ再反映
+            var latestOshirase = bl.GetOshiraseList(result.NoticeId);
+            var latestFiles = bl.GetAttachedFilesList(result.NoticeId);
+            var riyoMaster = bl.GetRiyoMasterList(result.NoticeId);
+            initHanbaiten(latestOshirase, riyoMaster);
+            init(latestOshirase, latestFiles);
+            UpdFlg = true;
+            cdTuti = result.NoticeId;
         }
 
         /// <summary>
-        /// 1： 入力内容チェック(確認ボタンクリックイベントから呼び出す)
+        /// 入力内容チェック
+        /// ・分類
+        /// ・件名
+        /// ・内容
+        /// ・通知期間
+        /// ・対象販売店
+        /// ・添付ファイル名重複
         /// </summary>
         private ValidationResultEx ValidateInputs()
         {
             var result = new ValidationResultEx();
 
-            // 分類
+            // 分類(未選択)
             var bunrui = (ddl_Bunrui.SelectedValue ?? "").Trim();
             if (string.IsNullOrEmpty(bunrui))
             {
                 result.Bunrui = CommonConstants.InputCheckMessage.MSG001;
             }
 
-            // 件名
+            // 件名(必須・桁数)
             var title = (txt_Title.Text ?? "");
             if (string.IsNullOrWhiteSpace(title))
             {
@@ -298,7 +315,7 @@ namespace OmotenashiPortalSite.WebUI
                 result.Title = CommonConstants.InputCheckMessage.MSG003;
             }
 
-            // 内容
+            // 内容(必須・桁数)
             var msg = (txt_Message.Text ?? "");
             if (string.IsNullOrWhiteSpace(msg))
             {
@@ -309,7 +326,7 @@ namespace OmotenashiPortalSite.WebUI
                 result.Message = CommonConstants.InputCheckMessage.MSG005;
             }
 
-            // 通知期間
+            // 通知期間(必須・不正・逆転)
             bool fromOk = true;
             bool toOk = true;
             DateTime fromDt = DateTime.MinValue;
@@ -345,24 +362,37 @@ namespace OmotenashiPortalSite.WebUI
                     + CommonConstants.InputCheckMessage.MSG010;
             }
 
-            // 販売店
-            if (!HasAnyHanbaitenChecked())
+            // 販売店(必須)
+            bool hasCheckedHanbaiten = false;
+            foreach (RepeaterItem item in rptHanbaiten.Items)
+            {
+                var chk = item.FindControl("chkRow") as CheckBox;
+                if (chk != null && chk.Checked)
+                {
+                    hasCheckedHanbaiten = true;
+                    break;
+                }
+            }
+            if (!hasCheckedHanbaiten)
             {
                 result.Hanbaiten = CommonConstants.InputCheckMessage.MSG012;
             }
 
-            // 添付ファイル名重複
+            // 添付ファイル名(重複)
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < Request.Files.Count; i++)
             {
+                // Request.Filesに入っているキー名を取得(例: "TempFile0", "TempFile1")
                 var key = Request.Files.AllKeys[i] ?? "";
+
+                // TempFile以外のinputは対象外
                 if (!key.StartsWith("TempFile", StringComparison.OrdinalIgnoreCase)) continue;
 
                 var f = Request.Files[i];
-                if (f == null || f.ContentLength == 0) continue;
-
                 var name = Path.GetFileName(f.FileName);
-                if (string.IsNullOrEmpty(name)) continue;
+
+                // 未選択は対象外
+                if (f == null || f.ContentLength == 0 || string.IsNullOrEmpty(name)) continue;
 
                 if (!seen.Add(name))
                 {
@@ -374,7 +404,9 @@ namespace OmotenashiPortalSite.WebUI
             return result;
         }
 
-
+        /// <summary>
+        /// 入力チェック結果を一括で画面へ反映する
+        /// </summary>
         private void ApplyInputErrors(ValidationResultEx result)
         {
             lblErr_Bunrui.Text = result?.Bunrui ?? "";
@@ -386,143 +418,12 @@ namespace OmotenashiPortalSite.WebUI
         }
 
         /// <summary>
-        /// 2： TVWL701をUPDATE/INSERT(確認ボタンクリックイベントから呼び出す)
+        /// 件名の改行を除去する(TextMode="SingleLine"にしてるから不要かも→確認して後で消す)
         /// </summary>
-        /// <param name="bl"></param>
-        /// <param name="now"></param>
-        private TVWL701T Upsert701(BL_SC9P10401 bl, DateTime now)
+        private string NormalizeTitle(string title)
         {
-            var param = new TVWL701T();
-
-            // CD_TUTI採番
-            if (!UpdFlg)
-            {
-                param.CD_TUTI = GetInsertTutiCd();
-                param.CD_SKSISYA = FUNC_USER;
-                param.CD_SKSIAPP = FUNC_ID;
-            }
-            else
-            {
-                param.CD_TUTI = StrId;
-            }
-
-            // 値セット
-            param.KB_TUTIBUN = ddl_Bunrui.SelectedValue;
-            param.MJ_TAISHOHANBAITEN = GetSelectedHanbaitenCsv();
-            var title = (txt_Title.Text ?? "");
-            title = title.Replace("\r\n", "").Replace("\n", "").Replace("\r", "").Replace("<br />", "");
-            param.MJ_TUTITLE = title;
-            param.MJ_TUTIMESSAGE = txt_Message.Text;
-            param.DD_TUTIFROM = txt_TutiFrom_Hiduke.Text;
-            param.DD_TUTITO = txt_TutiTo_Hiduke.Text;
-            param.MJ_DELFLG = chk_DelFlg.Checked ? CommonConstants.FLG.ON : CommonConstants.FLG.OFF;
-            param.CD_KSNSYA = FUNC_USER;
-            param.CD_KSNAPP = FUNC_ID;
-            param.DT_KOSIN = now.ToString("yyyy/MM/dd HH:mm:ss");
-
-            // INSERT/UPDATE
-            var ok = !UpdFlg ? bl.InsertTVWL701T(param) : bl.UpdateTVWL701T(param);
-            return ok ? param : null;
-        }
-
-        /// <summary>
-        /// 3： TVWL706をUPDATE/INSERT(確認ボタンクリックイベントから呼び出す)
-        /// </summary>
-        /// <param name="bl"></param>
-        /// <param name="now"></param>
-        private bool Upsert706AndSaveFiles(BL_SC9P10401 bl, string cdTuti, DateTime now,List<(string,string)> updateFiles)
-        {
-            //var cdLog = hidCdLog.Txt;
-            var postedFiles = GetPostedTempFiles();
-
-            // アップロードがない場合
-            if ((updateFiles.Count==0|| updateFiles == null)&& UpdFlg)
-            {
-                return false;
-            }
-
-
-            // 保存先フォルダ
-            var baseFolder = ResolveNoticeBaseFolder();
-            var destDir = System.IO.Path.Combine(baseFolder, cdTuti);
-            if (!Directory.Exists(destDir)) Directory.CreateDirectory(destDir);
-
-            // 既存添付ファイル
-            //var attachedDt = bl.GetAttachedFilesList(cdTuti);
-
-            //var existingByLog = attachedDt.AsEnumerable()
-            //    .ToDictionary(
-            //        r => (r["CD_LOG"]?.ToString() ?? "").Trim(),
-            //        r => (r["MJ_TENPFILE"]?.ToString() ?? "").Trim(),
-            //        StringComparer.OrdinalIgnoreCase
-            //    );
-
-            // MJ_TENPFILEをCD_LOGで昇順にする
-            //var sortedLogs = existingByLog.Keys
-            //    .Select(x => int.TryParse(x, out var n) ? n : (int?)null)
-            //    .Where(n => n.HasValue)
-            //    .Select(n => n.Value)
-            //    .OrderBy(n => n)
-            //    .ToList();
-
-            //var maxLog = sortedLogs.Count > 0 ? sortedLogs.Max() : 0;
-
-            // 1件ずつ保存　→　CD_LOG決定　→　INSERT/UPDATE
-            for (int i = 0; i < postedFiles.Count; i++)
-            {
-                var file = postedFiles[i];
-                var cdLog = updateFiles[i].Item1;
-                var mjFile = updateFiles[i].Item2;
-                var savePath = Path.Combine(destDir, mjFile);
-
-                // 保存/上書き
-                try
-                {
-                    if (File.Exists(savePath)) File.Delete(savePath);
-                    file.SaveAs(savePath);
-                }
-                catch (Exception ex)
-                {
-                    log.Error(ex);
-                    lblMessage.Text = CommonConstants.Message.MSG_011;
-                    return false;
-                }
-
-                var param = new TVWL706T();
-                param.CD_TUTI = cdTuti;
-                param.MJ_TENPFILE = $"./Documents/Notice/{cdTuti}/{mjFile}";
-                param.CD_KSNSYA = FUNC_USER;
-                param.CD_KSNAPP = FUNC_ID;
-                param.DT_KOSIN = now.ToString("yyyy/MM/dd HH:mm:ss");
-
-                bool ok;
-                if (UpdFlg)
-                {
-                    param.CD_LOG = cdLog.ToString();
-                    ok = bl.UpdateTVWL706T(param);
-                }
-                else
-                {
-                    ok = bl.InsertTVWL706T(param);
-                }
-
-                if (!ok)
-                {
-                    lblMessage.Text = CommonConstants.Message.MSG_010;
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-
-        private string ResolveNoticeBaseFolder()
-        {
-            var baseFolder = Server.MapPath("./Documents/Notice/");
-            if (baseFolder.Contains(CommonConstants.ConvTempFile.MASMEN))
-                baseFolder = baseFolder.Replace(CommonConstants.ConvTempFile.MASMEN, CommonConstants.ConvTempFile.FRONT);
-            return baseFolder;
+            title = title ?? "";
+            return title.Replace("\r\n", "").Replace("\n", "").Replace("\r", "").Replace("<br />", "");
         }
 
         /// <summary>
@@ -534,6 +435,106 @@ namespace OmotenashiPortalSite.WebUI
         {
             if (s == null) return 0;
             return System.Text.Encoding.GetEncoding("shift_jis").GetByteCount(s);
+        }
+
+        /// <summary>
+        /// 添付ファイル存在チェック(trueの場合上書き確認アラートをフロントで表示)
+        /// </summary>
+        /// <param name="strFilePath"></param>
+        /// <returns></returns>
+        [System.Web.Services.WebMethod(EnableSession = true)]
+        public static String ChkFileUpload(String strFilePath)
+        {
+            var server = System.Web.HttpContext.Current.Server;
+            string strFolder = GetNoticeBaseFolder(server);
+
+            String fileName = Path.GetFileName(strFilePath);
+            if (!Directory.Exists(strFolder))
+            {
+                return "false";
+            }
+
+            string fullPath = Path.Combine(strFolder, fileName);
+
+            return File.Exists(fullPath) ? "true" : "false";
+        }
+
+        /// <summary>
+        /// 添付ファイルの保存先物理パスを取得する
+        /// </summary>
+        private static string GetNoticeBaseFolder(HttpServerUtility server)
+        {
+            var folder = server.MapPath("./Documents/Notice/");
+            //サーバー上の確認フォルダをフロント画面に変更
+            if (folder.Contains(CommonConstants.ConvTempFile.MASMEN))
+            {
+                //格納先ディレクトリパスに「masterMaintenance」が存在した時は「website」に変換する
+                folder = folder.Replace(CommonConstants.ConvTempFile.MASMEN, CommonConstants.ConvTempFile.FRONT);
+            }
+            return folder;
+        }
+
+        /// <summary>
+        /// 画面上で選択された添付ファイルを収集し返却する
+        /// </summary>
+        /// <returns></returns>
+        private List<NoticeFileInput> CollectUploadedFiles()
+        {
+            var list = new List<NoticeFileInput>();
+
+            // 既存添付行分ループ
+            for (int i = 0; i < rptFiles.Items.Count; i++)
+            {
+                var postedFile = Request.Files["TempFile" + i];
+                if (postedFile == null || postedFile.ContentLength == 0) continue;
+
+                // i行に埋め込んでいるCD_LOGを取得し設定
+                var item = rptFiles.Items[i];
+                var hidCdLog = item.FindControl("hidCdLog") as HiddenField;
+
+                //リストに追加
+                list.Add(new NoticeFileInput
+                {
+                    // 既存レコードの識別子
+                    CdLog = hidCdLog != null ? (hidCdLog.Value ?? "").Trim() : "",
+                    FileName = Path.GetFileName(postedFile.FileName),
+                    Content = ReadAllBytes(postedFile),
+                    IsExistingRow = true
+                });
+            }
+
+            // 新規添付行分ループ
+            for (int i = rptFiles.Items.Count; ; i++)
+            {
+                // i番目のfile inputに対応するアップロードファイルを取得
+                var postedFile = Request.Files["TempFile" + i];
+                if (postedFile == null) break;
+                if (postedFile.ContentLength == 0) continue;
+
+                //リストに追加
+                list.Add(new NoticeFileInput
+                {
+                    // 新規行のCD_LOGは空で設定
+                    CdLog = "",
+                    FileName = Path.GetFileName(postedFile.FileName),
+                    Content = ReadAllBytes(postedFile),
+                    IsExistingRow = false
+                });
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// HttpPostedFileをbyte配列へ読み込む
+        /// BL層へ渡すために画面側でファイル内容をメモリへ展開する
+        /// </summary>
+        private byte[] ReadAllBytes(HttpPostedFile postedFile)
+        {
+            using (var ms = new MemoryStream())
+            {
+                postedFile.InputStream.CopyTo(ms);
+                return ms.ToArray();
+            }
         }
 
         /// <summary>
@@ -553,74 +554,10 @@ namespace OmotenashiPortalSite.WebUI
         }
 
         /// <summary>
-        /// 対象販売店チェック有無チェック
-        /// </summary>
-        /// <param name="dt"></param>
-        /// <returns></returns>
-        private bool HasAnyHanbaitenChecked()
-        {
-            foreach (RepeaterItem item in rptHanbaiten.Items)
-            {
-                var chk = item.FindControl("chkRow") as CheckBox;
-                if (chk != null && chk.Checked) return true;
-            }
-            return false;
-        }
-
-
-        /// <summary>
-        /// ファイルアップロードチェック
-        /// </summary>
-        /// <param name="strFilePath"></param>
-        /// <returns></returns>
-        [System.Web.Services.WebMethod(EnableSession = true)]
-        public static String ChkFileUpload(String strFilePath)
-        {
-            string strFolder;
-
-            strFolder = System.Web.HttpContext.Current.Server.MapPath("./Documents/Notice/");
-            if (strFolder.Contains(CommonConstants.ConvTempFile.MASMEN) == true)
-            {
-                strFolder = strFolder.Replace(CommonConstants.ConvTempFile.MASMEN, CommonConstants.ConvTempFile.FRONT);
-            }
-            String FileName = Path.GetFileName(strFilePath);
-            if (!Directory.Exists(strFolder))
-            {
-                return "false";
-            }
-
-            strFilePath = strFolder + FileName;
-
-            if (File.Exists(strFilePath))
-            {
-                return "true";
-            }
-            else
-            {
-                return "false";
-            }
-        }
-
-        /// <summary>
-        /// 通知コードのMAX値+1を取得する
-        /// </summary>
-        /// <returns>通知コードMAX値+1</returns>
-        private string GetInsertTutiCd()
-        {
-            if (bl_SC9P10401 == null)
-                bl_SC9P10401 = new BL_SC9P10401(new Common.BaseBizLogic());
-
-            DataTable maxDt = bl_SC9P10401.GetMaxTutiCd();
-            string strMaxTuti = maxDt.Rows[0].ItemArray[BL_SC9P10401.MaxTutiCdKomoku.TUTI].ToString();
-            int intMaxTuti = int.Parse(strMaxTuti) + 1;
-            return intMaxTuti.ToString("000000000");
-        }
-
-        /// <summary>
         /// チェックした対象販売店コードをカンマ連結
         /// </summary>
         /// <returns>対象販売店</returns>
-        private string GetSelectedHanbaitenCsv()
+        private string GetSelectedHanbaiten()
         {
             var list = new List<string>();
 

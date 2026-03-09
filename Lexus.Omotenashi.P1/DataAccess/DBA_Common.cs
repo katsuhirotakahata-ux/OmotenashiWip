@@ -83,6 +83,19 @@ namespace OmotenashiPortalSite.DataAccess
 
         }
 
+        public Boolean DBUpdate(OracleCommand cmd)
+        {
+            try
+            {
+                cmd.ExecuteNonQuery();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                return false;
+            }
+        }
     }
 
 }

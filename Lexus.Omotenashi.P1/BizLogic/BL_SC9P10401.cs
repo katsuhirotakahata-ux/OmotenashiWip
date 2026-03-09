@@ -1,20 +1,114 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Data;
 using OmotenashiPortalSite.DataAccess;
 using OmotenashiPortalSite.Common;
-using System.Web.UI;
 using System.IO;
+using Oracle.ManagedDataAccess.Client;
 
 namespace OmotenashiPortalSite.BizLogic
 {
+    #region DTO
+    /// <summary>
+    /// 入力チェック結果保持クラス(各入力項目ごとのエラーメッセージを保持する)
+    /// </summary>
+    public class ValidationResultEx
+    {
+
+        public string Bunrui { get; set; }
+        public string Title { get; set; }
+        public string Message { get; set; }
+        public string TutiKikan { get; set; }
+        public string Hanbaiten { get; set; }
+        public string File { get; set; }
+        public bool HasError =>
+            !string.IsNullOrEmpty(Bunrui) ||
+            !string.IsNullOrEmpty(Title) ||
+            !string.IsNullOrEmpty(Message) ||
+            !string.IsNullOrEmpty(TutiKikan) ||
+            !string.IsNullOrEmpty(Hanbaiten) ||
+            !string.IsNullOrEmpty(File);
+    }
+
+    /// <summary>
+    /// 画面入力情報DTO
+    /// </summary>
+    public class NoticeEditInput
+    {
+        public bool IsUpdate { get; set; }
+        public string NoticeId { get; set; }
+
+        public string Bunrui { get; set; }
+        public string Title { get; set; }
+        public string Message { get; set; }
+        public string TutiFrom { get; set; }
+        public string TutiTo { get; set; }
+        public bool DeleteFlag { get; set; }
+
+        public string UpdateUser { get; set; }
+        public string UpdateApp { get; set; }
+
+        public string TargetHanbaiten { get; set; }
+
+        public List<NoticeFileInput> Files { get; set; }
+
+        public NoticeEditInput()
+        {
+            Files = new List<NoticeFileInput>();
+        }
+    }
+
+    /// <summary>
+    /// 添付ファイル情報DTO
+    /// </summary>
+    public class NoticeFileInput
+    {
+        public string CdLog { get; set; }
+
+        public string FileName { get; set; }
+
+        public byte[] Content { get; set; }
+
+        public bool IsExistingRow { get; set; }
+    }
+
+    /// <summary>
+    /// 保存処理結果DTO
+    /// </summary>
+    public class SaveResult
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; }
+        public string NoticeId { get; set; }
+
+        public static SaveResult Ok(string noticeId = "")
+        {
+            return new SaveResult
+            {
+                Success = true,
+                Message = "",
+                NoticeId = noticeId
+            };
+        }
+
+        public static SaveResult Fail(string message)
+        {
+            return new SaveResult
+            {
+                Success = false,
+                Message = message,
+                NoticeId = ""
+            };
+        }
+    }
+    #endregion
+
     public class BL_SC9P10401
     {
         private static Logger log = Logger.GetInstance(DateTime.Now.ToString("yyyyMMdd") + ".log");
+        private BaseBizLogic _bbl;
 
-        #region 初期処理
+        #region
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -24,150 +118,264 @@ namespace OmotenashiPortalSite.BizLogic
             _bbl = baseBiz;
         }
 
-        private BaseBizLogic _bbl;
-
         public BaseBizLogic bbl
         {
-            set { this._bbl = value; }
-            get { return this._bbl; }
-        }
-        #endregion
-
-        #region 画面処理
-        /// <summary>
-        /// お知らせ一覧を取得
-        /// </summary>
-        /// <returns>お知らせ一覧DT</returns>
-        public DataTable GetOshiraseList(String TsutiCd)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            DataTable dt = new DataTable();
-
-            dt = dba_SC9P10401.GetOshiraseData(bbl.GetConnection, TsutiCd);
-
-            return dt;
+            get { return _bbl; }
+            set { _bbl = value; }
         }
 
         /// <summary>
-        /// 添付ファイル名を取得
-        /// </summary>
-        /// <returns>お知らせ一覧DT</returns>
-        public DataTable GetAttachedFilesList(String TsutiCd)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            DataTable dt = new DataTable();
-
-            dt = dba_SC9P10401.GetAttachedFile(bbl.GetConnection, TsutiCd);
-
-            return dt;
-        }
-
-        /// <summary>
-        /// 販売店一覧を取得
-        /// </summary>
-        /// <returns>お知らせ一覧DT</returns>
-        public DataTable GetRiyoMasterList(String TsutiCd)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            DataTable dt = new DataTable();
-
-            dt = dba_SC9P10401.GetRiyoMaster(bbl.GetConnection, TsutiCd);
-
-            return dt;
-        }
-
-        /// <summary>
-        /// 通知コードの最大値を取得
-        /// </summary>
-        /// <returns>通知コードの最大値</returns>
-        public DataTable GetMaxTutiCd()
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            DataTable dt = new DataTable();
-
-            dt = dba_SC9P10401.GetMaxTutiCd(bbl.GetConnection);
-
-            return dt;
-        }
-
-        /// <summary>
-        /// 通知情報の登録
-        /// </summary>
-        /// <returns>通知情報の登録結果</returns>
-        public Boolean InsertTVWL701T(TVWL701T pTVWL701T)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            Boolean result;
-
-            result = dba_SC9P10401.InsertTVWL701T(bbl.GetConnection, pTVWL701T);
-
-            return result;
-        }
-
-        /// <summary>
-        /// 通知情報の更新
-        /// </summary>
-        /// <returns>通知情報の更新結果</returns>
-        public Boolean UpdateTVWL701T(TVWL701T pTVWL701T)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            Boolean result;
-
-            result = dba_SC9P10401.UpdateTVWL701T(bbl.GetConnection, pTVWL701T);
-
-            return result;
-        }
-
-        /// <summary>
-        /// 通知情報の登録
-        /// </summary>
-        /// <returns>通知情報の登録結果</returns>
-        public Boolean InsertTVWL706T(TVWL706T pTVWL706T)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            Boolean result;
-
-            result = dba_SC9P10401.InsertTVWL706T(bbl.GetConnection, pTVWL706T);
-
-            return result;
-        }
-
-        /// <summary>
-        /// 通知情報の更新
-        /// </summary>
-        /// <returns>通知情報の更新結果</returns>
-        public Boolean UpdateTVWL706T(TVWL706T pTVWL706T)
-        {
-            DBA_SC9P10401 dba_SC9P10401 = new DBA_SC9P10401();
-            Boolean result;
-
-            result = dba_SC9P10401.UpdateTVWL706T(bbl.GetConnection, pTVWL706T);
-
-            return result;
-        }
-
-        /// <summary>
-        /// 通知コードの最大値項目
+        /// 通知コード最大値取得結果の列位置
         /// </summary>
         public static class MaxTutiCdKomoku
         {
-            /// <summary>通知コード</summary>
             public static readonly int TUTI = 0;
-
         }
 
-        /// <summary>
-        /// 通知期間日時
-        /// </summary>
         public static class TUTIKikanDate
         {
-            /// <summary>日付</summary>
             public static readonly int HIDUKE = 0;
-
         }
         #endregion
 
+        /// <summary>
+        /// お知らせ情報取得
+        /// </summary>
+        public DataTable GetOshiraseList(string tsutiCd)
+        {
+            var dba = new DBA_SC9P10401();
+            return dba.GetOshiraseData(bbl.GetConnection, tsutiCd);
+        }
 
+        /// <summary>
+        /// 添付ファイル一覧取得
+        /// </summary>
+        public DataTable GetAttachedFilesList(string tsutiCd)
+        {
+            var dba = new DBA_SC9P10401();
+            return dba.GetAttachedFile(bbl.GetConnection, tsutiCd);
+        }
 
+        /// <summary>
+        /// 販売店一覧取得
+        /// </summary>
+        public DataTable GetRiyoMasterList(string tsutiCd)
+        {
+            var dba = new DBA_SC9P10401();
+            return dba.GetRiyoMaster(bbl.GetConnection, tsutiCd);
+        }
+
+        /// <summary>
+        /// 登録共通処理
+        /// ・新規時は通知ID採番
+        /// ・TVWL701(通知情報)
+        /// ・TVWL706(添付ファイル詳細)
+        /// </summary>
+        public SaveResult SaveNotice(NoticeEditInput input, string noticeBaseFolder)
+        {
+            var isUpdate = input.IsUpdate;
+            var now = DateTime.Now;
+            string noticeId = isUpdate ? input.NoticeId : GetNextNoticeId();
+
+            string tempDir = Path.Combine(noticeBaseFolder, "_temp", Guid.NewGuid().ToString("N"));
+            string mainDir = Path.Combine(noticeBaseFolder, noticeId);
+
+            var tempSavedFiles = new List<string>();
+            var movedFiles = new List<string>();
+
+            OracleConnection con = null;
+            OracleTransaction tran = null;
+
+            try
+            {
+                // 一時フォルダ作成
+                if (!Directory.Exists(tempDir))
+                {
+                    Directory.CreateDirectory(tempDir);
+                }
+
+                // 一時フォルダへファイル保存
+                foreach (var file in input.Files ?? new List<NoticeFileInput>())
+                {
+                    var tempPath = Path.Combine(tempDir, file.FileName);
+                    File.WriteAllBytes(tempPath, file.Content);
+                    tempSavedFiles.Add(tempPath);
+                }
+
+                // DBトランザクション開始
+                con = bbl.GetConnection;
+                con.Open();
+                tran = con.BeginTransaction();
+
+                // 通知情報保存(TVWL701T)
+                var headerResult = SaveNoticeHeader(input, noticeId, isUpdate, now, con, tran);
+                if (!headerResult.Success)
+                {
+                    tran.Rollback();
+                    return headerResult;
+                }
+
+                // 添付ファイル保存(TVWL706T)
+                var fileResult = SaveAttachedFiles(input, noticeId, now, con, tran);
+                if (!fileResult.Success)
+                {
+                    tran.Rollback();
+                    return fileResult;
+                }
+
+                // 本番フォルダへ移動
+                if (!Directory.Exists(destDir))
+                {
+                    Directory.CreateDirectory(destDir);
+                }
+                foreach (var tempPath in tempSavedFiles)
+                {
+                    var fileName = Path.GetFileName(tempPath);
+                    var destPath = Path.Combine(destDir, fileName);
+
+                    if (File.Exists(destPath))
+                    {
+                        File.Delete(destPath);
+                    }
+
+                    File.Move(tempPath, destPath);
+                    movedFiles.Add(destPath);
+                }
+
+                // 全ての登録が成功した後にDBコミット
+                tran.Commit();
+                return SaveResult.Ok(noticeId);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                // DBロールバック
+                if (tran != null) tran.Rollback();
+                
+                // 本番ファイル本体削除
+                DeleteFiles(movedFiles);
+
+                return SaveResult.Fail(CommonConstants.Message.MSG_010);
+            }
+            finally
+            {
+                // 一時フォルダ本体削除
+                if (Directory.Exists(tempDir))
+                {
+                    Directory.Delete(tempDir, true);
+                }
+                // トランザクション終了
+                if (tran != null) tran.Dispose();
+                if (con != null) con.Close();
+            }
+        }
+
+        /// <summary>
+        /// TVWL701(通知情報)の保存処理
+        /// ・エンティティ作成
+        /// ・新規登録/更新
+        /// </summary>
+        private SaveResult SaveNoticeHeader(NoticeEditInput input, string noticeId, bool isUpdate, DateTime now,  OracleConnection con, OracleTransaction tran)
+        {
+            var dba = new DBA_SC9P10401();
+
+            var entity = new TVWL701T();
+            entity.CD_TUTI = noticeId;
+            entity.KB_TUTIBUN = input.Bunrui;
+            entity.MJ_TUTITLE = input.Title;
+            entity.MJ_TAISHOHANBAITEN = input.TargetHanbaiten;
+            entity.MJ_TUTIMESSAGE = input.Message;
+            entity.DD_TUTIFROM = input.TutiFrom;
+            entity.DD_TUTITO = input.TutiTo;
+            entity.MJ_DELFLG = input.DeleteFlag ? CommonConstants.FLG.ON : CommonConstants.FLG.OFF;
+            entity.CD_KSNSYA = input.UpdateUser;
+            entity.CD_KSNAPP = input.UpdateApp;
+            entity.DT_KOSIN = now.ToString("yyyy/MM/dd HH:mm:ss");
+
+            if (!isUpdate)
+            {
+                entity.CD_SKSISYA = input.UpdateUser;
+                entity.CD_SKSIAPP = input.UpdateApp;
+            }
+
+            bool ok = isUpdate
+                ? dba.UpdateTVWL701T(con, tran, entity)
+                : dba.InsertTVWL701T(con, tran, entity);
+
+            return ok
+                ? SaveResult.Ok(noticeId)
+                : SaveResult.Fail(CommonConstants.Message.MSG_005);
+        }
+
+        /// <summary>
+        /// 添付ファイル保存処理
+        /// ・物理ファイル保存
+        /// ・706登録/更新
+        /// を行う
+        /// </summary>
+        private SaveResult SaveAttachedFiles(NoticeEditInput input, string noticeId, DateTime now, OracleConnection con, OracleTransaction tran)
+        {
+            if (input.Files == null || input.Files.Count == 0)
+            {
+                return SaveResult.Ok(noticeId);
+            }
+
+            var dba = new DBA_SC9P10401();
+
+            foreach (var file in input.Files)
+            {
+                var entity = new TVWL706T();
+                entity.CD_TUTI = noticeId;
+                entity.CD_LOG = file.CdLog;
+                entity.MJ_TENPFILE = "./Documents/Notice/" + noticeId + "/" + file.FileName;
+                entity.CD_SKSISYA = input.UpdateUser;
+                entity.CD_KSNSYA = input.UpdateUser;
+                entity.CD_SKSIAPP = input.UpdateApp;
+                entity.CD_KSNAPP = input.UpdateApp;
+                entity.DT_KOSIN = now.ToString("yyyy/MM/dd HH:mm:ss");
+
+                bool ok = dba.RegistrationTVWL706T(
+                    con,
+                    tran,
+                    entity,
+                    string.IsNullOrEmpty(file.CdLog));
+
+                if (!ok)
+                {
+                    return SaveResult.Fail(CommonConstants.Message.MSG_010);
+                }
+            }
+
+            return SaveResult.Ok(noticeId);
+        }
+
+        /// <summary>
+        /// 通知IDを採番する
+        /// </summary>
+        private string GetNextNoticeId()
+        {
+            var dba = new DBA_SC9P10401();
+            DataTable maxDt = dba.GetMaxTutiCd(bbl.GetConnection);
+
+            string strMaxTuti = maxDt.Rows[0].ItemArray[MaxTutiCdKomoku.TUTI].ToString();
+            int intMaxTuti = int.Parse(strMaxTuti) + 1;
+            return intMaxTuti.ToString("000000000");
+        }
+
+        // ファイル削除　
+        private void DeleteFiles(List<string> paths)
+        {
+            foreach (var path in paths)
+            {
+                try
+                {
+                    if (File.Exists(path))
+                    {
+                        File.Delete(path);
+                    }
+                }
+                catch { }
+            }
+        }
     }
 }

@@ -148,7 +148,7 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
                     if (!noticeUrl) {
                         noticeUrl = data.ExternalMenuInformationList[0].PotalUrl || '';
                     }
-                }
+                }   
                 SC9L00401.noticeUrl = noticeUrl;
 
                 if (displayMenuList == "1") {

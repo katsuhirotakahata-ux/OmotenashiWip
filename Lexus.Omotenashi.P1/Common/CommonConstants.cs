@@ -164,20 +164,35 @@ namespace OmotenashiPortalSite.Common
         /// </summary>
         public static class InputCheckMessage
         {
+            /// <summary>分類空白</summary>
             public static readonly string MSG001 = "分類が未選択の為、リストから対象となる分類を選択してください。";
+            /// <summary>件名空白</summary>
             public static readonly string MSG002 = "件名が空白の為、件名に入力をしてください。";
+            /// <summary>件名桁数超過</summary>
             public static readonly string MSG003 = "件名に登録出来る桁数を超えています。入力内容の見直しを実施してください。";
+            /// <summary>内容空白</summary>
             public static readonly string MSG004 = "内容が空白の為、内容に入力をしてください。";
+            /// <summary>内容桁数超過</summary>
             public static readonly string MSG005 = "内容に登録出来る桁数を超えています。入力内容の見直しを実施してください。";
+            /// <summary>開始日空白</summary>
             public static readonly string MSG006 = "通知期間の開始日付が未入力です。入力を実施してください。";
+            /// <summary>開始日不正</summary>
             public static readonly string MSG007 = "通知期間の開始日付が正しくありません。日付の修正をしてください。";
+            /// <summary>終了日空白</summary>
             public static readonly string MSG008 = "通知期間の終了日付が未入力です。入力を実施してください。";
+            /// <summary>終了日不正</summary>
             public static readonly string MSG009 = "通知期間の終了日付が正しくありません。日付の修正をしてください。";
+            /// <summary>期間逆転</summary>
             public static readonly string MSG010 = "通知期間開始日時が通知期間終了日時より未来になっています。";
+            /// <summary>添付ファイル重複</summary>
             public static readonly string MSG011 = "同じファイルは指定できません。添付ファイルを確認してください。";
+            /// <summary>販売店空白</summary>
             public static readonly string MSG012 = "販売店を選択してください。";
+            /// <summary>上書き保存確認</summary>
             public static readonly string MSG013 = "添付ファイルの上書きを行いますが、よろしいでしょうか。";
+            /// <summary>添付ファイル不正</summary>
             public static readonly string MSG014 = "指定した添付ファイルが存在しません。添付ファイルの確認をしてください。";
+            /// <summary>削除確認</summary>
             public static readonly string MSG015 = "削除のチェックがされているため、今後は登録画面での更新が出来なくなりますが、よろしいでしょうか。";
         }
 

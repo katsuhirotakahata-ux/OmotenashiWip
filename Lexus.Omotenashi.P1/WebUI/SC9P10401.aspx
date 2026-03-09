@@ -319,7 +319,6 @@
         </p>
         <div class="notice-layout">
             <div class="notice-left">
-                <!-- 既存のフォーム用 table -->
                 <table class="form-table" style="table-layout: fixed;">
                     <tbody>
                         <tr>
@@ -405,7 +404,7 @@
                     <button type="button" class="choice-button">全て選択</button>
                 </div>
                 <div class="Hanbaiten-wrap">
-                    <!-- Repeater（販売店リスト） -->
+                    <!-- 販売店リスト -->
                     <table class="Hanbaiten-table" style="table-layout: fixed;">
                         <tbody>
                             <asp:Repeater ID="rptHanbaiten" runat="server">
