@@ -33,6 +33,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public bool IsLexus { get; set; }
         // おもてなし-1004 y.abe 2019/06/04 END
+
+        /// <summary>
+        /// 未読のお知らせ件数を取得
+        /// </summary>
+        public int NoticeCount { get; set; }
     }
 
     /// <summary>
@@ -86,6 +91,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 遷移先URL(外部サイト)
         /// </summary>
         [Column("POTAL_URL")]
-        public string PotalUrl { get; set; }
+        public string PortalUrl { get; set; }
     }
 }

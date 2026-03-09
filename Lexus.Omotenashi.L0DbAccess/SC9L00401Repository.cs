@@ -120,6 +120,87 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 未読のお知らせ件数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public int GetNoticeCount(string cdKaisya, string cdSyain)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" WITH WITH701T AS (  ");
+                sql.AppendLine("     SELECT ");
+                sql.AppendLine("         CD_TUTI ");
+                sql.AppendLine("         , TAISHOHANBAITEN  ");
+                sql.AppendLine("     FROM ");
+                sql.AppendLine("         (  ");
+                sql.AppendLine("             SELECT ");
+                sql.AppendLine("                 T.CD_TUTI ");
+                sql.AppendLine("                 , TRIM(  ");
+                sql.AppendLine("                     REGEXP_SUBSTR(T.MJ_TAISHOHANBAITEN, '[^,]+', 1, LEVEL) ");
+                sql.AppendLine("                 ) AS TAISHOHANBAITEN  ");
+                sql.AppendLine("             FROM ");
+                sql.AppendLine("                 TVWL701T T  ");
+                sql.AppendLine("             WHERE ");
+                sql.AppendLine("                 T.DD_TUTIFROM <= SYSDATE  ");
+                sql.AppendLine("                 AND T.DD_TUTITO >= SYSDATE  ");
+                sql.AppendLine("                 AND T.MJ_DELFLG = '0'  ");
+                sql.AppendLine("             CONNECT BY ");
+                sql.AppendLine("                 REGEXP_SUBSTR(T.MJ_TAISHOHANBAITEN, '[^,]+', 1, LEVEL) IS NOT NULL  ");
+                sql.AppendLine("                 AND PRIOR T.CD_TUTI = T.CD_TUTI  ");
+                sql.AppendLine("                 AND PRIOR SYS_GUID() IS NOT NULL ");
+                sql.AppendLine("         )  ");
+                sql.AppendLine("     WHERE ");
+                sql.AppendLine("         TAISHOHANBAITEN = '03101' ");
+                sql.AppendLine(" )  ");
+                sql.AppendLine(" , MIDOKU AS (  ");
+                sql.AppendLine("     SELECT ");
+                sql.AppendLine("         T1.CD_TUTI  ");
+                sql.AppendLine("     FROM ");
+                sql.AppendLine("         TVWL704T T1  ");
+                sql.AppendLine("         INNER JOIN WITH701T T2  ");
+                sql.AppendLine("             ON T2.CD_TUTI = T1.CD_TUTI  ");
+                sql.AppendLine("             AND T2.TAISHOHANBAITEN = T1.CD_HANBAITEN  ");
+                sql.AppendLine("     WHERE ");
+                sql.AppendLine("         CD_HANBAITEN = '03101'  ");
+                sql.AppendLine("         AND CD_KAISYA = '01'  ");
+                sql.AppendLine("         AND CD_SYAIN = '600318'  ");
+                sql.AppendLine("         AND FL_KIDOKU = '0' ");
+                sql.AppendLine(" )  ");
+                sql.AppendLine(" , SHINKI AS (  ");
+                sql.AppendLine("     SELECT ");
+                sql.AppendLine("         T1.CD_TUTI  ");
+                sql.AppendLine("     FROM ");
+                sql.AppendLine("         WITH701T T1  ");
+                sql.AppendLine("     WHERE ");
+                sql.AppendLine("         NOT EXISTS (  ");
+                sql.AppendLine("             SELECT ");
+                sql.AppendLine("                 1  ");
+                sql.AppendLine("             FROM ");
+                sql.AppendLine("                 MIDOKU T2  ");
+                sql.AppendLine("             WHERE ");
+                sql.AppendLine("                 T2.CD_TUTI = T1.CD_TUTI ");
+                sql.AppendLine("         ) ");
+                sql.AppendLine(" )  ");
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("     (SELECT COUNT(CD_TUTI) FROM MIDOKU) + (SELECT COUNT(CD_TUTI) FROM SHINKI) AS CNT  ");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("     DUAL");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                return Convert.ToInt32(this.ExecuteScalar(command));
+            }
+        }
+
         #endregion
 
     }

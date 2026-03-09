@@ -533,6 +533,7 @@
     <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
+    <Content Include="Image\NoticeBell.png" />
     <Content Include="Image\no_image.png" />
     <Content Include="Image\OC9L00230_button.png" />
     <Content Include="Image\OC9L00230_calendar.png" />

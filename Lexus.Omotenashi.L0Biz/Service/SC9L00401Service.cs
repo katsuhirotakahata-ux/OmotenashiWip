@@ -94,6 +94,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return list;
         }
 
+        /// <summary>
+        /// 未読のお知らせ件数を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        public int GetNoticeCountService(string cdKaisya, string cdSyain)
+        {
+            return this.DbContext.SC9L00401.GetNoticeCount(cdKaisya, cdSyain);
+        }
+
         #endregion
     }
 }
