@@ -224,14 +224,14 @@ namespace OmotenashiPortalSite.BizLogic
                 }
 
                 // 本番フォルダへ移動
-                if (!Directory.Exists(destDir))
+                if (!Directory.Exists(mainDir))
                 {
-                    Directory.CreateDirectory(destDir);
+                    Directory.CreateDirectory(mainDir);
                 }
                 foreach (var tempPath in tempSavedFiles)
                 {
                     var fileName = Path.GetFileName(tempPath);
-                    var destPath = Path.Combine(destDir, fileName);
+                    var destPath = Path.Combine(mainDir, fileName);
 
                     if (File.Exists(destPath))
                     {
