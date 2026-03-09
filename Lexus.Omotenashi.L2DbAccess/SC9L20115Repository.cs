@@ -1498,7 +1498,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("                             AND PRIOR SYS_GUID() IS NOT NULL ");
                 sql.AppendLine("                     )  ");
                 sql.AppendLine("                 WHERE ");
-                sql.AppendLine("                     TAISHOHANBAITEN = '03101' ");
+                sql.AppendLine("                     TAISHOHANBAITEN = :CD_HANBAITEN ");
                 sql.AppendLine("             )  ");
                 sql.AppendLine("             , MIDOKU AS (  ");
                 sql.AppendLine("                 SELECT ");
@@ -1509,9 +1509,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("                         ON T2.CD_TUTI = T1.CD_TUTI  ");
                 sql.AppendLine("                         AND T2.TAISHOHANBAITEN = T1.CD_HANBAITEN  ");
                 sql.AppendLine("                 WHERE ");
-                sql.AppendLine("                     CD_HANBAITEN = '03101'  ");
-                sql.AppendLine("                     AND CD_KAISYA = '01'  ");
-                sql.AppendLine("                     AND CD_SYAIN = '600318' ");
+                sql.AppendLine("                     CD_HANBAITEN = :CD_HANBAITEN  ");
+                sql.AppendLine("                     AND CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("                     AND CD_SYAIN = :CD_SYAIN ");
                 sql.AppendLine("             )  ");
                 sql.AppendLine("             SELECT ");
                 sql.AppendLine("                 T1.CD_TUTI  ");
