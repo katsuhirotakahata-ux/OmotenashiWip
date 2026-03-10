@@ -60,6 +60,7 @@ namespace OmotenashiPortalSite.DataAccess
             tran = con.BeginTransaction();
             try
             {
+                cmd.BindByName = true;
                 cmd.ExecuteNonQuery();
 
                 tran.Commit();
