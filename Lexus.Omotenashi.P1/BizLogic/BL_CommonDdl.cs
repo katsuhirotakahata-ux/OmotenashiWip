@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using OmotenashiPortalSite.Common;
@@ -27,17 +28,6 @@ namespace OmotenashiPortalSite.BizLogic
             get { return this._bbl; }
         }
         #endregion
-
-        /// <summary>
-        /// 通知分類を取得する
-        /// </summary>
-        /// <returns>通知分類</returns>
-        public List<DropDownItem> GetTUTIBUN()
-        {
-            DBA_CommonDdl dbaCommonDdl = new DBA_CommonDdl();
-
-            return dbaCommonDdl.GetTUTIBUN();
-        }
 
         /// <summary>
         /// 送付先名の一覧を取得

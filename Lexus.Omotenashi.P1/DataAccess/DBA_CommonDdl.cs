@@ -12,18 +12,6 @@ namespace OmotenashiPortalSite.DataAccess
     public class DBA_CommonDdl
     {
         /// <summary>
-        /// お知らせ一覧登録画面の分類用、DropDownList作成
-        /// </summary>
-        /// <returns>DropDownList</returns>
-        public List<DropDownItem> GetTUTIBUN()
-        {
-            string[] code = { "0","1", "2", "3", "4", "5" };
-            string[] name = { "",CommonConstants.TUTIBUN_KBNMEI.SYOGAI, CommonConstants.TUTIBUN_KBNMEI.KINKU, CommonConstants.TUTIBUN_KBNMEI.SYSTEM, CommonConstants.TUTIBUN_KBNMEI.FAQ, CommonConstants.TUTIBUN_KBNMEI.OTHER };
-            
-            return GetDropDownList(code, name);
-        }
-
-        /// <summary>
         /// ファイルアップロード画面の区分用、DropDownList作成
         /// </summary>
         /// <returns>DropDownList</returns>
@@ -48,7 +36,7 @@ namespace OmotenashiPortalSite.DataAccess
             int cnt = code.Length;
             DropDownItem dropDownItem = null;
 
-            for (int index = 0; index<cnt;index++)
+            for (int index = 0; index < cnt; index++)
             {
                 dropDownItem = new DropDownItem();
                 dropDownItem.Code = code[index];

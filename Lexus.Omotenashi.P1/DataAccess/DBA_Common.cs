@@ -20,7 +20,7 @@ namespace OmotenashiPortalSite.DataAccess
         {
 
         }
-        private static Logger log = Logger.GetInstance(DateTime.Now.ToString("yyyyMMdd")+".log");
+        private static Logger log = Logger.GetInstance(DateTime.Now.ToString("yyyyMMdd") + ".log");
 
 
         /// <summary>
@@ -31,7 +31,7 @@ namespace OmotenashiPortalSite.DataAccess
         public DataTable DBSelect(OracleCommand cmd)
         {
             DataTable dtTable = new DataTable();
-           
+
             try
             {
                 // SQL文の実行
@@ -41,13 +41,13 @@ namespace OmotenashiPortalSite.DataAccess
                 // 接続解除
                 cmd.Connection.Close();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
             }
             finally
             {
-                
+
             }
             return dtTable;
         }
@@ -60,7 +60,6 @@ namespace OmotenashiPortalSite.DataAccess
             tran = con.BeginTransaction();
             try
             {
-                cmd.BindByName = true;
                 cmd.ExecuteNonQuery();
 
                 tran.Commit();
@@ -84,6 +83,19 @@ namespace OmotenashiPortalSite.DataAccess
 
         }
 
+        public Boolean DBUpdate(OracleCommand cmd)
+        {
+            try
+            {
+                cmd.ExecuteNonQuery();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                return false;
+            }
+        }
     }
 
 }

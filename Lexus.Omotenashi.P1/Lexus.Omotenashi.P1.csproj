@@ -14,11 +14,15 @@
     <RootNamespace>OmotenashiPortalSite</RootNamespace>
     <AssemblyName>OmotenashiPortalSite</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>52402</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
     <UseGlobalApplicationHostFile />
     <ApplicationInsightsResourceId />
     <TargetFrameworkProfile />
@@ -75,14 +79,17 @@
     <Content Include="css\images\ui-icons_d8e7f3_256x240.png" />
     <Content Include="css\images\ui-icons_f9bd01_256x240.png" />
     <Content Include="css\jquery-ui-1.10.4.custom.css" />
+    <Content Include="jsc\DatePicker.js" />
     <Content Include="jsc\FileUpload.js" />
     <Content Include="jsc\jquery-1.10.2.js" />
     <Content Include="jsc\jquery-1.10.2.min.js" />
     <Content Include="jsc\jquery-ui-1.10.4.custom.js" />
     <Content Include="jsc\jquery-ui-1.10.4.custom.min.js" />
     <Content Include="jsc\jquery-ui-1.12.1.js" />
+    <Content Include="jsc\SC9P10401.js" />
     <Content Include="Web.config" />
     <Content Include="WebUI\SC9P10301.aspx" />
+    <Content Include="WebUI\SC9P10401.aspx" />
     <Content Include="WebUI\SC9P10502.aspx" />
     <Content Include="WebUI\SC9P10503.aspx" />
     <Content Include="WebUI\SC9P10501.aspx" />
@@ -98,6 +105,7 @@
     <Compile Include="BizLogic\BL_CommonDdl.cs" />
     <Compile Include="BizLogic\BL_SC9P10201.cs" />
     <Compile Include="BizLogic\BL_DownloadFileList.cs" />
+    <Compile Include="BizLogic\BL_SC9P10401.cs" />
     <Compile Include="BizLogic\BL_SC9P10501.cs" />
     <Compile Include="BizLogic\BL_SC9P10101.cs" />
     <Compile Include="BizLogic\BL_SC9P10102.cs" />
@@ -105,13 +113,16 @@
     <Compile Include="Common\CommonConstants.cs" />
     <Compile Include="Common\DropDownItem.cs" />
     <Compile Include="Common\Logger.cs" />
+    <Compile Include="Common\TVWL701T.cs" />
     <Compile Include="Common\TVWL702T.cs" />
     <Compile Include="Common\TVWL703T.cs" />
     <Compile Include="Common\TVWL704T.cs" />
+    <Compile Include="Common\TVWL706T.cs" />
     <Compile Include="DataAccess\DBA_Common.cs" />
     <Compile Include="DataAccess\DBA_CommonDdl.cs" />
     <Compile Include="DataAccess\DBA_SC9P10201.cs" />
     <Compile Include="DataAccess\DBA_DownloadFileList.cs" />
+    <Compile Include="DataAccess\DBA_SC9P10401.cs" />
     <Compile Include="DataAccess\DBA_SC9P10501.cs" />
     <Compile Include="DataAccess\DBA_SC9P10101.cs">
       <SubType>ASPXCodeBehind</SubType>
@@ -128,6 +139,13 @@
     </Compile>
     <Compile Include="WebUI\SC9P10301.aspx.designer.cs">
       <DependentUpon>SC9P10301.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebUI\SC9P10401.aspx.cs">
+      <DependentUpon>SC9P10401.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebUI\SC9P10401.aspx.designer.cs">
+      <DependentUpon>SC9P10401.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebUI\SC9P10502.aspx.cs">
       <DependentUpon>SC9P10502.aspx</DependentUpon>
@@ -212,7 +230,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>52402</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52402/</IISUrl>
+          <IISUrl>https://localhost:52402/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
