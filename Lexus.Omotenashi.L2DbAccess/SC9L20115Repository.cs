@@ -1522,9 +1522,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("                     SELECT ");
                 sql.AppendLine("                         1  ");
                 sql.AppendLine("                     FROM ");
-                sql.AppendLine("                         MIDOKU T2  ");
+                sql.AppendLine("                         TVWL704T T2  ");
                 sql.AppendLine("                     WHERE ");
-                sql.AppendLine("                         T2.CD_TUTI = T1.CD_TUTI ");
+                sql.AppendLine("                         CD_HANBAITEN = :CD_HANBAITEN  ");
+                sql.AppendLine("                         AND CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("                         AND CD_SYAIN = :CD_SYAIN ");
+                sql.AppendLine("                         AND T2.CD_TUTI = T1.CD_TUTI ");
                 sql.AppendLine("                 ) ");
                 sql.AppendLine("         )  ");
                 sql.AppendLine("             THEN 1  ");
