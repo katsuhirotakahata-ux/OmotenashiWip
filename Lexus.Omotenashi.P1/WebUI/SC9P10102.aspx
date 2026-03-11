@@ -10,6 +10,7 @@
         </p>
         <div style="overflow-y: auto; overflow-x: hidden; height: 100%">
         <div style="height: 1.5em;"></div>
+        <asp:Label ID="ErrMsg" Text="" runat="server" Font-Size="12pt" style="text-align:left;padding-left:5%;padding-top:1%" />
         <asp:Label ID="Label2" runat="server" Font-Size="16px" style="white-space: pre-line;"></asp:Label>
         <div style="height: 1.5em;"></div>
         <asp:Label ID="Label3" runat="server" Font-Size="16px" Text="詳細は以下リンクより" Visible="false"></asp:Label>
@@ -23,7 +24,6 @@
                 </div>
             </ItemTemplate>
         </asp:Repeater>
-            </div>
-        <asp:Label ID="ErrMsg" Text="" runat="server" Font-Size="12pt" style="text-align:left;padding-left:5%;padding-top:1%" />
+         </div>
     </div>
 </asp:Content>

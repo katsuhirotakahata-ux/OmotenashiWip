@@ -24,6 +24,15 @@ namespace OmotenashiPortalSite.WebUI
         protected global::System.Web.UI.WebControls.Label Label1;
 
         /// <summary>
+        /// ErrMsg コントロール。
+        /// </summary>
+        /// <remarks>
+        /// 自動生成されたフィールド。
+        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label ErrMsg;
+
+        /// <summary>
         /// Label2 コントロール。
         /// </summary>
         /// <remarks>
@@ -49,14 +58,5 @@ namespace OmotenashiPortalSite.WebUI
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptTenpu;
-
-        /// <summary>
-        /// ErrMsg コントロール。
-        /// </summary>
-        /// <remarks>
-        /// 自動生成されたフィールド。
-        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label ErrMsg;
     }
 }

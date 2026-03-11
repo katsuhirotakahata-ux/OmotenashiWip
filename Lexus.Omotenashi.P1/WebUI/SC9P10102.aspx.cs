@@ -49,6 +49,7 @@ namespace OmotenashiPortalSite.WebUI
 
                 if (oshiraseDt.Rows.Count > 0)
                 {
+                    ErrMsg.Visible = false;
                     Label1.Text = oshiraseDt.Rows[0]["MJ_TUTITLE"].ToString();
                     Label2.Text = oshiraseDt.Rows[0]["MJ_TUTIMESSAGE"].ToString();
 
