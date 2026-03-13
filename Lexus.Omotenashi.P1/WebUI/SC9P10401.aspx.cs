@@ -11,7 +11,7 @@ using OmotenashiPortalSite.DataAccess;
 
 namespace OmotenashiPortalSite.WebUI
 {
-    public partial class SC9P10401 : System.Web.UI.Page
+    public partial class SC9P10401 : BasePage
     {
         #region フィールド 
         /// <summary>
