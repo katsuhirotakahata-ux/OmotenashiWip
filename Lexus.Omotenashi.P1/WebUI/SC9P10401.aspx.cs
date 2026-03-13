@@ -8,6 +8,8 @@ using System.Data;
 using OmotenashiPortalSite.Common;
 using System.IO;
 using OmotenashiPortalSite.DataAccess;
+using System.Text.RegularExpressions;
+using System.Web.UI;
 
 namespace OmotenashiPortalSite.WebUI
 {
@@ -79,6 +81,20 @@ namespace OmotenashiPortalSite.WebUI
                 // パラメータ(通知コード)
                 string id = Request.QueryString["id"];
                 bl_SC9P10401 = new BL_SC9P10401(new Common.BaseBizLogic());
+
+                // id存在チェック
+                if (!string.IsNullOrEmpty(id))
+                {
+                    DataTable oshiraseDt = bl_SC9P10401.GetOshiraseList(id);
+
+                    if (oshiraseDt == null || oshiraseDt.Rows.Count == 0)
+                    {
+                        this.ErrMsg.Text = "パラメータが設定されていません。おもてなしシステムの管理者へお問い合わせください。";
+                        noticeForm.Visible = false;
+                        Button1.Visible = false;
+                        return;
+                    }
+                }
 
                 // 分類データ取得
                 DataTable tutibunrui = bl_SC9P10401.GetTUTIBUN();
@@ -313,6 +329,10 @@ namespace OmotenashiPortalSite.WebUI
             {
                 result.Title = CommonConstants.InputCheckMessage.MSG002;
             }
+            else if (ContainsHtmlTag(title))
+            {
+                result.Title = CommonConstants.InputCheckMessage.MSG016;
+            }
             else if (GetSjisByteLen(title.Replace("\r\n", "\n")) > 40)
             {
                 result.Title = CommonConstants.InputCheckMessage.MSG003;
@@ -323,6 +343,10 @@ namespace OmotenashiPortalSite.WebUI
             if (string.IsNullOrWhiteSpace(msg))
             {
                 result.Message = CommonConstants.InputCheckMessage.MSG004;
+            }
+            else if (ContainsHtmlTag(msg))
+            {
+                result.Message = CommonConstants.InputCheckMessage.MSG016;
             }
             else if (GetSjisByteLen(msg.Replace("\r\n", "\n")) > 2000)
             {
@@ -439,10 +463,10 @@ namespace OmotenashiPortalSite.WebUI
             return result;
         }
 
-            /// <summary>
-            /// 入力チェック結果を一括で画面へ反映する
-            /// </summary>
-            private void ApplyInputErrors(ValidationResultEx result)
+        /// <summary>
+        /// 入力チェック結果を一括で画面へ反映する
+        /// </summary>
+        private void ApplyInputErrors(ValidationResultEx result)
         {
             lblErr_Bunrui.Text = result?.Bunrui ?? "";
             lblErr_Title.Text = result?.Title ?? "";
@@ -459,6 +483,17 @@ namespace OmotenashiPortalSite.WebUI
         {
             title = title ?? "";
             return title.Replace("\r\n", "").Replace("\n", "").Replace("\r", "").Replace("<br />", "");
+        }
+
+        private static bool ContainsHtmlTag(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return false;
+
+            return Regex.IsMatch(
+                text,
+                @"<\s*/?\s*[A-Za-z][A-Za-z0-9]*(\s+[^<>]*?)?\s*/?\s*>",
+                RegexOptions.Singleline
+            );
         }
 
         /// <summary>

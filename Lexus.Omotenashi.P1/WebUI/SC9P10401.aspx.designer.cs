@@ -33,6 +33,15 @@ namespace OmotenashiPortalSite.WebUI
         protected global::System.Web.UI.WebControls.Label lblHeader;
 
         /// <summary>
+        /// noticeForm コントロール。
+        /// </summary>
+        /// <remarks>
+        /// 自動生成されたフィールド。
+        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl noticeForm;
+
+        /// <summary>
         /// lbl_Bunrui_title コントロール。
         /// </summary>
         /// <remarks>
@@ -238,5 +247,14 @@ namespace OmotenashiPortalSite.WebUI
         /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button Button1;
+
+        /// <summary>
+        /// ErrMsg コントロール。
+        /// </summary>
+        /// <remarks>
+        /// 自動生成されたフィールド。
+        /// 変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label ErrMsg;
     }
 }

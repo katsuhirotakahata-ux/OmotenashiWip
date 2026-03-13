@@ -112,7 +112,6 @@ $(document)
 $(document)
     .off('click.portalModalOverlay', '#portal-modal-overlay')
     .on('click.portalModalOverlay', '#portal-modal-overlay', function (e) {
-        // 何もしない（背面に伝播させない）
         e.preventDefault();
         e.stopPropagation();
         return false;
@@ -134,8 +133,10 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
             if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
 
                 var count = parseInt(data.NoticeCount, 10) || 0;
-                if (count > 0) {
+                if (count > 0 && count < 100) {
                     $('#notice-count-badge').text(count).show();
+                } else if (count > 99) {
+                    $('#notice-count-badge').text('99+').show();
                 } else {
                     $('#notice-count-badge').text('0').hide();
                 }
@@ -146,7 +147,7 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
                     data.ExternalMenuInformationList.length > 0) {
                     noticeUrl = data.ExternalMenuInformationList[0].PortalUrl || '';
                     if (!noticeUrl) {
-                        noticeUrl = data.ExternalMenuInformationList[0].PotalUrl || '';
+                        noticeUrl = data.ExternalMenuInformationList[0].PortalUrl || '';
                     }
                 }
                 SC9L00401.noticeUrl = noticeUrl;
@@ -179,7 +180,7 @@ SC9L00401.CreateMenu = function (data) {
     if (data.ExternalMenuInformationList) {
         for (var i = 0; i < data.ExternalMenuInformationList.length; i++) {
             var item = data.ExternalMenuInformationList[i];
-            var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PotalUrl + '")>' + item.KjMnitem + '<img src="/L0/Image/Common/potal_icon.png" width="50" height="50" style="float:right;" alt=""></a></li>';
+            var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PortalUrl + '")>' + item.KjMnitem + '<img src="/L0/Image/Common/potal_icon.png" width="50" height="50" style="float:right;" alt=""></a></li>';
             $('#header-menu-list').append(html);
         }
     }

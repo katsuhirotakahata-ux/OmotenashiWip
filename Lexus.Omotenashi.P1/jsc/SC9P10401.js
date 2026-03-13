@@ -26,11 +26,11 @@ function BindZebraDatePicker() {
 //概要： 更新画面で既存添付と同名ファイルが選択されている場合、submit前に確認ダイアログを表示する
 //****************************************************************/
 const MSG01 = "添付ファイルの上書きを行いますが、よろしいでしょうか。";
+const MSG02 = "お知らせを反映しますが、よろしいでしょうか。";
 
-$(function () {
-    function hasOverwrite() {
-        var isUpdate = new URLSearchParams(location.search).get('id') != null;
-        if (!isUpdate) return false;
+function hasOverwrite() {
+    var isUpdate = new URLSearchParams(location.search).get('id') != null;
+    if (!isUpdate) return false;
 
         // 既存ファイル名一覧を作成
         var existing = Object.create(null);
@@ -39,33 +39,29 @@ $(function () {
             if (n) existing[n.toLowerCase()] = true;
         });
 
-        // 選択された新規ファイル名と既存ファイル名を比較
-        var will = false;
-        $('.fileInput').each(function () {
-            var full = (this.value || '') + '';
-            if (!full) return;
-            var name = full.split('\\').pop().split('/').pop().trim();
-            if (!name) return;
+    // 今回選択したファイル名と比較し上書きのアラートを出すか判定
+    var will = false;
+    $('.fileInput').each(function () {
+        var full = (this.value || '') + '';
+        if (!full) return;
 
-            if (existing[name.toLowerCase()]) {
-                will = true;
-                return false;
-            }
-        });
+        var name = full.split('\\').pop().split('/').pop().trim();
+        if (!name) return;
 
-        return will;
-    }
-
-    // submit時に上書き確認を行う
-    $('form').on('submit', function (e) {
-        if (hasOverwrite()) {
-            if (!confirm(MSG01)) {
-                e.preventDefault();
-                return false;
-            }
+        if (existing[name.toLowerCase()]) {
+            will = true;
+            return false;
         }
     });
-});
+
+    return will;
+}
+
+// 確認アラート
+function confirmBeforeSubmit() {
+    var message = hasOverwrite() ? MSG01 : MSG02;
+    return confirm(message);
+}
 
 //****************************************************************
 // 機能： 分類ドロップダウンのプレースホルダ表示制御

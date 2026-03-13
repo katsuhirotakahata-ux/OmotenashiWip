@@ -1,4 +1,4 @@
-﻿<%@ Page Title="お知らせ編集" Language="C#" MasterPageFile="~/WebUI/SC9P19901.Master" AutoEventWireup="true" CodeBehind="SC9P10401.aspx.cs" Inherits="OmotenashiPortalSite.WebUI.SC9P10401" %>
+﻿<%@ Page Title="お知らせ編集" Language="C#" MasterPageFile="~/WebUI/SC9P19901.Master" AutoEventWireup="true" CodeBehind="SC9P10401.aspx.cs" Inherits="OmotenashiPortalSite.WebUI.SC9P10401"  ValidateRequest="false"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
@@ -320,7 +320,7 @@
         <p style="border-bottom: groove; width: 100%; text-align: left; margin-bottom: 0px; padding-bottom: 0px; padding-left: 10px; margin-top: 20px;">
             <asp:Label ID="lblHeader" runat="server" Font-Size="20px" Text="お知らせ編集"></asp:Label>
         </p>
-        <div class="notice-layout">
+        <div class="notice-layout" runat="server" id="noticeForm">
             <div class="notice-left">
                 <table class="form-table" style="table-layout: fixed;">
                     <tbody>
@@ -335,7 +335,6 @@
                                 <asp:Label ID="lblErr_Bunrui" runat="server" CssClass="field-error" />
                             </td>
                         </tr>
-                        <tr>
                         <tr>
                             <th>
                                 <asp:Label ID="lbl_Title" runat="server" Text="件名"></asp:Label></th>
@@ -352,7 +351,6 @@
                                 <asp:Label ID="lblErr_Message" runat="server" CssClass="field-error" />
                             </td>
                         </tr>
-                        <tr>
                         <tr>
                             <th>
                                 <asp:Label ID="lbl_TempFile" runat="server" Text="添付ファイル名" Style="padding-top: 10px;"></asp:Label></th>
@@ -379,17 +377,20 @@
                             </td>
                         </tr>
                         <tr>
-                        <tr>
                             <th>
                                 <asp:Label ID="lbl_Del" runat="server" Text="削除"></asp:Label></th>
                             <td>
                                 <asp:CheckBox ID="chk_DelFlg" runat="server" Text="削除フラグ" Style="padding: 10px;" /></td>
                         </tr>
                         <tr>
-                        <tr>
                             <th>
                                 <asp:Label ID="lbl_TutiKikan" runat="server" Text="通知期間"></asp:Label></th>
                             <td>
+                                <script type="text/javascript">
+                                    var txtTutiFromId = '<%= txt_TutiFrom_Hiduke.ClientID %>';
+                                    var txtTutiToId = '<%= txt_TutiTo_Hiduke.ClientID %>';
+                                </script>
+                                <script src="Scripts/your.js" type="text/javascript"></script>
                                 <asp:TextBox ID="txt_TutiFrom_Hiduke" Width="100px" runat="server" CssClass="CalendarInput" placeHolder="yyyy/MM/dd"></asp:TextBox>
                                 <asp:Label ID="lbl_Hani" runat="server" Text="～"></asp:Label>
                                 <asp:TextBox ID="txt_TutiTo_Hiduke" Width="100px" runat="server" CssClass="CalendarInput" placeHolder="yyyy/MM/dd"></asp:TextBox>
@@ -432,7 +433,8 @@
             <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
         </div>
         <div style="height: auto; width: 1090px; text-align: center; margin-top: 10px;">
-            <asp:Button ID="Button1" runat="server" Text="登録" CssClass="btnRegister" OnClick="btnConf_Click"  UseSubmitBehavior="true" style="border: 1px solid #000000; border-radius: 2px;"/>
+            <asp:Button ID="Button1" runat="server" Text="登録" CssClass="btnRegister" OnClick="btnConf_Click" OnClientClick="if (!confirmBeforeSubmit()) return false;" UseSubmitBehavior="false" style="border: 1px solid #000000; border-radius: 2px;" />
         </div>
+        <asp:Label ID="ErrMsg" Text="" runat="server" Font-Size="12pt" style="text-align:left;padding-left:5%;padding-top:1%" />
     </div>
 </asp:Content>

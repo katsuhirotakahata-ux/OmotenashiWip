@@ -194,6 +194,8 @@ namespace OmotenashiPortalSite.Common
             public static readonly string MSG014 = "指定した添付ファイルが存在しません。添付ファイルの確認をしてください。";
             /// <summary>削除確認</summary>
             public static readonly string MSG015 = "削除のチェックがされているため、今後は登録画面での更新が出来なくなりますが、よろしいでしょうか。";
+            /// <summary>htmlタグ不正</summary>
+            public static readonly string MSG016 = "htmlタグは使用できません。入力内容の見直しを実施してください。";
         }
 
         /// <summary>
