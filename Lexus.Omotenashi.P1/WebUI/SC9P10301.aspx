@@ -39,7 +39,7 @@
                             <asp:Label ID="lbl_header_FileTitle" Text='文書名' runat="server"  Font-Size="10pt" style="text-align:center"/>
                     </HeaderTemplate>
                     <ItemTemplate>
-                        <a href="<%# DataBinder.Eval(Container.DataItem, "MJ_TENPFILE")%>">
+                        <a href="<%# DataBinder.Eval(Container.DataItem, "MJ_TENPFILE")%>"  target="_blank">
                             <asp:Label ID="lbl_fileTitle" Text='<%# DataBinder.Eval(Container.DataItem, "MJ_FILETITLE")%>' runat="server"  Font-Size="10pt" style="text-align:left;word-wrap: break-word;"/>
                         </a>
                         </ItemTemplate>
