@@ -77,7 +77,6 @@ SC9L00401.noticeUrl = '';
 
 SC9L00401.showNoticeInModal = function () {
     var url = (SC9L00401.noticeUrl || '').toString().trim();
-    console.log('[SC9L00401] showNoticeInModal url=', url);
     if (!url) return;
 
     $('#portal-iframe').attr('src', url);
