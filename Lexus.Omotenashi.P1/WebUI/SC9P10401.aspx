@@ -300,11 +300,12 @@
             height: 1px;
             opacity: 0;
         }
+
         .field-error {
-        display: block;
-        color: red;
-        margin-top: 4px;
-    }
+            display: block;
+            color: red;
+            font-size: 10pt;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -426,7 +427,7 @@
                         </tbody>
                     </table>
                 </div>
-                <asp:Label ID="lblErr_Hanbaiten" runat="server" CssClass="field-error" />
+                <asp:Label ID="lblErr_Hanbaiten" runat="server" CssClass="field-error" style="margin-top:15px;" />
             </div>
         </div>
         <div style="width: 1090px;">
