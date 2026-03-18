@@ -50,11 +50,13 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		// 取込機能ID(ふりわけくん：2)
 		const string IMPORT_FUNC_ID = "2";
 		const int FURIWAKE_RESPONSE_SUCCESS = 200;
+        const int FURIWAKE_RESPONSE_TRUNCATE_RECORD = 299;
+		const int RURIWAKE_MAX_RESPONSE = 0;
 
-		/// <summary>
-		/// オプションの重複エラーチェック
-		/// </summary>
-		public void ValidateExeOptions(BC9L09916ImportOptions options)
+        /// <summary>
+        /// オプションの重複エラーチェック
+        /// </summary>
+        public void ValidateExeOptions(BC9L09916ImportOptions options)
 		{
 			if (options == null) throw new ArgumentNullException("options");
 
@@ -289,11 +291,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			DbContext.BC9L09916Repository.deleteWorkTable(dealerCode, wkTable);
 		}
 
-		/// <summary>
-		/// 抽出SQLの取得
-		/// </summary>
-		public string getSelectSQL(string tableId, string targetTime, string kaisyaCd)
-		{
+        /// <summary>
+        /// 抽出SQLの取得
+        /// </summary>
+        public StringBuilder getSelectSQL(string tableId, string targetTime, string kaisyaCd, int loopFlg, string mjDtTarget)
+        {
 			string sqlConfig = tableId + ".SQL";
 			StringBuilder requestSql = new StringBuilder();
 
@@ -310,16 +312,18 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			requestSql.Append(" = ");
 			requestSql.Append(kaisyaCd);
 
-			if (string.IsNullOrWhiteSpace(targetTime))
+			string updateDateColumn = getupdateDateColumn(tableId);
+
+            if (string.IsNullOrWhiteSpace(targetTime))
 			{
-				return requestSql.ToString();
+                // ふりわけくん1万件対応
+                if (loopFlg != RURIWAKE_MAX_RESPONSE)
+                {
+                    requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
+                }
+                return requestSql;
 			}
-			string updateDateConfig = tableId + ".KOSIN";
-			string updateDateColumn = ConfigurationManager.AppSettings[updateDateConfig];
-			if (string.IsNullOrWhiteSpace(updateDateColumn))
-			{
-				throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_KOSIN, tableId + ": 更新日カラム未定義");
-			}
+
 			requestSql.Append(" AND ");
 			requestSql.Append(updateDateColumn);
 			requestSql.Append(" > ");
@@ -328,13 +332,19 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			requestSql.Append("' , ");
 			requestSql.Append(" 'YYYY/MM/DD HH24:MI:SS' )");
 
-			return requestSql.ToString();
+			// ふりわけくん1万件対応
+			if (loopFlg != RURIWAKE_MAX_RESPONSE)
+			{
+                requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
+			}
+
+            return requestSql;
 		}
 
 		/// <summary>
 		/// ふりわけくんAPI呼び出し
 		/// </summary>
-		public async Task<string> furiwakeApi(string selectSql, string dealerCode, HttpClient httpClient, IAppSettingsProvider settings)
+		public async Task<IC9L09914ResponseModel> furiwakeApi(string selectSql, string dealerCode, HttpClient httpClient, IAppSettingsProvider settings)
 		{
 			IC9L09914Service furiwakeService = new IC9L09914Service(settings, httpClient);
 			IC9L09914RequestModel furiwakeRequest = new IC9L09914RequestModel
@@ -345,11 +355,16 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 			IC9L09914ResponseModel furiwakeResponse = await furiwakeService.ExecuteAsync(furiwakeRequest);
 
+			if (furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_TRUNCATE_RECORD)
+			{
+				return furiwakeResponse;
+			}
+
 			if (!(furiwakeResponse.StatusCode == FURIWAKE_RESPONSE_SUCCESS))
 			{
 				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, furiwakeResponse.StatusCode + ":ふりわけくんデータ取得API失敗" + furiwakeResponse.Data);
 			}
-			return furiwakeResponse.Data;
+			return furiwakeResponse;
 		}
 
 		/// <summary>
@@ -395,107 +410,137 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			return columnNames;
 		}
 
-		public List<string> createInsertSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst ,string mjDtTarget)
+		public List<string> createMergeSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst ,string mjDtTarget, string tablePk)
 		{
-			List<string> columnNames = getColumnNames(furiwakeResData);
+            List<string> columnNames = getColumnNames(furiwakeResData);
 
-			var dateCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-			var csv = ConfigurationManager.AppSettings["DATE_COLUMN"] ?? "";
-			foreach (var s in csv.Split(new[] { ',', '、' }, StringSplitOptions.RemoveEmptyEntries))
-			{
-				var name = s.Trim();
-				if (name.Length > 0) dateCols.Add(name);
-			}
+            var dateCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var csv = ConfigurationManager.AppSettings["DATE_COLUMN"] ?? "";
+            foreach (var s in csv.Split(new[] { ',', '、' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var name = s.Trim();
+                if (name.Length > 0) dateCols.Add(name);
+            }
 
-			columnNames.Add("CD_HANBAITEN");
-			columnNames.Add("TM_JIKKOU");
-			columnNames.Add("TM_TORIKOMI");
+            columnNames.Add("CD_HANBAITEN");
+            columnNames.Add("TM_JIKKOU");
+            columnNames.Add("TM_TORIKOMI");
 
-			JArray rows = JArray.Parse(furiwakeResData);
+            JArray rows = JArray.Parse(furiwakeResData);
 
-			var insertList = new List<string>(rows.Count);
+			var pkColumns = tablePk
+				.Split(',')
+				.Select(x => x.Trim())
+				.ToList();
 
-			string colsJoined = string.Join(", ", columnNames);
+            var mergeList = new List<string>(rows.Count);
 
-			for (int r = 0; r < rows.Count; r++)
-			{
-				JObject row = (JObject)rows[r];
+            // --- SELECT句 ---
+            for (int r = 0; r < rows.Count; r++)
+            {
+                JObject row = (JObject)rows[r];
 
-				var sb = new StringBuilder();
-				sb.Append("INSERT INTO ").Append(wkTable).Append(" (").Append(colsJoined).Append(") VALUES (");
+                var sb = new StringBuilder();
+                sb.Append($"MERGE INTO {wkTable} main ");
+                sb.Append("USING (SELECT");
 
-				for (int i = 0; i < columnNames.Count; i++)
-				{
-					if (i > 0) sb.Append(", ");
-					string col = columnNames[i];
+                for (int i = 0; i < columnNames.Count; i++)
+                {
+                    if (i > 0) sb.Append(", ");
+                    string col = columnNames[i];
 
-					if (col.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
-					{
-						sb.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("'");
-						continue;
-					}
-
+                    if (col.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
+                    {
+                        sb.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("' AS CD_HANBAITEN");
+                        continue;
+                    }
+                    
 					if (col.Equals("TM_JIKKOU", StringComparison.OrdinalIgnoreCase))
-					{
-						string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-						sb.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS')");
-						continue;
-					}
+                    {
+                        string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS') AS TM_JIKKOU");
+                        continue;
+                    }
 
-					if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
-					{
-						sb.Append("TO_DATE('").Append(EscapeSqlLiteral(mjDtTarget)).Append("','YYYY-MM-DD HH24:MI:SS')");
-						continue;
-					}
+                    if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
+                    {
+                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(mjDtTarget)).Append("','YYYY-MM-DD HH24:MI:SS') AS TM_TORIKOMI");
+                        continue;
+                    }
 
-					if (row.TryGetValue(col, StringComparison.OrdinalIgnoreCase, out JToken token)
-						&& token != null && token.Type != JTokenType.Null)
-					{
-						if (dateCols.Contains(col))
-						{
-							string raw = (token.Type == JTokenType.Date)
-								? ((DateTime)token).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
-								: token.ToString();
+                    if (row.TryGetValue(col, StringComparison.OrdinalIgnoreCase, out JToken token)
+                        && token != null && token.Type != JTokenType.Null)
+                    {
+                        if (dateCols.Contains(col))
+                        {
+                            string raw = (token.Type == JTokenType.Date)
+                                ? ((DateTime)token).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                                : token.ToString();
 
-							if (string.IsNullOrWhiteSpace(raw))
-							{
-								string escaped = EscapeSqlLiteral(raw);
-								sb.Append("'").Append(escaped).Append("'");
-							}
-							else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$"))
-							{
-								sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("'");
-							}
-							else
-							{
+                            if (string.IsNullOrWhiteSpace(raw))
+                            {
+                                string escaped = EscapeSqlLiteral(raw);
+                                sb.Append("'").Append(escaped).Append("' ").Append("AS" + col);
+                            }
+                            else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$"))
+                            {
+                                sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("' ").Append("AS " + col);
+                            }
+                            else
+                            {
 								sb.Append("TO_DATE('")
 							  .Append(raw.Replace("'", "''"))
-							  .Append("','YYYY-MM-DD HH24:MI:SS')");
-							}
-						}
-						else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
-						{
-							sb.Append(token.ToString());
-						}
-						else
-						{
-							string raw = token.ToString();
-							string escaped = EscapeSqlLiteral(raw);
-							sb.Append("'").Append(escaped).Append("'");
-						}
-					}
-					else
-					{
-						sb.Append("NULL");
-					}
-				}
+							  .Append("','YYYY-MM-DD HH24:MI:SS') AS " + col);
+                            }
+                        }
+                        else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
+                        {
+                            sb.Append(token.ToString());
+                        }
+                        else
+                        {
+                            string raw = token.ToString();
+                            string escaped = EscapeSqlLiteral(raw);
+                            sb.Append("'").Append(escaped).Append("' ").Append("AS " + col);
+                        }
+                    }
+                    else
+                    {
+                        sb.Append("NULL");
+                    }
+                }
 
-				sb.Append(")");
-				insertList.Add(sb.ToString());
-			}
+                sb.Append(" FROM dual) wk ");
 
-			return insertList;
-		}
+                // --- ON句 ---
+                var onConditions = pkColumns
+                    .Select(pk => $"main.{pk} = wk.{pk}");
+
+                sb.Append("ON (" + string.Join(" AND ", onConditions) + ") ");
+
+                // --- UPDATE ---
+                var pkSet = new HashSet<string>(pkColumns, StringComparer.OrdinalIgnoreCase);
+
+                var updateCols = columnNames
+                    .Where(c => !pkSet.Contains(c))
+                    .Select(c => $"main.{c} = wk.{c} ");
+
+                sb.Append("WHEN MATCHED THEN UPDATE SET ");
+                sb.Append(string.Join(",\n", updateCols));
+
+                // --- INSERT ---
+                sb.Append("WHEN NOT MATCHED THEN INSERT ( ");
+                sb.Append(string.Join(", ", columnNames));
+                sb.Append(") ");
+                sb.Append("VALUES ( ");
+                sb.Append(string.Join(", ", columnNames.Select(c => $"wk.{c}")));
+                sb.Append(") ");
+
+                mergeList.Add(sb.ToString());
+            }
+
+            return mergeList;
+        }
 
 		private static string EscapeSqlLiteral(string value)
 		{
@@ -505,11 +550,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		/// <summary>
 		/// ワークテーブルデータ登録
 		/// </summary>
-		public void InsertWkTable(string insertListql)
+		public void MergeWkTable(string insertListql)
 		{
 			try
 			{
-				DbContext.BC9L09916Repository.insertWorkTable(insertListql);
+				DbContext.BC9L09916Repository.MergeWorkTable(insertListql);
 			}
 			catch (Exception)
 			{
@@ -655,11 +700,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 					throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_SQL_ERR, "ai21レプリカDB更新日時抽出SQL未定義");
 				}
 
-				// ふりわけAPI実行
-				string furiwakeResData = await this.furiwakeApi(selectMjDtTargetSql, dealerCode, httpClient, settings);
+                // ふりわけAPI実行
+                IC9L09914ResponseModel furiwakeResData = await this.furiwakeApi(selectMjDtTargetSql, dealerCode, httpClient, settings);
 
 				// JSON形式から抽出
-				var arr = JArray.Parse(furiwakeResData);
+				var arr = JArray.Parse(furiwakeResData.Data);
 				return arr[0]["mj_dttarget"].ToString();
 			}
 			catch(BC9L09916Exception ex) {
@@ -670,5 +715,65 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 				throw new BC9L09916Exception(Constant.EXIT_CODE.FURIWAKE_API_ERR, "ai21レプリカDB更新日時取得失敗");
 			}
 		}
-	}
+
+        private string addConditions(string mjTdTarget, string updateDateColumn)
+        {
+            StringBuilder requestSql = new StringBuilder();
+
+            requestSql.Append(" AND ");
+            requestSql.Append(updateDateColumn);
+            requestSql.Append(" <= TO_DATE('");
+            requestSql.Append(mjTdTarget);
+            requestSql.Append("', 'YYYY-MM-DD HH24:MI:SS')");
+            return requestSql.ToString();
+        }
+
+        public string addOrderbyAndOffset(string tablePk, int offset, int pageSize, string tableId)
+        {
+            StringBuilder requestSql = new StringBuilder();
+
+            string[] tokens = tablePk.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+            // CD_HANBAITENを除外
+            var orderColumns = tokens.Where(x => !x.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase));
+
+			// 更新カラム取得
+			string updateDateColumn = getupdateDateColumn(tableId);
+
+            requestSql.Append(" ORDER BY ");
+            requestSql.Append(updateDateColumn);
+            requestSql.Append(", ");
+            requestSql.Append(string.Join(",", orderColumns));
+            requestSql.Append(" OFFSET ");
+            requestSql.Append(offset);
+            requestSql.Append(" ROWS FETCH NEXT ");
+            requestSql.Append(pageSize);
+            requestSql.Append(" ROWS ONLY");
+            return requestSql.ToString();
+        }
+
+		public string getFuriwakeKunMaxValue()
+		{
+            string furiwakeKunMaxValue = ConfigurationManager.AppSettings["FURIWAKEKUN_MAX_VALUE"];
+
+            if (string.IsNullOrWhiteSpace(furiwakeKunMaxValue))
+            {
+                throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_FURIWAKEKUN_MAX_VALUE, "ふりわけくん最大取得件数情報未定義");
+            }
+
+			return furiwakeKunMaxValue;
+        }
+
+		private string getupdateDateColumn(string tableId)
+		{
+            string updateDateConfig = tableId + ".KOSIN";
+            string updateDateColumn = ConfigurationManager.AppSettings[updateDateConfig];
+            if (string.IsNullOrWhiteSpace(updateDateColumn))
+            {
+                throw new BC9L09916Exception(Constant.EXIT_CODE.NO_CONFIG_KOSIN, tableId + ": 更新日カラム未定義");
+            }
+
+			return updateDateColumn;
+        }
+    }
 }

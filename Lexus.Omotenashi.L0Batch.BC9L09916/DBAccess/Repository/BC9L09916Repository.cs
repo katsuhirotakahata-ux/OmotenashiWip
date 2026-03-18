@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.BC9L09916DBAccess.Repository
 		/// <summary>
 		/// ワークテーブルへの登録
 		/// </summary>
-		public void insertWorkTable(string insertSql)
+		public void MergeWorkTable(string insertSql)
 		{
 			try
 			{

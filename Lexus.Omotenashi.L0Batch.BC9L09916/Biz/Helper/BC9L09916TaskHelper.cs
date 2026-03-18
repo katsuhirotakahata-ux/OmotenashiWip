@@ -1,152 +1,232 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Threading.Tasks;
-using System.Threading;
-using Lexus.Omotenashi.BC9L09916Biz.Models;
+﻿using Lexus.Omotenashi.BC9L09916Biz.Models;
+using Lexus.Omotenashi.BC9L09916Biz.Service;
 using Lexus.Omotenashi.BC9L09916Common.Util;
 using Lexus.Omotenashi.BC9L09916DBAccess;
-using Lexus.Omotenashi.BC9L09916Biz.Service;
-using System.Net.Http;
-using Lexus.Omotenashi.L0Biz.Util.Interface;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L0Biz.Util.Interface;
+using Newtonsoft.Json.Linq;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.BC9L09916Biz
 {
-	public partial class BC9L09916TaskHelper
-	{
-		public static void RunPerDealerTasks(
-			List<string> targetHanbaiten,
-			BC9L09916ImportOptions options,
-			DateTime nowJst,
-			int maxTasks
-			)
-		{
-			if (targetHanbaiten == null || targetHanbaiten.Count == 0) return;
-			if (maxTasks <= 0) maxTasks = 1;
+    public partial class BC9L09916TaskHelper
+    {
 
-			SemaphoreSlim gate = new SemaphoreSlim(maxTasks, maxTasks);
-			List<Task> tasks = new List<Task>();
-			HttpClient httpClient = new HttpClient();
-			IAppSettingsProvider settings = new AppSettingsProvider();
+        // ふりわけくんAPI1万件エラーコード
+        const int FURIWAKE_RESPONSE_TRUNCATE_RECORD = 299;
 
-			for (int i = 0; i < targetHanbaiten.Count; i++)
-			{
-				string dealerCode = targetHanbaiten[i];
+        public static void RunPerDealerTasks(
+            List<string> targetHanbaiten,
+            BC9L09916ImportOptions options,
+            DateTime nowJst,
+            int maxTasks
+            )
+        {
+            if (targetHanbaiten == null || targetHanbaiten.Count == 0) return;
+            if (maxTasks <= 0) maxTasks = 1;
 
-				// 同時実行数の制御
-				gate.Wait();
+            SemaphoreSlim gate = new SemaphoreSlim(maxTasks, maxTasks);
+            List<Task> tasks = new List<Task>();
+            HttpClient httpClient = new HttpClient();
+            IAppSettingsProvider settings = new AppSettingsProvider();
 
-				Task task = Task.Run(async () =>
-				{
-					try
-					{
-						// タスクごとに独立したDbContext、ServiceContext、Serviceを作成
-						BC9L09916DbAccessContext dbContextPerTask = new BC9L09916DbAccessContext("BC9L09916");
-						BC9L09916ServiceContext serviceContextPerTask = new BC9L09916ServiceContext("BC9L09916", dbContextPerTask);
-						serviceContextPerTask.SetCdHanbaitenFunc(() => dealerCode);
+            for (int i = 0; i < targetHanbaiten.Count; i++)
+            {
+                string dealerCode = targetHanbaiten[i];
 
-						// トランザクション開始
-						serviceContextPerTask.Start();
-						try
-						{
-							BC9L09916Service servicePerTask = new BC9L09916Service(serviceContextPerTask);
+                // 同時実行数の制御
+                gate.Wait();
 
-							//会社コードの取得
-							string kaisyaCd = servicePerTask.getCdKaisya(dealerCode);
+                Task task = Task.Run(async () =>
+                {
+                    try
+                    {
+                        // タスクごとに独立したDbContext、ServiceContext、Serviceを作成
+                        BC9L09916DbAccessContext dbContextPerTask = new BC9L09916DbAccessContext("BC9L09916");
+                        BC9L09916ServiceContext serviceContextPerTask = new BC9L09916ServiceContext("BC9L09916", dbContextPerTask);
+                        serviceContextPerTask.SetCdHanbaitenFunc(() => dealerCode);
 
-							//ai21レプリカDB更新日時取得
-							string mjDtTarget = await servicePerTask.getMjDtTarget(dealerCode, httpClient, settings);
+                        // トランザクション開始
+                        serviceContextPerTask.Start();
+                        try
+                        {
+                            BC9L09916Service servicePerTask = new BC9L09916Service(serviceContextPerTask);
 
-							//取得対象テーブルの設定
-							List<string> targetTable = servicePerTask.getTargetTbl(options);
+                            //会社コードの取得
+                            string kaisyaCd = servicePerTask.getCdKaisya(dealerCode);
 
-							//取得対象分ループ
-							for (int tLoopCount = 0; tLoopCount < targetTable.Count; tLoopCount++)
-							{
-								string tableId = targetTable[tLoopCount];
+                            //ai21レプリカDB更新日時取得
+                            string mjDtTarget = await servicePerTask.getMjDtTarget(dealerCode, httpClient, settings);
 
-								// 取得対象時間の取得
-								string targetTime = servicePerTask.getTargetTime(dealerCode, tableId, options, nowJst);
+                            //取得対象テーブルの設定
+                            List<string> targetTable = servicePerTask.getTargetTbl(options);
 
-								// ワークテーブルのデータ削除
-								string wkTable = tableId + "_WK";
-								servicePerTask.deleteWkTable(wkTable, dealerCode);
+                            //取得対象分ループ
+                            for (int tLoopCount = 0; tLoopCount < targetTable.Count; tLoopCount++)
+                            {
+                                string tableId = targetTable[tLoopCount];
 
-								// 抽出SQLの取得
-								string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd);
+                                // 取得対象時間の取得
+                                string targetTime = servicePerTask.getTargetTime(dealerCode, tableId, options, nowJst);
 
-								// ふりわけくんデータ取得API実行
-								string furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
+                                // ワークテーブルのデータ削除
+                                string wkTable = tableId + "_WK";
+                                servicePerTask.deleteWkTable(wkTable, dealerCode);
 
-								// ふりわけくんのレスポンスデータが空で更新対象がない場合、取込日時だけ更新してスキップ
-								if (servicePerTask.isNoData(furiwakeResData))
-								{
-									Log.Info(string.Format("{0},{1}：取込対象データなし", dealerCode, tableId));
-									servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
-									continue;
-								}
+                                // 主キー情報の取得
+                                string tablePk = servicePerTask.getTablePk(tableId);
 
-								// SQL(INSERT)文動的生成
-								List<string> insertSqlList = servicePerTask.createInsertSqlList(wkTable, furiwakeResData, dealerCode, nowJst, mjDtTarget);
+                                // ふりわけくんデータ集約用
+                                JArray allData = new JArray();
 
-								// ワークテーブルデータ登録
-								foreach (string insertSql in insertSqlList)
-								{
-									servicePerTask.InsertWkTable(insertSql);
-								}
+                                // 抽出SQLの取得
+                                string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 0, string.Empty).ToString();
 
-								// 主キー情報の取得
-								string tablePk = servicePerTask.getTablePk(tableId);
+                                // ふりわけくんデータ取得API実行
+                                IC9L09914ResponseModel furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
 
-								// SQL(MERGE)文動的生成
-								string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, furiwakeResData, tablePk);
+                                // ふりわけくん1万1件以上処理
+                                if (furiwakeResData.StatusCode == FURIWAKE_RESPONSE_TRUNCATE_RECORD)
+                                {
+                                    // ふりわけくん最大取得件数取得
+                                    string furiwakeKunMaxValue = servicePerTask.getFuriwakeKunMaxValue();
+                                    int pageSize = int.Parse(furiwakeKunMaxValue);
 
-								// 腹持ちテーブルデータ登録
-								servicePerTask.mergeWkTable(mergeSql);
+                                    // スキップ行数
+                                    int offset = 0;
+                                    bool isGetFuriwakekun = true;
 
-								// ai21定期取込管理マスタの更新、新規追加
-								servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
-							}
-							// トランザクションコミット
-							serviceContextPerTask.Success();
-						}
-						catch (Exception)
-						{
-							// 異常→ロールバックして再スロー
-							serviceContextPerTask.Abort();
-							throw;
-						}
-						finally
-						{
-							IDisposable disposable = dbContextPerTask as IDisposable;
-							if (disposable != null) disposable.Dispose();
-						}
-					}
-					finally
-					{
-						gate.Release();
-					}
-				});
+                                    // 抽出SQLの取得
+                                    StringBuilder getSelectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 1, mjDtTarget);
 
-				tasks.Add(task);
-			}
+                                    while (isGetFuriwakekun)
+                                    {
 
-			try
-			{
-				// すべての販売店タスクの終了を待機
-				Task.WaitAll(tasks.ToArray());
-			}
-			catch (AggregateException ae)
-			{
-				AggregateException flat = ae.Flatten();
-				Exception first = flat.InnerExceptions.Count > 0 ? flat.InnerExceptions[0] : ae;
-				throw first;
-			}
-			finally
-			{
-				gate.Dispose();
-			}
-		}
-	}
+                                        int originalLength = getSelectSql.Length;
+
+                                        // 抽出SQLにOFFSETを追加する
+                                        getSelectSql.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
+
+                                        // ふりわけくんデータ取得API実行
+                                        IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
+
+                                        // ふりわけくんレスポンスデータ0件チェック
+                                        if (servicePerTask.isNoData(furiwakeApiResData.Data))
+                                        {
+                                            break;
+                                        }
+
+                                        JArray arr = JArray.Parse(furiwakeApiResData.Data);
+
+                                        if (arr.Count < pageSize)
+                                        {
+                                            isGetFuriwakekun = false;
+                                        }
+
+                                        // ふりわけくんデータを集約
+                                        foreach (var item in arr)
+                                        {
+                                            allData.Add(item);
+                                        }
+
+                                        offset += pageSize;
+
+                                        // SQL(MERGE)文動的生成
+                                        List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, furiwakeApiResData.Data, dealerCode, nowJst, mjDtTarget, tablePk);
+
+                                        // ワークテーブルデータ登録
+                                        foreach (string mergeSqlItem in mergeSqlList)
+                                        {
+                                            servicePerTask.MergeWkTable(mergeSqlItem);
+                                        }
+
+                                        // 抽出用SQLのOFFSETを削除
+                                        getSelectSql.Length = originalLength;
+                                    }
+                                }
+                                // ふりわけくん1万件以下処理
+                                else
+                                {
+                                    JArray arr = JArray.Parse(furiwakeResData.Data);
+
+                                    // ふりわけくんデータを集約
+                                    foreach (var item in arr)
+                                    {
+                                        allData.Add(item);
+                                    }
+
+                                    // ふりわけくんのレスポンスデータが空で更新対象がない場合、取込日時だけ更新してスキップ
+                                    if (allData.Count == 0)
+                                    {
+                                        Log.Info(string.Format("{0},{1}：取込対象データなし", dealerCode, tableId));
+                                        servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
+                                        continue;
+                                    }
+
+                                    // SQL(MERGE)文動的生成
+                                    List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, allData.ToString(), dealerCode, nowJst, mjDtTarget, tablePk);
+
+                                    // ワークテーブルデータ登録
+                                    foreach (string mergeSqlItem in mergeSqlList)
+                                    {
+                                        servicePerTask.MergeWkTable(mergeSqlItem);
+                                    }
+                                }
+
+                                // SQL(MERGE)文動的生成
+                                string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, allData.ToString(), tablePk);
+
+                                // 腹持ちテーブルデータ登録
+                                servicePerTask.mergeWkTable(mergeSql);
+
+                                // ai21定期取込管理マスタの更新、新規追加
+                                servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
+                            }
+                            // トランザクションコミット
+                            serviceContextPerTask.Success();
+                        }
+                        catch (Exception)
+                        {
+                            // 異常→ロールバックして再スロー
+                            serviceContextPerTask.Abort();
+                            throw;
+                        }
+                        finally
+                        {
+                            IDisposable disposable = dbContextPerTask as IDisposable;
+                            if (disposable != null) disposable.Dispose();
+                        }
+                    }
+                    finally
+                    {
+                        gate.Release();
+                    }
+                });
+
+                tasks.Add(task);
+            }
+
+            try
+            {
+                // すべての販売店タスクの終了を待機
+                Task.WaitAll(tasks.ToArray());
+            }
+            catch (AggregateException ae)
+            {
+                AggregateException flat = ae.Flatten();
+                Exception first = flat.InnerExceptions.Count > 0 ? flat.InnerExceptions[0] : ae;
+                throw first;
+            }
+            finally
+            {
+                gate.Dispose();
+            }
+        }
+    }
 }

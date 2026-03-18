@@ -27,12 +27,12 @@ namespace Lexus.Omotenashi.BC9L09916Common.Constant
             /// 引数不正エラー
             /// </summary>
             public static readonly Int32 PARAM_FORMAT_ERR =1000;
-            
+
             /// <summary>
             /// 販売店パラメータ重複エラー
             /// </summary>
             public static readonly Int32 DUP_DLR_ERR = 2001;
-            
+
             /// <summary>
             /// テーブルパラメータ重複エラー
             /// </summary>
@@ -89,6 +89,11 @@ namespace Lexus.Omotenashi.BC9L09916Common.Constant
             public static readonly Int32 NO_CONFIG_KOSIN= 3009;
 
             /// <summary>
+            /// ふりわけくん最大取得件数定義エラー
+            /// </summary>
+            public static readonly Int32 NO_CONFIG_FURIWAKEKUN_MAX_VALUE = 3010;
+
+            /// <summary>
             /// ふりわけくんAPIエラー
             /// </summary>
             public static readonly Int32 FURIWAKE_API_ERR = 4000;
@@ -104,6 +109,6 @@ namespace Lexus.Omotenashi.BC9L09916Common.Constant
             public static readonly Int32 HARAMOTI_TBL_INSERT_ERR = 6000;
         }
 
-        
+
     }
 }

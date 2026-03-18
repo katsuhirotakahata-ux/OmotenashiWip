@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 					if (result.StatusCode == StatusCodes.TruncateRecord)
 					{
-						Log.Error("結果セット行数超過");
+						Log.Info("結果セット行数超過");
 						return result;
 					}
 

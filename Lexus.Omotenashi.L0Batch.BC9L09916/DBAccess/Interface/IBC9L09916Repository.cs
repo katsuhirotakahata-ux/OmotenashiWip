@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.BC9L09916DBAccess.Interface
 		/// <summary>
 		/// ワークテーブルへの登録
 		/// </summary>
-		void insertWorkTable(string insertSql);
+		void MergeWorkTable(string insertSql);
 
 		/// <summary>
 		/// 腹持ちテーブルの更新
