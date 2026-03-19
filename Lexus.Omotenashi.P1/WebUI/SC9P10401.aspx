@@ -201,7 +201,8 @@
 
         .notice-left {
             width: 79%;
-            height: 604px;
+            min-height: 492px;
+            max-height: 604px;
             overflow-y: auto;
             overflow-x: hidden;
         }

@@ -557,6 +557,9 @@ namespace OmotenashiPortalSite.WebUI
                 var postedFile = Request.Files["TempFile" + i];
                 if (postedFile == null) continue;
 
+                var fileName = Path.GetFileName(postedFile.FileName);
+                if (string.IsNullOrEmpty(fileName)) continue;
+
                 // i行に埋め込んでいるCD_LOGを取得し設定
                 var item = rptFiles.Items[i];
                 var hidCdLog = item.FindControl("hidCdLog") as HiddenField;
@@ -578,6 +581,9 @@ namespace OmotenashiPortalSite.WebUI
                 // i番目のfile inputに対応するアップロードファイルを取得
                 var postedFile = Request.Files["TempFile" + i];
                 if (postedFile == null) break;
+
+                var fileName = Path.GetFileName(postedFile.FileName);
+                if (string.IsNullOrEmpty(fileName)) continue;
 
                 //リストに追加
                 list.Add(new NoticeFileInput
