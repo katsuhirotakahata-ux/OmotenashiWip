@@ -88,6 +88,12 @@
     <Content Include="jsc\jquery-ui-1.12.1.js" />
     <Content Include="jsc\SC9P10401.js" />
     <Content Include="Web.config" />
+    <Content Include="WebUI\images\icon_bunrui_guidance.png" />
+    <Content Include="WebUI\images\icon_bunrui_important.png" />
+    <Content Include="WebUI\images\icon_bunrui_others.png" />
+    <Content Include="WebUI\images\icon_bunrui_questionnaire.png" />
+    <Content Include="WebUI\images\icon_bunrui_systemChange.png" />
+    <Content Include="WebUI\images\icon_new_2.png" />
     <Content Include="WebUI\SC9P10301.aspx" />
     <Content Include="WebUI\SC9P10401.aspx" />
     <Content Include="WebUI\SC9P10502.aspx" />

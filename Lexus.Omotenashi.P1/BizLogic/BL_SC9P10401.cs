@@ -243,7 +243,7 @@ namespace OmotenashiPortalSite.BizLogic
                     var fileName = Path.GetFileName(tempPath);
                     var destPath = Path.Combine(mainDir, fileName);
 
-                    if (File.Exists(destPath))
+                        if (File.Exists(destPath))
                     {
                         File.Delete(destPath);
                     }
@@ -365,9 +365,14 @@ namespace OmotenashiPortalSite.BizLogic
             var dba = new DBA_SC9P10401();
             DataTable maxDt = dba.GetMaxTutiCd(bbl.GetConnection);
 
-            string strMaxTuti = maxDt.Rows[0].ItemArray[MaxTutiCdKomoku.TUTI].ToString();
-            int intMaxTuti = int.Parse(strMaxTuti) + 1;
-            return intMaxTuti.ToString("000000000");
+            int currentMax = 0;
+
+            if (maxDt != null && maxDt.Rows.Count > 0)
+            {
+                int.TryParse(maxDt.Rows[0][MaxTutiCdKomoku.TUTI].ToString(), out currentMax);
+            }
+
+            return (currentMax + 1).ToString("000000000");
         }
 
         // ファイル削除　

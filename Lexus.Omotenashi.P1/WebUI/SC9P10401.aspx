@@ -391,7 +391,6 @@
                                     var txtTutiFromId = '<%= txt_TutiFrom_Hiduke.ClientID %>';
                                     var txtTutiToId = '<%= txt_TutiTo_Hiduke.ClientID %>';
                                 </script>
-                                <script src="Scripts/your.js" type="text/javascript"></script>
                                 <asp:TextBox ID="txt_TutiFrom_Hiduke" Width="100px" runat="server" CssClass="CalendarInput" placeHolder="yyyy/MM/dd"></asp:TextBox>
                                 <asp:Label ID="lbl_Hani" runat="server" Text="～"></asp:Label>
                                 <asp:TextBox ID="txt_TutiTo_Hiduke" Width="100px" runat="server" CssClass="CalendarInput" placeHolder="yyyy/MM/dd"></asp:TextBox>

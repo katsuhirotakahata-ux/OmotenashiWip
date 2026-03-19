@@ -88,6 +88,9 @@ SC9L00401.hideNoticeModal = function () {
     $('#portal-modal').hide();
     $('#portal-modal-overlay').hide();
     $('#portal-iframe').attr('src', 'about:blank');
+    if (SC9L00401.menuPostUrl) {
+        SC9L00401.refreshNoticeCount(SC9L00401.menuPostUrl);
+    }
 };
 
 SC9L00401.bindNoticeBellClick = function () {
@@ -130,24 +133,13 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
         data: null,
         success: function (data) {
             if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
-
-                var count = parseInt(data.NoticeCount, 10) || 0;
-                if (count > 0 && count < 100) {
-                    $('#notice-count-badge').text(count).show();
-                } else if (count > 99) {
-                    $('#notice-count-badge').text('99+').show();
-                } else {
-                    $('#notice-count-badge').text('0').hide();
-                }
-                console.log('notice count =', data.NoticeCount, data);
+                SC9L00401.menuPostUrl = postUrl;
+                SC9L00401.updateNoticeCountBadge(data.NoticeCount);
 
                 var noticeUrl = '';
                 if (data.ExternalMenuInformationList &&
                     data.ExternalMenuInformationList.length > 0) {
                     noticeUrl = data.ExternalMenuInformationList[0].PortalUrl || '';
-                    if (!noticeUrl) {
-                        noticeUrl = data.ExternalMenuInformationList[0].PortalUrl || '';
-                    }
                 }
                 SC9L00401.noticeUrl = noticeUrl;
 
@@ -166,6 +158,32 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
         error: function (data) { }
     });
 }
+
+SC9L00401.refreshNoticeCount = function (postUrl) {
+    $.ajax({
+        type: 'POST',
+        url: postUrl,
+        data: null,
+        success: function (data) {
+            if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
+                SC9L00401.updateNoticeCountBadge(data.NoticeCount);
+            }
+        },
+        error: function () { }
+    });
+};
+
+SC9L00401.updateNoticeCountBadge = function (noticeCount) {
+    var count = parseInt(noticeCount, 10) || 0;
+
+    if (count > 0 && count < 100) {
+        $('#notice-count-badge').text(count).show();
+    } else if (count > 99) {
+        $('#notice-count-badge').text('99+').show();
+    } else {
+        $('#notice-count-badge').text('0').hide();
+    }
+};
 
 /**
  * 画面遷移メニューを生成する

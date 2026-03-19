@@ -420,7 +420,7 @@ namespace OmotenashiPortalSite.WebUI
 
                     // 既存行に新規ファイルか参照されているか判定
                     var postedFile = Request.Files["TempFile" + i];
-                    if (postedFile != null && postedFile.ContentLength > 0)
+                    if (postedFile != null && !string.IsNullOrEmpty(Path.GetFileName(postedFile.FileName)))
                     {
                         finalName = Path.GetFileName(postedFile.FileName);
                     }
@@ -449,7 +449,6 @@ namespace OmotenashiPortalSite.WebUI
             {
                 var postedFile = Request.Files["TempFile" + i];
                 if (postedFile == null) break;
-                if (postedFile.ContentLength == 0) continue;
 
                 var name = Path.GetFileName(postedFile.FileName);
                 if (string.IsNullOrEmpty(name)) continue;
@@ -556,7 +555,7 @@ namespace OmotenashiPortalSite.WebUI
             for (int i = 0; i < rptFiles.Items.Count; i++)
             {
                 var postedFile = Request.Files["TempFile" + i];
-                if (postedFile == null || postedFile.ContentLength == 0) continue;
+                if (postedFile == null) continue;
 
                 // i行に埋め込んでいるCD_LOGを取得し設定
                 var item = rptFiles.Items[i];
@@ -579,7 +578,6 @@ namespace OmotenashiPortalSite.WebUI
                 // i番目のfile inputに対応するアップロードファイルを取得
                 var postedFile = Request.Files["TempFile" + i];
                 if (postedFile == null) break;
-                if (postedFile.ContentLength == 0) continue;
 
                 //リストに追加
                 list.Add(new NoticeFileInput

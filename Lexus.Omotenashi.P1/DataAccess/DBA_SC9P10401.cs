@@ -145,7 +145,7 @@ namespace OmotenashiPortalSite.DataAccess
             cmd.Connection = con;
 
             // SQL Create
-            sb.Append("select MAX(CD_TUTI) CD_TUTI ");
+            sb.Append("select NVL(MAX(CD_TUTI), '0') CD_TUTI ");
             sb.Append("from TVWL701T ");
 
 
