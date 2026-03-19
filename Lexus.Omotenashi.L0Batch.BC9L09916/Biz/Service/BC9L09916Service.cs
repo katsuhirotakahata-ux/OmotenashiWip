@@ -506,7 +506,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                     }
                     else
                     {
-                        sb.Append("NULL");
+                        sb.Append("NULL AS " + col);
                     }
                 }
 
