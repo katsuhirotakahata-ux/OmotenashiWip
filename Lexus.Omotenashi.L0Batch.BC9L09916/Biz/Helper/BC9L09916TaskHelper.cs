@@ -125,6 +125,10 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // 抽出SQLにOFFSETを追加する
                                         getSelectSql.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
 
+                                        // 抽出SQLログ
+                                        Log.Info("抽出SQLログ");
+                                        Log.Info(getSelectSql);
+
                                         Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんデータ取得API実行
