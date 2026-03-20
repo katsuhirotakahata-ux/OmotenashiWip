@@ -102,8 +102,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     int offset = 0;
                                     bool isGetFuriwakekun = true;
 
+                                    Log.Info("抽出SQLStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                     // 抽出SQLの取得
                                     StringBuilder getSelectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 1, mjDtTarget);
+
+                                    Log.Info("抽出SQLEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                     while (isGetFuriwakekun)
                                     {
@@ -113,8 +117,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // 抽出SQLにOFFSETを追加する
                                         getSelectSql.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
 
+                                        Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
+
+                                        Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
@@ -137,14 +145,22 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         offset += pageSize;
 
+                                        Log.Info("SQL(MERGE)文動的生成Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                         // SQL(MERGE)文動的生成
                                         List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, furiwakeApiResData.Data, dealerCode, nowJst, mjDtTarget, tablePk);
+
+                                        Log.Info("SQL(MERGE)文動的生成End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
+                                        Log.Info("ワークテーブルデータ登録Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ワークテーブルデータ登録
                                         foreach (string mergeSqlItem in mergeSqlList)
                                         {
                                             servicePerTask.MergeWkTable(mergeSqlItem);
                                         }
+
+                                        Log.Info("ワークテーブルデータ登録End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // 抽出用SQLのOFFSETを削除
                                         getSelectSql.Length = originalLength;
