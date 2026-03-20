@@ -5,6 +5,7 @@ using Lexus.Omotenashi.BC9L09916DBAccess;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Util.Interface;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -159,9 +160,27 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         getSelectSql.Length = originalLength;
                                     }
 
-                                    // ふりわけくん重複データ削除
-                                    //distinct.Add(furiwakeKunAllData);
-                                    distinct = new JArray(furiwakeKunAllData);
+                                    // --- ふりわけくん重複データ削除 ---
+                                    var dict = new Dictionary<string, JToken>();
+
+                                    string[] tokens = tablePk.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+                                    // CD_HANBAITENを除外 + List化
+                                    var pkList = tokens
+                                        .Where(x => !x.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
+                                        .ToList();
+
+                                    foreach (var item in furiwakeKunAllData)
+                                    {
+                                        var key = JsonConvert.SerializeObject(
+                                            pkList.Select(p => item[p])
+                                        );
+
+                                        // 後のデータを優先
+                                        dict[key] = item;
+                                    }
+
+                                    distinct = new JArray(dict.Values);
                                 }
                                 // ふりわけくん1万件以下処理
                                 else
