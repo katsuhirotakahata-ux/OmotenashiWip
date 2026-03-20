@@ -480,7 +480,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                             if (string.IsNullOrWhiteSpace(raw))
                             {
                                 string escaped = EscapeSqlLiteral(raw);
-                                sb.Append("'").Append(escaped).Append("' ").Append("AS" + col);
+                                sb.Append("'").Append(escaped).Append("' ").Append("AS " + col);
                             }
                             else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$"))
                             {
@@ -495,7 +495,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                         }
                         else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
                         {
-                            sb.Append(token.ToString());
+                            sb.Append(token.ToString()).Append("AS " + col);
                         }
                         else
                         {
