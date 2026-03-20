@@ -209,6 +209,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                     // ふりわけくんデータ1件を追加(腹持ちSQLのMERGE用のカラム取得のため)
                                     colums.Add(arr.First());
+
+                                    distinct = new JArray(arr);
                                 }
 
                                 Log.Info("SQL(INSERT)文動的生成Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
