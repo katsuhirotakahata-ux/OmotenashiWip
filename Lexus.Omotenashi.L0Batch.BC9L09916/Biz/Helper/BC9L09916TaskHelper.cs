@@ -215,8 +215,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                             // トランザクションコミット
                             serviceContextPerTask.Success();
                         }
-                        catch (Exception)
+                        catch (Exception e)
                         {
+                            Log.Error("販売店単位のエラー");
+                            Log.Error(e);
+                            Log.Error(e.Message);
                             // 異常→ロールバックして再スロー
                             serviceContextPerTask.Abort();
                             throw;

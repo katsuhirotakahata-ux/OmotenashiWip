@@ -379,7 +379,6 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			{
 				var token = JToken.Parse(furiwakeResData);
 				JArray arr = token as JArray;
-				Log.Info("arrログ：", arr);
                 if (arr == null) return true;
                 Log.Info("ふりわけくんレスポンスデータ存在確認件数：" + arr.Count);
                 return arr.Count == 0;
@@ -558,9 +557,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			{
 				DbContext.BC9L09916Repository.MergeWorkTable(insertListql);
 			}
-			catch (Exception)
+			catch (Exception e)
 			{
-				throw new BC9L09916Exception(Constant.EXIT_CODE.WORK_TBL_INSERT_ERR, "ワークテーブルINSERTエラー");
+				Log.Error("ワークテーブル登録でエラー");
+				Log.Error(e);
+                Log.Error(e.Message);
+                throw new BC9L09916Exception(Constant.EXIT_CODE.WORK_TBL_INSERT_ERR, "ワークテーブルINSERTエラー");
 			}
 		}
 
