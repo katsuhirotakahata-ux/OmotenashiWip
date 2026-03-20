@@ -160,7 +160,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     }
 
                                     // ふりわけくん重複データ削除
-                                    distinct.Add(furiwakeKunAllData);
+                                    //distinct.Add(furiwakeKunAllData);
+                                    distinct = new JArray(furiwakeKunAllData);
                                 }
                                 // ふりわけくん1万件以下処理
                                 else
