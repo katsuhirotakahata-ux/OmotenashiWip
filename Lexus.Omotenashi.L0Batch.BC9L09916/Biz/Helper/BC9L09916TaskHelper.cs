@@ -119,6 +119,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
+                                        Log.Info("抽出SQLを出力");
+                                        Log.Info(getSelectSql);
+
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
 
@@ -127,6 +130,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
                                         {
+                                            Log.Info("レスポンスデータ0件");
                                             break;
                                         }
 
@@ -134,8 +138,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         if (arr.Count < pageSize)
                                         {
+                                            Log.Info("1万件未満の数：" + arr.Count);
                                             isGetFuriwakekun = false;
                                         }
+
+                                        Log.Info("ふりわけくんAPIレスポンス件数");
+                                        Log.Info(arr.Count);
 
                                         // ふりわけくんデータを集約
                                         foreach (var item in arr)
