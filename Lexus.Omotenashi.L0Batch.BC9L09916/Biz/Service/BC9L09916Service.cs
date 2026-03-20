@@ -411,8 +411,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			return columnNames;
 		}
 
-		public List<string> createMergeSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst ,string mjDtTarget, string tablePk)
-		{
+        public List<string> createInsertSqlList(string wkTable, string furiwakeResData, string dealerCode, DateTime nowJst, string mjDtTarget)
+        {
             List<string> columnNames = getColumnNames(furiwakeResData);
 
             var dateCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -429,21 +429,16 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
             JArray rows = JArray.Parse(furiwakeResData);
 
-			var pkColumns = tablePk
-				.Split(',')
-				.Select(x => x.Trim())
-				.ToList();
+            var insertList = new List<string>(rows.Count);
 
-            var mergeList = new List<string>(rows.Count);
+            string colsJoined = string.Join(", ", columnNames);
 
-            // --- SELECT句 ---
             for (int r = 0; r < rows.Count; r++)
             {
                 JObject row = (JObject)rows[r];
 
                 var sb = new StringBuilder();
-                sb.Append($"MERGE INTO {wkTable} main ");
-                sb.Append("USING (SELECT");
+                sb.Append("INSERT INTO ").Append(wkTable).Append(" (").Append(colsJoined).Append(") VALUES (");
 
                 for (int i = 0; i < columnNames.Count; i++)
                 {
@@ -452,20 +447,20 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
                     if (col.Equals("CD_HANBAITEN", StringComparison.OrdinalIgnoreCase))
                     {
-                        sb.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("' AS CD_HANBAITEN");
+                        sb.Append("'").Append(EscapeSqlLiteral(dealerCode)).Append("'");
                         continue;
                     }
-                    
-					if (col.Equals("TM_JIKKOU", StringComparison.OrdinalIgnoreCase))
+
+                    if (col.Equals("TM_JIKKOU", StringComparison.OrdinalIgnoreCase))
                     {
                         string ts = nowJst.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS') AS TM_JIKKOU");
+                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(ts)).Append("','YYYY-MM-DD HH24:MI:SS')");
                         continue;
                     }
 
                     if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
                     {
-                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(mjDtTarget)).Append("','YYYY-MM-DD HH24:MI:SS') AS TM_TORIKOMI");
+                        sb.Append("TO_DATE('").Append(EscapeSqlLiteral(mjDtTarget)).Append("','YYYY-MM-DD HH24:MI:SS')");
                         continue;
                     }
 
@@ -481,69 +476,44 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                             if (string.IsNullOrWhiteSpace(raw))
                             {
                                 string escaped = EscapeSqlLiteral(raw);
-                                sb.Append("'").Append(escaped).Append("' ").Append("AS " + col);
+                                sb.Append("'").Append(escaped).Append("'");
                             }
                             else if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{8}$"))
                             {
-                                sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("' ").Append("AS " + col);
+                                sb.Append("'").Append(EscapeSqlLiteral(raw)).Append("'");
                             }
                             else
                             {
-								sb.Append("TO_DATE('")
-							  .Append(raw.Replace("'", "''"))
-							  .Append("','YYYY-MM-DD HH24:MI:SS') AS " + col);
+                                sb.Append("TO_DATE('")
+                              .Append(raw.Replace("'", "''"))
+                              .Append("','YYYY-MM-DD HH24:MI:SS')");
                             }
                         }
                         else if (token.Type == JTokenType.Integer || token.Type == JTokenType.Float)
                         {
-                            sb.Append(token.ToString()).Append("AS " + col);
+                            sb.Append(token.ToString());
                         }
                         else
                         {
                             string raw = token.ToString();
                             string escaped = EscapeSqlLiteral(raw);
-                            sb.Append("'").Append(escaped).Append("' ").Append("AS " + col);
+                            sb.Append("'").Append(escaped).Append("'");
                         }
                     }
                     else
                     {
-                        sb.Append("NULL AS " + col);
+                        sb.Append("NULL");
                     }
                 }
 
-                sb.Append(" FROM dual) wk ");
-
-                // --- ON句 ---
-                var onConditions = pkColumns
-                    .Select(pk => $"main.{pk} = wk.{pk}");
-
-                sb.Append("ON (" + string.Join(" AND ", onConditions) + ") ");
-
-                // --- UPDATE ---
-                var pkSet = new HashSet<string>(pkColumns, StringComparer.OrdinalIgnoreCase);
-
-                var updateCols = columnNames
-                    .Where(c => !pkSet.Contains(c))
-                    .Select(c => $"main.{c} = wk.{c} ");
-
-                sb.Append("WHEN MATCHED THEN UPDATE SET ");
-                sb.Append(string.Join(",\n", updateCols));
-
-                // --- INSERT ---
-                sb.Append("WHEN NOT MATCHED THEN INSERT ( ");
-                sb.Append(string.Join(", ", columnNames));
-                sb.Append(") ");
-                sb.Append("VALUES ( ");
-                sb.Append(string.Join(", ", columnNames.Select(c => $"wk.{c}")));
-                sb.Append(") ");
-
-                mergeList.Add(sb.ToString());
+                sb.Append(")");
+                insertList.Add(sb.ToString());
             }
 
-            return mergeList;
+            return insertList;
         }
 
-		private static string EscapeSqlLiteral(string value)
+        private static string EscapeSqlLiteral(string value)
 		{
 			return value == null ? null : value.Replace("'", "''");
 		}

@@ -8,6 +8,7 @@ using Lexus.Omotenashi.L0Biz.Util.Interface;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading;
@@ -82,8 +83,11 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 // 主キー情報の取得
                                 string tablePk = servicePerTask.getTablePk(tableId);
 
-                                // ふりわけくんデータ集約用
-                                JArray allData = new JArray();
+                                // SQL(MERGE)カラム用変数
+                                JArray colums = new JArray();
+
+                                // ふりわけくんデータ重複削除用変数
+                                JArray distinct = new JArray();
 
                                 // 抽出SQLの取得
                                 string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 0, string.Empty).ToString();
@@ -102,8 +106,15 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     int offset = 0;
                                     bool isGetFuriwakekun = true;
 
+                                    Log.Info("抽出SQLStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                     // 抽出SQLの取得
                                     StringBuilder getSelectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 1, mjDtTarget);
+
+                                    Log.Info("抽出SQLEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
+                                    // ふりわけくん集約用データ
+                                    JArray furiwakeKunAllData = new JArray();
 
                                     while (isGetFuriwakekun)
                                     {
@@ -113,8 +124,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // 抽出SQLにOFFSETを追加する
                                         getSelectSql.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
 
+                                        Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
+
+                                        Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
@@ -129,58 +144,60 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                             isGetFuriwakekun = false;
                                         }
 
-                                        // ふりわけくんデータを集約
+                                        // ふりわけくんデータ集約
                                         foreach (var item in arr)
                                         {
-                                            allData.Add(item);
+                                            furiwakeKunAllData.Add(item);
                                         }
+
+                                        // ふりわけくんデータ1件を追加(腹持ちSQLのMERGE用のカラム取得のため)
+                                        colums.Add(arr.First());
 
                                         offset += pageSize;
-
-                                        // SQL(MERGE)文動的生成
-                                        List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, furiwakeApiResData.Data, dealerCode, nowJst, mjDtTarget, tablePk);
-
-                                        // ワークテーブルデータ登録
-                                        foreach (string mergeSqlItem in mergeSqlList)
-                                        {
-                                            servicePerTask.MergeWkTable(mergeSqlItem);
-                                        }
 
                                         // 抽出用SQLのOFFSETを削除
                                         getSelectSql.Length = originalLength;
                                     }
+
+                                    // ふりわけくん重複データ削除
+                                    distinct.Add(furiwakeKunAllData.Distinct());
                                 }
                                 // ふりわけくん1万件以下処理
                                 else
                                 {
                                     JArray arr = JArray.Parse(furiwakeResData.Data);
 
-                                    // ふりわけくんデータを集約
-                                    foreach (var item in arr)
-                                    {
-                                        allData.Add(item);
-                                    }
-
                                     // ふりわけくんのレスポンスデータが空で更新対象がない場合、取込日時だけ更新してスキップ
-                                    if (allData.Count == 0)
+                                    if (arr.Count == 0)
                                     {
                                         Log.Info(string.Format("{0},{1}：取込対象データなし", dealerCode, tableId));
                                         servicePerTask.updateLastImport(dealerCode, tableId, nowJst);
                                         continue;
                                     }
 
-                                    // SQL(MERGE)文動的生成
-                                    List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, allData.ToString(), dealerCode, nowJst, mjDtTarget, tablePk);
-
-                                    // ワークテーブルデータ登録
-                                    foreach (string mergeSqlItem in mergeSqlList)
-                                    {
-                                        servicePerTask.MergeWkTable(mergeSqlItem);
-                                    }
+                                    // ふりわけくんデータ1件を追加(腹持ちSQLのMERGE用のカラム取得のため)
+                                    colums.Add(arr.First());
                                 }
 
+                                Log.Info("SQL(INSERT)文動的生成Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
+                                // SQL(INSERT)文動的生成
+                                List<string> insertSqlList = servicePerTask.createInsertSqlList(wkTable, distinct.ToString(), dealerCode, nowJst, mjDtTarget);
+
+                                Log.Info("SQL(INSERT)文動的生成End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
+                                Log.Info("ワークテーブルデータ登録Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
+                                // ワークテーブルデータ登録
+                                foreach (string insertSqlItem in insertSqlList)
+                                {
+                                    servicePerTask.MergeWkTable(insertSqlItem);
+                                }
+
+                                Log.Info("ワークテーブルデータ登録End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
+
                                 // SQL(MERGE)文動的生成
-                                string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, allData.ToString(), tablePk);
+                                string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, colums.ToString(), tablePk);
 
                                 // 腹持ちテーブルデータ登録
                                 servicePerTask.mergeWkTable(mergeSql);
