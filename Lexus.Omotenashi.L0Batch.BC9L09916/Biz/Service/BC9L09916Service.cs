@@ -17,6 +17,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Newtonsoft.Json.Linq;
 using Lexus.Omotenashi.L0Biz.Util.Interface;
 using System.Net.Http;
+using Lexus.Omotenashi.BC9L09916Common.Util;
 
 namespace Lexus.Omotenashi.BC9L09916Biz
 {
@@ -378,9 +379,10 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			{
 				var token = JToken.Parse(furiwakeResData);
 				JArray arr = token as JArray;
-				if (arr == null) return true;
-
-				return arr.Count == 0;
+				Log.Info("arrログ：", arr);
+                if (arr == null) return true;
+                Log.Info("ふりわけくんレスポンスデータ存在確認件数：" + arr.Count);
+                return arr.Count == 0;
 			}
 			catch
 			{
