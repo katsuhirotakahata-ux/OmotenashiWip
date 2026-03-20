@@ -160,6 +160,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         getSelectSql.Length = originalLength;
                                     }
 
+                                    Log.Info("重複データ削除前データ件数：" + furiwakeKunAllData.Count);
+
                                     // --- ふりわけくん重複データ削除 ---
                                     var dict = new Dictionary<string, JToken>();
 
@@ -181,6 +183,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     }
 
                                     distinct = new JArray(dict.Values);
+
+                                    Log.Info("重複データ削除後データ件数：" + distinct.Count);
                                 }
                                 // ふりわけくん1万件以下処理
                                 else
