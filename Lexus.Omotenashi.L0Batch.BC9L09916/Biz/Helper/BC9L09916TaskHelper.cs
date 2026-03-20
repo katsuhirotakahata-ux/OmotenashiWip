@@ -174,9 +174,13 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                     foreach (var item in furiwakeKunAllData)
                                     {
-                                        var key = JsonConvert.SerializeObject(
-                                            pkList.Select(p => item[p])
-                                        );
+                                        var keyValues = pkList.Select(p =>
+                                            item.Children<JProperty>()
+                                                .FirstOrDefault(x => x.Name.Equals(p, StringComparison.OrdinalIgnoreCase))
+                                                ?.Value?.ToString() ?? ""
+                                        ).ToList();
+
+                                        var key = JsonConvert.SerializeObject(keyValues);
 
                                         // 後のデータを優先
                                         dict[key] = item;
