@@ -102,12 +102,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     int offset = 0;
                                     bool isGetFuriwakekun = true;
 
-                                    Log.Info("抽出SQLStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
-
                                     // 抽出SQLの取得
                                     StringBuilder getSelectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 1, mjDtTarget);
-
-                                    Log.Info("抽出SQLEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                     while (isGetFuriwakekun)
                                     {
@@ -117,20 +113,12 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // 抽出SQLにOFFSETを追加する
                                         getSelectSql.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
 
-                                        Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
-
-                                        Log.Info("抽出SQLを出力");
-                                        Log.Info(getSelectSql);
-
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
-
-                                        Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
                                         {
-                                            Log.Info("レスポンスデータ0件");
                                             break;
                                         }
 
@@ -138,12 +126,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         if (arr.Count < pageSize)
                                         {
-                                            Log.Info("1万件未満の数：" + arr.Count);
                                             isGetFuriwakekun = false;
                                         }
-
-                                        Log.Info("ふりわけくんAPIレスポンス件数");
-                                        Log.Info(arr.Count);
 
                                         // ふりわけくんデータを集約
                                         foreach (var item in arr)
@@ -153,22 +137,14 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         offset += pageSize;
 
-                                        Log.Info("SQL(MERGE)文動的生成Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
-
                                         // SQL(MERGE)文動的生成
                                         List<string> mergeSqlList = servicePerTask.createMergeSqlList(wkTable, furiwakeApiResData.Data, dealerCode, nowJst, mjDtTarget, tablePk);
-
-                                        Log.Info("SQL(MERGE)文動的生成End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
-
-                                        Log.Info("ワークテーブルデータ登録Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ワークテーブルデータ登録
                                         foreach (string mergeSqlItem in mergeSqlList)
                                         {
                                             servicePerTask.MergeWkTable(mergeSqlItem);
                                         }
-
-                                        Log.Info("ワークテーブルデータ登録End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // 抽出用SQLのOFFSETを削除
                                         getSelectSql.Length = originalLength;
@@ -217,7 +193,6 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                         }
                         catch (Exception e)
                         {
-                            Log.Error("販売店単位のエラー");
                             Log.Error(e);
                             Log.Error(e.Message);
                             // 異常→ロールバックして再スロー
