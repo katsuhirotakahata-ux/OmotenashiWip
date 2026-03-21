@@ -144,12 +144,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         // ふりわけくんデータ取得API実行(初回用SQLセット)
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql.ToString(), dealerCode, httpClient, settings);
-
                                         Log.Info("初回用SQLステータスコード：" + furiwakeApiResData.StatusCode);
                                         Log.Info("初回用SQLログ：" + selectSql.ToString());
-
                                         StringBuilder str = new StringBuilder(selectSql);
-
                                         str.Append(" AND ");
                                         str.Append("DD_SYSKOSIN ");
                                         str.Append(" <= TO_TIMESTAMP('");
@@ -158,17 +155,41 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         // ふりわけくんデータ取得API実行(ai21レプリカDBの条件追加)
                                         IC9L09914ResponseModel furiwakekun2 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
-
                                         Log.Info("ai21レプリカDBの条件追加SQLステータスコード：" + furiwakekun2.StatusCode);
                                         Log.Info("ai21レプリカDBの条件追加SQLログ" + str.ToString());
-
                                         str.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
 
                                         // ふりわけくんデータ取得API実行(orderby条件追加)
                                         IC9L09914ResponseModel furiwakekun3 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
-
                                         Log.Info("orderby条件追加SQLステータスコード：" + furiwakekun3.StatusCode);
                                         Log.Info("orderby条件追加SQLログ" + str.ToString());
+                                        Log.Info("orderby条件追加取得件数：" + new JArray(furiwakekun3.Data).Count);
+
+                                        StringBuilder str2 = new StringBuilder(selectSql);
+                                        str2.Append(" AND ");
+                                        str2.Append("DD_SYSKOSIN ");
+                                        str2.Append(" <= TO_TIMESTAMP('");
+                                        str2.Append(mjDtTarget);
+                                        str2.Append("', 'YYYY-MM-DD HH24:MI:SS')");
+                                        str2.Append(" ORDER BY CD_KAISYA, NO_SEIRI, MJ_FRAMEKAT, NO_FRAME");
+                                        // ふりわけくんデータ取得API実行(orderby条件のみ追加&更新日付なし)
+                                        IC9L09914ResponseModel furiwakekun4 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
+                                        Log.Info("orderby条件のみ追加&更新日付なし追加SQLステータスコード：" + furiwakekun4.StatusCode);
+                                        Log.Info("orderby条件のみ追加&更新日付なし追加SQLログ" + str.ToString());
+                                        Log.Info("orderby条件のみ追加&更新日付なし追加取得件数：" + new JArray(furiwakekun4.Data).Count);
+
+                                        StringBuilder str3 = new StringBuilder(selectSql);
+                                        str2.Append(" AND ");
+                                        str2.Append("DD_SYSKOSIN ");
+                                        str2.Append(" <= TO_TIMESTAMP('");
+                                        str2.Append(mjDtTarget);
+                                        str2.Append("', 'YYYY-MM-DD HH24:MI:SS')");
+                                        str2.Append(" ORDER BY DD_SYSKOSIN, CD_KAISYA, NO_SEIRI, MJ_FRAMEKAT, NO_FRAME");
+                                        // ふりわけくんデータ取得API実行(orderby条件のみ追加)
+                                        IC9L09914ResponseModel furiwakekun5 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
+                                        Log.Info("orderby条件のみ追加SQLステータスコード：" + furiwakekun5.StatusCode);
+                                        Log.Info("orderby条件のみ追加SQLログ" + str.ToString());
+                                        Log.Info("orderby条件のみ追加取得件数：" + new JArray(furiwakekun5.Data).Count);
 
                                         break;
 
