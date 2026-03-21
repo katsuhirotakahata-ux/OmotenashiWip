@@ -142,13 +142,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
 
-                                        if (furiwakeResData.StatusCode == FURIWAKE_RESPONSE_TRUNCATE_RECORD)
-                                        {
-                                            Log.Info("ループ分の中の299エラー");
-                                            break;
-                                        }
-
-                                            count++;
+                                        count++;
                                         Log.Info("カウント：" + count);
                                         Log.Info("テーブルID：" + tableId);
 
