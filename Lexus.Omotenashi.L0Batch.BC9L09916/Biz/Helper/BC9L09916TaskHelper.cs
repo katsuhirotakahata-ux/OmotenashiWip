@@ -93,6 +93,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 // 抽出SQLの取得
                                 string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 0, string.Empty).ToString();
 
+                                Log.Info("初回selectSql");
+                                Log.Info(selectSql);
+
                                 // ふりわけくんデータ取得API実行
                                 IC9L09914ResponseModel furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
 
@@ -120,6 +123,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     // ふりわけくん集約用データ
                                     JArray furiwakeKunAllData = new JArray();
 
+                                    int count = 0;
+
                                     while (isGetFuriwakekun)
                                     {
 
@@ -137,8 +142,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
 
-                                        Log.Info("ふりわけくんレスポンスデータ");
-                                        Log.Info(furiwakeApiResData.Data);
+                                        count++;
+                                        Log.Info("カウント：" + count);
+                                        Log.Info("テーブルID：" + tableId);
 
                                         Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
