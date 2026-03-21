@@ -697,7 +697,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
             requestSql.Append(" AND ");
             requestSql.Append(updateDateColumn);
-            requestSql.Append(" <= TO_DATE('");
+            requestSql.Append(" <= TO_TIMESTAMP('");
             requestSql.Append(mjTdTarget);
             requestSql.Append("', 'YYYY-MM-DD HH24:MI:SS')");
             return requestSql.ToString();
