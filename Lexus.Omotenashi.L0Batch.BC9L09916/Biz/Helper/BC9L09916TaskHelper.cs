@@ -152,6 +152,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         JArray arr = JArray.Parse(furiwakeApiResData.Data);
 
+                                        Log.Info("arr" + arr.Count);
+                                        Log.Info("pageSize" + pageSize);
+
                                         if (arr.Count < pageSize)
                                         {
                                             isGetFuriwakekun = false;
