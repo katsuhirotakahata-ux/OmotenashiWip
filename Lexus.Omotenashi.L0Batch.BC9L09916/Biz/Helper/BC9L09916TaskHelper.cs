@@ -140,7 +140,37 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんデータ取得API実行
-                                        IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
+                                        //IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
+
+                                        // ふりわけくんデータ取得API実行(初回用SQLセット)
+                                        IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql.ToString(), dealerCode, httpClient, settings);
+
+                                        Log.Info("初回用SQLステータスコード：" + furiwakeApiResData.StatusCode);
+                                        Log.Info("初回用SQLログ：" + selectSql.ToString());
+
+                                        StringBuilder str = new StringBuilder(selectSql);
+
+                                        str.Append(" AND ");
+                                        str.Append("DD_SYSKOSIN ");
+                                        str.Append(" <= TO_TIMESTAMP('");
+                                        str.Append(mjDtTarget);
+                                        str.Append("', 'YYYY-MM-DD HH24:MI:SS')");
+
+                                        // ふりわけくんデータ取得API実行(ai21レプリカDBの条件追加)
+                                        IC9L09914ResponseModel furiwakekun2 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
+
+                                        Log.Info("ai21レプリカDBの条件追加SQLステータスコード：" + furiwakekun2.StatusCode);
+                                        Log.Info("ai21レプリカDBの条件追加SQLログ" + str.ToString());
+
+                                        str.Append(servicePerTask.addOrderbyAndOffset(tablePk, offset, pageSize, tableId));
+
+                                        // ふりわけくんデータ取得API実行(orderby条件追加)
+                                        IC9L09914ResponseModel furiwakekun3 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
+
+                                        Log.Info("orderby条件追加SQLステータスコード：" + furiwakekun3.StatusCode);
+                                        Log.Info("orderby条件追加SQLログ" + str.ToString());
+
+                                        break;
 
                                         count++;
                                         Log.Info("カウント：" + count);
