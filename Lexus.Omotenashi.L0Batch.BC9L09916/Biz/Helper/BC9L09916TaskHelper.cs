@@ -96,6 +96,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 // ふりわけくんデータ取得API実行
                                 IC9L09914ResponseModel furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
 
+                                // フラグ
+                                bool checkFlg = false;
+
                                 // ふりわけくん1万1件以上処理
                                 if (furiwakeResData.StatusCode == FURIWAKE_RESPONSE_TRUNCATE_RECORD)
                                 {
@@ -134,11 +137,16 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         // ふりわけくんデータ取得API実行
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
 
+                                        Log.Info("ふりわけくんレスポンスデータ");
+                                        Log.Info(furiwakeApiResData.Data);
+
                                         Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
                                         {
+                                            // フラグをtrue
+                                            checkFlg = true;
                                             break;
                                         }
 
@@ -211,6 +219,14 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                     colums.Add(arr.First());
 
                                     distinct = new JArray(arr);
+                                }
+
+                                // フラグ立ってないやつだけ処理を走らせる
+                                if (checkFlg)
+                                {
+                                    Log.Info("対象テーブル：" + tableId);
+                                    Log.Info("対象テーブルのデータなし");
+                                    continue;
                                 }
 
                                 Log.Info("SQL(INSERT)文動的生成Start：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));

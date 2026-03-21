@@ -71,6 +71,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 					var res = await _http.SendAsync(req);
 					var result = await HandleResponse(res);
 
+					Log.Info("ふりわけくんレスポンスコード" + result.StatusCode);
+
 					if (result.StatusCode == StatusCodes.OK)
 					{
 						Log.Info(string.Format("正常レスポンス"));
