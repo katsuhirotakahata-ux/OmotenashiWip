@@ -12,7 +12,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -94,9 +93,6 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 // 抽出SQLの取得
                                 string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 0, string.Empty).ToString();
 
-                                Log.Info("初回selectSql");
-                                Log.Info(selectSql);
-
                                 // ふりわけくんデータ取得API実行
                                 IC9L09914ResponseModel furiwakeResData = await servicePerTask.furiwakeApi(selectSql, dealerCode, httpClient, settings);
 
@@ -141,63 +137,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         Log.Info("ふりわけくんデータ取得APIStart：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんデータ取得API実行
-                                        //IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
-
-                                        // ①初回のSQLそのまま投げた
-                                        IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(selectSql.ToString(), dealerCode, httpClient, settings);
-                                        Log.Info("①ステータスコード：" + furiwakeApiResData.StatusCode);
-                                        Log.Info("①ログ：" + selectSql.ToString());
-
-                                        // ② TO追加
-                                        StringBuilder str = new StringBuilder(selectSql);
-                                        str.Append(" AND ");
-                                        str.Append("DD_SYSKOSIN ");
-                                        str.Append(" <= TO_TIMESTAMP('");
-                                        str.Append(mjDtTarget);
-                                        str.Append("', 'YYYY-MM-DD HH24:MI:SS')");
-                                        IC9L09914ResponseModel furiwakekun2 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
-                                        Log.Info("②ステータスコード：" + furiwakekun2.StatusCode);
-                                        Log.Info("②ログ：" + str.ToString());
-
-                                        // ③orderby追加
-                                        str.Append(" ORDER BY DD_SYSKOSIN, CD_KAISYA, NO_SEIRI, MJ_FRAMEKAT, NO_FRAME");
-                                        IC9L09914ResponseModel furiwakeApiResData3 = await servicePerTask.furiwakeApi(str.ToString(), dealerCode, httpClient, settings);
-                                        Log.Info("③ステータスコード：" + furiwakeApiResData3.StatusCode);
-                                        Log.Info("③ログ：" + str.ToString());
-
-                                        //④fetch(5)追加
-                                        string aaa = " FETCH FIRST 5 ROWS ONLY";
-                                        //str.Append(" FETCH FIRST 5 ROWS ONLY");
-                                        IC9L09914ResponseModel furiwakeApiResData4 = await servicePerTask.furiwakeApi(str.ToString() + aaa, dealerCode, httpClient, settings);
-                                        Log.Info("④ステータスコード：" + furiwakeApiResData4.StatusCode);
-                                        Log.Info("④ログ：" + str.ToString());
-                                        Log.Info("④取得件数：" + new JArray(furiwakeApiResData4.Data).Count);
-
-                                        //⑤fetch(10)追加
-                                        aaa = " FETCH FIRST 10 ROWS ONLY";
-                                        //str.Append(" FETCH FIRST 10 ROWS ONLY");
-                                        IC9L09914ResponseModel furiwakeApiResData5 = await servicePerTask.furiwakeApi(str.ToString() + aaa, dealerCode, httpClient, settings);
-                                        Log.Info("⑤ステータスコード：" + furiwakeApiResData5.StatusCode);
-                                        Log.Info("⑤ログ：" + str.ToString());
-                                        Log.Info("⑤取得件数：" + new JArray(furiwakeApiResData5.Data).Count);
-
-                                        //⑥fetch(50)追加
-                                        aaa = " FETCH FIRST 50 ROWS ONLY";
-                                        //str.Append(" FETCH FIRST 10 ROWS ONLY");
-                                        IC9L09914ResponseModel furiwakeApiResData6 = await servicePerTask.furiwakeApi(str.ToString() + aaa, dealerCode, httpClient, settings);
-                                        Log.Info("⑥ステータスコード：" + furiwakeApiResData6.StatusCode);
-                                        Log.Info("⑥ログ：" + str.ToString());
-                                        Log.Info("⑥取得件数：" + new JArray(furiwakeApiResData6.Data).Count);
-
-                                        //⑦offset + fetch(5)追加
-                                        aaa = " OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY";
-                                        //str.Append(" FETCH FIRST 10 ROWS ONLY");
-                                        IC9L09914ResponseModel furiwakeApiResData7 = await servicePerTask.furiwakeApi(str.ToString() + aaa, dealerCode, httpClient, settings);
-                                        Log.Info("⑦ステータスコード：" + furiwakeApiResData7.StatusCode);
-                                        Log.Info("⑦ログ：" + str.ToString());
-                                        Log.Info("⑦取得件数：" + new JArray(furiwakeApiResData7.Data).Count);
-
-                                        break;
+                                        IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
 
                                         count++;
                                         Log.Info("カウント：" + count);
@@ -215,8 +155,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
 
                                         JArray arr = JArray.Parse(furiwakeApiResData.Data);
 
-                                        Log.Info("arr" + arr.Count);
-                                        Log.Info("pageSize" + pageSize);
+                                        Log.Info("処理データ件数" + arr.Count);
 
                                         if (arr.Count < pageSize)
                                         {

@@ -320,8 +320,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                 // ふりわけくん1万件対応
                 if (loopFlg != RURIWAKE_MAX_RESPONSE)
                 {
-                    //requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
-                }
+                    requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
+				}
                 return requestSql;
 			}
 
@@ -336,7 +336,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			// ふりわけくん1万件対応
 			if (loopFlg != RURIWAKE_MAX_RESPONSE)
 			{
-                //requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
+                requestSql.Append(addConditions(mjDtTarget, updateDateColumn));
 			}
 
             return requestSql;
