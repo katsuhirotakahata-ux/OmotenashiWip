@@ -750,5 +750,18 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 			return updateDateColumn;
         }
+
+        public string getRetryMaxCount()
+        {
+            string retryMaxCount = ConfigurationManager.AppSettings["FURIWAWKEKUN_DATA_RETRY_MAX_COUNT"];
+
+            if (string.IsNullOrWhiteSpace(retryMaxCount))
+            {
+				// コンフィグの値が取得できない場合は、"5"を返却
+				retryMaxCount = "5";
+            }
+
+            return retryMaxCount;
+        }
     }
 }

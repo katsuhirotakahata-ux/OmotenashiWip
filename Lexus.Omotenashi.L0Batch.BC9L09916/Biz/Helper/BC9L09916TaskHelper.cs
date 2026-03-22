@@ -90,6 +90,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 // ふりわけくんデータ重複削除用変数
                                 JArray distinct = new JArray();
 
+                                // リトライ回数取得
+                                int retryMaxCount = int.Parse(servicePerTask.getRetryMaxCount());
+
                                 // 抽出SQLの取得
                                 string selectSql = servicePerTask.getSelectSQL(tableId, targetTime, kaisyaCd, 0, string.Empty).ToString();
 
@@ -140,17 +143,38 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                         IC9L09914ResponseModel furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
 
                                         count++;
-                                        Log.Info("カウント：" + count);
-                                        Log.Info("テーブルID：" + tableId);
+                                        Log.Info("分割実行：" + count + "回目 テーブルID：" + tableId);
 
                                         Log.Info("ふりわけくんデータ取得APIEnd：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                         // ふりわけくんレスポンスデータ0件チェック
                                         if (servicePerTask.isNoData(furiwakeApiResData.Data))
                                         {
-                                            // フラグをtrue
-                                            checkFlg = true;
-                                            break;
+                                            // データ再取得(1万1件以上の時に0件が取得されるときの対策)
+                                            for (int retry = 0; retry < retryMaxCount; retry++)
+                                            {
+                                                Log.Info("再取得：" + (retry + 1) + "回目 テーブルID：" + tableId);
+
+                                                // ふりわけくんデータ取得API実行
+                                                furiwakeApiResData = await servicePerTask.furiwakeApi(getSelectSql.ToString(), dealerCode, httpClient, settings);
+
+                                                // ふりわけくんレスポンスデータ0件チェック
+                                                if (servicePerTask.isNoData(furiwakeApiResData.Data))
+                                                {
+                                                    continue;
+                                                }
+                                                else
+                                                {
+                                                    break;
+                                                } 
+                                            }
+                                            // ふりわけくんレスポンスデータ0件チェック
+                                            if (servicePerTask.isNoData(furiwakeApiResData.Data))
+                                            {
+                                                // フラグをtrue
+                                                checkFlg = true;
+                                                break;
+                                            }
                                         }
 
                                         JArray arr = JArray.Parse(furiwakeApiResData.Data);
@@ -227,7 +251,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 }
 
                                 // フラグ立ってないやつだけ処理を走らせる
-                                if (checkFlg)
+                                if (checkFlg && distinct.Count == 0)
                                 {
                                     Log.Info("対象テーブル：" + tableId);
                                     Log.Info("対象テーブルのデータなし");
