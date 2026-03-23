@@ -533,7 +533,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
                 Log.Error(insertListql);
 				Log.Error(e);
                 Log.Error(e.Message);
-                throw new BC9L09916Exception(Constant.EXIT_CODE.WORK_TBL_INSERT_ERR, "ワークテーブルMERGEエラー");
+                throw new BC9L09916Exception(Constant.EXIT_CODE.WORK_TBL_INSERT_ERR, "ワークテーブルINSERTエラー");
 			}
 		}
 
