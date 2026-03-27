@@ -40,6 +40,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public TaitenCustomers[] taitenCustomers { get; set; }
 
+        /// <summary>
+        /// 退店者総件数
+        /// </summary>
+        public int CountClosedCustomer { get; set; }
+
         #endregion
 
 
@@ -205,7 +210,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     if (visitor.CdCstmr != 0)
                     {
                         L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");
-                        data.KbLtc= l0DbCon.CustomerDetails.GetLtcFlag(visitor.CdCstmr, kaisyaCd);
+                        data.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitor.CdCstmr, kaisyaCd);
                     }
                     tList.Add(data);
                 }

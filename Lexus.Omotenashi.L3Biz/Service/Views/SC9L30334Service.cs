@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Web.UI;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
@@ -58,7 +60,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, DateTime dateFrom, DateTime dateTo)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, DateTime dateFrom, DateTime dateTo, int page)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -86,11 +88,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, dateFrom, dateTo);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, dateFrom, dateTo, page);
+            int CountClosedCustomer = this.DbContext.SC9L30334.CountClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, null, null, null, null, null, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.Result = ReturnCode.SUCCESS;
+            ResultData.CountClosedCustomer = CountClosedCustomer;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ResultData;
@@ -108,7 +112,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, DateTime dateFrom, DateTime dateTo)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, DateTime dateFrom, DateTime dateTo, int page)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -151,11 +155,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, isKanji, dateFrom, dateTo);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, isKanji, dateFrom, dateTo, page);
+            int CountClosedCustomer = this.DbContext.SC9L30334.CountClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, null, null, isKanji, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.Result = ReturnCode.SUCCESS;
+            ResultData.CountClosedCustomer = CountClosedCustomer;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ResultData;
@@ -175,7 +181,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="dateFrom">開始日</param>
         /// <param name="dateTo">終了日</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, DateTime dateFrom, DateTime dateTo)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, DateTime dateFrom, DateTime dateTo, int page)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -217,11 +223,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji, dateFrom, dateTo);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji, dateFrom, dateTo, page);
+            int CountClosedCustomer = this.DbContext.SC9L30334.CountClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji, dateFrom, dateTo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.Result = ReturnCode.SUCCESS;
+            ResultData.CountClosedCustomer = CountClosedCustomer;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ResultData;
