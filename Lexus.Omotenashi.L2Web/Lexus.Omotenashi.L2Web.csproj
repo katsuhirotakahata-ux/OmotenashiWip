@@ -877,6 +877,7 @@
     <Content Include="Image\Common\Car000.png" />
     <Content Include="Image\Common\potal_icon.png" />
     <Content Include="Image\infoiconMemo_ss.png" />
+    <Content Include="Image\NoticeBell.png" />
     <Content Include="Image\SC9L20115\CancelButton.png" />
     <Content Include="Image\SC9L20115\pop.png" />
     <Content Include="Image\SC9L20115\pop_button.png" />

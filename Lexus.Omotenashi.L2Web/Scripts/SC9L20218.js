@@ -45,6 +45,17 @@ SC9L20218.selectedRow = null;
  */
 SC9L20218.filterCheck = new Array();
 
+SC9L20218.initHeader = function () {
+    SC9L00401.GetMenuList(
+        SC9L20218.menuLoadUrl,
+        SC9L20218.lexusLogo,
+        SC9L20218.channelLogo,
+        SC9L20218.displayMenuList
+    );
+
+    SC9L00401.bindNoticeBellClick();
+};
+
 /**
  * CSVファイルを出力します。
  */

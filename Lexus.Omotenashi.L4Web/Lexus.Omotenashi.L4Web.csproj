@@ -380,6 +380,7 @@
     <Content Include="Image\bg_chip_yellow.png" />
     <Content Include="Image\btn_pop_close.png" />
     <Content Include="Image\channel_e-crb_logo.png" />
+    <Content Include="Image\NoticeBell.png" />
     <Content Include="Image\pop_button.png" />
     <Content Include="Image\pop_button_blue.png" />
     <Content Include="Image\scheduleBox.png" />

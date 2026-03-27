@@ -345,6 +345,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 車番認識端末URL
                 /// </summary>
                 public static readonly string ShabanNinshikiTanmatuUrl = "04";
+
+                /// <summary>
+                /// ポータルサイトURL
+                /// </summary>
+                public static readonly string PortalUrl = "90";
             }
         }
 
@@ -702,22 +707,22 @@ namespace Lexus.Omotenashi.Common.Constant
                     public static readonly string CdSetting = "0054";
                 }
 
+                /// <summary>
+                /// Appleデバイス用_蓋フラグ
+                /// </summary>
+                public static class KbFuta
+                {
                     /// <summary>
-                    /// Appleデバイス用_蓋フラグ
+                    /// 設定値コード
                     /// </summary>
-                    public static class KbFuta
-                    {
-                        /// <summary>
-                        /// 設定値コード
-                        /// </summary>
-                        public static readonly string CdSetting = "0055";
+                    public static readonly string CdSetting = "0055";
 
-                        /// <summary>
-                        /// オフ
-                        /// </summary>
-                        public static readonly string Close = "0";
-                 
-                    }
+                    /// <summary>
+                    /// オフ
+                    /// </summary>
+                    public static readonly string Close = "0";
+
+                }
             }
 
             /// <summary>

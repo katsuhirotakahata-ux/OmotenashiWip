@@ -266,6 +266,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("MJ_COMMONSVNAME");
                     this.Model.commonSvName = data["MJ_COMMONSVNAME"].ToString();
 
+                    bool notice = this.Context.SC9L20115Service.IsNoticeRecipient(UserInfo.CdKaisya, UserInfo.CdSyain);
+                    if (notice)
+                    {
+                        var portalUrl = this.Context.SC9L20115Service.GetPortalURL();
+                        this.Model.portalUrl = portalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain;
+                    }
+
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -300,7 +307,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             ActionResult ret;
             try
             {
-                ret =  GetAreaData("00", cameraList);
+                ret = GetAreaData("00", cameraList);
             }
             catch (Exception e)
             {
@@ -342,13 +349,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 var l0SvcCon = new L0ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
-                this.Model.OptionReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode,tenpoCode,noSeiriNo);
+                this.Model.OptionReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode, tenpoCode, noSeiriNo);
 
                 //取得した予約候補リストを未来店に絞込
-                var optionResModelList  = this.Model.OptionReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+                var optionResModelList = this.Model.OptionReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
                 //未来店に絞り込んだ予約候補リストを車両IDと顧客IDでグループ化し、来店目的が複数ある場合は「/」で文字列結合
-                var groupingResList = optionResModelList.GroupBy(model => new { model.CdVcl, model.CdCstmr})
+                var groupingResList = optionResModelList.GroupBy(model => new { model.CdVcl, model.CdCstmr })
                     .Select(mokuteki => new OptionReservationDTO()
                     {
                         CdVcl = mokuteki.Key.CdVcl,
@@ -357,8 +364,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }).ToList();
 
                 List<OptionReservationDTO> reservationlist = new List<OptionReservationDTO>();
-                
-                for (int i = 0; groupingResList.Count>i;i++) {
+
+                for (int i = 0; groupingResList.Count > i; i++)
+                {
 
                     //代表予約情報を取得するため、未来店に絞り込んだ予約候補リストを車両IDと顧客IDで絞込
                     var optionResCstmrList = optionResModelList.Where(model => model.CdVcl == groupingResList[i].CdVcl && model.CdCstmr == groupingResList[i].CdCstmr).ToList();
@@ -404,7 +412,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
-        public ActionResult ReflectionOptionReservation(string cdYoyaku, string cdRtt, string cdKaisya, string cdTenpo, string dtYoyaku , string cdVcl, string cdCstmr)
+        public ActionResult ReflectionOptionReservation(string cdYoyaku, string cdRtt, string cdKaisya, string cdTenpo, string dtYoyaku, string cdVcl, string cdCstmr)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -442,7 +450,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 origReservation.DtYoyaku = dtYoyaku;
                 origReservation.CdVcl = Convert.ToDecimal(cdVcl);
                 origReservation.CdCstmr = Convert.ToDecimal(cdCstmr);
-                    
+
                 //押下した来店通知情報の取得
                 origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
 
@@ -465,10 +473,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         message = Message[Msg.MSG20115019];
                         Log.Warn("ResultCode" + result + " Failed to link reservation to visit notification information. " + "CdKaisya:" + origNotifyVisitModel.CdKaisya + " CdTenpo:" + origNotifyVisitModel.CdTenpo);
                     }
-                    else if(result != "0")
+                    else if (result != "0")
                     {
                         message = Message[Msg.MSG20115020];
-                        throw new ApplicationException(Message[Msg.MSG20115020]+"CdRtt:"+ origNotifyVisitModel.CdRtt);
+                        throw new ApplicationException(Message[Msg.MSG20115020] + "CdRtt:" + origNotifyVisitModel.CdRtt);
                     }
                     else
                     {
@@ -485,7 +493,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 //複製先の存在確認
                 //複製先予約
-                List <VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
+                List<VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
                 origNotifyVisitModel.CdYoyaku = Convert.ToDecimal(cdYoyaku);
                 copyReservation = servicecontext.VisitPurposeInfo.GetCopyReservation(origNotifyVisitModel);
 
@@ -903,7 +911,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店_客リストを取得する
                     List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-                   
+
                     bool isPrincipal = (kaoList.Count > 0);
                     foreach (var id in cdKaoTutiList)
                     {
@@ -941,7 +949,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 顔紐付け処理
                     // おもてなし-1094 sh.ka 2019/08/22 START
                     string ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
-                    if (ret.Equals(ResultCode.ExclusiveError.ToString())) 
+                    if (ret.Equals(ResultCode.ExclusiveError.ToString()))
                     {
                         // トランザクション終了[ロールバック]
                         this.Context.Abort();
@@ -971,7 +979,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // おもてなし-1094 sh.ka 2019/08/22 END
                     isSuccess = true;
                 }
-                
+
                 // 来店目的コードリストが存在する場合は顔の紐付け処理を実施する
                 if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
@@ -983,7 +991,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (resultCode == VisitPurposeInfoService.ResultCode.Success)
                     {
                         // 新規で登録した目的に「洗車を実施する目的」が含まれている場合
-                        if (compCdMokutekiList.Any(p =>L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p)))
+                        if (compCdMokutekiList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p)))
                         {
                             // 無料洗車枠を新規で取得する
                             l0Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
@@ -1190,7 +1198,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         {
                             this.Context.SC9L20115Service.CombineChipCarInfo(cdRtt, cdDragRtt);
                             isDeleteDropChip = true;
-                        } 
+                        }
                         // ドロップ先に予約がある場合は、ドラッグ元の予約を削除済にする
                         else
                         {
@@ -1245,7 +1253,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         droppedBeforeKaotorokuId = droppedLinkedFaceChipData.CdKaotoroku;
                     }
-                    
+
                     if (dropKaoTorokuId != droppedBeforeKaotorokuId)
                     {
                         this.Context.SC9L20115Service.UpdateKokyakuKihonKao(dropKaoTorokuId, cdKokyaku);
@@ -1376,14 +1384,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
                 // 当日以外の来店通知IDが指定されていた場合(来店通知情報取得の戻り値.来店通知IDが0)
-                if(raitenTutiPurpose.CdRtt == 0)
+                if (raitenTutiPurpose.CdRtt == 0)
                 {
                     // トランザクション終了[ロールバック]
                     this.Context.Abort();
 
                     // インフォログを出力し、画面にエラーメッセージを表示する
                     Log.Info(string.Format("当日の来店ではない来店通知IDです。来店通知ID：{0}", RaitenTutiId));
-                    resultCode = "9999"; 
+                    resultCode = "9999";
                     message = Message[Msg.MSG20115016];
 
                     return Json(new { ResultCode = resultCode, Message = message });
@@ -1426,7 +1434,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // おもてなし-953 sh.ka 2019/08/01 START
                 // 来店目的の確定処理
                 int ret = l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId, raitenTutiPurpose.CdYoyaku);
-                if (ret != 0) 
+                if (ret != 0)
                 {
                     // トランザクション終了[ロールバック]
                     this.Context.Abort();
@@ -1436,7 +1444,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 排他エラーメッセージ
                         message = Message[Msg.MSG20115001];
                     }
-                    else 
+                    else
                     {
                         // システムエラーメッセージ
                         message = Message[Msg.MSG20115004];
@@ -1447,7 +1455,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // おもてなし-953 sh.ka 2019/08/01 END
 
                 // 受付完了処理
-                resultCode = 
+                resultCode =
                     l0SvcCon.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId, UserInfo.CdSyain);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
@@ -1475,7 +1483,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 入庫来店予約があり、来店通知IDが無い場合
                     foreach (SC9L20115NyukoRaitenYoyaku nyuukoRaitenYoyaku in nyuukoRaitenYoyakuList)
                     {
-                        if ( nyuukoRaitenYoyaku.CdRtt == 0)
+                        if (nyuukoRaitenYoyaku.CdRtt == 0)
                         {
                             // 来店通知IDを取得
                             decimal newRaitenTuutiId = this.Context.SC9L20115Service.GetRaitentuutiId();
@@ -1827,9 +1835,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             var watch = Stopwatch.StartNew();
-            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "": string.Join(",", cameraList));
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "" : string.Join(",", cameraList));
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-            
+
             try
             {
                 this.Model.GateCameraList = this.Context.SC9L20115Service.GetGateCameraList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
@@ -1954,7 +1962,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return Json(new { Result = result});
+            return Json(new { Result = result });
         }
 
         /// <summary>
@@ -1977,7 +1985,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 var l0Context = new L0ServiceContext(FuncId, this.Context);
-                faceGroupList = 
+                faceGroupList =
                     l0Context.FaceAuthenticationService.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup);
             }
             catch (Exception e)
@@ -2289,9 +2297,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 notifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(notifyVisitModel.NoNoseiri,
                                                 Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
                                                 0x411);
-                
+
                 l0ServiceContext.ReservationService.UpdateVehicleInfo(notifyVisitModel.CdVcl, notifyVisitModel.CdCstmr, null, null, null, null);
-                
+
                 //登録した車両番号と顧客番号
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;
@@ -2313,7 +2321,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (copyReservation != null && copyReservation.Count > 0)
                 {
                     //複製先予約が存在する場合
-                    foreach(var item in copyReservation)
+                    foreach (var item in copyReservation)
                     {
                         NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
                         copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, item);
@@ -2394,8 +2402,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
 
             // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
-            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, 
+            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
                 L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
                 L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Range);
 
@@ -2447,7 +2455,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
             {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", 
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
                     MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
 
                 return defaultValue;
@@ -2491,7 +2499,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         private string[] GetExcludedCameraCodeList(string key)
         {
             string cookieVal = GetCookieValue(key);
-            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[]{};
+            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[] { };
         }
 
         /// <summary>
@@ -2524,8 +2532,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         private string DeleteCopyVisitChip(NotifyVisitModel copyNotifyVisitModel, string CdUkesya)
         {
             L2ServiceContext l2ServiceContext = new L2ServiceContext(FuncId, this.UserInfo.CdHanbaiten);
-            
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId,l2ServiceContext);
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId, l2ServiceContext);
             string resultCode = "0";
             string message = string.Empty;
             var watch = Stopwatch.StartNew();
@@ -2567,7 +2575,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
-                    l0ServiceContext.Abort();                    
+                    l0ServiceContext.Abort();
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                     resultCode = "1";

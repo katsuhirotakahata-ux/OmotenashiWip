@@ -28,7 +28,7 @@
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?202507010000"></script>
 
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202505281430"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202603100000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108160900")"></script>
@@ -284,5 +284,17 @@
         <button id="combine-cancel" class="pop-button combine-close">キャンセル</button>
         <button id="combine-ok" class="pop-button">OK</button>
     </div>
+</div>
+<div id="SC9L20115-portal-modal-overlay" style="display:none;"></div>
+<div id="SC9L20115-portal-modal" style="display:none;" data-open-url="@Model.portalUrl">
+    <div class="SC9L20115-portal-modal-header">
+        <span>お知らせ</span>
+
+        <div class="SC9L20115-portal-modal-actions">
+            <button id="SC9L20115-portal-modal-close" type="button">×</button>
+        </div>
+    </div>
+
+    <iframe id="SC9L20115-portal-iframe" src="" frameborder="0"></iframe>
 </div>
 <!-- End MainArea -->

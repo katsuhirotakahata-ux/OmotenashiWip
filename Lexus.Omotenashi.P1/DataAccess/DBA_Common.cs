@@ -5,6 +5,7 @@ using System.Web;
 using System.Data;
 using System.Configuration;
 using Oracle.ManagedDataAccess.Client;
+using OmotenashiPortalSite.Common;
 
 
 namespace OmotenashiPortalSite.DataAccess
@@ -19,6 +20,7 @@ namespace OmotenashiPortalSite.DataAccess
         {
 
         }
+        private static Logger log = Logger.GetInstance(DateTime.Now.ToString("yyyyMMdd") + ".log");
 
 
         /// <summary>
@@ -29,7 +31,7 @@ namespace OmotenashiPortalSite.DataAccess
         public DataTable DBSelect(OracleCommand cmd)
         {
             DataTable dtTable = new DataTable();
-           
+
             try
             {
                 // SQL文の実行
@@ -39,18 +41,62 @@ namespace OmotenashiPortalSite.DataAccess
                 // 接続解除
                 cmd.Connection.Close();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
             }
             finally
             {
-                
+
             }
             return dtTable;
         }
 
+        public Boolean DBUpdate(OracleConnection con, OracleCommand cmd)
+        {
+            OracleTransaction tran;
 
+            con.Open();
+            tran = con.BeginTransaction();
+            try
+            {
+                cmd.BindByName = true;
+                cmd.ExecuteNonQuery();
+
+                tran.Commit();
+
+                // 接続解除
+                cmd.Connection.Close();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                tran.Rollback();
+
+                // 接続解除
+                cmd.Connection.Close();
+                log.Error(ex);
+
+                return false;
+            }
+
+
+        }
+
+        public Boolean DBUpdate(OracleCommand cmd)
+        {
+            try
+            {
+                cmd.ExecuteNonQuery();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                return false;
+            }
+        }
     }
 
 }
