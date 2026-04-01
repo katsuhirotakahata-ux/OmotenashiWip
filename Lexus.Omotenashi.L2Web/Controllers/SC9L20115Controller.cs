@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (notice)
                     {
                         var portalUrl = this.Context.SC9L20115Service.GetPortalURL();
-                        this.Model.portalUrl = portalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain;
+                        this.Model.portalUrl = portalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain + "&CdDealer=" + UserInfo.CdDealer;
                     }
 
                 }

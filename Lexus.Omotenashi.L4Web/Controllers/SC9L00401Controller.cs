@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                     data.ExternalMenuInformationList = l0Context.SC9L00401.GetExternalMenuInformationList(SC9L00401Service.CommonCode.KaisyaCode, SC9L00401Service.CommonCode.TenpoCode);
                     if (!string.IsNullOrEmpty(data.ExternalMenuInformationList[0].PortalUrl))
                     {
-                        data.ExternalMenuInformationList[0].PortalUrl = data.ExternalMenuInformationList[0].PortalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain;
+                        data.ExternalMenuInformationList[0].PortalUrl = data.ExternalMenuInformationList[0].PortalUrl + "?CdKaisya=" + UserInfo.CdKaisya + "&CdHanbaiten=" + UserInfo.CdHanbaiten + "&CdSyain=" + UserInfo.CdSyain + "&CdDealer=" + UserInfo.CdDealer;
                     }
                     data.ResultCode = ResultCode.Success;
 

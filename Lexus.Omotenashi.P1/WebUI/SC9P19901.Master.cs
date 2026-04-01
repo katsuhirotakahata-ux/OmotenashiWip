@@ -41,7 +41,7 @@ namespace OmotenashiPortalSite.WebUI
                     }
 
                     // URL生成
-                    string url = $"~/WebUI/SC9P10101.aspx?CdHanbaiten={userInfo.CdHanbaiten}&CdKaisya={userInfo.CdKaisya}&CdSyain={userInfo.CdSyain}";
+                    string url = $"~/WebUI/SC9P10101.aspx?CdHanbaiten={userInfo.CdHanbaiten}&CdKaisya={userInfo.CdKaisya}&CdSyain={userInfo.CdSyain}&CdDealer={userInfo.CdDealer}";
                     Lbl_FAQ.NavigateUrl = ResolveUrl(url);
                 }
 
