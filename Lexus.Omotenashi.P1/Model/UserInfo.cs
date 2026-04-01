@@ -22,5 +22,10 @@ namespace OmotenashiPortalSite.Model
         /// 販売店利用フラグ
         /// </summary>
         public string FlgHanbaiten { get; set; }
+
+        /// <summary>
+        /// ディーラーコード
+        /// </summary>
+        public string CdDealer { get; set; }
     }
 }

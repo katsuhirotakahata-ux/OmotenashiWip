@@ -31,8 +31,9 @@ namespace OmotenashiPortalSite.WebUI
                 string cdHanbaiten = Request.QueryString["CdHanbaiten"];
                 string cdKaisya = Request.QueryString["CdKaisya"];
                 string cdSyain = Request.QueryString["CdSyain"];
+                string cdDealer = Request.QueryString["CdDealer"];
 
-                if (string.IsNullOrEmpty(cdHanbaiten) || string.IsNullOrEmpty(cdKaisya) || string.IsNullOrEmpty(cdSyain))
+                if (string.IsNullOrEmpty(cdHanbaiten) || string.IsNullOrEmpty(cdKaisya) || string.IsNullOrEmpty(cdSyain) || string.IsNullOrEmpty(cdDealer))
                 {
                     this.ErrMsg.Text = "パラメータが設定されていません。おもてなしシステムの管理者へお問い合わせください。";
                     chkSelectMidoku.Visible = false;
@@ -40,12 +41,12 @@ namespace OmotenashiPortalSite.WebUI
                     return;
                 }
 
-                string tcCdHanbaiten = ConfigurationManager.AppSettings["tc_cdHanbaiten"];
+                string tcCdDealer = ConfigurationManager.AppSettings["tc_cdDealer"];
 
                 string flgHanbaiten;
 
                 // ユーザーが販売店利用かマスタメンテ利用か判定
-                if (tcCdHanbaiten == cdHanbaiten)
+                if (tcCdDealer == cdDealer)
                 {
                     // マスタメンテ利用
                     flgHanbaiten = CommonConstants.FLG.OFF;
@@ -61,7 +62,8 @@ namespace OmotenashiPortalSite.WebUI
                     CdHanbaiten = cdHanbaiten,
                     CdKaisya = cdKaisya,
                     CdSyain = cdSyain,
-                    FlgHanbaiten = flgHanbaiten
+                    FlgHanbaiten = flgHanbaiten,
+                    CdDealer = cdDealer,
                 };
 
                  // セッション作成
