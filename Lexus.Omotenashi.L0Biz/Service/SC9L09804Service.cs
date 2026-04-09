@@ -180,6 +180,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 //スタッフスケジュールの削除
                 DbContext.SC9L09804.DeleteStaffScheduleMaster(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
+
+                // AppleWatch顧客詳細並び順マスタの削除
+                DbContext.SC9L09804.DeleteCustomerDetailAppleWatchMaster(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
+
+                // ゲートカメラ別ウォッチ表示選択の削除
+                DbContext.SC9L09804.DeleteGateCameraWatchDisplaySelection(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
+
+                // 店内エリア別ウォッチ表示選択の削除
+                DbContext.SC9L09804.DeleteInStoreAreaWatchDisplaySelection(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
+
+                // 作業通知別ウォッチ表示選択の削除
+                DbContext.SC9L09804.DeleteWorkNotificationWatchDisplaySelection(cdKaisya, cdTenpo, cdHanbaiten, cdSyain);
             }
         }
 

@@ -144,5 +144,45 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdSyain">社員コード</param>
         /// <param name="syainseiYaku">担当営業</param>
         //int UpdateStaffInfo();
+
+        /// <summary>
+        /// AppleWatch顧客詳細並び順マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        int DeleteCustomerDetailAppleWatchMaster(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain);
+
+        /// <summary>
+        /// ゲートカメラ別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        int DeleteGateCameraWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain);
+
+        /// <summary>
+        /// 店内エリア別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        int DeleteInStoreAreaWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain);
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        int DeleteWorkNotificationWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain);
     }
 }

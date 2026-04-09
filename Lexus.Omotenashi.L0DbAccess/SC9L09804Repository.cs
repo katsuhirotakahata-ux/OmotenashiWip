@@ -739,6 +739,150 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// AppleWatch顧客詳細並び順マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        public int DeleteCustomerDetailAppleWatchMaster(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" DELETE  ");
+                sql.AppendLine("   FROM TVWL047M ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_HANBAITEN", cdHanbaiten);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// ゲートカメラ別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        public int DeleteGateCameraWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" DELETE  ");
+                sql.AppendLine("   FROM TVWL230T ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_HANBAITEN", cdHanbaiten);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 店内エリア別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        public int DeleteInStoreAreaWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" DELETE  ");
+                sql.AppendLine("   FROM TVWL319T ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_HANBAITEN", cdHanbaiten);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択の削除
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdHanbaiten">販売店コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>処理結果件数</returns>
+        public int DeleteWorkNotificationWatchDisplaySelection(string cdKaisya, string cdTenpo, string cdHanbaiten, string cdSyain)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" DELETE  ");
+                sql.AppendLine("   FROM TVWL320T ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND CD_HANBAITEN = :CD_HANBAITEN ");
+                sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_HANBAITEN", cdHanbaiten);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
 
         #endregion
 
