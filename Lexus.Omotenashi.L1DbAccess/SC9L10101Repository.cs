@@ -775,7 +775,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   (SELECT T.CD_HANBAITEN , T.CD_RTUKE , LISTAGG(REPLACE(T.MJ_VALUE,',','&#44;'),',') WITHIN GROUP (order by NVL(T.KB_GOYOMEI,'9') ,CASE WHEN NVL(T.CD_GOYOMEI,'0  ') = '0  ' THEN '999' ELSE T.CD_GOYOMEI END ,  T.CD_GYMELIST) GOYOMEI   ");
                 sql.AppendLine("     FROM TVWL021T T   ");
                 sql.AppendLine("     WHERE   ");
-                sql.AppendLine("          T.CD_HANBAITEN = :CD_KAISYA  ");
+                sql.AppendLine("          T.CD_HANBAITEN = :CD_HANBAITEN  ");
                 sql.AppendLine("      AND T.CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("      AND T.CD_TENPO = :CD_TENPO  ");
                 if (displayMode == "1")
