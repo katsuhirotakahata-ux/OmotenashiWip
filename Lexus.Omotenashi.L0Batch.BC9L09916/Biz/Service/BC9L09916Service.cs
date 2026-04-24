@@ -554,7 +554,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 		/// <summary>
 		/// SQL(MERGE)文動的生成
 		/// </summary>
-		public string createMergeSql(string tableId, string wkTable, string furiwakeResData, string tablePk)
+		public string createMergeSql(string tableId, string wkTable, string furiwakeResData, string tablePk, string dealerCode)
 		{
 			List<string> columnNames = getColumnNames(furiwakeResData);
 
@@ -615,7 +615,8 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 
 			StringBuilder sql = new StringBuilder();
 			sql.Append("MERGE INTO ").Append(tableId).AppendLine(" main");
-			sql.Append(" USING ").Append(wkTable).AppendLine(" wk");
+			sql.Append(" USING (SELECT * FROM ").Append(wkTable);
+			sql.Append(" WHERE CD_HANBAITEN = '").Append(EscapeSqlLiteral(dealerCode)).Append("')").AppendLine(" wk");
 			sql.Append(" ON (").Append(on.ToString()).AppendLine(")");
 			sql.AppendLine(" WHEN MATCHED THEN");
 			sql.Append(" UPDATE SET").AppendLine();

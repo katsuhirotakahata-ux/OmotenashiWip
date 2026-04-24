@@ -276,7 +276,7 @@ namespace Lexus.Omotenashi.BC9L09916Biz
                                 Log.Info("ワークテーブルデータ登録End：" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff"));
 
                                 // SQL(MERGE)文動的生成
-                                string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, colums.ToString(), tablePk);
+                                string mergeSql = servicePerTask.createMergeSql(tableId, wkTable, colums.ToString(), tablePk, dealerCode);
 
                                 // 腹持ちテーブルデータ登録
                                 servicePerTask.mergeWkTable(mergeSql);
