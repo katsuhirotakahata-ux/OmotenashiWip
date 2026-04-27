@@ -258,14 +258,14 @@ namespace Lexus.Omotenashi.BC9L09917Biz.Service
 					{
 						bool exited = proc.WaitForExit(timeout);
 						if (exited)
-							Log.Info(string.Format("{0} 終了コード: {1}", exeFuncId, proc.ExitCode));
+							Log.Info(string.Format("販売店コード：{0} 機能ID：{1} 終了コード：{2}", dealerCode, exeFuncId, proc.ExitCode));
 						else
-							Log.Warn(string.Format("{0} タイムアウト: {1}ms 経過", exeFuncId, timeout));
+							Log.Warn(string.Format("販売店コード：{0} 機能ID：{1} タイムアウト：{2}ms 経過", dealerCode, exeFuncId, timeout));
 					}
 					else
 					{
 						proc.WaitForExit();
-						Log.Info(string.Format("{0} 終了コード: {1}", exeFuncId, proc.ExitCode));
+						Log.Info(string.Format("販売店コード：{0} 機能ID：{1} 終了コード：{2}", dealerCode, exeFuncId, proc.ExitCode));
 					}
 				}
 			}
