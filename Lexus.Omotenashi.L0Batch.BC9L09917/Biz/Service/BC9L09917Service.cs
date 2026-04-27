@@ -244,13 +244,30 @@ namespace Lexus.Omotenashi.BC9L09917Biz.Service
 		{
 			try
 			{
-				Process proc = new Process();
-				proc.StartInfo.FileName = funcPath;
-				proc.StartInfo.Arguments = " "+"--dlr=" + dealerCode;
-				proc.StartInfo.CreateNoWindow = true;
-				proc.StartInfo.UseShellExecute = false;
-				Log.Info("実行コマンド："+ proc.StartInfo.FileName + proc.StartInfo.Arguments);
-				proc.Start();
+				using (Process proc = new Process())
+				{
+					proc.StartInfo.FileName = funcPath;
+					proc.StartInfo.Arguments = " " + "--dlr=" + dealerCode;
+					proc.StartInfo.CreateNoWindow = true;
+					proc.StartInfo.UseShellExecute = false;
+					Log.Info("実行コマンド：" + proc.StartInfo.FileName + proc.StartInfo.Arguments);
+					proc.Start();
+					string timeoutStr = ConfigurationManager.AppSettings["WaitForExitTimeout"];
+					int timeout;
+					if (!string.IsNullOrWhiteSpace(timeoutStr) && int.TryParse(timeoutStr, out timeout) && timeout > 0)
+					{
+						bool exited = proc.WaitForExit(timeout);
+						if (exited)
+							Log.Info(string.Format("{0} 終了コード: {1}", exeFuncId, proc.ExitCode));
+						else
+							Log.Warn(string.Format("{0} タイムアウト: {1}ms 経過", exeFuncId, timeout));
+					}
+					else
+					{
+						proc.WaitForExit();
+						Log.Info(string.Format("{0} 終了コード: {1}", exeFuncId, proc.ExitCode));
+					}
+				}
 			}
 			catch (Exception)
 			{
