@@ -1617,6 +1617,7 @@ $(function () {
                 // 名前を登録
                 var value = $(this).val();
                 OC9L00230.editList[index].MjRyuui = value;
+                OC9L00230.editList[index].KbEdit = "1";
             }
         });
         // 追加ボタン
