@@ -647,12 +647,9 @@ namespace Lexus.Omotenashi.BC9L09916Biz.Service
 			{
 				DbContext.BC9L09916Repository.mergeWorkTable(mergeSql);
 			}
-			catch (Exception e)
+			catch (Exception)
 			{
-                Log.Error("腹持ちマージ失敗:" + e);
-                Log.Error("腹持ちマージ失敗メッセージ:" + e.Message);
-                Log.Error("SQL：" + mergeSql);
-                throw new BC9L09916Exception(Constant.EXIT_CODE.HARAMOTI_TBL_INSERT_ERR, "腹持ちテーブル取込エラー");
+				throw new BC9L09916Exception(Constant.EXIT_CODE.HARAMOTI_TBL_INSERT_ERR, "腹持ちテーブル取込エラー");
 			}
 		}
 
