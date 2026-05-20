@@ -721,7 +721,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (arr.Count == 0) return string.Empty;
 
             // ── 4. 先頭の CD_RIKUSI を返却 ────────────────────────────────
-            string cdRikusi = arr[0]["CD_RIKUSI"]?.ToString();
+            string cdRikusi = (arr[0]["cd_rikusi"] ?? arr[0]["MJ_DTTARGET"])?.ToString();
+
             return string.IsNullOrWhiteSpace(cdRikusi) ? string.Empty : cdRikusi.Trim();
         }
 
@@ -1074,8 +1075,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (JToken item in arr)
             {
-                string cdOkyaku = item["CD_OKYAKU"]?.ToString();
-                string kbnKyaku = item["KBN_KYAKU"]?.ToString();
+                string cdOkyaku = (item["cd_okyaku"] ?? item[0]["CD_OKYAKU"])?.ToString();
+                string kbnKyaku = (item["kbn_kyaku"] ?? item[0]["KBN_KYAKU"])?.ToString();
 
                 if (string.IsNullOrWhiteSpace(cdOkyaku)) continue;
                 if (string.IsNullOrWhiteSpace(kbnKyaku)) continue;
