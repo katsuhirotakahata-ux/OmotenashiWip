@@ -6,6 +6,8 @@ using System.Data;
 using System.Data.Common;
 using System.Text;
 using Microsoft.VisualBasic;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {
@@ -733,6 +735,65 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt.Rows.Count;
         }
+
+        /// <summary>
+        /// 受信ナンバーからおもてなし車両基本情報（TVWL011T）を取得する
+        /// </summary>
+        /// <remarks>
+        /// 腹持ちDB の TVWL011T を直接参照（ふりわけくんAPI 経由ではない）。
+        /// CD_HANBAITEN は this.HanbaitenCd を使用。
+        /// </remarks>
+        public List<TVWL011TDTO> GetVehicleInfoByVehicleKey(
+            string kaisyaCd,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // ── パラメータ整形（既存 GetCarAndCostomerInfoForAi21j と同じ流儀）─────
+            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(
+                noGyotaiCd,
+                Microsoft.VisualBasic.VbStrConv.Katakana |
+                Microsoft.VisualBasic.VbStrConv.Narrow,
+                0x411);
+            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+
+            // ── SQL 構築 ──────────────────────────────────────────────────
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT *                                  ");
+            sql.AppendLine("   FROM TVWL011T                           ");
+            sql.AppendLine("  WHERE CD_HANBAITEN = :CD_HANBAITEN       ");
+            sql.AppendLine("    AND CD_KAISYA    = :CD_KAISYA          ");
+            sql.AppendLine("    AND CD_NORIKUSI  = :CD_NORIKUSI        ");
+            sql.AppendLine("    AND KB_NOSYASYU  = :KB_NOSYASYU        ");
+            sql.AppendLine("    AND CD_NOGYOTAI  = :CD_NOGYOTAI        ");
+            sql.AppendLine("    AND NO_NOSEIRI   = :NO_NOSEIRI         ");
+
+            command.CommandText = sql.ToString();
+
+            // ── パラメータバインド ────────────────────────────────────────
+            command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_NORIKUSI", cdNorikusi);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+
+            // ── 実行・DTO 化 ─────────────────────────────────────────────
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<TVWL011TDTO>();
+            if (dt == null || dt.Rows.Count == 0) return list;
+
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+
 
         /// <summary>
         /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する

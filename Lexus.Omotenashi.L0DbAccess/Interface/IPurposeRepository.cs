@@ -282,5 +282,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 		/// </summary>
         /// <param name="mergeSql">SQLテキスト</param>
 		void mergeWorkTable(string mergeSql);
+
+        /// <summary>
+        /// 車両情報取得用SQLを生成する（TBAZ017M UNION TBTEC05G）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報取得SQL</returns>
+        string CreateSqlForGetVehicleInfoForRefresh(
+            string cdKaisya,
+            string cdDcstmr,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo);
     }
 }

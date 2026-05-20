@@ -7,14 +7,11 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L2Biz.Models;
-using Lexus.Omotenashi.L2Biz;
 using Lexus.Omotenashi.L2Biz.Service;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Globalization;
-using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Xml;
@@ -325,7 +322,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.SetCdHanbaitenFunc(() => xmlData.CdHanbaitn);
 
                 //業態コードに"？"または"?"が含まれているかチェック
-                if(l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
+                if (l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
                 {
                     // 終了コードとメッセージを登録
                     resultCode = WebServiceUtil.ErrorType.Check + IC9L20101RequestXmlData.ItemID.NoGyotai;
@@ -546,9 +543,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
                                     L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
                                     L2Constant.TVWL225TConst.CD_UKEST.VisitByLoanerCar);         // 93:代車来店
-                                
+
                                 // 顧客車両で通知内容を書き換え
-                                notifyEntity.KjRikusim = String.IsNullOrEmpty (loanerReservation.KjRikusim) ? null : loanerReservation.KjRikusim;
+                                notifyEntity.KjRikusim = String.IsNullOrEmpty(loanerReservation.KjRikusim) ? null : loanerReservation.KjRikusim;
                                 notifyEntity.KbNosyasyu = String.IsNullOrEmpty(loanerReservation.KbNosyasyu) ? null : loanerReservation.KbNosyasyu;
                                 notifyEntity.CdNogyotai = String.IsNullOrEmpty(loanerReservation.CdNogyotaid) ? null : loanerReservation.CdNogyotaid.Trim();
                                 notifyEntity.NoNoseiri = String.IsNullOrEmpty(loanerReservation.NoNoseiri) ? null : loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
@@ -731,7 +728,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             var optionResInfoList = optionResInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
 
-                            if (optionResInfoList.GroupBy(model => new {model.CdVcl, model.CdCstmr}).Count() == 1)
+                            if (optionResInfoList.GroupBy(model => new { model.CdVcl, model.CdCstmr }).Count() == 1)
                             {
                                 #region 1件の予定候補あり******************************************
                                 //予約候補紐づけ
@@ -749,7 +746,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // 予定情報よりおもてなし車両Entityを生成
                                 decimal CdVcl = string.IsNullOrWhiteSpace(firstRow.CdVcl) ? 0 : decimal.Parse(firstRow.CdVcl);
                                 carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
-                                
+
                                 // 車両情報を更新
                                 l0ServiceContext.ReservationService.UpdateVehicleInfo(CdVcl, CdCstmr, NoRikush, NoSyasyu, keyNoGyotaiCd, UpperNoGyotaiCd);
 
@@ -876,6 +873,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             else
                             {
                                 // 予定が存在しない場合
+
+                                // ★ ai21／i-CROP-J 取込DB更新を private メソッドに委譲
+                                RefreshAi21JImportDB(
+                                    CdKaisya, NoRikush, NoSyasyu,
+                                    keyNoGyotaiCd, keyNoSeiriNo);
+
                                 Log.Info("車両情報顧客情報取得 開始");
 
                                 //AI21車両情報顧客情報取得
@@ -1436,6 +1439,99 @@ namespace Lexus.Omotenashi.L2Web.WebService
             return resXml;
         }
 
+        #region
+        /// <summary>
+        /// ai21／i-CROP-J の取込DB更新を実施する
+        /// </summary>
+        /// <remarks>
+        /// 既存の GetCarAndCostomerInfoForAi21j／ForICJ が参照する腹持ちDBを最新化する。  <br/>
+        /// 例外発生時はログのみで処理続行（来店通知の機能継続を優先）。
+        /// </remarks>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="noRikush">登録NO陸支名称（生値）</param>
+        /// <param name="noSyasyu">登録NO車種区分（PadRight済3桁）</param>
+        /// <param name="keyNoGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
+        /// <param name="keyNoSeiriNo">登録NO整理番号（0埋め4桁）</param>
+        private void RefreshAi21JImportDB(
+            string cdKaisya,
+            string noRikush,
+            string noSyasyu,
+            string keyNoGyotaiCd,
+            string keyNoSeiriNo)
+        {
+            Log.Info("ai21／i-CROP-J 取込DB更新 開始");
+            try
+            {
+                // ① 陸支コード取得（ふりわけくんAPI 経由）
+                string cdNorikusi = l2ServiceContext.IC9L20101Service
+                    .GetCdNorikusiByRikusimKj(cdKaisya, noRikush);
+
+                if (string.IsNullOrEmpty(cdNorikusi))
+                {
+                    Log.Info("陸支コード取得不可のため取込DB更新スキップ");
+                    return;
+                }
+
+                // ② CD_OKYAKU＋客区分 一覧取得（ふりわけくんAPI / AI・J 統合）
+                List<OkyakuCdInfo> okyakuInfoList = l2ServiceContext.IC9L20101Service
+                    .GetOkyakuCdListByVehicleKey(
+                        cdKaisya,
+                        cdNorikusi,
+                        noSyasyu,
+                        keyNoGyotaiCd,
+                        keyNoSeiriNo);
+
+                if (okyakuInfoList == null || okyakuInfoList.Count == 0)
+                {
+                    Log.Info("CD_OKYAKU 0件のため取込DB更新スキップ");
+                    return;
+                }
+
+                // ③ 顧客コード×客区分ごとに PurposeService.Ai21ImportDBUpdateByDcstmr をループ呼出
+                //    車両情報取得は PurposeService 内部で実施するため、ここでは渡すだけ
+                int successCount = 0;
+                int failCount = 0;
+                foreach (var info in okyakuInfoList)
+                {
+                    bool importResult = l0ServiceContext.PurposeService
+                        .Ai21ImportDBUpdateByDcstmr(
+                            cdKaisya,
+                            info.CdOkyaku,
+                            info.KbnKyaku,
+                            cdNorikusi,
+                            noSyasyu,
+                            keyNoGyotaiCd,
+                            keyNoSeiriNo);
+
+                    if (importResult)
+                    {
+                        successCount++;
+                    }
+                    else
+                    {
+                        failCount++;
+                        Log.Warn(string.Format(
+                            "Ai21ImportDBUpdateByDcstmr 失敗 cdOkyaku={0} kbnKyaku={1}",
+                            info.CdOkyaku, info.KbnKyaku));
+                    }
+                }
+
+                Log.Info(string.Format(
+                    "ai21／i-CROP-J 取込DB更新 完了 対象={0} 成功={1} 失敗={2}",
+                    okyakuInfoList.Count, successCount, failCount));
+            }
+            catch (Exception refreshEx)
+            {
+                // 取込DB更新失敗はログ出力のみ。来店通知の機能継続を優先し
+                // 後続の既存処理（GetCarAndCostomerInfoForAi21j 等）は継続する
+                Log.Error("ai21／i-CROP-J 取込DB更新失敗。古い腹持ちDBで後続処理を続行");
+                Log.Error(refreshEx.Message);
+                Log.Error(refreshEx.StackTrace);
+            }
+        }
+
+        #endregion
+
         /// <summary>
         /// 「来店通知」API　呼出
         /// </summary>
@@ -1443,7 +1539,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <param name="message"></param>
         private void RunNotifyVisitService(ref string resultCode, ref string message, int kbn = -1)
         {
-            if (customerEntity != null&& carEntity != null)
+            if (customerEntity != null && carEntity != null)
             {
                 UpdateLtcFlg();
             }
@@ -1514,19 +1610,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private int UpdateLtcFlg()
         {
             int ret = 0;
-            var data = l0ServiceContext. GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null ;
+            var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');
                 int i = 0;
                 if (!string.IsNullOrEmpty(customerEntity.CdDcstmr))
                 {
-                    i = l0ServiceContext.ZyuyoMemoService.CheckLTCById(notifyEntity.CdKaisya,customerEntity.CdDcstmr,ltcValues);
+                    i = l0ServiceContext.ZyuyoMemoService.CheckLTCById(notifyEntity.CdKaisya, customerEntity.CdDcstmr, ltcValues);
                 }
                 else
                 {
-                    if (carEntity.CdNorikusi!= null && carEntity.CdNogyotai != null && carEntity.KbNosyasyu != null && carEntity.NoNoseiri != null)
+                    if (carEntity.CdNorikusi != null && carEntity.CdNogyotai != null && carEntity.KbNosyasyu != null && carEntity.NoNoseiri != null)
                     {
                         i = l0ServiceContext.ZyuyoMemoService.CheckLTCByNo(notifyEntity.CdKaisya, carEntity.CdNorikusi, carEntity.CdNogyotai.Trim(), carEntity.KbNosyasyu, carEntity.NoNoseiri, ltcValues);
                     }
@@ -2342,7 +2438,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                         //来店目的ワークテーブルの物理削除
                         l2ServiceContext.IC9L20141Service.DeleteVisitPurpose(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
-                        
+
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
 
@@ -2480,7 +2576,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
-                }                
+                }
 
                 Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return resData;

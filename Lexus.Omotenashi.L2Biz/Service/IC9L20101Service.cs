@@ -17,6 +17,12 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Xml;
+using Lexus.Omotenashi.L0Biz.Util.Interface;
+using Lexus.Omotenashi.L0Biz.Models;
+using System.Net;
+using System.Threading.Tasks;
+using System.Net.Http;
+using Newtonsoft.Json.Linq;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -179,7 +185,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 車種区分
         /// </summary>
-        private List<string> LIST_KB_SYASYU = new List<string>{ "0", "1", "2" };
+        private List<string> LIST_KB_SYASYU = new List<string> { "0", "1", "2" };
         /// <summary>
         /// 入出区分
         /// </summary>
@@ -197,6 +203,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
         #endregion
 
+        #region ふりわけくんAPI 用フィールド
+
+        /// <summary>HttpClient はソケット枯渇回避のため static で共用</summary>
+        private static readonly HttpClient _furiwakeHttpClient = new HttpClient();
+
+        /// <summary>AppSettingsProvider（IC9L09914Service 用）</summary>
+        private readonly IAppSettingsProvider _furiwakeSettings = new AppSettingsProvider();
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -210,13 +226,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>来店通知_非通知車両情報の有無</returns>
         /// <remarks>true:該当有, false:該当無</remarks>
-        public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
+        public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj,
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
 
             // 来店通知_非通知車両情報を取得
-            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle( kaisyaCd,  tenpoCd,  rikusimKj, 
-                                                                                   noSyasyuKb,  noGyotaiCd,  noSeiriNo);
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(kaisyaCd, tenpoCd, rikusimKj,
+                                                                                   noSyasyuKb, noGyotaiCd, noSeiriNo);
 
             if (dt < 1)
             {
@@ -242,7 +258,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //退店が管理できていなので、再来店が検知できなくなるため
             //STEP3以降での実装となる
             ////TODO
-            
+
             return false;
         }
 
@@ -345,7 +361,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return dataTable;
         }
- 
+
         /// <summary>
         /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
         /// </summary>
@@ -452,7 +468,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             l0DbCon.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
 
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
-                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr,null);
+                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr, null);
 
             if (dtOmtns == null && dtOmtns.Rows.Count == 0)
             {
@@ -581,7 +597,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
-        public void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity) 
+        public void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity)
         {
             DataTable dt = this.DbContext.IC9L20101Repository.GetKokyakuYobi(kokyakuId);
 
@@ -642,7 +658,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public L0DbAccess.DTO.TVWL011TDTO GetCarInfo(decimal CdVcl, decimal CdCstmr)
         {
             L0DbAccess.DTO.TVWL011TDTO CarInfoDto = new L0DbAccess.DTO.TVWL011TDTO();
-            DataTable dt = this.DbContext.IC9L20101Repository.GetCarInfo(CdVcl,CdCstmr);
+            DataTable dt = this.DbContext.IC9L20101Repository.GetCarInfo(CdVcl, CdCstmr);
 
             if (dt != null && dt.Rows.Count != 0)
             {
@@ -653,6 +669,60 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 return null;
             }
+        }
+
+        /// <summary>
+        /// 受信ナンバーの陸支名称から陸支コードを取得する（ふりわけくんAPI 経由）
+        /// </summary>
+        public string GetCdNorikusiByRikusimKj(string kaisyaCd, string kjRikusim)
+        {
+            // ── 1. パラメータ整形（既存パターンに合わせ全角SPで4桁右埋め）─────
+            string keyRikusimKj = (kjRikusim + "　　　").Substring(0, 4);
+
+            // ── 2. SQL 構築（プレースホルダ → リテラル直埋め）────────────────
+            string esK = EscapeSqlLiteral(kaisyaCd);
+            string esR = EscapeSqlLiteral(keyRikusimKj);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT CD_RIKUSI                  ");
+            sql.AppendLine("   FROM TBV0213M                   ");
+            sql.AppendLine($"  WHERE CD_KAISYA  = '{esK}'      ");
+            sql.AppendLine($"    AND KJ_RIKUSIM = '{esR}'      ");
+            string selectSql = sql.ToString();
+
+            Log.Trace("GetCdNorikusiByRikusimKj SQL: " + selectSql);
+
+            // ── 3. ふりわけくんAPI 呼び出し（同期実行）────────────────────────
+            string responseData;
+            try
+            {
+                responseData = GetFuriwakeData(selectSql);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("GetCdNorikusiByRikusimKj: ふりわけくんAPI 失敗");
+                Log.Error(ex);
+                throw;
+            }
+
+            if (string.IsNullOrWhiteSpace(responseData)) return string.Empty;
+
+            JArray arr;
+            try
+            {
+                arr = JArray.Parse(responseData);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("GetCdNorikusiByRikusimKj: レスポンスJSONパース失敗 data=" + responseData);
+                Log.Error(ex);
+                throw;
+            }
+            if (arr.Count == 0) return string.Empty;
+
+            // ── 4. 先頭の CD_RIKUSI を返却 ────────────────────────────────
+            string cdRikusi = arr[0]["CD_RIKUSI"]?.ToString();
+            return string.IsNullOrWhiteSpace(cdRikusi) ? string.Empty : cdRikusi.Trim();
         }
 
         /// <summary>
@@ -698,7 +768,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
             l0DbAccessContext.SetCdHanbaitenFunc(() => this.ServiceContext.HanbaitenCd);
-            decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd),kaisyaCode,tenpoCode);
+            decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd), kaisyaCode, tenpoCode);
             return noWash;
         }
 
@@ -728,7 +798,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         return NO_ERROR_CODE;
                     }
-                    
+
                     return FIELDREQUIRED_ERROR + (int)itemType;
                 }
                 // 項目型チェック
@@ -819,8 +889,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     return true;
             }
         }
-            
-            /// <summary>
+
+        /// <summary>
         /// 項目サイズチェック
         /// </summary>
         /// <param name="xml">受信データ</param>
@@ -931,9 +1001,178 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 return true;
             }
-            
+
             return false;
         }
         #endregion
+
+        #region ナンバー通知拡張：腹持ちDB更新用 公開メソッド
+        /// <summary>
+        /// 受信ナンバーから ai21／i-CROP-J 両側の顧客コード一覧を取得する（ふりわけくんAPI 経由）
+        /// 戻り値には客区分（"I"=ai客、"J"=J客）も含む
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分（生値）</param>
+        /// <param name="noGyotaiCd">登録NO業態コード（生値）</param>
+        /// <param name="noSeiriNo">登録NO整理番号（生値）</param>
+        /// <returns>顧客コード／客区分のリスト（重複除去済）。0件のときは空リスト</returns>
+        public List<OkyakuCdInfo> GetOkyakuCdListByVehicleKey(
+            string kaisyaCd,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            var result = new List<OkyakuCdInfo>();
+
+            // ── 1. パラメータ整形 ──────────────────────────────────────────
+            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(
+                noGyotaiCd,
+                Microsoft.VisualBasic.VbStrConv.Katakana |
+                Microsoft.VisualBasic.VbStrConv.Narrow,
+                0x411);
+            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+            string keyCdNorikusi = cdNorikusi ?? string.Empty;
+
+            // ── 2. SQL 構築（プレースホルダ → リテラル直埋め）────────────────
+            string selectSql = BuildOkyakuLookupSql(
+                kaisyaCd, keyCdNorikusi, keyNoSyasyuKb, keyNoGyotaiCd, keyNoSeiriNo);
+
+            Log.Trace("GetOkyakuCdListByVehicleKey SQL: " + selectSql);
+
+            // ── 3. ふりわけくんAPI 呼び出し（同期実行）────────────────────────
+            string responseData;
+            try
+            {
+                responseData = GetFuriwakeData(selectSql);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("GetOkyakuCdListByVehicleKey: ふりわけくんAPI 失敗");
+                Log.Error(ex);
+                throw;
+            }
+
+            if (string.IsNullOrWhiteSpace(responseData)) return result;
+
+            JArray arr;
+            try
+            {
+                arr = JArray.Parse(responseData);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("GetOkyakuCdListByVehicleKey: レスポンスJSONパース失敗 data=" + responseData);
+                Log.Error(ex);
+                throw;
+            }
+            if (arr.Count == 0) return result;
+
+            // ── 4. JSON → List<OkyakuCdInfo>（(CD_OKYAKU, KBN_KYAKU) で重複除去）───
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (JToken item in arr)
+            {
+                string cdOkyaku = item["CD_OKYAKU"]?.ToString();
+                string kbnKyaku = item["KBN_KYAKU"]?.ToString();
+
+                if (string.IsNullOrWhiteSpace(cdOkyaku)) continue;
+                if (string.IsNullOrWhiteSpace(kbnKyaku)) continue;
+
+                cdOkyaku = cdOkyaku.Trim();
+                kbnKyaku = kbnKyaku.Trim();
+
+                string dedupKey = cdOkyaku + "|" + kbnKyaku;
+                if (seen.Add(dedupKey))
+                {
+                    result.Add(new OkyakuCdInfo
+                    {
+                        CdOkyaku = cdOkyaku,
+                        KbnKyaku = kbnKyaku
+                    });
+                }
+            }
+
+            return result;
+        }
+        #endregion
+
+        #region ナンバー通知拡張：腹持ちDB更新用 内部処理
+
+        /// <summary>
+        /// ai21／i-CROP-J 両側を UNION で検索する SQL を構築する
+        /// 客区分定数（'I' / 'J'）を SELECT 句に追加して取得
+        /// </summary>
+        /// <remarks>
+        /// ふりわけくんAPI に渡すため、バインド変数は使えず、リテラル直埋めで構築する。
+        /// ふりわけくんAPI が ai21 側で実行されるため、両テーブルとも DBリンク（@ai21j）は不要。
+        /// </remarks>
+        private string BuildOkyakuLookupSql(
+            string kaisyaCd, string cdNorikusi,
+            string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            string esK = EscapeSqlLiteral(kaisyaCd);
+            string esR = EscapeSqlLiteral(cdNorikusi);
+            string esS = EscapeSqlLiteral(noSyasyuKb);
+            string esG = EscapeSqlLiteral(noGyotaiCd);
+            string esN = EscapeSqlLiteral(noSeiriNo);
+
+            StringBuilder sql = new StringBuilder();
+            // ── ai21側 ───────────────────────────────────────
+            sql.AppendLine($" SELECT CD_OKYAKU, '{OkyakuCdInfo.KBN_AI}' AS KBN_KYAKU ");
+            sql.AppendLine("    FROM TBAZ017M                       ");
+            sql.AppendLine($"   WHERE CD_KAISYA   = '{esK}'         ");
+            sql.AppendLine($"     AND CD_NORIKUSI = '{esR}'         ");
+            sql.AppendLine($"     AND KB_NOSYASYU = '{esS}'         ");
+            sql.AppendLine($"     AND CD_NOGYOTAI = '{esG}'         ");
+            sql.AppendLine($"     AND NO_NOSEIRI  = '{esN}'         ");
+            sql.AppendLine(" UNION                                  ");
+            // ── i-CROP-J 側 ─────────────────────────────────
+            sql.AppendLine($" SELECT CD_OKYAKU, '{OkyakuCdInfo.KBN_J}' AS KBN_KYAKU ");
+            sql.AppendLine("    FROM TBTEC05G                       ");
+            sql.AppendLine($"   WHERE CD_KAISYA   = '{esK}'         ");
+            sql.AppendLine($"     AND CD_NORIKUSI = '{esR}'         ");
+            sql.AppendLine($"     AND KB_NOSYASYU = '{esS}'         ");
+            sql.AppendLine($"     AND CD_NOGYOTAI = '{esG}'         ");
+            sql.AppendLine($"     AND NO_NOSEIRI  = '{esN}'         ");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// ふりわけくんAPI 呼出（同期ラッパ。既存 PurposeService.GetFuriwakeData と同じ流儀）
+        /// </summary>
+        /// <param name="sqlText">実行する SQL（リテラル展開済）</param>
+        /// <returns>レスポンスデータ（JSON 文字列）</returns>
+        private string GetFuriwakeData(string sqlText)
+        {
+            var furiwakeService = new IC9L09914Service(_furiwakeSettings, _furiwakeHttpClient);
+            var req = new IC9L09914RequestModel
+            {
+                Sql = sqlText,
+                CdHanbaiten = this.ServiceContext.HanbaitenCd  // BaseService 経由で取得
+            };
+
+            // 非同期メソッドを同期実行
+            var res = Task.Run(() => furiwakeService.ExecuteAsync(req)).Result;
+
+            if (res.StatusCode != (int)HttpStatusCode.OK)
+            {
+                throw new Exception(
+                    "ふりわけくんAPI 失敗 status=" + res.StatusCode + " data=" + res.Data);
+            }
+
+            return res.Data;
+        }
+
+        /// <summary>SQL リテラル用エスケープ（シングルクォート）</summary>
+        private static string EscapeSqlLiteral(string value)
+        {
+            return value == null ? string.Empty : value.Replace("'", "''");
+        }
+
+        #endregion
+
     }
 }

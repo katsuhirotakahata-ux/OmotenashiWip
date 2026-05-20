@@ -606,7 +606,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     throw new Exception("ai21レプリカDB更新日時取得失敗");
                 }
-                string mjDtTarget = arrMjDtTarget[0]["mj_dttarget"].ToString();
+                string mjDtTarget = (arrMjDtTarget[0]["mj_dttarget"]
+                  ?? arrMjDtTarget[0]["MJ_DTTARGET"])?.ToString();
+
 
                 // 取得対象テーブルIDに対応する抽出SQLを生成
                 string selectSql = this.DbContext.ZyuyoMemoRepository.CreateSqlForGetTableData(tableId, kaisyaCd, customerCar.CdDcstmr, customerCar.CdNoRikusi, customerCar.KbNoSyasyu, customerCar.CdNoGyotai, customerCar.NoNoSeiri, mjDtTarget);

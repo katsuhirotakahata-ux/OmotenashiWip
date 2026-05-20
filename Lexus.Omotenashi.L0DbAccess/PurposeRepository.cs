@@ -2571,5 +2571,71 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.ExecuteNonQuery(command);
             }
         }
+
+        /// <summary>
+        /// 車両情報取得用SQLを生成する
+        /// データ取得先：ai21レプリカDB_車両基本DB（TBAZ017M）／車両管理DB（TBTEC05G）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報取得用SQL</returns>
+        public string CreateSqlForGetVehicleInfoForRefresh(
+            string cdKaisya,
+            string cdDcstmr,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT ");
+            sql.Append("    CD_KAISYA ");
+            sql.Append("  , CD_OKYAKU ");
+            sql.Append("  , CD_NORIKUSI ");
+            sql.Append("  , KB_NOSYASYU ");
+            sql.Append("  , CD_NOGYOTAI ");
+            sql.Append("  , NO_NOSEIRI ");
+            sql.Append("  , MJ_FRAMEKAT ");
+            sql.Append("  , NO_FRAME ");
+            sql.Append("  FROM TBAZ017M ");
+            sql.Append(" WHERE CD_KAISYA   = :CD_KAISYA ");
+            sql.Append("   AND CD_OKYAKU   = :CD_OKYAKU ");
+            sql.Append("   AND CD_NORIKUSI = :CD_NORIKUSI ");
+            sql.Append("   AND KB_NOSYASYU = :KB_NOSYASYU ");
+            sql.Append("   AND CD_NOGYOTAI = :CD_NOGYOTAI ");
+            sql.Append("   AND NO_NOSEIRI  = :NO_NOSEIRI ");
+            sql.Append("UNION ");
+            sql.Append("SELECT ");
+            sql.Append("    CD_KAISYA ");
+            sql.Append("  , CD_OKYAKU ");
+            sql.Append("  , CD_NORIKUSI ");
+            sql.Append("  , KB_NOSYASYU ");
+            sql.Append("  , CD_NOGYOTAI ");
+            sql.Append("  , NO_NOSEIRI ");
+            sql.Append("  , MJ_FRAMEKAT ");
+            sql.Append("  , NO_FRAME ");
+            sql.Append("  FROM TBTEC05G ");
+            sql.Append(" WHERE CD_KAISYA   = :CD_KAISYA ");
+            sql.Append("   AND CD_OKYAKU   = :CD_OKYAKU ");
+            sql.Append("   AND CD_NORIKUSI = :CD_NORIKUSI ");
+            sql.Append("   AND KB_NOSYASYU = :KB_NOSYASYU ");
+            sql.Append("   AND CD_NOGYOTAI = :CD_NOGYOTAI ");
+            sql.Append("   AND NO_NOSEIRI  = :NO_NOSEIRI ");
+
+            // SQLパラメータ置換（ふりわけくんAPI 用にリテラル化）
+            sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
+            sql.Replace(":CD_OKYAKU", $"'{cdDcstmr}'");
+            sql.Replace(":CD_NORIKUSI", $"'{cdNorikusi}'");
+            sql.Replace(":KB_NOSYASYU", $"'{noSyasyuKb}'");
+            sql.Replace(":CD_NOGYOTAI", $"'{noGyotaiCd}'");
+            sql.Replace(":NO_NOSEIRI", $"'{noSeiriNo}'");
+
+            return sql.ToString();
+        }
+
     }
 }

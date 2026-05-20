@@ -1,5 +1,7 @@
-﻿using Lexus.Omotenashi.L2DbAccess.DTO;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 
@@ -22,7 +24,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <returns>来店通知_非通知車両情報の数</returns>
         int GetNonNotificationVehicle(string kaisyaCd, string tenpoCd, string rikusimKj,
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
-       
+
         /// <summary>
         /// 受信ナンバーからAi21の車両情報と顧客情報を取得する
         /// </summary>
@@ -102,6 +104,22 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int GetRikush(string rikush);
 
         /// <summary>
+        /// 受信ナンバーからおもてなし車両基本情報（TVWL011T）を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>おもてなし車両基本DTO リスト。0件のときは空リスト</returns>
+        List<TVWL011TDTO> GetVehicleInfoByVehicleKey(
+            string kaisyaCd,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo);
+
+        /// <summary>
         /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -115,7 +133,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 顧客予備区分を設定する
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
-        DataTable GetKokyakuYobi(decimal kokyakuId); 
+        DataTable GetKokyakuYobi(decimal kokyakuId);
 
         /// <summary>
         /// ゲートカメラマスタ情報を取得する

@@ -1112,6 +1112,214 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
+        /// <summary>
+        /// ai21／i-CROP-J 取込DB更新（基幹顧客ID直接版
+        /// 既存 Ai21ImportDBUpdate と異なり、IsDcstmr／GetVehicleInfo／ai客・J客判定 SQL は呼ばず、引数で受けた値を直接使用する。
+        /// 車両情報は TBAZ017M／TBTEC05G の UNION 検索で取得し取得結果を後続のテーブル別取得SQL（CreateSqlForGetTableData）の引数として使用。
+        /// IC9L20101（ナンバー通知）から、おもてなし顧客IDを介さずに直接呼び出す用途。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID（CD_OKYAKU と同義）</param>
+        /// <param name="kbnKyaku">客区分（"I"=ai客、"J"=J客）</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>
+        /// true ：更新成功／更新なし<br />
+        /// false：更新失敗
+        /// </returns>
+        public bool Ai21ImportDBUpdateByDcstmr(
+            string kaisyaCd,
+            string cdDcstmr,
+            string kbnKyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            try
+            {
+                // 基幹顧客IDが空の場合は更新なし扱い
+                if (string.IsNullOrEmpty(cdDcstmr))
+                {
+                    return true;
+                }
+
+                // ログイン中の販売店コードが取得できない場合はエラー
+                if (string.IsNullOrEmpty(this.DbContext.HanbaitenCd) || this.DbContext.HanbaitenCd == "*****")
+                {
+                    throw new Exception("対象販売店コード取得エラー");
+                }
+
+                // 客区分から ai/J 判定フラグを設定（呼び元で判定済の値を信頼）
+                bool isAiKyaku = "I".Equals(kbnKyaku, StringComparison.OrdinalIgnoreCase);
+                bool isJKyaku = "J".Equals(kbnKyaku, StringComparison.OrdinalIgnoreCase);
+
+                // 不正な客区分の場合はエラー
+                if (!isAiKyaku && !isJKyaku)
+                {
+                    throw new Exception("不正な客区分: kbnKyaku=" + (kbnKyaku ?? "null"));
+                }
+
+                #region 取得対象テーブル情報の取得
+
+                // テーブルIDリスト定義の取得
+                string raw = ConfigurationManager.AppSettings["TBL_GROUP_AI_J_KYAKU"];
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    throw new Exception("テーブルグループConfig定義なし");
+                }
+
+                // 車両情報取得（TBAZ017M UNION TBTEC05G）
+                string getVehicleInfoSql = this.DbContext.PurposeRepository.CreateSqlForGetVehicleInfoForRefresh(
+                    kaisyaCd, cdDcstmr, cdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo);
+                DataTable dtVehicleInfo = (DataTable)Task.Run(() => GetFuriwakeData(getVehicleInfoSql, RetDataTypes.DataTable)).Result;
+                bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
+
+                // 取得対象テーブル設定時のスキップ対象を設定
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
+                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M" };
+
+                // 取得対象テーブルの設定
+                List<string> results = new List<string>();
+                HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                string[] tokens = raw.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                foreach (string token in tokens)
+                {
+                    string t = token == null ? string.Empty : token.Trim();
+                    // トリム結果がブランクならスキップ
+                    if (t.Length == 0)
+                    {
+                        continue;
+                    }
+                    // 基幹顧客IDに紐づく車両基本DBデータが存在しない場合は対象テーブルをスキップ
+                    if (!isExistVehicleInfo && skipTgtTbl_VehicleInfo.Contains(t))
+                    {
+                        continue;
+                    }
+                    // ai客の場合はJ客の対象テーブルをスキップ
+                    if ((isAiKyaku && !isJKyaku) && skipTgtTbl_AiKyaku.Contains(t))
+                    {
+                        continue;
+                    }
+                    // J客の場合はai客の対象テーブルをスキップ
+                    if ((!isAiKyaku && isJKyaku) && skipTgtTbl_JKyaku.Contains(t))
+                    {
+                        continue;
+                    }
+                    // 取得対象テーブルとして追加
+                    if (seen.Add(t))
+                    {
+                        results.Add(t);
+                    }
+                }
+
+                // 取得対象テーブルが設定されていない場合はエラー
+                if (results.Count == 0)
+                {
+                    throw new Exception("テーブルグループConfig定義なし");
+                }
+
+                #endregion
+
+                // ai21レプリカDB更新日時取得
+                string getMjDtTargetSql = this.DbContext.PurposeRepository.CreateSqlForGetMjDtTarget();
+                var arrMjDtTarget = JArray.Parse((string)Task.Run(() => GetFuriwakeData(getMjDtTargetSql, RetDataTypes.String)).Result);
+                if (arrMjDtTarget.Count < 0)
+                {
+                    throw new Exception("ai21レプリカDB更新日時取得失敗");
+                }
+                string mjDtTarget = arrMjDtTarget[0]["mj_dttarget"]?.ToString()
+                 ?? arrMjDtTarget[0]["MJ_DTTARGET"]?.ToString();
+
+
+                // 車両情報を List<TVWL011TDTO> にセット
+                // （CreateSqlForGetTableData の TBFJ001G／TBFJ002G／TBFY205M／TBTLC41G で使用される）
+                List<TVWL011TDTO> tVWL011Ts = new List<TVWL011TDTO>();
+                if (dtVehicleInfo != null && dtVehicleInfo.Rows.Count > 0)
+                {
+                    foreach (DataRow row in dtVehicleInfo.Rows)
+                    {
+                        TVWL011TDTO dto = new TVWL011TDTO();
+                        if (row.Table.Columns.Contains("CD_KAISYA") && row["CD_KAISYA"] != DBNull.Value) dto.CdKaisya = row["CD_KAISYA"].ToString();
+                        if (row.Table.Columns.Contains("CD_NORIKUSI") && row["CD_NORIKUSI"] != DBNull.Value) dto.CdNorikusi = row["CD_NORIKUSI"].ToString();
+                        if (row.Table.Columns.Contains("KB_NOSYASYU") && row["KB_NOSYASYU"] != DBNull.Value) dto.KbNosyasyu = row["KB_NOSYASYU"].ToString();
+                        if (row.Table.Columns.Contains("CD_NOGYOTAI") && row["CD_NOGYOTAI"] != DBNull.Value) dto.CdNogyotai = row["CD_NOGYOTAI"].ToString();
+                        if (row.Table.Columns.Contains("NO_NOSEIRI") && row["NO_NOSEIRI"] != DBNull.Value) dto.NoNoseiri = row["NO_NOSEIRI"].ToString();
+                        if (row.Table.Columns.Contains("MJ_FRAMEKAT") && row["MJ_FRAMEKAT"] != DBNull.Value) dto.MjFramekat = row["MJ_FRAMEKAT"].ToString();
+                        if (row.Table.Columns.Contains("NO_FRAME") && row["NO_FRAME"] != DBNull.Value) dto.NoFrame = row["NO_FRAME"].ToString();
+                        tVWL011Ts.Add(dto);
+                    }
+                }
+
+                try
+                {
+                    foreach (string tableId in results)
+                    {
+                        // 取得対象テーブルIDに対応する抽出SQLを生成
+                        string selectSql = this.DbContext.PurposeRepository.CreateSqlForGetTableData(tableId, kaisyaCd, cdDcstmr, tVWL011Ts, mjDtTarget);
+                        if (string.IsNullOrEmpty(selectSql))
+                        {
+                            throw new Exception("抽出SQL生成失敗");
+                        }
+
+                        // ふりわけくんAPIの実行
+                        string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
+
+                        // ふりわけくんのレスポンスデータがない場合
+                        if (furiwakeResData == "[ ]")
+                        {
+                            continue;
+                        }
+
+                        var list = JsonConvert.DeserializeObject<List<dynamic>>(furiwakeResData);
+                        for (int i = 0; i < list.Count; i++)
+                        {
+                            var item = list[i];
+                            // 主キー情報の取得
+                            string pkConfig = tableId + ".PK";
+                            string tablePk = ConfigurationManager.AppSettings[pkConfig];
+                            if (string.IsNullOrWhiteSpace(tablePk))
+                            {
+                                throw new Exception(string.Format("{0}: 主キー情報未定義", tableId));
+                            }
+
+                            string jsonFormat = "[" + JsonConvert.SerializeObject(item) + "]";
+
+                            // SQL(MERGE)文動的生成
+                            string mergeSql = CreateSql(tableId, jsonFormat, mjDtTarget);
+
+                            if (string.IsNullOrWhiteSpace(mergeSql))
+                            {
+                                throw new Exception(string.Format("テーブルID:{0}がマージSQL対象にありません", tableId));
+                            }
+
+                            // 腹持ちDBデータ登録
+                            try
+                            {
+                                this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+                            }
+                            catch (Exception)
+                            {
+                                throw new Exception("腹持ちテーブル取込エラー");
+                            }
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Trace(ex.Message);
+                return false;
+            }
+        }
         #endregion
 
         #region 非公開関数

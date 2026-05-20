@@ -187,5 +187,28 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// false：更新失敗
         /// </returns>
         bool Ai21ImportDBUpdate(string kaisyaCd, decimal cstmrCd);
+
+        /// <summary>
+        /// ai21／i-CROP-J 取込DB更新（基幹顧客ID直接版）
+        /// IsDcstmr／GetVehicleInfo／ai客判定／J客判定を呼ばず、
+        /// 引数で受けた値を直接使用する。
+        /// 車両情報は内部で TBAZ017M／TBTEC05G から取得する。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID（IC9L20101 では CD_OKYAKU を渡す）</param>
+        /// <param name="kbnKyaku">客区分（"I"=ai客、"J"=J客）</param>
+        /// <param name="cdNorikusi">登録NO陸支コード</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>true：更新成功（または対象なしスキップ）／false：更新失敗</returns>
+        bool Ai21ImportDBUpdateByDcstmr(
+            string kaisyaCd,
+            string cdDcstmr,
+            string kbnKyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo);
     }
 }
