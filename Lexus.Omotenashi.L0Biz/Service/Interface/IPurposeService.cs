@@ -210,5 +210,26 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
             string noSyasyuKb,
             string noGyotaiCd,
             string noSeiriNo);
+
+        /// <summary>
+        /// ai21／i-CROP-J 取込DB更新（SC9L00225 顧客車両リスト行選択用）        <br />
+        /// cdDcstmr で TBAZ000M（ai客）・TBTEC04G（J客）の存在を確認し、        <br />
+        /// 存在するテーブルの客区分ごとに Ai21ImportDBUpdateByDcstmr を呼び出す。<br />
+        /// 両テーブルに存在する場合は ai客・J客の両方を更新する。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="rikusimKj">登録NO陸支名称（内部で陸支コードに変換）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>true：更新成功（または対象なしスキップ）／false：更新失敗</returns>
+        bool Ai21ImportDBUpdateForCstVdlRow(
+            string kaisyaCd,
+            string cdDcstmr,
+            string rikusimKj,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo);
     }
 }

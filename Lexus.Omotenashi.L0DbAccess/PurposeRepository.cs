@@ -1241,6 +1241,30 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 陸支名称から陸支コードを取得するSQLを生成する。         <br />
+        /// データ取得先：陸支マスタ（TBV0213M）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <returns>陸支コード取得用SQL</returns>
+        public string CreateSqlForGetCdNorikusiByRikusimKj(string cdKaisya, string rikusimKj)
+        {
+            // IC9L20101Service.GetCdNorikusiByRikusimKj と同様に全角SP右埋め4桁に整形
+            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT CD_RIKUSI ");
+            sql.Append("  FROM TBV0213M ");
+            sql.Append(" WHERE CD_KAISYA  = :CD_KAISYA ");
+            sql.Append("   AND KJ_RIKUSIM = :KJ_RIKUSIM ");
+
+            // SQLパラメータ置換
+            sql.Replace(":CD_KAISYA",  $"'{cdKaisya}'");
+            sql.Replace(":KJ_RIKUSIM", $"'{keyRikusimKj}'");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
         /// 車両基本判定用SQLを生成する。                       <br />
         /// データ取得先：ai21レプリカDB_車両基本DB（TBAZ017M）
         /// </summary>

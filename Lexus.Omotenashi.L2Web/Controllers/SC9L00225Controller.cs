@@ -397,6 +397,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;
 
+                // 腹持ちDB更新処理（CreateNewCustomer の前に実行）
+                if (!string.IsNullOrEmpty(CdDcstmr))
+                {
+                    bool updResult = l0SvcContext.PurposeService.Ai21ImportDBUpdateForCstVdlRow(
+                        UserInfo.CdKaisya, CdDcstmr, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+                    if (!updResult)
+                    {
+                        Log.Error(string.Format("腹持ちDB更新失敗: CdDcstmr=[{0}]", CdDcstmr));
+                        return "({\"ResultCode\":\"9999\",\"Message\":\"腹持ちDB更新に失敗しました。\"})";
+                    }
+                }
+
                 var ResultCode = l0SvcContext.SC9L00225Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, CdCstmr, CdVcl, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
 
                 string ret = "";

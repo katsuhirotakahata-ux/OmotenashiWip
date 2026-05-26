@@ -1320,6 +1320,82 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return false;
             }
         }
+
+        /// <summary>
+        /// ai21／i-CROP-J 取込DB更新（SC9L00225 顧客車両リスト行選択用）        <br />
+        /// cdDcstmr で TBAZ000M（ai客）・TBTEC04G（J客）の存在を確認し、        <br />
+        /// 存在するテーブルの客区分ごとに Ai21ImportDBUpdateByDcstmr を呼び出す。<br />
+        /// 両テーブルに存在する場合は ai客・J客の両方を更新する。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <param name="rikusimKj">登録NO陸支名称（内部で陸支コードに変換）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>true：更新成功（または対象なしスキップ）／false：更新失敗</returns>
+        public bool Ai21ImportDBUpdateForCstVdlRow(
+            string kaisyaCd,
+            string cdDcstmr,
+            string rikusimKj,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            try
+            {
+                // 基幹顧客IDが空の場合は更新なし扱い
+                if (string.IsNullOrEmpty(cdDcstmr))
+                {
+                    return true;
+                }
+
+                // ① kbnKyaku 判定（TBAZ000M: ai客 / TBTEC04G: J客）
+                string isAiKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsAiKyaku(kaisyaCd, cdDcstmr);
+                DataTable dtAiKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isAiKyakuSql, RetDataTypes.DataTable)).Result;
+                bool isAiKyaku = dtAiKyaku.Rows.Count > 0 && dtAiKyaku.Columns.Count > 0;
+
+                string isJKyakuSql = this.DbContext.PurposeRepository.CreateSqlForIsJKyaku(kaisyaCd, cdDcstmr);
+                DataTable dtJKyaku = (DataTable)Task.Run(() => GetFuriwakeData(isJKyakuSql, RetDataTypes.DataTable)).Result;
+                bool isJKyaku = dtJKyaku.Rows.Count > 0 && dtJKyaku.Columns.Count > 0;
+
+                // どちらにも存在しない場合は更新なし（おもてなし客）
+                if (!isAiKyaku && !isJKyaku)
+                {
+                    return true;
+                }
+
+                // ② rikusimKj → cdNorikusi 変換（TBV0213M）
+                //    取得できない場合は空文字のまま（車両情報なし扱いで処理続行）
+                string getCdNorikusiSql = this.DbContext.PurposeRepository
+                    .CreateSqlForGetCdNorikusiByRikusimKj(kaisyaCd, rikusimKj);
+                var arrNorikusi = JArray.Parse(
+                    (string)Task.Run(() => GetFuriwakeData(getCdNorikusiSql, RetDataTypes.String)).Result);
+                string cdNorikusi = arrNorikusi.Count > 0
+                    ? (arrNorikusi[0]["cd_rikusi"] ?? arrNorikusi[0]["CD_RIKUSI"])?.ToString()?.Trim()
+                      ?? string.Empty
+                    : string.Empty;
+
+                // ③ 腹持ちDB更新（ai客・J客それぞれ Ai21ImportDBUpdateByDcstmr を呼出）
+                bool result = true;
+                if (isAiKyaku)
+                {
+                    result &= Ai21ImportDBUpdateByDcstmr(
+                        kaisyaCd, cdDcstmr, "I", cdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo);
+                }
+                if (isJKyaku)
+                {
+                    result &= Ai21ImportDBUpdateByDcstmr(
+                        kaisyaCd, cdDcstmr, "J", cdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo);
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                Log.Trace(ex.Message);
+                return false;
+            }
+        }
         #endregion
 
         #region 非公開関数

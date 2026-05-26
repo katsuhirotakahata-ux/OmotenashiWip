@@ -241,6 +241,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string CreateSqlForIsJKyaku(string cdKaisya, string cdDcstmr);
 
         /// <summary>
+        /// 陸支名称から陸支コードを取得するSQLを生成する。         <br />
+        /// データ取得先：陸支マスタ（TBV0213M）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <returns>陸支コード取得用SQL</returns>
+        string CreateSqlForGetCdNorikusiByRikusimKj(string cdKaisya, string rikusimKj);
+
+        /// <summary>
         /// 車両基本判定用SQLを生成する。                       <br />
         /// データ取得先：ai21レプリカDB_車両基本DB（TBAZ017M）
         /// </summary>
