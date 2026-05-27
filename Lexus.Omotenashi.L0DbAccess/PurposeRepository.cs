@@ -2608,12 +2608,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報取得用SQL</returns>
         public string CreateSqlForGetVehicleInfoForRefresh(
-            string cdKaisya,
-            string cdDcstmr,
-            string cdNorikusi,
-            string noSyasyuKb,
-            string noGyotaiCd,
-            string noSeiriNo)
+    string cdKaisya,
+    string cdDcstmr,
+    string cdNorikusi,
+    string noSyasyuKb,
+    string noGyotaiCd,
+    string noSeiriNo)
         {
             StringBuilder sql = new StringBuilder();
             sql.Append("SELECT ");
@@ -2650,13 +2650,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.Append("   AND CD_NOGYOTAI = :CD_NOGYOTAI ");
             sql.Append("   AND NO_NOSEIRI  = :NO_NOSEIRI ");
 
-            // SQLパラメータ置換（ふりわけくんAPI 用にリテラル化）
+            // SQLパラメータ置換（ふりわけくんAPI用にリテラル化）
             sql.Replace(":CD_KAISYA", $"'{cdKaisya}'");
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+            string keyNoSeiriNo = string.IsNullOrEmpty(noSeiriNo) ? "" : noSeiriNo.PadLeft(4, '0');
+
             sql.Replace(":CD_OKYAKU", $"'{cdDcstmr}'");
             sql.Replace(":CD_NORIKUSI", $"'{cdNorikusi}'");
             sql.Replace(":KB_NOSYASYU", $"'{noSyasyuKb}'");
-            sql.Replace(":CD_NOGYOTAI", $"'{noGyotaiCd}'");
-            sql.Replace(":NO_NOSEIRI", $"'{noSeiriNo}'");
+            sql.Replace(":CD_NOGYOTAI", $"'{keyNoGyotaiCd}'");  // 半角カナ変換
+            sql.Replace(":NO_NOSEIRI", $"'{keyNoSeiriNo}'");   // 左0埋め
 
             return sql.ToString();
         }
