@@ -573,7 +573,7 @@ SC9L09804.registration = function () {
   var trimmedSyainno = searchSyainno.trim();
   var existsInList = false;
   $(".SC9L09804-list-chip").each(function (index, element) {
-    var chipSyainno = $(element).children(".SC9L09804-list-syainno").text();
+    var chipSyainno = $(element).children(".SC9L09804-list-syainno").text().trim();
     if (chipSyainno == trimmedSyainno) {
       existsInList = true;
       return false; // each ループを中断
@@ -606,6 +606,14 @@ SC9L09804.commitSearchRowAndRegister = function () {
   }
 
   var syainno = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
+  // チップの社員番号を使用
+  $(".SC9L09804-list-chip").each(function (index, element) {
+    var chipSyainno = $(element).children(".SC9L09804-list-syainno").text();
+    if (chipSyainno.trim() == syainno) {
+      syainno = encodeURIComponent(chipSyainno);
+      return false; // each ループを中断
+    }
+  });
   var syainmei = encodeURIComponent($(".SC9L09804-list-search-syainname").val());
   var knSyainmei = encodeURIComponent(rawKnSyainmei);
   var mail = encodeURIComponent($(".SC9L09804-list-search-mail").val());
