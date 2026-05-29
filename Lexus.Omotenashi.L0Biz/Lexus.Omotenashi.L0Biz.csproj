@@ -499,6 +499,10 @@
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\DBUtil.cs" />
     <Compile Include="Util\Interface\IAppSettingsProvider.cs" />
+    <Compile Include="Util\Kana\KanaMasterLoader.cs" />
+    <Compile Include="Util\Kana\NumberKanaConverter.cs" />
+    <Compile Include="Util\Kana\RegionKanaConverter.cs" />
+    <Compile Include="Util\Kana\TimeKanaConverter.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
     <Compile Include="Web References\SMB\Reference.cs">
       <AutoGen>True</AutoGen>

@@ -52,11 +52,18 @@ L09818Model = {
     /* エラーメッセージ */
     ErrMessage: [],
 
+    /* 全角カナチェックエラーメッセージ（JS 内固定） */
+    KanaErrMessage: "読み上げ文言は全角カナで入力してください。",
+
+    /* 来店目的名重複エラーメッセージ（JS 内固定。{0} に重複した目的名を埋め込む） */
+    DuplicateErrMessage: "同じ名前の来店目的は登録できません。（{0}）",
+
     /* マスタ登録時のパラメータobjの作成 */
-    _createRegistPara: function (cdMokuteki, mjMokuteki, mjSiyo, dispOrder, kbMemo) {
+    _createRegistPara: function (cdMokuteki, mjMokuteki, knMokuteki, mjSiyo, dispOrder, kbMemo) {
         return {
             cdMokuteki: cdMokuteki,
             mjMokuteki: mjMokuteki,
+            knMokuteki: knMokuteki,
             mjSiyo: mjSiyo ? "1" : "0",
             mjRsiyo: mjSiyo ? "1" : "0",
             mjWrsiyo: mjSiyo ? "1" : "0",
@@ -118,10 +125,12 @@ L09818 = {
         var tr = $("[id*=L09818_tr_]");
         var setCnt = 1;
         var hasError = false;
+        var seenNames = Object.create(null);  // 重複チェック用：来店目的名→出現済みフラグ
 
         $(tr).each(function () {
             var id = parseInt(this.id.replace("L09818_tr_", ""), 10);
             var mjMokuteki = $("#L09818_mjMokuteki_" + id).val();
+            var knMokuteki = $("#L09818_knMokuteki_" + id).val();
             var kbMemo = $("#L09818_kbMemo_" + id).prop("checked");
             var mjSiyo = $("#L09818_mjSiyo_" + id).prop("checked");
 
@@ -133,7 +142,22 @@ L09818 = {
                 return false;
             }
 
-            MokutekiList.push(L09818Model._createRegistPara(id, mjMokuteki, mjSiyo, setCnt, kbMemo));
+            // 読み上げ文言（カナ）：全角カナチェック
+            if (!L09818.isValidKana(knMokuteki)) {
+                alert(L09818Model.KanaErrMessage);
+                hasError = true;
+                return false;
+            }
+
+            // 来店目的名の重複チェック（リスト上から走査し、最初に見つかった重複でエラー終了）
+            if (mjMokuteki && seenNames[mjMokuteki]) {
+                alert(L09818Model.DuplicateErrMessage.replace("{0}", mjMokuteki));
+                hasError = true;
+                return false;
+            }
+            seenNames[mjMokuteki] = true;
+
+            MokutekiList.push(L09818Model._createRegistPara(id, mjMokuteki, knMokuteki, mjSiyo, setCnt, kbMemo));
 
             setCnt++;
         });
@@ -245,6 +269,7 @@ L09818 = {
         var trID = "L09818_tr_" + rtmCd;
         var dispID = "L09818_dispOrder_" + rtmCd;
         var Name = "L09818_mjMokuteki_" + rtmCd;
+        var KnName = "L09818_knMokuteki_" + rtmCd;
         var kbMemo = "L09818_kbMemo_" + rtmCd;
         var upID = "L09818_btnSortUp_" + rtmCd;
         var downID = "L09818_btnSortDown_" + rtmCd;
@@ -264,6 +289,9 @@ L09818 = {
         addhtml.push('    </div>');
         addhtml.push('    <div class="L09818-Add-Mokuteki-td4">');
         addhtml.push('        <input type="text" maxlength="10" id="' + Name + '" class="L09818-Add-Mokuteki-input" value="' + escapeHTML(MokutekiName) + '" ' + isDisabled + ' />');
+        addhtml.push('    </div>');
+        addhtml.push('    <div class="L09818-Add-Mokuteki-td-kn">');
+        addhtml.push('        <input type="text" maxlength="45" id="' + KnName + '" class="L09818-Add-Mokuteki-kn-input" value="" placeholder="" ' + isDisabled + ' />');
         addhtml.push('    </div>');
         addhtml.push('    <div class="L09818-Add-Mokuteki-td5">');
         addhtml.push('        <input id="' + kbMemo + '" class="L0-chk L0-chk-light" type="checkbox" ' + isDisabled + '>');
@@ -377,6 +405,31 @@ L09818 = {
         if (str != $(mjMokuteki).val()) {
             $(mjMokuteki).val(str);
         }
+    },
+
+    //来店目的名(読み上げ文言)入力時の文字バイト数チェック
+    checkInputKnMokuteki: function (knMokuteki) {
+        // 元の文字列からバイト数指定して文字列取得
+        var str = L09818.getMaxBytesString($(knMokuteki).val(), 40);
+
+        // 元の文字列とバイト数チェック後の文字列が違う場合に入れ替える
+        if (str != $(knMokuteki).val()) {
+            $(knMokuteki).val(str);
+        }
+    },
+
+    /**
+     * 値が全角カナで構成されているかチェックする
+     * 許可：全角カタカナ（ァ-ヶ・ヴ）、長音符（ー）、中黒（・）、濁点・半濁点、全角スペース
+     * 空文字は許可（任意項目のため）
+     * @param {string} val
+     * @returns {boolean} true:全角カナのみ（または空）、false:カナ以外を含む
+     */
+    isValidKana: function (val) {
+        if (val == null || val === "") {
+            return true;
+        }
+        return /^[ァ-ヶー・゛゜　]+$/.test(val);
     },
 };
 
@@ -513,6 +566,13 @@ $(function () {
     $(document).on("change", ".L09818-Add-Mokuteki-input, .L0-txt", function () {
         L09818.checkInputmjMokuteki($(this));
     });
+
+    // 読み上げ文言（カナ）の入力時バイト数チェック
+    $(document).on("change", ".L09818-Add-Mokuteki-kn-input, .L0-txt", function () {
+        L09818.checkInputKnMokuteki($(this));
+    });
+
+    // 読み上げ文言（カナ）の入力チェックは登録ボタン押下時に行う（即時フィルタはなし）
 });
 
 /* 上へボタン */

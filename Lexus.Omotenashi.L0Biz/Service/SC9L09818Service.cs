@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 cdTenpo = cdTenpo,
                                 cdMokuteki = item.cdMokuteki,
                                 mjMokuteki = item.mjMokuteki,
+                                knMokuteki = item.knMokuteki,
                                 mjRsiyo = item.mjRsiyo,
                                 mjWrsiyo = item.mjWrsiyo,
                                 mjSiyo = item.mjSiyo,
@@ -90,7 +91,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 来店目的コードが99以下の来店目的を更新
                         else
                         {
-                            DbContext.SC9L09818.UpdateMokutekiMaster(cdKaisya, cdTenpo, item.cdMokuteki, int.Parse(item.dispOrder), transaction);
+                            DbContext.SC9L09818.UpdateMokutekiMaster(cdKaisya, cdTenpo, item.cdMokuteki, int.Parse(item.dispOrder), item.knMokuteki, transaction);
                         }
                     }
 

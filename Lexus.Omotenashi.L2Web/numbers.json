@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "description": "数字カナ変換マスタ",
+  "numbers": [
+    { "name": "0", "kana": "ゼロ" },
+    { "name": "1", "kana": "イチ" },
+    { "name": "2", "kana": "ニ" },
+    { "name": "3", "kana": "サン" },
+    { "name": "4", "kana": "ヨン" },
+    { "name": "5", "kana": "ゴ" },
+    { "name": "6", "kana": "ロク" },
+    { "name": "7", "kana": "ナナ" },
+    { "name": "8", "kana": "ハチ" },
+    { "name": "9", "kana": "キュウ" }
+  ]
+}

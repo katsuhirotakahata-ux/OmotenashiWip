@@ -25,9 +25,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdMokuteki">来店目的コード</param>
         /// <param name="dispOrder">表示順</param>
+        /// <param name="knMokuteki">来店目的名称カナ（読み上げ文言）</param>
         /// <param name="tx">トランザクション</param>
         /// <returns></returns>
-        void UpdateMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki, int dispOrder, DbTransaction tx);
+        void UpdateMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki, int dispOrder, string knMokuteki, DbTransaction tx);
 
         /// <summary>
         /// 来店目的マスタ削除

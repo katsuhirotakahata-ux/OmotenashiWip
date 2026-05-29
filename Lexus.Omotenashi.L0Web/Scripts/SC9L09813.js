@@ -22,6 +22,9 @@ SC9L09813.CONST = {
     // 店内エリア名(AW) の最大バイト数
     MAX_TANAMEA_BYTES: 12,
 
+    // 店内エリア名カナ(読み上げ文言) の最大バイト数
+    MAX_KN_TANAME_BYTES: 80,
+
     // 店内エリア区分
     KB_AREA: [
         { VALUE: "01", CAPTION: "店内エリア", CAN_EDIT: true },
@@ -81,6 +84,7 @@ SC9L09813.MESSAGE = {
     MSG09813005: "表示名(PC)が未入力です。",
     MSG09813006: "表示名(AW)が未入力です。",
     MSG09813007: "受付アンドン表示順が重複しています。",
+    MSG09813008: "読み上げ文言は全角カナで入力してください。",
 };
 
 /**
@@ -343,6 +347,14 @@ SC9L09813.createAdditionalRow = function () {
     var selCdTFloor = SC9L09813.createSelectCdTFloor("", canEdit, isAddtionalRow);
     row.append($("<div class='SC9L09813-list-cd-tfloor SC9L09813-list-add-text'>").append(selCdTFloor));
 
+    // 読み上げ文言（カナ）
+    // ※入力自体はなんでも可能とし、追加ボタン/登録ボタン押下時に全角カナチェックを行う
+    row.append($("<div class='SC9L09813-list-kn-taname SC9L09813-list-add-text'>")
+        .append("<input class='SC9L09813-list-add-kn-taname SC9L09813-text' name='knTaname' type='text' placeholder='新規追加' maxlength='" + SC9L09813.CONST.MAX_KN_TANAME_BYTES + "'>"));
+    row.find("input[name=knTaname]").on("change", function () {
+        SC9L09813.checkInputKnTAname(this);
+    });
+
     // 表示順
     var selNuDisporder = SC9L09813.createSelectNuDispordr("");
     row.append($("<div class='SC9L09813-list-nu-dispordr SC9L09813-list-add-text'>").append(selNuDisporder));
@@ -416,6 +428,14 @@ SC9L09813.createList = function (data) {
             // フロア
             var selCdTFloor = SC9L09813.createSelectCdTFloor(value.cdTFloor, canEdit, isAddtionalRow);
             row.append($("<div class='SC9L09813-list-cd-tfloor SC9L09813-list-add-text'>").append(selCdTFloor));
+
+            // 読み上げ文言（カナ）
+            // ※入力自体はなんでも可能とし、追加ボタン/登録ボタン押下時に全角カナチェックを行う
+            var knTanameVal = (value.knTaname == null) ? "" : value.knTaname;
+            row.append($("<div class='SC9L09813-list-kn-taname SC9L09813-list-add-text'><input class='SC9L09813-list-add-kn-taname SC9L09813-text' name='knTaname' maxlength='" + SC9L09813.CONST.MAX_KN_TANAME_BYTES + "' type='text' value='" + SC9L09813.escapeAttr(knTanameVal) + "'></div>"));
+            row.find("input[name=knTaname]").on("change", function () {
+                SC9L09813.checkInputKnTAname(this);
+            });
 
             // 表示順
             var selNuDisporder = SC9L09813.createSelectNuDispordr(value.nuDispordr);
@@ -519,6 +539,13 @@ SC9L09813.validateAdditionalRowData = function () {
         return false;
     }
 
+    // 読み上げ文言（カナ）：全角カナチェック
+    var knTaname = src.find("input[name=knTaname]").val();
+    if (!SC9L09813.isValidKana(knTaname)) {
+        alert(SC9L09813.MESSAGE.MSG09813008);
+        return false;
+    }
+
     // 受付アンドン表示順
     var result = true;
     var noRandon = src.find("select[name=noRandon]").val();
@@ -612,6 +639,47 @@ SC9L09813.checkInputTAnamea = function (areaNameObj) {
 };
 
 /**
+ * エリア名カナ(読み上げ文言)入力時の文字バイト数チェック
+ * @param {Object}
+ */
+SC9L09813.checkInputKnTAname = function (areaNameObj) {
+    var str = SC9L09813.getMaxBytesString($(areaNameObj).val(), SC9L09813.CONST.MAX_KN_TANAME_BYTES);
+
+    // 元の文字列とバイト数チェック後の文字列が違う場合に入れ替える
+    if (str != $(areaNameObj).val()) {
+        $(areaNameObj).val(str);
+    }
+};
+
+/**
+ * 値が全角カナで構成されているかチェックする
+ * 許可：全角カタカナ（ァ-ヶ・ヴ）、長音符（ー）、中黒（・）、濁点・半濁点、全角スペース
+ * 空文字は許可（任意項目のため）
+ * @param {string} val
+ * @returns {boolean} true:全角カナのみ（または空）、false:カナ以外を含む
+ */
+SC9L09813.isValidKana = function (val) {
+    if (val == null || val === "") {
+        return true;
+    }
+    return /^[ァ-ヶー・゛゜　]+$/.test(val);
+};
+
+/**
+ * HTML属性値用エスケープ（ダブルクォート/アンパサンド/小なり/大なりを除去）
+ */
+SC9L09813.escapeAttr = function (val) {
+    if (val == null) {
+        return "";
+    }
+    return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+};
+
+/**
  * エリアリストに追加行のデータを加える
  */
 SC9L09813.addRowToList = function () {
@@ -664,6 +732,14 @@ SC9L09813.addRowToList = function () {
     var cdTFloor = src.find("select[name=cdTFloor]").val();
     var selCdTFloor = SC9L09813.createSelectCdTFloor(cdTFloor, canEdit, isAddtionalRow);
     row.append($("<div class='SC9L09813-list-cd-tfloor SC9L09813-list-add-text'>").append(selCdTFloor));
+
+    // 読み上げ文言（カナ）
+    // ※入力自体はなんでも可能とし、追加ボタン/登録ボタン押下時に全角カナチェックを行う
+    var knTaname = src.find("input[name=knTaname]").val();
+    row.append($("<div class='SC9L09813-list-kn-taname SC9L09813-list-add-text'><input class='SC9L09813-list-add-kn-taname SC9L09813-text' name='knTaname' type='text' maxlength='" + SC9L09813.CONST.MAX_KN_TANAME_BYTES + "' value='" + SC9L09813.escapeAttr(knTaname) + "'></div>"));
+    row.find("input[name=knTaname]").on("change", function () {
+        SC9L09813.checkInputKnTAname(this);
+    });
 
     // 表示順
     var nuDispordr = src.find("select[name=nuDispordr]").val();
@@ -1087,6 +1163,18 @@ SC9L09813.validateListData = function () {
         return false;
     }
 
+    // 読み上げ文言（カナ）：全角カナチェック
+    $("div.SC9L09813-list-body input[name=knTaname]").each(function (idx, val) {
+        if (!SC9L09813.isValidKana($(this).val())) {
+            alert(SC9L09813.MESSAGE.MSG09813008);
+            result = false;
+            return false;
+        }
+    });
+    if (!result) {
+        return false;
+    }
+
     // 受付アンドン表示順
     var noRandonList = [];
     $("div.SC9L09813-list-body select[name=noRandon]").each(function (idx, val) {
@@ -1131,6 +1219,7 @@ SC9L09813.getModel = function () {
         m.noRecpdest = $(val).find("input[name=noRecpdest]").val();
         m.mjTaname = $(val).find("input[name=mjTaname]").val();
         m.mjTanamea = $(val).find("input[name=mjTanamea]").val();
+        m.knTaname = $(val).find("input[name=knTaname]").val();
         m.kbTArea = $(val).find("input[name=kbTArea]").val();
         m.cdTFloor = $(val).find("select[name=cdTFloor]").val();
         m.kbDispcapa = $(val).find("select[name=kbDispcapa]").val();

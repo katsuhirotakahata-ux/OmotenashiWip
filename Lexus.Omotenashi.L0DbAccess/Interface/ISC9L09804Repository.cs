@@ -116,8 +116,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員番号</param>
         /// <param name="kjSyainmei">社員名</param>
+        /// <param name="knSyainmei">社員名カナ（読み上げ文言）</param>
         /// <returns>処理結果件数</returns>
-        int CreateAndUpdateStaffMaster(string cdKaisya, string cdTenpo, string cdSyain, string kjSyainmei);
+        int CreateAndUpdateStaffMaster(string cdKaisya, string cdTenpo, string cdSyain, string kjSyainmei, string knSyainmei);
 
         /// <summary>
         /// スタッフマスタViewより社員情報を取得

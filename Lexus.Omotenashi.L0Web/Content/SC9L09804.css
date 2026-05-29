@@ -5,17 +5,17 @@ SC9L09804 スタッフ登録
 */
 
 .SC9L09804-main {
-  width: 1920px;
-  height: 1009px;
-  background: url('../Image/background1.png') no-repeat;
+    width: 1920px;
+    height: 1009px;
+    background: url('../Image/background1.png') no-repeat;
 }
 
 /*  コンテンツエリア
 ------------------------*/
 .SC9L09804-contents-area {
-  width: 1920px;
-  height: 944px;
-  padding: 20px 20px 0px 20px;
+    width: 1920px;
+    height: 944px;
+    padding: 20px 20px 0px 20px;
 }
 
 /*  スタッフ役職表示
@@ -35,6 +35,7 @@ SC9L09804 スタッフ登録
     margin-top: 5px;
     padding-left: 100px;
 }
+
 .SC9L09804-staffName-botton1 {
     width: 10%;
     height: 30px;
@@ -52,112 +53,142 @@ SC9L09804 スタッフ登録
     margin: 5px 100px 10px 5px;
     background-size: 400px 46px;
 }
+
 /*  リストエリア
 ------------------------*/
 .SC9L09804-list-area {
-  width: 100%;
-  height: 100%;
-  border-style: solid;
-  border-width: 2px;
-  border-color: rgb(255, 255, 255);
-  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient(90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient(90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient(90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
 }
 
 /*  リストエリア-ヘッダー
 ------------------------*/
 .SC9L09804-list-header {
-  width: 100%;
-  height: 75px;
-  padding: 0px 20px 0px 20px;
-  background: url('../Image/Common/ms_header_tit.png') no-repeat;
-  background-size: 100%;
+    width: 100%;
+    height: 75px;
+    padding: 0px 20px 0px 20px;
+    background: url('../Image/Common/ms_header_tit.png') no-repeat;
+    background-size: 100%;
+    white-space: nowrap;
 }
+
+    .SC9L09804-list-header div {
+        white-space: nowrap;
+    }
 
 /*  リストエリア-検索
 ------------------------*/
 .SC9L09804-list-search {
-  width: 100%;
-  height: 100px;
-  padding: 0px 20px 0px 20px;
+    width: 100%;
+    height: 100px;
+    padding: 0px 20px 0px 20px;
 }
 
 .SC9L09804-list-search-area {
-  width: 1830px;
-  height: 80px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border-style: solid;
-  border-width: 3px;
-  border-color: rgb(0, 0, 0);
-  border-radius: 3px;
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+    width: 1830px;
+    height: 80px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
 }
 
 .SC9L09804-list-search-text {
-  position: relative;
-  /*margin-top: 10px;*/
+    position: relative;
 }
 
-.SC9L09804-list-search-syainno, .SC9L09804-list-search-syainname,
-.SC9L09804-list-search-position, .SC9L09804-list-search-mail,
-.SC9L09804-list-search-btn, .SC9L09804-list-add-btn,
-.SC9L09804-list-clear-btn, .SC9L09804-list-search-group {
-  position: absolute;
-  top: 10px;
-  left: 5px;
-  height: 55px;
-  font-size: 25px;
-  border-color: silver;
-}
-
-.SC9L09804-list-search-syainno, .SC9L09804-list-search-syainname,
-.SC9L09804-list-search-position, .SC9L09804-list-search-mail,
+.SC9L09804-list-search-syainno,
+.SC9L09804-list-search-syainname,
+.SC9L09804-list-search-knsyainmei,
+.SC9L09804-list-search-position,
+.SC9L09804-list-search-mail,
+.SC9L09804-list-search-btn,
+.SC9L09804-list-add-btn,
+.SC9L09804-list-clear-btn,
 .SC9L09804-list-search-group {
-  border-color: #000;
-  border-style: solid;
-  border-width: 1px;
-  border-radius: 4px;
-  box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    height: 55px;
+    line-height: 55px;
+    font-size: 25px;
+    border-color: silver;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.SC9L09804-list-search-syainno,
+.SC9L09804-list-search-syainname,
+.SC9L09804-list-search-knsyainmei,
+.SC9L09804-list-search-position,
+.SC9L09804-list-search-mail,
+.SC9L09804-list-search-group {
+    border-color: #000;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 4px;
+    box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
 }
 
 .SC9L09804-list-search-syainno {
-  width: 190px;
-  ime-mode: disabled;
+    width: 170px;
+    ime-mode: disabled;
 }
+
 .SC9L09804-list-search-syainname {
-  width: 450px;
-  display: none;
-  ime-mode: active;
+    width: 180px;
+    display: none;
+    ime-mode: active;
 }
+
+.SC9L09804-list-search-knsyainmei {
+    width: 420px;
+    display: none;
+    ime-mode: active;
+}
+
 .SC9L09804-list-search-position {
-  width: 140px;
-  display: none;
+    width: 140px;
+    display: none;
 }
+
 .SC9L09804-list-search-mail {
-  width: 440px;
-  display: none;
-  ime-mode: disabled;
+    width: 300px;
+    display: none;
+    ime-mode: disabled;
 }
-.SC9L09804-list-search-btn, .SC9L09804-list-search-group {
-  width: 190px;
-  text-align: center;
-}
+
+.SC9L09804-list-search-btn,
 .SC9L09804-list-search-group {
-  display: none;
-  ime-mode: disabled;
+    width: 160px;
+    text-align: center;
 }
+
+.SC9L09804-list-search-group {
+    display: none;
+    ime-mode: disabled;
+}
+
 .SC9L09804-list-add-btn {
-  width: 110px;
-  display: none;
+    width: 110px;
+    display: none;
 }
+
 .SC9L09804-list-clear-btn {
-  width: 110px;
-  display: none;
+    width: 110px;
+    display: none;
 }
 
 /*  リストエリア-ボディ
@@ -178,137 +209,153 @@ SC9L09804 スタッフ登録
 }
 
 .SC9L09804-list-chip {
-  width: 1830px;
-  height: 80px;
-  margin-top: 10px;
-  border-style: solid;
-  border-width: 3px;
-  border-color: rgb(0, 0, 0);
-  border-radius: 3px;
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+    width: 1830px;
+    height: 80px;
+    margin-top: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient(-98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+    white-space: nowrap;
 }
 
 .SC9L09804-list-chip-delete {
-  display:none;
+    display: none;
 }
 
-.SC9L09804-list-chip-text {
-  /*margin-top: 10px;*/
-}
-
-.SC9L09804-list-no, .SC9L09804-list-syainno,
-.SC9L09804-list-syainname, .SC9L09804-list-position,
-.SC9L09804-list-mail, .SC9L09804-list-group,
-.SC9L09804-list-order, .SC9L09804-list-delete {
-  float: left;
-  height: 75px;
-  line-height: 75px;
-  text-align: center;
-  font-size: 30px;
-  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+.SC9L09804-list-no,
+.SC9L09804-list-syainno,
+.SC9L09804-list-syainname,
+.SC9L09804-list-knsyainmei,
+.SC9L09804-list-position,
+.SC9L09804-list-mail,
+.SC9L09804-list-group,
+.SC9L09804-list-order,
+.SC9L09804-list-delete {
+    float: left;
+    height: 75px;
+    line-height: 75px;
+    text-align: center;
+    font-size: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .SC9L09804-list-chip-text-left {
-  /*margin-top: 10px;*/
-  text-align: left;
+    text-align: left;
 }
 
 .SC9L09804-list-line {
-  border-right: solid 1px silver;
+    border-right: solid 1px silver;
 }
 
+/* 列幅調整版 */
 .SC9L09804-list-no {
-  width: 100px;
+    width: 90px;
 }
+
 .SC9L09804-list-syainno {
-  width: 200px;
+    width: 190px;
 }
+
 .SC9L09804-list-syainname {
-  width: 460px;
+    width: 190px;
 }
+
+.SC9L09804-list-knsyainmei {
+    width: 420px;
+}
+
 .SC9L09804-list-position {
-  width: 150px;
+    width: 140px;
 }
+
 .SC9L09804-list-mail {
-  width: 470px;
+    width: 300px;
 }
+
 .SC9L09804-list-group {
-  width: 200px;
+    width: 200px;
 }
+
 .SC9L09804-list-order {
-  width: 120px;
-  position:relative;
+    width: 120px;
+    position: relative;
 }
+
 .SC9L09804-list-delete {
-  width: 120px;
+    width: 110px;
 }
 
 .SC9L09804-list-order-up-btn,
 .SC9L09804-list-order-down-btn {
-  background-color: #5a75ef;
-  border-style: none;
-  color: #ffffff;
-  background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
-  background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
-  background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
-  -moz-border-radius: 4px;
-  -webkit-border-radius: 4px;
-  border-radius: 4px;
-  cursor: pointer;
-  width: 50px;
-  height: 50px;
-  font-size: 25px;
-  position: absolute;
-  top: 13px;
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    position: absolute;
+    top: 13px;
 }
 
-.SC9L09804-list-order-up-btn{
-  left: 3px;
+.SC9L09804-list-order-up-btn {
+    left: 3px;
 }
 
 .SC9L09804-list-order-down-btn {
-  right: 3px;
+    right: 3px;
 }
 
 .SC9L09804-list-delete-btn {
-  background-color: #5a75ef;
-  border-style: none;
-  color: #ffffff;
-  border-radius: 4px;
-  cursor: pointer;
-  width: 80px;
-  height: 50px;
-  font-size: 25px;
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #ff4d4e), color-stop(0.50, #ff4d4d), color-stop(0.50, #f43434), color-stop(1.00, #fe7b7b));
-  background: -webkit-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
-  background: -moz-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
-  background: -o-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
-  background: -ms-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
-  background: linear-gradient(to bottom, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 80px;
+    height: 50px;
+    font-size: 25px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #ff4d4e), color-stop(0.50, #ff4d4d), color-stop(0.50, #f43434), color-stop(1.00, #fe7b7b));
+    background: -webkit-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -moz-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -o-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -ms-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: linear-gradient(to bottom, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
 }
 
 /*  ボタンエリア
 ------------------------*/
 .SC9L09804-button-area {
-  width: 1920px;
-  height: 65px;
-  display: flex;
-  justify-content: center;
+    width: 1920px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
 }
 
 .SC9L09804-button {
-  width: 402px;
-  height: 46px;
-  line-height: 46px;
-  float: left;
-  background: url('../Image/Common/pop_button.png') no-repeat;
-  text-align: center;
-  cursor: pointer;
-  margin: 10px 100px 10px 10px;
-  background-size: 400px 46px;
+    width: 402px;
+    height: 46px;
+    line-height: 46px;
+    float: left;
+    background: url('../Image/Common/pop_button.png') no-repeat;
+    text-align: center;
+    cursor: pointer;
+    margin: 10px 100px 10px 10px;
+    background-size: 400px 46px;
 }
 
 /********************************
@@ -319,18 +366,35 @@ SC9L09804 スタッフ登録
     display: none;
 }
 
-    .L0-chk, .L0-chk:after, .L0-chk:before, .L0-chk *, .L0-chk *:after, .L0-chk *:before, .L0-chk + .L0-chk-btn {
-
+    .L0-chk,
+    .L0-chk:after,
+    .L0-chk:before,
+    .L0-chk *,
+    .L0-chk *:after,
+    .L0-chk *:before,
+    .L0-chk + .L0-chk-btn {
         -webkit-box-sizing: border-box;
         -moz-box-sizing: border-box;
         box-sizing: border-box;
     }
 
-        .L0-chk::-moz-selection, .L0-chk:after::-moz-selection, .L0-chk:before::-moz-selection, .L0-chk *::-moz-selection, .L0-chk *:after::-moz-selection, .L0-chk *:before::-moz-selection, .L0-chk + .L0-chk-btn::-moz-selection {
+        .L0-chk::-moz-selection,
+        .L0-chk:after::-moz-selection,
+        .L0-chk:before::-moz-selection,
+        .L0-chk *::-moz-selection,
+        .L0-chk *:after::-moz-selection,
+        .L0-chk *:before::-moz-selection,
+        .L0-chk + .L0-chk-btn::-moz-selection {
             background: none;
         }
 
-        .L0-chk::selection, .L0-chk:after::selection, .L0-chk:before::selection, .L0-chk *::selection, .L0-chk *:after::selection, .L0-chk *:before::selection, .L0-chk + .L0-chk-btn::selection {
+        .L0-chk::selection,
+        .L0-chk:after::selection,
+        .L0-chk:before::selection,
+        .L0-chk *::selection,
+        .L0-chk *:after::selection,
+        .L0-chk *:before::selection,
+        .L0-chk + .L0-chk-btn::selection {
             background: none;
         }
 
@@ -344,7 +408,8 @@ SC9L09804 スタッフ登録
             margin: 5px 10px 10px 10px;
         }
 
-            .L0-chk + .L0-chk-btn:after, .L0-chk + .L0-chk-btn:before {
+            .L0-chk + .L0-chk-btn:after,
+            .L0-chk + .L0-chk-btn:before {
                 position: relative;
                 display: block;
                 content: "";

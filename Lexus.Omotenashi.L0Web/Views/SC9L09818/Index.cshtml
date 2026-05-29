@@ -39,11 +39,12 @@
                 <div class="L09818-Area1">
 
                     <div class="L09818-Head">
-                        <div style="display:inline-block;padding-top:1.5%;width:12%;padding-right: 55px;">No</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:45%;padding-right:740px;">来店目的</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:13%;padding-left: 15px;">メモあり/なし</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:13%;padding-left: 30px;">表示順</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:13%;padding-left: 20px;">表示/非表示</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:8%;padding-right: 30px;">No</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:25%;padding-right:120px;">来店目的</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:25%;padding-right:50px;">読み上げ文言（カナ）</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:13%;padding-left: 0px;">メモあり/なし</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:8%;padding-left: 0px;">表示順</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:10%;padding-left: 0px;">表示/非表示</div>
                     </div>
 
                     <!-- ヘッダー -->
@@ -51,7 +52,7 @@
                         <table style="width: 100%">
                             <tr style="display: inline-block; padding-top: 1%; width: 10%;">
                             </tr>
-                            <tr style="display: inline-block; width: 40%; margin: 14px 30px 0 50px;">
+                            <tr style="display: inline-block; width: 40%; margin: 14px 30px 0 0px;">
                                 <td>
                                     <input id="L09818_txtNewMokutekiName" class="L0-txt" type="text" maxlength="10" name="" value="" placeholder="新規追加">
                                 </td>
@@ -87,6 +88,12 @@
                                         <input type="text" maxlength="10" id="L09818_mjMokuteki_@rData.cdMokuteki"
                                                class="L09818-Add-Mokuteki-input"
                                                value="@rData.mjMokuteki"
+                                               @(int.Parse(rData.cdMokuteki) <= 99 ? "disabled" : "") />
+                                    </div>
+                                    <div class="L09818-Add-Mokuteki-td-kn">
+                                        <input type="text" maxlength="45" id="L09818_knMokuteki_@rData.cdMokuteki"
+                                               class="L09818-Add-Mokuteki-kn-input"
+                                               value="@rData.knMokuteki"
                                                @(int.Parse(rData.cdMokuteki) <= 99 ? "disabled" : "") />
                                     </div>
                                     <div class="L09818-Add-Mokuteki-td5">

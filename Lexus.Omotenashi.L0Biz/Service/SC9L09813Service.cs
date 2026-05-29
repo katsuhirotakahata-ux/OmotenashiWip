@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.cdTArea = dto.cdTArea;
                 model.mjTaname = dto.mjTaname;
                 model.mjTanamea = dto.mjTanamea;
+                model.knTaname = dto.knTaname == null ? string.Empty : dto.knTaname;
                 model.kbTArea = dto.kbTArea;
                 model.cdTFloor = dto.cdTFloor;
                 model.kbDispcapa = dto.kbDispcapa;
@@ -188,6 +189,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.cdTArea = area.cdTArea;
             dto.mjTaname = area.mjTaname;
             dto.mjTanamea = area.mjTanamea;
+            dto.knTaname = area.knTaname == null ? string.Empty : area.knTaname;
             dto.kbTArea = area.kbTArea;
             dto.cdTFloor = area.cdTFloor;
 

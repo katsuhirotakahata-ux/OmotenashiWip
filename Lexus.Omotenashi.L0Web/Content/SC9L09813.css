@@ -43,7 +43,7 @@ SC9L09813 店内エリア設定
 
 .SC9L09813-list-delete, .SC9L09813-list-cd-tarea,
 .SC9L09813-list-mj-taname, .SC9L09813-list-mj-tanamea,
-.SC9L09813-list-cd-tfloor,
+.SC9L09813-list-cd-tfloor, .SC9L09813-list-kn-taname,
 .SC9L09813-list-no-randon, .SC9L09813-list-nu-dispordr,
 .SC9L09813-list-kb-dispcapa, .SC9L09813-list-kb-teicyaalert,
 .SC9L09813-list-kb-teicyaarea, .SC9L09813-list-addbtn {
@@ -51,7 +51,7 @@ SC9L09813 店内エリア設定
   height: 75px;
   line-height: 75px;
   text-align: center;
-  font-size: 20px;
+  font-size: 18px;
   text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
@@ -63,28 +63,31 @@ SC9L09813 店内エリア設定
     display: none; /* エリア区分を非表示(仕様変更対応) */
 }
 .SC9L09813-list-mj-taname {
-    width: 300px;
+    width: 240px;
 }
 .SC9L09813-list-mj-tanamea {
-    width: 200px;
+    width: 170px;
 }
 .SC9L09813-list-cd-tfloor {
-    width: 150px;
+    width: 130px;
+}
+.SC9L09813-list-kn-taname {
+    width: 230px;
 }
 .SC9L09813-list-no-randon {
-    width: 200px;
+    width: 170px;
 }
 .SC9L09813-list-nu-dispordr {
-    width: 150px;
+    width: 110px;
 }
 .SC9L09813-list-kb-dispcapa {
-    width: 250px;
+    width: 200px;
 }
 .SC9L09813-list-kb-teicyaalert {
-    width: 150px;
+    width: 130px;
 }
 .SC9L09813-list-kb-teicyaarea {
-    width: 150px;
+    width: 130px;
 }
 .SC9L09813-list-addbtn {
     width: 60px;
@@ -96,28 +99,31 @@ SC9L09813 店内エリア設定
     width: 160px;
 }
 .SC9L09813-list-add-mj-taname {
-    width: 260px;
+    width: 200px;
 }
 .SC9L09813-list-add-mj-tanamea {
-    width: 160px;
+    width: 140px;
 }
 .SC9L09813-list-add-cd-tfloor {
-    width: 110px;
+    width: 90px;
+}
+.SC9L09813-list-add-kn-taname {
+    width: 200px;
 }
 .SC9L09813-list-add-no-randon {
-    width: 160px;
+    width: 140px;
 }
 .SC9L09813-list-add-nu-dispordr {
-    width: 110px;
+    width: 80px;
 }
 .SC9L09813-list-add-kb-dispcapa {
-    width: 210px;
+    width: 170px;
 }
 .SC9L09813-list-add-kb-teicyaalert {
-    width: 110px;
+    width: 90px;
 }
 .SC9L09813-list-add-kb-teicyaarea {
-    width: 110px;
+    width: 90px;
 }
 .SC9L09813-list-add-addbtn {
     width: 45px;
@@ -155,7 +161,7 @@ SC9L09813 店内エリア設定
 
 .SC9L09813-list-add-delete, .SC9L09813-list-add-cd-tarea,
 .SC9L09813-list-add-mj-taname, .SC9L09813-list-add-mj-tanamea,
-.SC9L09813-list-add-cd-tfloor,
+.SC9L09813-list-add-cd-tfloor, .SC9L09813-list-add-kn-taname,
 .SC9L09813-list-add-no-randon, .SC9L09813-list-add-nu-dispordr,
 .SC9L09813-list-add-kb-dispcapa, .SC9L09813-list-add-kb-teicyaalert,
 .SC9L09813-list-add-kb-teicyaarea, .SC9L09813-list-add-addbtn {
@@ -163,7 +169,7 @@ SC9L09813 店内エリア設定
   top: 10px;
   left: 5px;
   height: 55px;
-  font-size: 20px;
+  font-size: 18px;
   border-color: silver;
 }
 

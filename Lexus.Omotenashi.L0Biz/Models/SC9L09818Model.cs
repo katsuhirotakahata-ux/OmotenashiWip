@@ -81,6 +81,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     data.cdMokuteki = list[i].cdMokuteki;
                     data.dispOrder = list[i].dispOrder;
                     data.mjMokuteki = list[i].mjMokuteki;
+                    data.knMokuteki = list[i].knMokuteki == null ? string.Empty : list[i].knMokuteki;
                     data.mjSiyo = list[i].mjSiyo;
                     data.kbMemo = list[i].kbMemo;
                     wData.Add(data);
@@ -121,6 +122,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 来店目的名称
         /// </summary>
         public string mjMokuteki { get; set; }
+
+        /// <summary>
+        /// 来店目的名称カナ（読み上げ文言）
+        /// </summary>
+        public string knMokuteki { get; set; }
 
         /// <summary>
         /// リスト使用フラグ

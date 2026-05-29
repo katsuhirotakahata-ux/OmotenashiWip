@@ -73,6 +73,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjSyainmei { get; set; }
 
         /// <summary>
+        /// 社員名カナ（読み上げ文言）
+        /// </summary>
+        [Column("KN_SYAINMEI")]
+        public string KnSyainmei { get; set; }
+
+        /// <summary>
         /// 役職区分
         /// </summary>
         [Column("CD_YAKUSYOKU")]

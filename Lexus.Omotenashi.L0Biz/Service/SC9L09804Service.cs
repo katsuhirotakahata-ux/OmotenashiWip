@@ -213,10 +213,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // スタッフマスタの作成/更新
                 DataTable dt = DbContext.SC9L09804.GetSyainDb(cdKaisya, cdTenpo, item.CdSyain);
 
-                // ai21 社員DBにデータが存在しない場合のみおもてなし側でスタッフ情報を登録する
-                if (dt == null || dt.Rows.Count == 0)
+                // ビュー(TVWL224V)の KB_SAKUSEISYS 判別フラグでおもてなし側既存有無を判定
+                //   '1' = おもてなし側(TVWL222M)に既存 / '0' = ai21側(TVWL244S)のみに存在
+                // MERGE 実行条件:
+                //   ① ビューにデータが無い → 新規登録 (INSERT)
+                //   ② ビューにデータが有り、かつ おもてなし側に既存 → 既存更新 (UPDATE)
+                //      ※KN_SYAINMEI 等の項目を更新するために必須
+                // MERGE スキップ条件:
+                //   ③ ビューにデータが有り、ai21 側のみ存在 → 重複行回避のためスキップ
+                bool existsInOmotenashi = false;
+                if (dt != null && dt.Rows.Count > 0)
                 {
-                    DbContext.SC9L09804.CreateAndUpdateStaffMaster(cdKaisya, cdTenpo, item.CdSyain, item.KjSyainmei); 
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        // ビューの KB_SAKUSEISYS 列でおもてなし側を判定
+                        if (dt.Columns.Contains("KB_SAKUSEISYS")
+                            && row["KB_SAKUSEISYS"] != null
+                            && row["KB_SAKUSEISYS"].ToString() == "1")
+                        {
+                            existsInOmotenashi = true;
+                            break;
+                        }
+                    }
+                }
+                bool isAi21Only = (dt != null && dt.Rows.Count > 0) && !existsInOmotenashi;
+
+                if (!isAi21Only)
+                {
+                    DbContext.SC9L09804.CreateAndUpdateStaffMaster(cdKaisya, cdTenpo, item.CdSyain, item.KjSyainmei, item.KnSyainmei);
                 }
             }
         }

@@ -29,19 +29,25 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_TANAMEA")]
         public string mjTanamea  { get; set; }
-        
+
+        /// <summary>
+        /// 店内エリア名カナ（読み上げ文言）
+        /// </summary>
+        [Column("KN_TANAME")]
+        public string knTaname { get; set; }
+
         /// <summary>
         /// 店内エリア区分
         /// </summary>
         [Column("KB_TAREA")]
         public string kbTArea { get; set; }
-        
+
         /// <summary>
         /// フロアコード
         /// </summary>
         [Column("CD_TFLOOR")]
         public string cdTFloor { get; set; }
-        
+
         /// <summary>
         /// 最大収容組数表示区分
         /// </summary>
@@ -155,6 +161,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_TANAMEA")]
         public string mjTanamea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名カナ（読み上げ文言）
+        /// </summary>
+        [Column("KN_TANAME")]
+        public string knTaname { get; set; }
 
         /// <summary>
         /// 店内エリア区分

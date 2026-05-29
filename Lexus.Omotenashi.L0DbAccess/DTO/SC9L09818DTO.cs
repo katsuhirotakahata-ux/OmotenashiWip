@@ -21,6 +21,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string mjMokuteki { get; set; }
 
         /// <summary>
+        /// 来店目的名称カナ（読み上げ文言）
+        /// </summary>
+        [Column("KN_MOKUTEKI")]
+        public string knMokuteki { get; set; }
+
+        /// <summary>
         /// 使用フラグ
         /// </summary>
         [Column("MJ_SIYO")]
@@ -73,6 +79,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_MOKUTEKI")]
         public string mjMokuteki { get; set; }
+
+        /// <summary>
+        /// 来店目的名称カナ（読み上げ文言）
+        /// </summary>
+        [Column("KN_MOKUTEKI")]
+        public string knMokuteki { get; set; }
 
         /// <summary>
         /// リスト使用フラグ

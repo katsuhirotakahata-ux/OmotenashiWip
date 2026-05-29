@@ -18,6 +18,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KnOkyakume { get; set; }
 
         /// <summary>
+        /// お客さま名漢字
+        /// </summary>
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
+
+        /// <summary>
         /// 担当SC
         /// </summary>
         [Column("MJ_WTANTO")]
@@ -46,12 +52,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NoNoseiri { get; set; }
-
-        /// <summary>
-        /// 来店目的
-        /// </summary>
-        [Column("MJ_UMOKUTEKI")]
-        public string MjUmokuteki { get; set; }
 
         /// <summary>
         /// 留意事項
@@ -106,5 +106,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_TEICYA")]
         public DateTime? DtTeicya { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード全部
+        /// </summary>
+        [Column("CD_UMOKUTEKI_ALL")]
+        public string CdUmokutekiAll { get; set; }
     }
 }

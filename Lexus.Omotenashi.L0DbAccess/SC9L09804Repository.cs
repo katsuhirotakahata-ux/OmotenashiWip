@@ -78,9 +78,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
+                // KN_SYAINMEI は TVWL224V(ビュー)に含まれないため、TVWL222M を LEFT JOIN して直接取得する
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("      , M222.KN_SYAINMEI ");
                 sql.AppendLine("   FROM TVWL224V T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL222M M222 ");
+                sql.AppendLine("     ON M222.CD_HANBAITEN = T1.CD_HANBAITEN ");
+                sql.AppendLine("    AND M222.CD_KAISYA = T1.CD_KAISYA ");
+                sql.AppendLine("    AND M222.CD_TENPO = T1.CD_TENPO ");
+                sql.AppendLine("    AND M222.CD_SYAIN = T1.CD_SYAIN ");
                 sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
                 sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
@@ -118,9 +125,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
+                // KN_SYAINMEI は TVWL224V(ビュー)に含まれないため、TVWL222M を LEFT JOIN して直接取得する
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("      , M222.KN_SYAINMEI ");
                 sql.AppendLine("   FROM TVWL224V T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL222M M222 ");
+                sql.AppendLine("     ON M222.CD_HANBAITEN = T1.CD_HANBAITEN ");
+                sql.AppendLine("    AND M222.CD_KAISYA = T1.CD_KAISYA ");
+                sql.AppendLine("    AND M222.CD_TENPO = T1.CD_TENPO ");
+                sql.AppendLine("    AND M222.CD_SYAIN = T1.CD_SYAIN ");
                 sql.AppendLine("  WHERE T1.CD_HANBAITEN = :CD_HANBAITEN ");
                 sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
@@ -425,8 +439,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員番号</param>
         /// <param name="kjSyainmei">社員名</param>
+        /// <param name="knSyainmei">社員名カナ（読み上げ文言）</param>
         /// <returns>処理結果件数</returns>
-        public int CreateAndUpdateStaffMaster(string cdKaisya, string cdTenpo, string cdSyain, string kjSyainmei)
+        public int CreateAndUpdateStaffMaster(string cdKaisya, string cdTenpo, string cdSyain, string kjSyainmei, string knSyainmei)
         {
             int ret = 0;
 
@@ -449,6 +464,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  WHEN MATCHED THEN ");
                 sql.AppendLine("       UPDATE  ");
                 sql.AppendLine("          SET T1.KJ_SYAINMEI = :KJ_SYAINMEI ");
+                sql.AppendLine("            , T1.KN_SYAINMEI = :KN_SYAINMEI ");
                 sql.AppendLine("            , T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("            , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("            , T1.CD_KSNSYA = :CD_KSNSYA ");
@@ -460,6 +476,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("            , CD_TENPO ");
                 sql.AppendLine("            , CD_SYAIN ");
                 sql.AppendLine("            , KJ_SYAINMEI ");
+                sql.AppendLine("            , KN_SYAINMEI ");
                 sql.AppendLine("            , DT_SAKUSEI ");
                 sql.AppendLine("            , DT_KOSIN ");
                 sql.AppendLine("            , CD_SKSISYA ");
@@ -473,6 +490,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("            , :CD_TENPO ");
                 sql.AppendLine("            , :CD_SYAIN ");
                 sql.AppendLine("            , :KJ_SYAINMEI ");
+                sql.AppendLine("            , :KN_SYAINMEI ");
                 sql.AppendLine("            , SYSDATE ");
                 sql.AppendLine("            , SYSDATE ");
                 sql.AppendLine("            , :CD_SKSISYA ");
@@ -489,6 +507,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);
                 command.Add(":KJ_SYAINMEI", kjSyainmei);
+                command.Add(":KN_SYAINMEI", knSyainmei ?? string.Empty);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);

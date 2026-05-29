@@ -112,8 +112,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdStaff">担当SCコード</param>
         /// <returns>顧客情報</returns>
-        IncomeWelcomeCustomerInfoDTO GetIncomeWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt);
+        IncomeWelcomeCustomerInfoDTO GetIncomeWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt, string cdStaff);
 
         /// <summary>
         /// お出迎え以外の顧客情報を取得
@@ -161,5 +162,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tableId">テーブルID</param>
         /// <returns></returns>
         CdTableDTO GetCdTable(string kaisyaCd, string tenpoCd, string areaId, string tableId);
+
+        /// <summary>
+        /// 来店目的カナを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="mjMiraiyotei">未来来店予定目的</param>
+        /// <returns></returns>
+        string GetKnMokutekiByName(string kaisyaCd, string tenpoCd, List<string> mjMiraiyotei);
+
+        /// <summary>
+        /// 来店目的カナを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdMokteki">受付時来店目的コード全部</param>
+        /// <returns></returns>
+        string GetKnMokutekiByCode(string kaisyaCd, string tenpoCd, List<string> cdMokteki);
     }
 }

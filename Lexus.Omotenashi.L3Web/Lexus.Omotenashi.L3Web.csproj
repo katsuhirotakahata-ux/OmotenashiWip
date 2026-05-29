@@ -878,6 +878,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00254\Index.cshtml">
       <Link>Views\SC9L00254\Index.cshtml</Link>
     </Content>
+    <Content Include="numbers.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="plate_regions.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="Properties\PublishProfiles\L3.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -956,6 +962,9 @@
     <Content Include="Views\Shared\_SC9L30337_Small.cshtml" />
     <Content Include="Views\Shared\_SC9L30918.cshtml" />
     <Content Include="Views\DummyLogin\LoginError.cshtml" />
+    <Content Include="times.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

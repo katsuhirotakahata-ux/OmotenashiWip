@@ -3,6 +3,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util.Kana;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Newtonsoft.Json;
@@ -742,52 +743,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Info(string.Format("NotifyAPNs Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}, tagetUserList:[{3}]", kaisyaCd, tenpoCd, tutiCd, string.Join(",", pushAPNsTagetUserList.Select(x => x.CdSyain))));
 
-            if (pushAPNsTagetUserList.Count == 0)
+            // APNs通知対象ユーザが0件でも、Watch設定にかかわらずインカム通知を行うため
+            // ここでreturnせず、APNs送信処理のみをスキップする
+            if (pushAPNsTagetUserList.Count > 0)
             {
-                return;
+                string apnsPayload = CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters), kaisyaCd, tenpoCd);
+                if (apnsPayload != null)
+                {
+                    string originId = ServiceContext.ProgramId + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
+                    foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
+                    {
+                        string destId = targetUser.CdSyain + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
+
+                        StringBuilder xml = new StringBuilder();
+                        xml.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
+                        xml.AppendLine("<CommonCommunication>");
+                        xml.AppendLine("  <Head>");
+                        xml.AppendLine("    <Origin>");
+                        xml.AppendFormat("      <UserID>{0}</UserID>\r\n", originId);
+                        xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
+                        xml.AppendLine("    </Origin>");
+                        xml.AppendLine("    <Destination>");
+                        xml.AppendFormat("      <UserID>{0}</UserID>\r\n", destId);
+                        xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
+                        xml.AppendLine("    </Destination>");
+                        xml.AppendLine("    <TransferOptions>");
+                        xml.AppendLine("      <APNsText />");
+                        xml.AppendFormat("      <APNsPayload>{0}</APNsPayload>\r\n", apnsPayload);
+                        xml.AppendLine("      <IsTransmit>false</IsTransmit>");
+                        xml.AppendLine("      <Root>server</Root>");
+                        xml.AppendLine("    </TransferOptions>");
+                        xml.AppendLine("  </Head>");
+                        xml.AppendLine("  <Detail>");
+                        xml.AppendLine("  </Detail>");
+                        xml.AppendLine("</CommonCommunication>");
+
+                        Log.Info("Notify APNs Post. UserID:" + destId);
+                        PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
+                    }
+                }
             }
 
-            string apnsPayload = CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters), kaisyaCd, tenpoCd);
-            if (apnsPayload == null)
-            {
-                return;
-            }
-
-
-            string originId = ServiceContext.ProgramId + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
-            foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
-            {
-                string destId = targetUser.CdSyain + "@" + this.ServiceContext.HanbaitenCd + kaisyaCd + tenpoCd;
-
-                StringBuilder xml = new StringBuilder();
-                xml.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
-                xml.AppendLine("<CommonCommunication>");
-                xml.AppendLine("  <Head>");
-                xml.AppendLine("    <Origin>");
-                xml.AppendFormat("      <UserID>{0}</UserID>\r\n", originId);
-                xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
-                xml.AppendLine("    </Origin>");
-                xml.AppendLine("    <Destination>");
-                xml.AppendFormat("      <UserID>{0}</UserID>\r\n", destId);
-                xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
-                xml.AppendLine("    </Destination>");
-                xml.AppendLine("    <TransferOptions>");
-                xml.AppendLine("      <APNsText />");
-                xml.AppendFormat("      <APNsPayload>{0}</APNsPayload>\r\n", apnsPayload);
-                xml.AppendLine("      <IsTransmit>false</IsTransmit>");
-                xml.AppendLine("      <Root>server</Root>");
-                xml.AppendLine("    </TransferOptions>");
-                xml.AppendLine("  </Head>");
-                xml.AppendLine("  <Detail>");
-                xml.AppendLine("  </Detail>");
-                xml.AppendLine("</CommonCommunication>");
-
-            Log.Info("Notify APNs Post. UserID:" + destId);
-            PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
-        }
-
-        // 設定値マスタからインカム通知設定区分を取得
-        var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
+            // 設定値マスタからインカム通知設定区分を取得
+            var settingData = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.IncomeSetKbn.CdSetting);
 
             // nullチェックまたはインカムが蓋閉めの場合
             if (settingData == null)
@@ -1740,18 +1738,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (IncomNotification.WelcomeInsert.ToString() == incomNotificationCode)
             {
                 // 顧客情報を取得
-                var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
+                var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"], parameters["TANTOCODE"]);
 
                 // お客様の名前を作成
-                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume);
+                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume, customerInfo.KjOkyakum);
+
+                string raitenMokuteki = string.Empty;
+                // 未来来店予定目的がnull以外の場合、未来来店予定目的で来店目的カナを取得
+                if (!String.IsNullOrEmpty(customerInfo.MjMiraiyotei))
+                {
+                    List<string> mokutekiList = customerInfo.MjMiraiyotei.Split(',').Select(x => x.Trim()).Where(x=> x.Length > 0).ToList();
+                    raitenMokuteki = DbContext.GeneralPurposeNotification.GetKnMokutekiByName(kaisyaCd, tenpoCd, mokutekiList);
+
+                } 
+                // 受付時来店目的コード全部で来店目的カナを取得
+                else
+                {
+                    List<string> mokutekiList = customerInfo.CdUmokutekiAll.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
+                    raitenMokuteki = DbContext.GeneralPurposeNotification.GetKnMokutekiByCode(kaisyaCd, tenpoCd, mokutekiList);
+                }
+                
+                string mjMokua;
+                // パラメータに未来予約日付がある場合、カナ変換した日付と取得した顧客情報の来店目的を結合し設定
+                if (parameters.ContainsKey("MIRAIDATE"))
+                {
+                    string miraiDate = string.Empty;
+                    // 未来予約日付の日付（月・日）をカナ変換して連結
+                    miraiDate = TimeKanaConverter.Convert(parameters["MIRAIDATE"].Substring(0, 2) + "月")
+                              + TimeKanaConverter.Convert(parameters["MIRAIDATE"].Substring(2, 2) + "日");
+                    raitenMokuteki = miraiDate + "ライテンヨテイ" + "　" + raitenMokuteki;
+                }
 
                 IncomeCustomerInfo incomeWelcomeCustomerInfo = new IncomeCustomerInfo()
                 {
                     KjOkyakuName = okyakuName,
                     MjWtanto = customerInfo.MjWtanto,
-                    Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
-                    NoNoseiri = customerInfo.NoNoseiri,
-                    MjMokua = parameters.ContainsKey("MOKUTEKI") ? parameters["MOKUTEKI"].Replace("/", "　") : customerInfo.MjMokua,
+                    // 陸支名は陸支名カナ、車両番号は数値カナにそれぞれ変換して連結
+                    Syaban = RegionKanaConverter.Convert(customerInfo.KjRikusim)
+                           + NumberKanaConverter.Convert(customerInfo.KbNosyasyu)
+                           + customerInfo.CdNogyotai
+                           + NumberKanaConverter.Convert(customerInfo.NoNoseiri),
+                    NoNoseiri = NumberKanaConverter.Convert(customerInfo.NoNoseiri),
+                    MjMokua = raitenMokuteki,
                     MjRyuui = customerInfo.MjRyuui,
                 };
 
@@ -1775,7 +1803,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var customerInfo = DbContext.GeneralPurposeNotification.GetIncomeNotWelcomeCustomerInfo(kaisyaCd, tenpoCd, parameters["TUTI"]);
 
                 // お客様の名前を作成
-                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume);
+                var okyakuName = CreateFullName(customerInfo.KnOkyakuse, customerInfo.KnOkyakume, customerInfo.KjOkyakum);
+
+                // 受付時来店目的コード全部で来店目的カナを取得
+                List<string> mokutekiList = customerInfo.CdUmokutekiAll.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
+                string raitenMokuteki = DbContext.GeneralPurposeNotification.GetKnMokutekiByCode(kaisyaCd, tenpoCd, mokutekiList);
 
                 TimeSpan time = new TimeSpan();
 
@@ -1791,30 +1823,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 通知が作業遅延の場合
                 if (IncomNotification.Delayed.ToString() == incomNotificationCode)
                 {
-                    // 完了予定が当日の場合は時刻を表示
+                    // 完了予定が当日の場合は時刻（時・分）をカナ変換して連結
                     if (customerInfo.DdSgyoed == DateTime.Now.ToString("yyyyMMdd"))
                     {
-                        sagyoYotei = customerInfo.TmSgyoed.Substring(0, 2) + "じ" + customerInfo.TmSgyoed.Substring(2, 2) + "分";
-                    } 
-                    // 完了予定は当日以外の場合は日付を表示
+                        sagyoYotei = TimeKanaConverter.Convert(customerInfo.TmSgyoed.Substring(0, 2) + "時")
+                                   + TimeKanaConverter.Convert(customerInfo.TmSgyoed.Substring(2, 2) + "分");
+                    }
+                    // 完了予定が当日以外の場合は日付（月・日）をカナ変換して連結
                     else
                     {
-                        sagyoYotei = customerInfo.DdSgyoed.Substring(4, 2) + "がつ" + customerInfo.DdSgyoed.Substring(6, 2) + "にち";
+                        sagyoYotei = TimeKanaConverter.Convert(customerInfo.DdSgyoed.Substring(4, 2) + "月")
+                                   + TimeKanaConverter.Convert(customerInfo.DdSgyoed.Substring(6, 2) + "日");
                     }
                 }
 
                 // 通知が作業完了前の場合
                 if (IncomNotification.BeforeCompleteNotify.ToString() == incomNotificationCode)
                 {
-                    // 引渡予定時刻が当日の場合は時刻を表示
+                    // 引渡予定時刻が当日の場合は時刻（時・分）をカナ変換して連結
                     if (customerInfo.DdHkyotei == DateTime.Now.ToString("yyyyMMdd"))
                     {
-                        sagyoYotei = customerInfo.TmGkyotei.Substring(0, 2) + "じ" + customerInfo.TmGkyotei.Substring(2, 2) + "分";
+                        sagyoYotei = TimeKanaConverter.Convert(customerInfo.TmGkyotei.Substring(0, 2) + "時")
+                                   + TimeKanaConverter.Convert(customerInfo.TmGkyotei.Substring(2, 2) + "分");
                     }
-                    // 引渡予定時刻が当日以外の場合は日付を表示
+                    // 引渡予定時刻が当日以外の場合は日付（月・日）をカナ変換して連結
                     else
                     {
-                        sagyoYotei = customerInfo.DdHkyotei.Substring(4, 2) + "がつ" + customerInfo.DdHkyotei.Substring(6, 2) + "にち";
+                        sagyoYotei = TimeKanaConverter.Convert(customerInfo.DdHkyotei.Substring(4, 2) + "月")
+                                   + TimeKanaConverter.Convert(customerInfo.DdHkyotei.Substring(6, 2) + "日");
                     }
                 }
 
@@ -1822,14 +1858,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     KjOkyakuName = okyakuName,
                     MjWtanto = customerInfo.MjWtanto,
-                    Syaban = customerInfo.KjRikusim + customerInfo.KbNosyasyu + customerInfo.CdNogyotai + customerInfo.NoNoseiri,
-                    NoNoseiri = customerInfo.NoNoseiri,
-                    MjMokua = customerInfo.MjUmokuteki,
+                    // 陸支名は陸支名カナ、車両番号は数値カナにそれぞれ変換して連結
+                    Syaban = RegionKanaConverter.Convert(customerInfo.KjRikusim)
+                           + NumberKanaConverter.Convert(customerInfo.KbNosyasyu)
+                           + customerInfo.CdNogyotai
+                           + NumberKanaConverter.Convert(customerInfo.NoNoseiri),
+                    NoNoseiri = NumberKanaConverter.Convert(customerInfo.NoNoseiri),
+                    MjMokua = raitenMokuteki,
                     MjRyuui = customerInfo.MjRyuui,
                     TmSgyoed = string.IsNullOrEmpty(sagyoYotei) ? string.Empty : sagyoYotei,
                     MjTaname = customerInfo.MjTaname + customerInfo.MjTableNo,
                     MjRtmemo = customerInfo.MjRtmemo,
-                    DtTeicya = time.TotalMinutes != 0 ? Math.Floor(time.TotalMinutes).ToString() : string.Empty
+                    // 呈茶経過分を「N分」形式に組み立てた上でカナ変換
+                    DtTeicya = time.TotalMinutes != 0 ? TimeKanaConverter.Convert(Math.Floor(time.TotalMinutes).ToString() + "分") : string.Empty
                 };
 
                 incomeCustomerInfo = incomeWelcomeCustomerInfo;
@@ -1914,21 +1955,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 姓と名を合わせる
+        /// 読み上げ名の整形
         /// </summary>
         /// <param name="lastName">姓</param>
         /// <param name="firstName">名</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
         /// <returns>名前</returns>
-        private string CreateFullName(string lastName, string firstName)
+        private string CreateFullName(string lastName, string firstName, string kjOkyakum)
         {
-            if (string.IsNullOrEmpty(lastName) && string.IsNullOrEmpty(firstName))
+            if (string.IsNullOrEmpty(lastName) && string.IsNullOrEmpty(firstName) && string.IsNullOrEmpty(kjOkyakum))
             {
-                return "しんきおきゃく";
+                return "シンキオキャクサマ";
+            }
+            else if (string.IsNullOrEmpty(lastName) && string.IsNullOrEmpty(firstName))
+            {
+                return kjOkyakum;
             }
             else
             {
                 return lastName + firstName;
             }
         }
+
+        
     }
 }

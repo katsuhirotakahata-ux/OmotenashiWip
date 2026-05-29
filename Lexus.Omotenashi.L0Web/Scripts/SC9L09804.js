@@ -54,7 +54,8 @@ SC9L09804.MESSAGE = {
   MSG09804004: "役職が未選択です。値を選択して下さい。",
   MSG09804005: "グループが未入力です。値を入力して下さい。",
   MSG09804006: "既に登録されている為追加できません。",
-  MSG09804007: "数字以外が入力されています。"
+  MSG09804007: "数字以外が入力されています。",
+  MSG09804009: "読み上げ文言は全角カナで入力してください。"
 };
 
 /**
@@ -302,11 +303,14 @@ SC9L09804.setStaffPosionValue = function (data) {
  */
 SC9L09804.addStaffListChip = function (data) {
 
+  var knSyainmei = data.KnSyainmei == null ? "" : data.KnSyainmei;
+
   var html = '';
   html += '<div class="SC9L09804-list-chip" data-type="' + data.KbDataType + '">';
   html += '<div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text Ellipsis"></div>';
   html += '<div class="SC9L09804-list-syainno SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.CdSyain)) + '</div>';
   html += '<div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.KjSyainmei)) + '</div>';
+  html += '<div class="SC9L09804-list-knsyainmei SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(knSyainmei)) + '</div>';
   html += '<div class="SC9L09804-list-position SC9L09804-list-chip-text Ellipsis" data-code="' + SC9L09804.escapeHTML(data.CdYakusyoku) + '">' + SC9L09804.escapeHTML(data.MjYakusyoku) + '</div>';
   html += '<div class="SC9L09804-list-mail SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.MjMail)) + '</div>';
   html += '<div class="SC9L09804-list-group SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(data.NoGroup) + '</div>';
@@ -316,6 +320,20 @@ SC9L09804.addStaffListChip = function (data) {
 
   $('.SC9L09804-list-body').append(html);
 }
+
+/**
+ * 値が全角カナで構成されているかチェックする
+ * 許可：全角カタカナ（ァ-ヶ・ヴ）、長音符（ー）、中黒（・）、濁点・半濁点、全角スペース
+ * 空文字は許可（任意項目のため）
+ * @param {string} val
+ * @returns {boolean} true:全角カナのみ（または空）、false:カナ以外を含む
+ */
+SC9L09804.isValidKana = function (val) {
+  if (val == null || val === "") {
+    return true;
+  }
+  return /^[ァ-ヶー・゛゜　]+$/.test(val);
+};
 
 /**
  * 社員リストの行番号を採番
@@ -378,6 +396,7 @@ SC9L09804.setSearchResult = function (data) {
   }
 
   $(".SC9L09804-list-search-syainname").val(data.Data.KjSyainmei);
+  $(".SC9L09804-list-search-knsyainmei").val(data.Data.KnSyainmei == null ? "" : data.Data.KnSyainmei);
 
   // AIのみデータ有り
   if ((data.Data.CdYakusyoku == null || data.Data.CdYakusyoku == "") &&
@@ -401,12 +420,23 @@ SC9L09804.setSearchResult = function (data) {
 }
 
 /**
- * スタッフチップを新規追加
+ * スタッフチップを新規追加、または既存チップを更新する。
+ *
+ * 呼び出し元によって重複時の挙動が異なる：
+ *   ・追加ボタン押下時（onSuccessCallback 無し）
+ *       新規追加用フロー。重複が検出された場合は MSG09804006 でブロックする（要件どおりの動作）。
+ *   ・登録ボタン押下時の自動コミット（onSuccessCallback 有り）
+ *       検索行の編集内容を確定するためのフロー。重複が検出された場合は該当チップを書き換え（KbDataType=UPDATE(3)）し、
+ *       コールバック(executeRegistration)で登録APIへ進む。
+ *
+ * @param {object} postParam - 追加/更新するスタッフ情報
+ * @param {function} [onSuccessCallback] - チップ反映完了後に実行する後続処理（登録ボタン押下時に登録APIを呼ぶために使用）
+ *                                          指定された場合は loading 表示を維持し、呼び出し側で hideLoading を制御する。
  */
-SC9L09804.addNewStaffChip = function (postParam) {
+SC9L09804.addNewStaffChip = function (postParam, onSuccessCallback) {
 
   SC9L09804.showLoading();
-  
+
   // グループ番号：数字のみかチェック
   if (!postParam.NoGroup.match(/^[0-9]+$/))
   {
@@ -415,15 +445,19 @@ SC9L09804.addNewStaffChip = function (postParam) {
     return;
   }
 
-  // 重複チェック
-  var isOverlap = false;
+  // 重複検出
+  var existingChip = null;
   $(".SC9L09804-list-chip").each(function (index, element) {
     var syainno = $(element).children(".SC9L09804-list-syainno").text();
     if (syainno == decodeURIComponent(postParam.CdSyain)) {
-      isOverlap = true;
+      existingChip = element;
+      return false; // each ループを中断
     }
   });
-  if (isOverlap) {
+
+  // 追加ボタン押下経由（onSuccessCallback 無し）かつ重複ありの場合は従来どおりエラーで中断
+  // 登録ボタン押下経由（onSuccessCallback 有り）の場合は更新フローへ進む
+  if (existingChip && !onSuccessCallback) {
     alert(SC9L09804.MESSAGE.MSG09804006);
     SC9L09804.hideLoading();
     return;
@@ -440,21 +474,38 @@ SC9L09804.addNewStaffChip = function (postParam) {
           {
               alert(data.Message);
           }
-          // リストへ追加  
-          SC9L09804.addStaffListChip(postParam);
+          if (existingChip) {
+            // 既存チップを更新
+            SC9L09804.updateStaffChip(existingChip, postParam);
+          } else {
+            // 新規チップを追加
+            SC9L09804.addStaffListChip(postParam);
+          }
 
           // 行番号を採番する
           SC9L09804.setOrderNumber();
 
           // 検索エリアを初期化する
           SC9L09804.initSearchArea();
+
+          if (onSuccessCallback) {
+            // 後続処理（登録API実行など）あり：loadingは継続表示、解除は呼び出し側に任せる
+            onSuccessCallback();
+          } else {
+            // 通常の追加ボタン押下時：loading 解除
+            SC9L09804.hideLoading();
+          }
         }
         else {
           alert(data.Message);
+          SC9L09804.hideLoading();
         }
+      },
+      error: function () {
+        SC9L09804.hideLoading();
       }
     },
-    SC9L09804.hideLoading);
+    null);  // finallyAction は使わず、各 handler で個別に hideLoading（コールバック有無で制御するため）
   };
 
   var error = SC9L09804.hideLoading;
@@ -463,9 +514,124 @@ SC9L09804.addNewStaffChip = function (postParam) {
 }
 
 /**
- * 登録処理
+ * 既存スタッフリストチップの値を更新する（A案: 追加 or 更新方式）
+ *
+ * 編集可能項目（社員名 / 読み上げ文言（カナ） / 役職 / メール / グループ）を書き換え、
+ * data-type 属性を UPDATE(3) に切り替えることでサーバ側スキップ条件
+ * （KbDataType == "0" かつ NoDispodr 未変更）を回避し、UPDATE 系処理に流れるようにする。
+ *
+ * 当セッション中に追加された ADD(1) のチップは ADD のまま維持する（再追加扱いを継続）。
+ * No / 社員番号 / 並び順（NoDispodrBef） は既存値を維持する。
+ */
+SC9L09804.updateStaffChip = function (chip, data) {
+
+  var $chip = $(chip);
+  var knSyainmei = data.KnSyainmei == null ? "" : data.KnSyainmei;
+
+  // 編集可能項目を反映（.text() は内部で HTML エスケープされるため escapeHTML 不要）
+  $chip.children(".SC9L09804-list-syainname").text(decodeURIComponent(data.KjSyainmei));
+  $chip.children(".SC9L09804-list-knsyainmei").text(decodeURIComponent(knSyainmei));
+  // 役職セルは data-code 属性と表示テキストの両方を更新
+  // ※ createChipJson は .data("code") で読み取るため、.attr() と .data() の両方を更新
+  $chip.children(".SC9L09804-list-position")
+    .attr('data-code', data.CdYakusyoku)
+    .data('code', data.CdYakusyoku)
+    .text(data.MjYakusyoku);
+  $chip.children(".SC9L09804-list-mail").text(decodeURIComponent(data.MjMail));
+  $chip.children(".SC9L09804-list-group").text(data.NoGroup);
+
+  // data-type を UPDATE(3) に切り替え。ただし ADD(1) のチップは ADD のまま維持
+  // ※ jQuery の .data() は内部キャッシュを持つため、.attr() に加えて .data() でも明示的に更新
+  //    （createChipJson が .data("type") で読み取るため、両者の不整合を避ける）
+  var currentType = $chip.attr('data-type');
+  if (currentType !== SC9L09804.CONST.CHIP_KIND.ADD) {
+    $chip.attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $chip.data('type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+  }
+}
+
+/**
+ * 登録処理エントリ
+ *
+ * 検索行の状態と既存チップ一覧との突合により、登録時の挙動を3パターンに分岐する：
+ *   ① 検索行が空 → 既存チップ一覧のみで登録（並び替え/削除等の更新を反映）
+ *   ② 検索行に値あり、かつ社員番号がチップ一覧にある（＝既存社員の編集）
+ *      → 検索行の編集内容を該当チップへ反映してから登録（commitSearchRowAndRegister）
+ *   ③ 検索行に値あり、かつ社員番号がチップ一覧に無い（＝新規社員、追加ボタン未押下）
+ *      → 検索行の内容は明細未反映として無視し、既存チップ一覧のみで登録（現行踏襲）
  */
 SC9L09804.registration = function () {
+
+  var searchSyainno = $(".SC9L09804-list-search-syainno").val();
+  if (!searchSyainno || searchSyainno.trim() === "") {
+    // ① 検索行が空：既存チップのみで登録
+    SC9L09804.executeRegistration();
+    return;
+  }
+
+  // 既存チップに該当社員番号があるか走査
+  var trimmedSyainno = searchSyainno.trim();
+  var existsInList = false;
+  $(".SC9L09804-list-chip").each(function (index, element) {
+    var chipSyainno = $(element).children(".SC9L09804-list-syainno").text();
+    if (chipSyainno == trimmedSyainno) {
+      existsInList = true;
+      return false; // each ループを中断
+    }
+  });
+
+  if (existsInList) {
+    // ② 既存社員の編集 → 検索行の編集内容を反映してから登録
+    SC9L09804.commitSearchRowAndRegister();
+  } else {
+    // ③ 新規社員：追加ボタンが押下されていない＝明細に反映されていない
+    //    → 検索行の内容は登録対象から外し、既存チップのみで登録（現行踏襲）
+    SC9L09804.executeRegistration();
+  }
+}
+
+/**
+ * 検索行の入力内容をチップへ反映（追加 or 更新）し、続けて登録APIを実行する。
+ *
+ * 登録ボタンを直接押下されたケース（検索→値編集→登録の流れ）で、
+ * 編集内容が失われずに登録されるよう、addNewStaffChip にコールバックで executeRegistration を渡す。
+ */
+SC9L09804.commitSearchRowAndRegister = function () {
+
+  // 読み上げ文言（カナ）の全角カナチェック（追加ボタン押下時と同じ検証を実施）
+  var rawKnSyainmei = $(".SC9L09804-list-search-knsyainmei").val();
+  if (!SC9L09804.isValidKana(rawKnSyainmei)) {
+    alert(SC9L09804.MESSAGE.MSG09804009);
+    return;
+  }
+
+  var syainno = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
+  var syainmei = encodeURIComponent($(".SC9L09804-list-search-syainname").val());
+  var knSyainmei = encodeURIComponent(rawKnSyainmei);
+  var mail = encodeURIComponent($(".SC9L09804-list-search-mail").val());
+
+  var addData = {
+    CdSyain: syainno,
+    KjSyainmei: syainmei,
+    KnSyainmei: knSyainmei,
+    CdYakusyoku: $(".SC9L09804-list-search-position option:selected").val(),
+    MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
+    MjMail: mail,
+    NoGroup: $(".SC9L09804-list-search-group").val(),
+    NoDispodr: "999",
+    KbDataType: SC9L09804.CONST.CHIP_KIND.ADD
+  };
+
+  // 追加/更新を確定させてから登録APIを実行
+  SC9L09804.addNewStaffChip(addData, function () {
+    SC9L09804.executeRegistration();
+  });
+}
+
+/**
+ * 登録API呼び出し本体（チップ一覧＋削除リストをサーバへ送信）
+ */
+SC9L09804.executeRegistration = function () {
 
   SC9L09804.showLoading();
 
@@ -557,6 +723,7 @@ SC9L09804.createChipJson = function (chip) {
   var chipJson = {
     CdSyain: $(chip).children(".SC9L09804-list-syainno").text(),
     KjSyainmei: $(chip).children(".SC9L09804-list-syainname").text(),
+    KnSyainmei: $(chip).children(".SC9L09804-list-knsyainmei").text(),
     CdYakusyoku: $(chip).children(".SC9L09804-list-position").data("code"),
     MjYakusyoku: $(chip).children(".SC9L09804-list-position").text(),
     MjMail: $(chip).children(".SC9L09804-list-mail").text(),
@@ -587,6 +754,7 @@ SC9L09804.initSearchArea = function () {
   // 入力値の初期化
   $(".SC9L09804-list-search-syainno").val("");
   $(".SC9L09804-list-search-syainname").val("");
+  $(".SC9L09804-list-search-knsyainmei").val("");
   $(".SC9L09804-list-search-position").val("XX");
   $(".SC9L09804-list-search-mail").val("");
   $(".SC9L09804-list-search-group").val("1");
@@ -681,6 +849,7 @@ SC9L09804.setActive = function (mode) {
   // 検索モード
   if (mode == SC9L09804.CONST.SEARCH_AREA_DISP_MODE.SEARCH) {
     $(".SC9L09804-list-search-syainname").hide();
+    $(".SC9L09804-list-search-knsyainmei").hide();
     $(".SC9L09804-list-search-position").hide();
     $(".SC9L09804-list-search-mail").hide();
     $(".SC9L09804-list-add-btn").hide();
@@ -690,6 +859,7 @@ SC9L09804.setActive = function (mode) {
 
     $(".SC9L09804-list-search-syainno").prop('disabled', false);
     $(".SC9L09804-list-search-syainname").prop('disabled', false);
+    $(".SC9L09804-list-search-knsyainmei").prop('disabled', false);
     $(".SC9L09804-list-search-position").prop('disabled', false);
     $(".SC9L09804-list-search-mail").prop('disabled', false);
     $(".SC9L09804-list-search-group").prop('disabled', false);
@@ -697,34 +867,40 @@ SC9L09804.setActive = function (mode) {
   }
 
   $(".SC9L09804-list-search-syainname").show();
+  $(".SC9L09804-list-search-knsyainmei").show();
   $(".SC9L09804-list-search-position").show();
   $(".SC9L09804-list-search-mail").show();
-  $(".SC9L09804-list-add-btn").show();
+  // 追加ボタンは新規社員(DATA_NOT_EXISTS)時のみ表示。既存社員は登録ボタンの自動コミットで更新するため非表示
+  $(".SC9L09804-list-add-btn").hide();
   $(".SC9L09804-list-clear-btn").show();
   $(".SC9L09804-list-search-group").show();
   $(".SC9L09804-list-search-btn").hide();
 
   switch (mode) {
     case SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_NOT_EXISTS:
-      // 基幹/おもてなし共にデータ無
+      // 基幹/おもてなし共にデータ無 → 新規社員。追加ボタンを表示
+      $(".SC9L09804-list-add-btn").show();
       $(".SC9L09804-list-search-syainno").prop('disabled', true);
       $(".SC9L09804-list-search-syainname").prop('disabled', false);
+      $(".SC9L09804-list-search-knsyainmei").prop('disabled', false);
       $(".SC9L09804-list-search-position").prop('disabled', false);
       $(".SC9L09804-list-search-mail").prop('disabled', false);
       $(".SC9L09804-list-search-group").prop('disabled', false);
       break;
     case SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_AI21_ONLY:
-      // 基幹のみデータ有
+      // 基幹のみデータ有 → 既存社員。追加ボタンは非表示（登録ボタンで更新）
       $(".SC9L09804-list-search-syainno").prop('disabled', true);
       $(".SC9L09804-list-search-syainname").prop('disabled', true);
+      $(".SC9L09804-list-search-knsyainmei").prop('disabled', false);
       $(".SC9L09804-list-search-position").prop('disabled', false);
       $(".SC9L09804-list-search-mail").prop('disabled', false);
       $(".SC9L09804-list-search-group").prop('disabled', false);
       break;
     case SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_EXISTS:
-      // 基幹/おもてなし共にデータ有
+      // 基幹/おもてなし共にデータ有 → 既存社員。追加ボタンは非表示（登録ボタンで更新）
       $(".SC9L09804-list-search-syainno").prop('disabled', true);
       $(".SC9L09804-list-search-syainname").prop('disabled', true);
+      $(".SC9L09804-list-search-knsyainmei").prop('disabled', false);
       $(".SC9L09804-list-search-position").prop('disabled', false);
       $(".SC9L09804-list-search-mail").prop('disabled', false);
       $(".SC9L09804-list-search-group").prop('disabled', false);
@@ -760,13 +936,22 @@ $(function () {
 
   // 追加ボタン押下時
   $(".SC9L09804-list-add-btn").on("click", function () {
+    // 読み上げ文言（カナ）の全角カナチェック
+    var rawKnSyainmei = $(".SC9L09804-list-search-knsyainmei").val();
+    if (!SC9L09804.isValidKana(rawKnSyainmei)) {
+      alert(SC9L09804.MESSAGE.MSG09804009);
+      return;
+    }
+
     var syainno = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
     var syainmei = encodeURIComponent($(".SC9L09804-list-search-syainname").val());
+    var knSyainmei = encodeURIComponent(rawKnSyainmei);
     var mail = encodeURIComponent($(".SC9L09804-list-search-mail").val());
 
     var addData = {
       CdSyain: syainno,
       KjSyainmei: syainmei,
+      KnSyainmei: knSyainmei,
       CdYakusyoku: $(".SC9L09804-list-search-position option:selected").val(),
       MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
       MjMail: mail,

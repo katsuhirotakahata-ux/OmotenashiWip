@@ -355,6 +355,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 sb.Append("[");
                 sb.AppendFormat("CdSyain:{0},", item.CdSyain);
                 sb.AppendFormat("KjSyainmei:{0},", item.KjSyainmei);
+                sb.AppendFormat("KnSyainmei:{0},", item.KnSyainmei);
                 sb.AppendFormat("CdYakusyoku:{0},", item.CdYakusyoku);
                 sb.AppendFormat("MjYakusyoku:{0},", item.MjYakusyoku);
                 sb.AppendFormat("MjMail:{0},", item.MjMail);
@@ -383,6 +384,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             sb.Append("[");
             sb.AppendFormat("CdSyain:{0},", data.CdSyain);
             sb.AppendFormat("KjSyainmei:{0},", data.KjSyainmei);
+            sb.AppendFormat("KnSyainmei:{0},", data.KnSyainmei);
             sb.AppendFormat("CdYakusyoku:{0},", data.CdYakusyoku);
             sb.AppendFormat("MjYakusyoku:{0},", data.MjYakusyoku);
             sb.AppendFormat("MjMail:{0},", data.MjMail);

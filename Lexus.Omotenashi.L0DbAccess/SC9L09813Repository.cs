@@ -28,6 +28,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 SELECT L301M.CD_TAREA
                     ,L301M.MJ_TANAME
                     ,L301M.MJ_TANAMEA
+                    ,L301M.KN_TANAME
                     ,L301M.KB_TAREA
                     ,L301M.CD_TFLOOR
                     ,L301M.KB_DISPCAPA
@@ -172,6 +173,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         + "     , CD_TAREA "
                         + "     , MJ_TANAME "
                         + "     , MJ_TANAMEA "
+                        + "     , KN_TANAME "
                         + "     , KB_TAREA "
                         + "     , CD_TFLOOR "
                         + "     , KB_DISPCAPA "
@@ -198,6 +200,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         + "     , :CD_TAREA "
                         + "     , :MJ_TANAME "
                         + "     , :MJ_TANAMEA "
+                        + "     , :KN_TANAME "
                         + "     , :KB_TAREA "
                         + "     , :CD_TFLOOR "
                         + "     , :KB_DISPCAPA "
@@ -228,6 +231,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TAREA", dto.cdTArea);
             command.Add(":MJ_TANAME", dto.mjTaname);
             command.Add(":MJ_TANAMEA", dto.mjTanamea);
+            command.Add(":KN_TANAME", dto.knTaname ?? string.Empty);
             command.Add(":KB_TAREA", dto.kbTArea);
             command.Add(":CD_TFLOOR", dto.cdTFloor);
             command.Add(":KB_DISPCAPA", dto.kbDispcapa);

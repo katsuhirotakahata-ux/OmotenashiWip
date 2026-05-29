@@ -8,8 +8,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
+using static Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -763,8 +765,9 @@ INNER JOIN TVWL320T WORKT
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdStaff">担当SCコード</param>
         /// <returns>顧客情報</returns>
-        public IncomeWelcomeCustomerInfoDTO GetIncomeWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt)
+        public IncomeWelcomeCustomerInfoDTO GetIncomeWelcomeCustomerInfo(string kaisyaCd, string tenpoCd, string cdRtt, string cdStaff)
         {
             DataTable dt = new DataTable();
 
@@ -776,20 +779,46 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("SELECT");
                 sql.AppendLine("    V225.KN_OKYAKUSE");                      // お客様カナ性
                 sql.AppendLine("    , V225.KN_OKYAKUME");                   // お客様カナ名
-                sql.AppendLine("    , V225.MJ_WTANTO");                       // 担当SC
-                sql.AppendLine("    , V225.KJ_RIKUSIM");                       // 登録NO陸支名称
+
+                // お客さま名漢字を追加
+                sql.AppendLine("    , V225.KJ_OKYAKUM");                   // お客さま名漢字
+
+                // 担当SCコードがnull以外の場合
+                if (!String.IsNullOrEmpty(cdStaff))
+                {
+                    // スタッフマスタの担当SC(社員名カナ)をセット
+                    sql.AppendLine("    ,  CASE WHEN T222.KN_SYAINMEI IS NOT NULL THEN T222.KN_SYAINMEI");                   // 担当SC(社員名カナ)
+                    sql.AppendLine("       WHEN T222.KJ_SYAINMEI IS NOT NULL THEN T222.KJ_SYAINMEI");
+                    sql.AppendLine("       ELSE '' END MJ_WTANTO");
+                }
+                // 担当SCコードがnullの場合、空を設定
+                else
+                {
+                    sql.AppendLine(", '' AS MJ_WTANTO");
+                }
+                sql.AppendLine("    , V225.KJ_RIKUSIM");                    // 登録NO陸支名称
                 sql.AppendLine("    , V225.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V225.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V225.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , CASE WHEN T101.MJ_MOKUA IS NOT NULL THEN REPLACE(T101.MJ_MOKUA, ',', '　')");
-                sql.AppendLine("      ELSE REPLACE(V225.MJ_MIRAIYOTEI, ',',  '　') END MJ_MOKUA");             // 来店目的
                 sql.AppendLine("    , REPLACE(V225.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
+                sql.AppendLine("    , V225.CD_UMOKUTEKI_ALL");                                  // 受付時来店目的コード全部
+                sql.AppendLine("    , REPLACE(V225.MJ_MIRAIYOTEI, '/', ',') AS MJ_MIRAIYOTEI"); // 未来来店予定目的
                 sql.AppendLine("FROM TVWL225V V225");
                 sql.AppendLine("LEFT JOIN TVWL101T T101 --来店予定リストDB");
                 sql.AppendLine("       ON T101.CD_HANBAITEN = V225.CD_HANBAITEN");
                 sql.AppendLine("       AND T101.CD_KAISYA = V225.CD_KAISYA");
                 sql.AppendLine("       AND T101.CD_TENPO = V225.CD_TENPO");
                 sql.AppendLine("       AND T101.CD_RTT = V225.CD_RTT");
+
+                // 担当SCコードがnull以外の場合
+                if (!String.IsNullOrEmpty(cdStaff))
+                {
+                    // スタッフマスタより社員名カナを取得
+                    sql.AppendLine("LEFT JOIN TVWL222M T222");
+                    sql.AppendLine("       ON T222.CD_HANBAITEN = V225.CD_HANBAITEN");
+                    sql.AppendLine("       AND T222.CD_KAISYA = V225.CD_KAISYA");
+                    sql.AppendLine("       AND T222.CD_SYAIN = :CD_STAFF");
+                }
                 sql.AppendLine("WHERE V225.CD_HANBAITEN   = :CD_HANBAITEN");
                 sql.AppendLine("  AND V225.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND V225.CD_TENPO    = :CD_TENPO");
@@ -802,6 +831,7 @@ INNER JOIN TVWL320T WORKT
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdRtt);
+                command.Add(":CD_STAFF", cdStaff);
 
                 // 実行
                 this.Fill(dt, command);
@@ -833,18 +863,30 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("SELECT");
                 sql.AppendLine("    V240.KN_OKYAKUSE");                      // お客様カナ性
                 sql.AppendLine("    , V240.KN_OKYAKUME");                   // お客様カナ名
-                sql.AppendLine("    , V240.MJ_WTANTO");                       // 担当SC
+
+                // お客さま名漢字を追加
+                sql.AppendLine("    , V240.KJ_OKYAKUM");                   // お客さま名漢字
+
+                // スタッフマスタの担当SC(社員名カナ)をセット
+                /* sql.AppendLine("    , V240.MJ_WTANTO");                       // 担当SC */
+                sql.AppendLine("    , CASE WHEN T222.KN_SYAINMEI IS NOT NULL THEN T222.KN_SYAINMEI");   // 担当SC(社員名カナ)
+                sql.AppendLine("      WHEN T222.KJ_SYAINMEI IS NOT NULL THEN T222.KJ_SYAINMEI");
+                sql.AppendLine("      ELSE '' END MJ_WTANTO");
+
                 sql.AppendLine("    , V240.KJ_RIKUSIM");                       // 登録NO陸支名称
                 sql.AppendLine("    , V240.KB_NOSYASYU");                   // 登録NO車種区分
                 sql.AppendLine("    , V240.CD_NOGYOTAI");                   // 登録NO業態コード(表示)
                 sql.AppendLine("    , V240.NO_NOSEIRI");                      // 登録NO整理番号
-                sql.AppendLine("    , REPLACE(V240.MJ_UMOKUTEKI, '/', '　') AS MJ_UMOKUTEKI");                 // 来店目的
                 sql.AppendLine("    , REPLACE(V240.MJ_RYUUI, ',', '　') AS MJ_RYUUI"); // 留意事項
                 sql.AppendLine("    , V240.DD_SGYOED");                       // 完了予定日付
                 sql.AppendLine("    , V240.TM_SGYOED");                       // 完了予定時刻
                 sql.AppendLine("    , V240.DD_HKYOTEI");                      // 引渡予定日付
                 sql.AppendLine("    , V240.TM_HKYOTEI");                      // 引渡予定時間
-                sql.AppendLine("    , M301.MJ_TANAME");                       // エリア名
+
+                /* sql.AppendLine("    , M301.MJ_TANAME"); */                      // エリア名
+                sql.AppendLine("    , CASE WHEN M301.KN_TANAME IS NOT NULL THEN M301.KN_TANAME");
+                sql.AppendLine("      ELSE M301.MJ_TANAME END MJ_TANAME");
+
                 sql.AppendLine("    , M302.MJ_TABLENO");                      // テーブル名
                 sql.AppendLine("    , T010.MJ_RTMEMO");                      // 呈茶お好み
                 sql.AppendLine("    , (");
@@ -861,12 +903,20 @@ INNER JOIN TVWL320T WORKT
                 sql.AppendLine("                ORDER BY");
                 sql.AppendLine("                    T303.NO_SEQ DESC FETCH FIRST 1 ROWS ONLY");
                 sql.AppendLine("      ) AS DT_TEICYA");                         // 呈茶実績日時
+                sql.AppendLine("    , V240.CD_UMOKUTEKI_ALL");                  // 受付時来店目的コード全部
                 sql.AppendLine("FROM TVWL310T T310");
                 sql.AppendLine("LEFT JOIN TVWL240V V240 --来店リストView");
                 sql.AppendLine("       ON V240.CD_HANBAITEN = T310.CD_HANBAITEN");
                 sql.AppendLine("       AND V240.CD_KAISYA = T310.CD_KAISYA");
                 sql.AppendLine("       AND V240.CD_TENPO = T310.CD_TENPO");
                 sql.AppendLine("       AND V240.CD_RTT = T310.CD_RTT");
+
+                // スタッフマスタより社員名カナを取得
+                sql.AppendLine("LEFT JOIN TVWL222M T222");
+                sql.AppendLine("       ON T222.CD_HANBAITEN = V240.CD_HANBAITEN");
+                sql.AppendLine("       AND T222.CD_KAISYA = V240.CD_KAISYA");
+                sql.AppendLine("       AND T222.CD_SYAIN = V240.CD_STAFF");
+
                 sql.AppendLine("LEFT JOIN TVWL301M M301 --店内エリアマスタ");
                 sql.AppendLine("       ON M301.CD_HANBAITEN = T310.CD_HANBAITEN");
                 sql.AppendLine("       AND M301.CD_KAISYA = T310.CD_KAISYA");
@@ -1105,6 +1155,116 @@ INNER JOIN TVWL320T WORKT
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             // データの領域確保
             return list[0];
+        }
+
+        /// <summary>
+        /// 来店目的カナを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="mjMiraiyotei">未来来店予定目的</param>
+        /// <returns></returns>
+        public string GetKnMokutekiByName(string kaisyaCd, string tenpoCd, List<string> mjMiraiyotei)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT");
+                sql.AppendLine("    LISTAGG(COALESCE(KN_MOKUTEKI, MJ_MOKUTEKI), '　') WITHIN GROUP (ORDER BY KB_MOKUTEKI, TO_NUMBER(CD_MOKUTEKI)) as MOKUTEKI");
+                sql.AppendLine("FROM TVWL221M");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("    CD_HANBAITEN     = :CD_HANBAITEN");
+                sql.AppendLine("    AND CD_KAISYA    = :CD_KAISYA");
+                sql.AppendLine("    AND CD_TENPO     = :CD_TENPO");
+                sql.AppendLine("    AND MJ_MOKUTEKI  IN (");
+                for (int i = 0; i < mjMiraiyotei.Count; i++)
+                {
+                    sql.Append("'"+ mjMiraiyotei[i].ToString() + "'");
+                    if (i < mjMiraiyotei.Count - 1)
+                    {
+                        sql.Append(", ");
+                    }
+                }
+                sql.AppendLine(")");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            if (dt.Rows.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
+            // データの領域確保
+            return dt.Rows[0]["MOKUTEKI"].ToString();
+        }
+
+        /// <summary>
+        /// 来店目的カナを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdMokteki">受付時来店目的コード全部</param>
+        /// <returns></returns>
+        public string GetKnMokutekiByCode(string kaisyaCd, string tenpoCd, List<string> cdMokteki)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT");
+                sql.AppendLine("    LISTAGG(COALESCE(KN_MOKUTEKI, MJ_MOKUTEKI), '　') WITHIN GROUP (ORDER BY KB_MOKUTEKI, TO_NUMBER(CD_MOKUTEKI)) as MOKUTEKI");
+                sql.AppendLine("FROM TVWL221M");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("    CD_HANBAITEN     = :CD_HANBAITEN");
+                sql.AppendLine("    AND CD_KAISYA    = :CD_KAISYA");
+                sql.AppendLine("    AND CD_TENPO     = :CD_TENPO");
+                sql.AppendLine("    AND CD_MOKUTEKI  IN (");
+                for (int i = 0; i < cdMokteki.Count; i++)
+                {
+                    sql.Append(cdMokteki[i].ToString());
+                    if (i < cdMokteki.Count - 1)
+                    {
+                        sql.Append(", ");
+                    }
+                }
+                sql.AppendLine(")");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_HANBAITEN", this.HanbaitenCd);
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            if (dt.Rows.Count < 1)
+            {
+                // リストが空の場合nullを返却
+                return null;
+            }
+
+            // データの領域確保
+            return dt.Rows[0]["MOKUTEKI"].ToString();
         }
     }
 }
