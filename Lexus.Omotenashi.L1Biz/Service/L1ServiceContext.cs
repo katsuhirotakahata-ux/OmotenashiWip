@@ -17,6 +17,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private IReservationRefreshBatchService _ReservationRefreshBatchService;
         private ISC9L10101Service _SC9L10101Service;
         private ISC9L10108Service _SC9L10108Service;
+        private ISmbReservationImportService _SmbReservationImport;
         #endregion
 
         public L1ServiceContext(string programId)
@@ -51,6 +52,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public ISC9L10108Service SC9L10108Service
         {
             get { return _SC9L10108Service ?? (_SC9L10108Service = BizProxy<ISC9L10108Service>.Create(new SC9L10108Service((L1ServiceContext)this))); }
+        }
+        public ISmbReservationImportService SmbReservationImport
+        {
+            get { return _SmbReservationImport ?? (_SmbReservationImport = BizProxy<ISmbReservationImportService>.Create(new SmbReservationImportService(this))); }
         }
         #endregion
     }

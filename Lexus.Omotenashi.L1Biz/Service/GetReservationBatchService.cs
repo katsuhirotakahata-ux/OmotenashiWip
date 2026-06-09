@@ -258,11 +258,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 UpdateReservationDeleteFlg(delList);                
             }
 
+            // レプリカDB更新日時取得（ふりわけくんAPI経由）、バッチ起動時刻と比較し古い方をセット
+                DateTime replicaDbDate = this.ServiceContext.SmbReservationImport.GetReplicaDbUpdateDate();
+            DateTime newLastUpdatefrom = replicaDbDate < dtBatchStartTiming ? replicaDbDate : dtBatchStartTiming;
+
             // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
             bool isLexus = false;
             List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
             if (SMB_CODE.Equals(param.kbCaller))
             {
+                // 腹持ちDB更新：ふりわけくんAPIで ai側DBからデータ取得し MERGE する
+                string ddCurrentDate = DateTime.ParseExact(param.strCurrentDate, "yyyyMMdd", null).ToString("yyyy/MM/dd ");
+                this.ServiceContext.SmbReservationImport.ImportBySmbReservation(
+                    searchCondition, strLastestDatefrom, strLastestDateto, ddCurrentDate);
+
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
                 Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
                 
@@ -335,8 +344,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         var codeKubunList = GetCodeKubunList(tempKaisya, yobiList);
 
 
-            Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
-		    Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
+                        Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
+		                Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
                         // レクサス店フラグの取得
                         isLexus = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd).StoreTypeService.IsLexus(tempKaisya, tempTenpo, this.ServiceContext.HanbaitenCd);
                         // 項目編集してDBに書き込む
@@ -372,10 +381,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         }
                         Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
                         Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
-                        string maxDate = tantoList.Max(a => a.DT_KOSIN_SMB);
-                        maxDate = GetLastUpdatefrom(tantoLastUpdate, maxDate);
-                        UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4 && s.CdKaisya == tempKaisya && s.CdTenpo == tempTenpo).First(), maxDate, "tanto");
                     }
+                    // データの有無を問わず、レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新
+                    UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4 && s.CdKaisya == tempKaisya && s.CdTenpo == tempTenpo).First(), newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss"), "tanto");
                     if (displayServiceShain)
                     {
                         // 当日メカ変更による洗替
@@ -408,10 +416,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                             }
                             Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
                             Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
-                            string maxDate = mekaList.Max(a => a.DT_KOSIN_SMB);
-                            maxDate = GetLastUpdatefrom(mekaLastUpdate, maxDate);
-                            UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5 && s.CdKaisya == tempKaisya && s.CdTenpo == tempTenpo).First(), maxDate, "meka");
                         }
+                        // データの有無を問わず、レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新
+                        UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5 && s.CdKaisya == tempKaisya && s.CdTenpo == tempTenpo).First(), newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss"), "meka");
                     }
 
                     //店舗ごとに通知
@@ -427,10 +434,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
-            // 処理対象の予約データが存在する場合
-            if (Getlist.Any())
+            // SMBの場合: データの有無を問わず、レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新
+            if (SMB_CODE.Equals(param.kbCaller))
             {
-                // 最新更新日を保存
+                LastestUpdateDTO sysLatest = lstUpdateLatest
+                    .Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo)
+                    .First();
+
+                sysLatest.DtLastUpdatefrom = newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss");
+
+                // 最新更新日マスタを更新
+                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+                // 最新更新日をコンソール、ログ出力
+                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
+                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
+            }
+            // 非SMBの場合: 処理対象データが存在する場合のみ更新（既存ロジック維持）
+            else if (Getlist.Any())
+            {
                 LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First();
                 var sysMaxDt = Getlist.Max(a => DateTime.Parse(a.DTKOSIN)).ToString();
                 if (string.IsNullOrEmpty(sysMaxDt))
@@ -451,7 +473,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
-
 
                 // 最新更新日をコンソール、ログ出力
                 Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
