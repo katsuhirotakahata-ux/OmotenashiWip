@@ -264,12 +264,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
             bool isLexus = false;
+            bool smbImportSuccess = true;
             List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
             if (SMB_CODE.Equals(param.kbCaller))
             {
                 // 腹持ちDB更新：ふりわけくんAPIで ai側DBからデータ取得し MERGE する
                 string ddCurrentDate = DateTime.ParseExact(param.strCurrentDate, "yyyyMMdd", null).ToString("yyyy/MM/dd ");
-                this.ServiceContext.SmbReservationImport.ImportBySmbReservation(
+                smbImportSuccess = this.ServiceContext.SmbReservationImport.ImportBySmbReservation(
                     searchCondition, strLastestDatefrom, strLastestDateto, ddCurrentDate);
 
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
@@ -437,18 +438,27 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // SMBの場合: データの有無を問わず、レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新
             if (SMB_CODE.Equals(param.kbCaller))
             {
-                LastestUpdateDTO sysLatest = lstUpdateLatest
-                    .Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo)
-                    .First();
+                if (!smbImportSuccess)
+                {
+                    // SmbReservationImportでエラーが発生した場合は最新更新日マスタの更新をスキップ
+                    Console.WriteLine("SmbReservationImportでエラーが発生したため、最新更新日マスタの更新をスキップします。");
+                    Log.Error("SmbReservationImportでエラーが発生したため、最新更新日マスタの更新をスキップします。");
+                }
+                else
+                {
+                    LastestUpdateDTO sysLatest = lstUpdateLatest
+                        .Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo)
+                        .First();
 
-                sysLatest.DtLastUpdatefrom = newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss");
+                    sysLatest.DtLastUpdatefrom = newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss");
 
-                // 最新更新日マスタを更新
-                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+                    // 最新更新日マスタを更新
+                    this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
 
-                // 最新更新日をコンソール、ログ出力
-                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
-                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
+                    // 最新更新日をコンソール、ログ出力
+                    Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
+                    Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
+                }
             }
             // 非SMBの場合: 処理対象データが存在する場合のみ更新（既存ロジック維持）
             else if (Getlist.Any())
