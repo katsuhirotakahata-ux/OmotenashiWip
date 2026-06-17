@@ -436,10 +436,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         ///       TBFJ001G・TBFJ002G・TBFY205M（AZ17経由 および TC05経由）
         /// ※TBAZ086M は SQL⑦で別途処理するため除外
         /// </summary>
-        /// <summary>
-        /// SQL①：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql1(
+        private void ExecuteSql1(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -447,122 +444,105 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             string sql = BuildSql1(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL①：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql1(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
+                // ── 標準プレフィックスのテーブル（テーブル名＝プレフィックス）──
+                MergeWithHanbaitenCd("TBSA001G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBSA005G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBSA015M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBSA006M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBSA014M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBFY222M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ000M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ001M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ015M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ017M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ018M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ020M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBAZ082M", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBTEC04G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBTEC08G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBTEC13G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBTEC05G", row, hanbaitenCd);
+                MergeWithHanbaitenCd("TBTEC12G", row, hanbaitenCd);
+
+                // ── TBFJ001G（AZ17経由）: PK の MJ_FRAMEKAT/NO_FRAME を TBAZ017M から補完 ──
                 {
-                    // ── 標準プレフィックスのテーブル（テーブル名＝プレフィックス）──
-                    MergeWithHanbaitenCd("TBSA001G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBSA005G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBSA015M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBSA006M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBSA014M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBFY222M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ000M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ001M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ015M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ017M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ018M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ020M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBAZ082M", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBTEC04G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBTEC08G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBTEC13G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBTEC05G", row, hanbaitenCd);
-                    MergeWithHanbaitenCd("TBTEC12G", row, hanbaitenCd);
-
-                    // ── TBFJ001G（AZ17経由）: PK の MJ_FRAMEKAT/NO_FRAME を TBAZ017M から補完 ──
+                    var cols = ExtractColumnsForPrefix(row, "FJ1_AZ");
+                    if (cols.Count > 0)
                     {
-                        var cols = ExtractColumnsForPrefix(row, "FJ1_AZ");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            cols["MJ_FRAMEKAT"] = GetVal(row, "TBAZ017M_MJ_FRAMEKAT");
-                            cols["NO_FRAME"] = GetVal(row, "TBAZ017M_NO_FRAME");
-                            MergeHaramochiTable("TBFJ001G", cols);
-                        }
-                    }
-
-                    // ── TBFJ002G（AZ17経由）: PK の NO_SEIRI を FJ1_AZ_NO_SEIRI から補完 ──
-                    {
-                        var cols = ExtractColumnsForPrefix(row, "FJ2_AZ");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            cols["NO_SEIRI"] = GetVal(row, "FJ1_AZ_NO_SEIRI");
-                            MergeHaramochiTable("TBFJ002G", cols);
-                        }
-                    }
-
-                    // ── TBFY205M（AZ17経由）: CD_KAISYA のみ補完
-                    //    NO_SEIRI / KB_SIHARAI / MJ_FRAMEKAT はプレフィックス列（FY2_AZ_*）に含む ──
-                    {
-                        var cols = ExtractColumnsForPrefix(row, "FY2_AZ");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            MergeHaramochiTable("TBFY205M", cols);
-                        }
-                    }
-
-                    // ── TBFJ001G（TC05経由）: PK の MJ_FRAMEKAT/NO_FRAME を TBTEC05G から補完 ──
-                    {
-                        var cols = ExtractColumnsForPrefix(row, "FJ1_TC");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            cols["MJ_FRAMEKAT"] = GetVal(row, "TBTEC05G_MJ_FRAMEKAT");
-                            cols["NO_FRAME"] = GetVal(row, "TBTEC05G_NO_FRAME");
-                            MergeHaramochiTable("TBFJ001G", cols);
-                        }
-                    }
-
-                    // ── TBFJ002G（TC05経由）: PK の NO_SEIRI を FJ1_TC_NO_SEIRI から補完 ──
-                    {
-                        var cols = ExtractColumnsForPrefix(row, "FJ2_TC");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            cols["NO_SEIRI"] = GetVal(row, "FJ1_TC_NO_SEIRI");
-                            MergeHaramochiTable("TBFJ002G", cols);
-                        }
-                    }
-
-                    // ── TBFY205M（TC05経由）: CD_KAISYA のみ補完 ──
-                    {
-                        var cols = ExtractColumnsForPrefix(row, "FY2_TC");
-                        if (cols.Count > 0)
-                        {
-                            cols["CD_HANBAITEN"] = hanbaitenCd;
-                            cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                            MergeHaramochiTable("TBFY205M", cols);
-                        }
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        cols["MJ_FRAMEKAT"] = GetVal(row, "TBAZ017M_MJ_FRAMEKAT");
+                        cols["NO_FRAME"] = GetVal(row, "TBAZ017M_NO_FRAME");
+                        MergeHaramochiTable("TBFJ001G", cols);
                     }
                 }
-                catch (Exception ex)
+
+                // ── TBFJ002G（AZ17経由）: PK の NO_SEIRI を FJ1_AZ_NO_SEIRI から補完 ──
                 {
-                    Log.Error(string.Format("SmbReservationImport SQL①マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
+                    var cols = ExtractColumnsForPrefix(row, "FJ2_AZ");
+                    if (cols.Count > 0)
+                    {
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        cols["NO_SEIRI"] = GetVal(row, "FJ1_AZ_NO_SEIRI");
+                        MergeHaramochiTable("TBFJ002G", cols);
+                    }
+                }
+
+                // ── TBFY205M（AZ17経由）: CD_KAISYA のみ補完
+                //    NO_SEIRI / KB_SIHARAI / MJ_FRAMEKAT はプレフィックス列（FY2_AZ_*）に含む ──
+                {
+                    var cols = ExtractColumnsForPrefix(row, "FY2_AZ");
+                    if (cols.Count > 0)
+                    {
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        MergeHaramochiTable("TBFY205M", cols);
+                    }
+                }
+
+                // ── TBFJ001G（TC05経由）: PK の MJ_FRAMEKAT/NO_FRAME を TBTEC05G から補完 ──
+                {
+                    var cols = ExtractColumnsForPrefix(row, "FJ1_TC");
+                    if (cols.Count > 0)
+                    {
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        cols["MJ_FRAMEKAT"] = GetVal(row, "TBTEC05G_MJ_FRAMEKAT");
+                        cols["NO_FRAME"] = GetVal(row, "TBTEC05G_NO_FRAME");
+                        MergeHaramochiTable("TBFJ001G", cols);
+                    }
+                }
+
+                // ── TBFJ002G（TC05経由）: PK の NO_SEIRI を FJ1_TC_NO_SEIRI から補完 ──
+                {
+                    var cols = ExtractColumnsForPrefix(row, "FJ2_TC");
+                    if (cols.Count > 0)
+                    {
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        cols["NO_SEIRI"] = GetVal(row, "FJ1_TC_NO_SEIRI");
+                        MergeHaramochiTable("TBFJ002G", cols);
+                    }
+                }
+
+                // ── TBFY205M（TC05経由）: CD_KAISYA のみ補完 ──
+                {
+                    var cols = ExtractColumnsForPrefix(row, "FY2_TC");
+                    if (cols.Count > 0)
+                    {
+                        cols["CD_HANBAITEN"] = hanbaitenCd;
+                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
+                        MergeHaramochiTable("TBFY205M", cols);
+                    }
                 }
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -1626,10 +1606,7 @@ ORDER BY
         /// SQL②：顧客担当者テーブル（TBAZ006M）を腹持ちDBへMERGEする。
         /// TBAZ006M は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
-        /// <summary>
-        /// SQL②：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql2(
+        private void ExecuteSql2(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -1637,31 +1614,14 @@ ORDER BY
         {
             string sql = BuildSql2(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL②：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql2(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBAZ006M", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL②マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBAZ006M", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -1793,10 +1753,7 @@ ORDER BY
         /// SQL③：家族情報テーブル（TBAZ016M）を腹持ちDBへMERGEする。
         /// TBAZ016M は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
-        /// <summary>
-        /// SQL③：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql3(
+        private void ExecuteSql3(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -1804,31 +1761,14 @@ ORDER BY
         {
             string sql = BuildSql3(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL③：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql3(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBAZ016M", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL③マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBAZ016M", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -1960,10 +1900,7 @@ WHERE
         /// SQL④：TEC家族情報テーブル（TBTEC10G）を腹持ちDBへMERGEする。
         /// TBTEC10G は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
-        /// <summary>
-        /// SQL④：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql4(
+        private void ExecuteSql4(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -1971,31 +1908,14 @@ WHERE
         {
             string sql = BuildSql4(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL④：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql4(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBTEC10G", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL④マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBTEC10G", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -2134,10 +2054,7 @@ WHERE
         /// SQL⑤：TEC重要メモテーブル（TBTEC00G）を腹持ちDBへMERGEする。
         /// TBTEC00G は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
-        /// <summary>
-        /// SQL⑤：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql5(
+        private void ExecuteSql5(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -2145,31 +2062,14 @@ WHERE
         {
             string sql = BuildSql5(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL⑤：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql5(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBTEC00G", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL⑤マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBTEC00G", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -2307,10 +2207,7 @@ WHERE
         /// SQL⑥：車両重要メモテーブル（TBTLC41G）を腹持ちDBへMERGEする。
         /// TBTLC41G は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
-        /// <summary>
-        /// SQL⑥：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql6(
+        private void ExecuteSql6(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -2318,31 +2215,14 @@ WHERE
         {
             string sql = BuildSql6(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL⑥：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql6(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBTLC41G", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL⑥マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBTLC41G", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -2486,10 +2366,7 @@ WHERE
         /// TBAZ086M が存在する行のみ取得する。
         /// PK に NO_CYUMON が含まれるため、1予約につき複数行返る場合がある。
         /// </summary>
-        /// <summary>
-        /// SQL⑦：ふりわけくんAPIを呼び出し、取得行リストを返す。
-        /// </summary>
-        private List<Dictionary<string, string>> FetchSql7(
+        private void ExecuteSql7(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -2497,31 +2374,14 @@ WHERE
         {
             string sql = BuildSql7(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
             string json = GetFuriwakeData(sql);
-            return ParseFuriwakeResult(json);
-        }
+            var rows = ParseFuriwakeResult(json);
 
-        /// <summary>
-        /// SQL⑦：取得済み行リストを腹持ちDBへマージする。
-        /// </summary>
-        private bool MergeSql7(List<Dictionary<string, string>> rows)
-        {
-            bool hasError = false;
             string hanbaitenCd = this.DbContext.HanbaitenCd;
 
             foreach (var row in rows)
             {
-                try
-                {
-                    MergeWithHanbaitenCd("TBAZ086M", row, hanbaitenCd);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(string.Format("SmbReservationImport SQL⑦マージエラー: {0}", ex.Message));
-                    hasError = true;
-                    continue;
-                }
+                MergeWithHanbaitenCd("TBAZ086M", row, hanbaitenCd);
             }
-            return !hasError;
         }
 
         /// <summary>
@@ -2685,7 +2545,7 @@ WHERE
         /// <param name="ddLastupdateFrom">更新日時（From）: 'YYYY/MM/DD HH24:MI:SS' 形式</param>
         /// <param name="ddLastupdateTo">更新日時（To）: 'YYYY/MM/DD HH24:MI:SS' 形式</param>
         /// <param name="ddCurrentDate">処理基準日: 'YYYY/MM/DD ' 形式（末尾スペース含む）</param>
-        public bool ImportBySmbReservation(
+        public void ImportBySmbReservation(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,
@@ -2695,90 +2555,28 @@ WHERE
                 "SmbReservationImport 開始 From:{0} To:{1} CurrentDate:{2}",
                 ddLastupdateFrom, ddLastupdateTo, ddCurrentDate));
 
-            // ─── フェーズ1: SQL①～⑦ のAPI呼び出し（fail-fast: 1件でも失敗したら即中断） ───
-            List<Dictionary<string, string>> rows1;
-            List<Dictionary<string, string>> rows2;
-            List<Dictionary<string, string>> rows3;
-            List<Dictionary<string, string>> rows4;
-            List<Dictionary<string, string>> rows5;
-            List<Dictionary<string, string>> rows6;
-            List<Dictionary<string, string>> rows7;
-
-            try { rows1 = FetchSql1(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL①APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows2 = FetchSql2(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL②APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows3 = FetchSql3(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL③APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows4 = FetchSql4(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL④APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows5 = FetchSql5(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL⑤APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows6 = FetchSql6(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL⑥APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            try { rows7 = FetchSql7(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate); }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("SmbReservationImport SQL⑦APIエラー: {0}", ex.Message));
-                return false;
-            }
-
-            // ─── フェーズ2: 全API成功のためDBマージを実行 ───
-            bool success = true;
-
             // SQL①: 予約・顧客・車両の主要テーブル群
-            if (!MergeSql1(rows1)) success = false;
+            ExecuteSql1(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL②: 顧客担当者（TBAZ006M）
-            if (!MergeSql2(rows2)) success = false;
+            ExecuteSql2(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL③: 家族情報（TBAZ016M）
-            if (!MergeSql3(rows3)) success = false;
+            ExecuteSql3(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL④: TEC家族情報（TBTEC10G）
-            if (!MergeSql4(rows4)) success = false;
+            ExecuteSql4(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL⑤: TEC重要メモ（TBTEC00G）
-            if (!MergeSql5(rows5)) success = false;
+            ExecuteSql5(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL⑥: 車両重要メモ（TBTLC41G）
-            if (!MergeSql6(rows6)) success = false;
+            ExecuteSql6(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             // SQL⑦: 車両発注（TBAZ086M）
-            if (!MergeSql7(rows7)) success = false;
+            ExecuteSql7(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
-            Log.Info(string.Format("SmbReservationImport 完了 success:{0}", success));
-            return success;
+            Log.Info("SmbReservationImport 完了");
         }
     }
 }
