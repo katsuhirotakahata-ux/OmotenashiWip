@@ -236,7 +236,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 string pkVal;
                 if (!colValues.TryGetValue(pk, out pkVal) || pkVal == null)
+                {
+                    Log.Info(string.Format("MergeHaramochiTable: PKがNULLのためスキップ [{0}] PK={1}", tableName, pk));
                     return;
+                }
             }
 
             string sql = BuildMergeSql(tableName, colValues);
