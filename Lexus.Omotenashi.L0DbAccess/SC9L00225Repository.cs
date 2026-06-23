@@ -2513,10 +2513,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sql = new StringBuilder();
 
             sql.AppendLine("    SELECT");
-            sql.AppendLine("      COUNT(*) ");
-            sql.AppendLine("    FROM");
-            sql.AppendLine("    TVWL010T T10 /* おもてなし_顧客基本 */");
-            if (!string.IsNullOrEmpty(rikusimKj) || !string.IsNullOrEmpty(noSyasyuKb) || !string.IsNullOrEmpty(noGyotaiCd) || !string.IsNullOrEmpty(noSeiriNo))
+            sql.AppendLine("      LEAST(COUNT(1), 101) AS CNT ");
+            sql.AppendLine("    FROM ( ");
+            sql.AppendLine("      SELECT 1");
+            sql.AppendLine("    FROM TVWL010T T10 /* おもてなし_顧客基本 */");
+            if (!string.IsNullOrEmpty(rikusimKj) || !string.IsNullOrEmpty(noSyasyuKb) || !string.IsNullOrEmpty(noGyotaiCd) || !string.IsNullOrEmpty(noSeiriNo) || !string.IsNullOrEmpty(NoSaysyu))
             {
                 sql.AppendLine("    INNER JOIN   TVWL011T T11 /* おもてなし_車両基本 */");
                 sql.AppendLine("      ON  T10.CD_HANBAITEN = T11.CD_HANBAITEN ");
@@ -2580,7 +2581,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND (T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%' OR T10_2.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%')");
+                sql.AppendLine("          AND T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%' ");
 
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
@@ -2603,7 +2604,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
             }
-            sql.AppendLine("FETCH FIRST 101 ROWS ONLY");
+            sql.AppendLine("FETCH FIRST 101 ROWS ONLY)");
             command.CommandText = sql.ToString();
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
