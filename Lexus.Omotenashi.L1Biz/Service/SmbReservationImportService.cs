@@ -2537,7 +2537,7 @@ WHERE
             string json = GetFuriwakeData(sql);
             var arr = JArray.Parse(json);
             string dtStr = arr[0]["mj_dttarget"].ToString();
-            return DateTime.ParseExact(dtStr, "yyyy-MM-dd HH:mm:ss", null);
+            return DateTime.Parse(dtStr.Trim());
         }
 
         /// <summary>
