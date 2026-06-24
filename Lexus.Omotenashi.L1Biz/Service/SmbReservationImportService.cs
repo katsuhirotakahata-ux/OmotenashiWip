@@ -1587,6 +1587,11 @@ ORDER BY
             if (cols.Count > 0)
             {
                 cols["CD_HANBAITEN"] = hanbaitenCd;
+                if (TableDateCols.ContainsKey(tableName))
+                {
+                    cols["TM_JIKKOU"] = null;
+                    cols["TM_TORIKOMI"] = null;
+                }
                 MergeHaramochiTable(tableName, cols);
             }
         }
