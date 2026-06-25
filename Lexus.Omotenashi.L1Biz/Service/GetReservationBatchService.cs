@@ -251,12 +251,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Log.Info(string.Format("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, param.strCurrentDate));
 
             // 来店予定予約削除
-            if (SMB_CODE.Equals(param.kbCaller))
-            {
-                //ストール予約DBの削除フラグから削除
-                var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(searchCondition, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
-                UpdateReservationDeleteFlg(delList);                
-            }
+            //if (SMB_CODE.Equals(param.kbCaller))
+            //{
+            //    //ストール予約DBの削除フラグから削除
+            //    var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(searchCondition, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
+            //    UpdateReservationDeleteFlg(delList);                
+            //}
 
             // レプリカDB更新日時取得（ふりわけくんAPI経由）、バッチ起動時刻と比較し古い方をセット
                 DateTime replicaDbDate = this.ServiceContext.SmbReservationImport.GetReplicaDbUpdateDate();
@@ -271,6 +271,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 string ddCurrentDate = DateTime.ParseExact(param.strCurrentDate, "yyyyMMdd", null).ToString("yyyy/MM/dd ");
                 this.ServiceContext.SmbReservationImport.ImportBySmbReservation(
                     searchCondition, strLastestDatefrom, strLastestDateto, ddCurrentDate);
+
+                //ストール予約DBの削除フラグから削除
+                var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(searchCondition, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
+                UpdateReservationDeleteFlg(delList);
 
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
                 Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
