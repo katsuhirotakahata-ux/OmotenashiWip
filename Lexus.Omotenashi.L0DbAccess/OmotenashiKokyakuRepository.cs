@@ -601,7 +601,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , MJ_SIYOSYA");
                 sb.AppendLine("  , SUBSTRB(KN_SIYOSYA,0,30)||' '||SUBSTRB(KN_SIYOSYA,31) as KN_SIYOSYA");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TBAZ082M@ai21j");
+                sb.AppendLine("  TBAZ082M");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  and CD_OKYAKU = :CD_OKYAKU");
