@@ -230,9 +230,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 最新更新日を取得
                 lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(searchCondition);
                 strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == 1 && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First().DtLastUpdatefrom;
-                strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1 && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First().DtLastUpdateto;                
+                strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1 && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First().DtLastUpdateto;
             }
-            else 
+            else
             {
                 searchCondition = param.listKaisyaAndTenpo.Select(x => x.strSearchCondition).ToList();
                 // 最新更新日を取得
@@ -255,11 +255,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 //ストール予約DBの削除フラグから削除
                 var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(searchCondition, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
-                UpdateReservationDeleteFlg(delList);                
+                UpdateReservationDeleteFlg(delList);
             }
 
             // レプリカDB更新日時取得（ふりわけくんAPI経由）、バッチ起動時刻と比較し古い方をセット
-                DateTime replicaDbDate = this.ServiceContext.SmbReservationImport.GetReplicaDbUpdateDate();
+            DateTime replicaDbDate = this.ServiceContext.SmbReservationImport.GetReplicaDbUpdateDate();
             DateTime newLastUpdatefrom = replicaDbDate < dtBatchStartTiming ? replicaDbDate : dtBatchStartTiming;
 
             // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
@@ -274,7 +274,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
                 Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
-                
+
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
 
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
 
                         Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
-		                Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
+                        Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
                         // レクサス店フラグの取得
                         isLexus = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd).StoreTypeService.IsLexus(tempKaisya, tempTenpo, this.ServiceContext.HanbaitenCd);
                         // 項目編集してDBに書き込む
@@ -355,11 +355,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                             EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList, isLexus);
                             UpdateLtcFlg(dto);
                             if (NEXT_ICJ_CODE.Equals(param.kbCaller))
-                          {
-                           // 次期Jの場合
-                           // 来店予定削除の作成処理
-                            int iret = this.DbContext.Updreservation.InsertTVWL117T(dto);
-                           }
+                            {
+                                // 次期Jの場合
+                                // 来店予定削除の作成処理
+                                int iret = this.DbContext.Updreservation.InsertTVWL117T(dto);
+                            }
                         }
 
                         Console.WriteLine("GetReservationBatch. write tenpo:{0},count:{1} ", tempTenpo, getTargetList.Count());
@@ -503,7 +503,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             foreach (var dto in DeleteCheckDtoList)
             {
-                this.DbContext.Updreservation.DeleteReservation(dto.CdKaisya, dto.CdTenpo, dto.CdYoyaku);                
+                this.DbContext.Updreservation.DeleteReservation(dto.CdKaisya, dto.CdTenpo, dto.CdYoyaku);
             }
         }
 
@@ -521,7 +521,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 this.DbContext.Updreservation.DeleteTVWL117T();
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(string.Format("GetReservationBatch. Next i-crop-j delete error", ex.Message));
                 return false;
@@ -543,7 +543,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
             DateTime? thisTime = ParseAsDateTime(maxDate);
-            
+
             // 前回更新日時が今回更新日時と同じ場合
             if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
             {
@@ -1742,7 +1742,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId, this.ServiceContext.HanbaitenCd);
             int ret = 0;
             var data = l0Context.GetRiyouHanbaitenMasterService.GetConfigValue("CD_LTCFLG");
-            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null ;
+            string ltcValue = (LTCFLG).Equals(data["CD_LTCFLG"].ToString()) ? "LTC" : null;
             if (!String.IsNullOrEmpty(ltcValue))
             {
                 string[] ltcValues = ltcValue.Split(',');
@@ -1755,10 +1755,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     if (dto.CDNORIKUSI != null && dto.CDNOGYOTAI != null && dto.KBNOSYASYU != null && dto.NONOSEIRI != null)
                     {
-                     i = l0Context.ZyuyoMemoService.CheckLTCByNo(dto.CdKaisya, dto.CDNORIKUSI, dto.CDNOGYOTAI.Trim(), dto.KBNOSYASYU, dto.NONOSEIRI,ltcValues);
+                        i = l0Context.ZyuyoMemoService.CheckLTCByNo(dto.CdKaisya, dto.CDNORIKUSI, dto.CDNOGYOTAI.Trim(), dto.KBNOSYASYU, dto.NONOSEIRI, ltcValues);
                     }
                 }
-                
+
                 if (i > 0)
                 {
                     ret = l0Context.CustomerDetailsService.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
@@ -1775,12 +1775,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private bool IsUniqueConstraintException(Exception ex)
         {
             //引数チェック
-            if(ex == null)
+            if (ex == null)
             {
                 return false;
             }
 
-            if(ex.Message != null && ex.Message.Contains(OracleException_00001))
+            if (ex.Message != null && ex.Message.Contains(OracleException_00001))
             {
                 return true;
             }

@@ -436,8 +436,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// 対象: TBSA001G/TBSA005G/TBSA015M/TBSA006M/TBSA014M/TBFY222M/
         ///       TBAZ000M/TBAZ001M/TBAZ015M/TBAZ017M/TBAZ018M/TBAZ020M/TBAZ082M/
         ///       TBTEC04G/TBTEC08G/TBTEC13G/TBTEC05G/TBTEC12G/
-        ///       TBFJ001G・TBFJ002G・TBFY205M（AZ17経由 および TC05経由）
-        /// ※TBAZ086M は SQL⑦で別途処理するため除外
+        ///       TBFJ001G・TBFJ002G（AZ17経由 および TC05経由）
         /// </summary>
         private void ExecuteSql1(
             List<string> searchConditions,
@@ -498,17 +497,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
 
-                // ── TBFY205M（AZ17経由）: CD_KAISYA のみ補完
-                //    NO_SEIRI / KB_SIHARAI / MJ_FRAMEKAT はプレフィックス列（FY2_AZ_*）に含む ──
-                {
-                    var cols = ExtractColumnsForPrefix(row, "FY2_AZ");
-                    if (cols.Count > 0)
-                    {
-                        cols["CD_HANBAITEN"] = hanbaitenCd;
-                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                        MergeHaramochiTable("TBFY205M", cols);
-                    }
-                }
 
                 // ── TBFJ001G（TC05経由）: PK の MJ_FRAMEKAT/NO_FRAME を TBTEC05G から補完 ──
                 {
@@ -535,16 +523,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
 
-                // ── TBFY205M（TC05経由）: CD_KAISYA のみ補完 ──
-                {
-                    var cols = ExtractColumnsForPrefix(row, "FY2_TC");
-                    if (cols.Count > 0)
-                    {
-                        cols["CD_HANBAITEN"] = hanbaitenCd;
-                        cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                        MergeHaramochiTable("TBFY205M", cols);
-                    }
-                }
             }
         }
 
@@ -552,7 +530,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// SQL①クエリを構築する。
         /// 変更点（原本 SQL①.sql からの差分）:
         ///   - TBAZ086M の SELECT列・LEFT JOIN を除外（SQL⑦で別途取得）
-        ///   - TBFY205M の PK列 KB_SIHARAI を FY2_AZ / FY2_TC の SELECT に追加
+        ///   - TBFY205M の SELECT列・LEFT JOIN を除外（SQL⑧で別途取得）
         /// </summary>
         private string BuildSql1(
             List<string> searchConditions,
@@ -1295,49 +1273,252 @@ namespace Lexus.Omotenashi.L1Biz.Service
     , TC12.CD_SKSIAPP   AS TBTEC12G_CD_SKSIAPP
     , TC12.CD_KSNAPP    AS TBTEC12G_CD_KSNAPP
 
-    -- ■ TBFJ001G（AZ17経由）限定列
-    , FJ1_AZ.NO_SEIRI    AS FJ1_AZ_NO_SEIRI
-    , FJ1_AZ.KB_MASSYO   AS FJ1_AZ_KB_MASSYO
-    , FJ1_AZ.KB_JISSI    AS FJ1_AZ_KB_JISSI
-    , FJ1_AZ.DD_SYSKOSIN AS FJ1_AZ_DD_SYSKOSIN
+    -- ■ TBFJ001G（AZ17経由）全列
+    , FJ1_AZ.CD_KAISYA    AS FJ1_AZ_CD_KAISYA
+    , FJ1_AZ.NO_SEIRI     AS FJ1_AZ_NO_SEIRI
+    , FJ1_AZ.MJ_FRAMEKAT  AS FJ1_AZ_MJ_FRAMEKAT
+    , FJ1_AZ.NO_FRAME     AS FJ1_AZ_NO_FRAME
+    , FJ1_AZ.NO_KANRI     AS FJ1_AZ_NO_KANRI
+    , FJ1_AZ.CD_FLWTENP   AS FJ1_AZ_CD_FLWTENP
+    , FJ1_AZ.CD_EIGYUSTA  AS FJ1_AZ_CD_EIGYUSTA
+    , FJ1_AZ.CD_VICSEIST  AS FJ1_AZ_CD_VICSEIST
+    , FJ1_AZ.KB_HOJYOUMU  AS FJ1_AZ_KB_HOJYOUMU
+    , FJ1_AZ.DD_TOURSINS  AS FJ1_AZ_DD_TOURSINS
+    , FJ1_AZ.KB_SINCYU    AS FJ1_AZ_KB_SINCYU
+    , FJ1_AZ.CD_YOUTO     AS FJ1_AZ_CD_YOUTO
+    , FJ1_AZ.KJ_ATUHANME  AS FJ1_AZ_KJ_ATUHANME
+    , FJ1_AZ.KB_KOSIN     AS FJ1_AZ_KB_KOSIN
+    , FJ1_AZ.KB_MASSYO    AS FJ1_AZ_KB_MASSYO
+    , FJ1_AZ.KB_JISSI     AS FJ1_AZ_KB_JISSI
+    , FJ1_AZ.CD_JISIHANT  AS FJ1_AZ_CD_JISIHANT
+    , FJ1_AZ.CD_JISITENP  AS FJ1_AZ_CD_JISITENP
+    , FJ1_AZ.DD_JISIDATE  AS FJ1_AZ_DD_JISIDATE
+    , FJ1_AZ.NO_RENRAKU   AS FJ1_AZ_NO_RENRAKU
+    , FJ1_AZ.MJ_JISIHANT  AS FJ1_AZ_MJ_JISIHANT
+    , FJ1_AZ.KB_DMHENKYA  AS FJ1_AZ_KB_DMHENKYA
+    , FJ1_AZ.CD_SVTENPO   AS FJ1_AZ_CD_SVTENPO
+    , FJ1_AZ.CD_STAFFTEN  AS FJ1_AZ_CD_STAFFTEN
+    , FJ1_AZ.CD_VICSSARV  AS FJ1_AZ_CD_VICSSARV
+    , FJ1_AZ.CD_VICSSTAF  AS FJ1_AZ_CD_VICSSTAF
+    , FJ1_AZ.MJ_FUKENKET  AS FJ1_AZ_MJ_FUKENKET
+    , FJ1_AZ.MJ_SIKUGKET  AS FJ1_AZ_MJ_SIKUGKET
+    , FJ1_AZ.MJ_TYUSONKT  AS FJ1_AZ_MJ_TYUSONKT
+    , FJ1_AZ.MJ_TYUSAZKT  AS FJ1_AZ_MJ_TYUSAZKT
+    , FJ1_AZ.MJ_KOAZAKET  AS FJ1_AZ_MJ_KOAZAKET
+    , FJ1_AZ.MJ_TEIMBNKT  AS FJ1_AZ_MJ_TEIMBNKT
+    , FJ1_AZ.NO_VICSJYU   AS FJ1_AZ_NO_VICSJYU
+    , FJ1_AZ.NO_VICSTOU   AS FJ1_AZ_NO_VICSTOU
+    , FJ1_AZ.CD_VICSJYU   AS FJ1_AZ_CD_VICSJYU
+    , FJ1_AZ.KJ_VICSNA1   AS FJ1_AZ_KJ_VICSNA1
+    , FJ1_AZ.KJ_VICSNA2   AS FJ1_AZ_KJ_VICSNA2
+    , FJ1_AZ.KJ_VICSJYU1  AS FJ1_AZ_KJ_VICSJYU1
+    , FJ1_AZ.KJ_VICSJYU2  AS FJ1_AZ_KJ_VICSJYU2
+    , FJ1_AZ.CD_SYADBJYS  AS FJ1_AZ_CD_SYADBJYS
+    , FJ1_AZ.NO_SYADBPST  AS FJ1_AZ_NO_SYADBPST
+    , FJ1_AZ.NO_SYADBTEL  AS FJ1_AZ_NO_SYADBTEL
+    , FJ1_AZ.KJ_SYADBJY1  AS FJ1_AZ_KJ_SYADBJY1
+    , FJ1_AZ.KJ_SYADBJY2  AS FJ1_AZ_KJ_SYADBJY2
+    , FJ1_AZ.KJ_SYADBJY3  AS FJ1_AZ_KJ_SYADBJY3
+    , FJ1_AZ.KJ_SYADBOK1  AS FJ1_AZ_KJ_SYADBOK1
+    , FJ1_AZ.KJ_SYADBOK2  AS FJ1_AZ_KJ_SYADBOK2
+    , FJ1_AZ.DD_SYAKOSIN  AS FJ1_AZ_DD_SYAKOSIN
+    , FJ1_AZ.KB_HONKJYOT  AS FJ1_AZ_KB_HONKJYOT
+    , FJ1_AZ.CD_SIHONJYU  AS FJ1_AZ_CD_SIHONJYU
+    , FJ1_AZ.NO_SIHONPST  AS FJ1_AZ_NO_SIHONPST
+    , FJ1_AZ.NU_SIHONHUK  AS FJ1_AZ_NU_SIHONHUK
+    , FJ1_AZ.NU_SIHONSKG  AS FJ1_AZ_NU_SIHONSKG
+    , FJ1_AZ.NU_SIHONTYS  AS FJ1_AZ_NU_SIHONTYS
+    , FJ1_AZ.NU_SIHONAZA  AS FJ1_AZ_NU_SIHONAZA
+    , FJ1_AZ.NU_SIHONKOA  AS FJ1_AZ_NU_SIHONKOA
+    , FJ1_AZ.NU_SIHONTYM  AS FJ1_AZ_NU_SIHONTYM
+    , FJ1_AZ.KJ_SIHONJY1  AS FJ1_AZ_KJ_SIHONJY1
+    , FJ1_AZ.KJ_SIHONJY2  AS FJ1_AZ_KJ_SIHONJY2
+    , FJ1_AZ.KJ_TANSTAFF  AS FJ1_AZ_KJ_TANSTAFF
+    , FJ1_AZ.KB_SAISIN    AS FJ1_AZ_KB_SAISIN
+    , FJ1_AZ.MJ_TORONOHF  AS FJ1_AZ_MJ_TORONOHF
+    , FJ1_AZ.MJ_MASSYKBF  AS FJ1_AZ_MJ_MASSYKBF
+    , FJ1_AZ.MJ_SYADBJYF  AS FJ1_AZ_MJ_SYADBJYF
+    , FJ1_AZ.MJ_SYADBOKF  AS FJ1_AZ_MJ_SYADBOKF
+    , FJ1_AZ.MJ_SYADBTEF  AS FJ1_AZ_MJ_SYADBTEF
+    , FJ1_AZ.MJ_RISMJSYF  AS FJ1_AZ_MJ_RISMJSYF
+    , FJ1_AZ.MJ_RISMSIMF  AS FJ1_AZ_MJ_RISMSIMF
+    , FJ1_AZ.MJ_HONKJYF   AS FJ1_AZ_MJ_HONKJYF
+    , FJ1_AZ.MJ_OKAYKOFL  AS FJ1_AZ_MJ_OKAYKOFL
+    , FJ1_AZ.MJ_TTPJIPRF  AS FJ1_AZ_MJ_TTPJIPRF
+    , FJ1_AZ.KB_DMPRINT   AS FJ1_AZ_KB_DMPRINT
+    , FJ1_AZ.KB_DMSOUFU   AS FJ1_AZ_KB_DMSOUFU
+    , FJ1_AZ.CD_DMSOUTEN  AS FJ1_AZ_CD_DMSOUTEN
+    , FJ1_AZ.KB_LPRYOUHI  AS FJ1_AZ_KB_LPRYOUHI
+    , FJ1_AZ.SU_TOTALANK  AS FJ1_AZ_SU_TOTALANK
+    , FJ1_AZ.NO_SSEIRI1   AS FJ1_AZ_NO_SSEIRI1
+    , FJ1_AZ.KB_SJISSI1   AS FJ1_AZ_KB_SJISSI1
+    , FJ1_AZ.NO_SSEIRI2   AS FJ1_AZ_NO_SSEIRI2
+    , FJ1_AZ.KB_SJISSI2   AS FJ1_AZ_KB_SJISSI2
+    , FJ1_AZ.NO_SSEIRI3   AS FJ1_AZ_NO_SSEIRI3
+    , FJ1_AZ.KB_SJISSI3   AS FJ1_AZ_KB_SJISSI3
+    , FJ1_AZ.NO_SSEIRI4   AS FJ1_AZ_NO_SSEIRI4
+    , FJ1_AZ.KB_SJISSI4   AS FJ1_AZ_KB_SJISSI4
+    , FJ1_AZ.NO_SSEIRI5   AS FJ1_AZ_NO_SSEIRI5
+    , FJ1_AZ.KB_SJISSI5   AS FJ1_AZ_KB_SJISSI5
+    , FJ1_AZ.NO_SSEIRI6   AS FJ1_AZ_NO_SSEIRI6
+    , FJ1_AZ.KB_SJISSI6   AS FJ1_AZ_KB_SJISSI6
+    , FJ1_AZ.NO_SSEIRI7   AS FJ1_AZ_NO_SSEIRI7
+    , FJ1_AZ.KB_SJISSI7   AS FJ1_AZ_KB_SJISSI7
+    , FJ1_AZ.NO_SSEIRI8   AS FJ1_AZ_NO_SSEIRI8
+    , FJ1_AZ.KB_SJISSI8   AS FJ1_AZ_KB_SJISSI8
+    , FJ1_AZ.NO_SSEIRI9   AS FJ1_AZ_NO_SSEIRI9
+    , FJ1_AZ.KB_SJISSI9   AS FJ1_AZ_KB_SJISSI9
+    , FJ1_AZ.NO_SSEIRI10  AS FJ1_AZ_NO_SSEIRI10
+    , FJ1_AZ.KB_SJISSI10  AS FJ1_AZ_KB_SJISSI10
+    , FJ1_AZ.DD_SYSKOSIN  AS FJ1_AZ_DD_SYSKOSIN
 
-    -- ■ TBFJ002G（AZ17経由）限定列
-    , FJ2_AZ.DD_RECALLST AS FJ2_AZ_DD_RECALLST
-    , FJ2_AZ.NO_KARISEI  AS FJ2_AZ_NO_KARISEI
-    , FJ2_AZ.DD_RECALLDT AS FJ2_AZ_DD_RECALLDT
-    , FJ2_AZ.KB_REKUSASU AS FJ2_AZ_KB_REKUSASU
-    , FJ2_AZ.DD_SYSKOSIN AS FJ2_AZ_DD_SYSKOSIN
+    -- ■ TBFJ002G（AZ17経由）全列
+    , FJ2_AZ.CD_KAISYA    AS FJ2_AZ_CD_KAISYA
+    , FJ2_AZ.NO_SEIRI     AS FJ2_AZ_NO_SEIRI
+    , FJ2_AZ.NO_TOGOSEI   AS FJ2_AZ_NO_TOGOSEI
+    , FJ2_AZ.KJ_RECALLME  AS FJ2_AZ_KJ_RECALLME
+    , FJ2_AZ.DD_RECALLST  AS FJ2_AZ_DD_RECALLST
+    , FJ2_AZ.KB_SASIDASI  AS FJ2_AZ_KB_SASIDASI
+    , FJ2_AZ.KB_FLWTENP   AS FJ2_AZ_KB_FLWTENP
+    , FJ2_AZ.NO_HONBUPST  AS FJ2_AZ_NO_HONBUPST
+    , FJ2_AZ.KJ_HONBUJYU  AS FJ2_AZ_KJ_HONBUJYU
+    , FJ2_AZ.KJ_KAISYA    AS FJ2_AZ_KJ_KAISYA
+    , FJ2_AZ.NO_HONBUTEL  AS FJ2_AZ_NO_HONBUTEL
+    , FJ2_AZ.NO_KARISEI   AS FJ2_AZ_NO_KARISEI
+    , FJ2_AZ.DD_RECALLDT  AS FJ2_AZ_DD_RECALLDT
+    , FJ2_AZ.KB_SISAUMU   AS FJ2_AZ_KB_SISAUMU
+    , FJ2_AZ.MJ_YUSENJYU  AS FJ2_AZ_MJ_YUSENJYU
+    , FJ2_AZ.KB_KOUKAI    AS FJ2_AZ_KB_KOUKAI
+    , FJ2_AZ.KB_MSGSYUTU  AS FJ2_AZ_KB_MSGSYUTU
+    , FJ2_AZ.KB_LISTOUT   AS FJ2_AZ_KB_LISTOUT
+    , FJ2_AZ.KB_REKUSASU  AS FJ2_AZ_KB_REKUSASU
+    , FJ2_AZ.DD_WARNINGS  AS FJ2_AZ_DD_WARNINGS
+    , FJ2_AZ.DD_MLSOYUKO  AS FJ2_AZ_DD_MLSOYUKO
+    , FJ2_AZ.DD_SYSKOSIN  AS FJ2_AZ_DD_SYSKOSIN
 
-    -- ■ TBFY205M（AZ17経由）限定列（KB_SIHARAIはPK列のため追加）
-    , FY2_AZ.NO_SEIRI    AS FY2_AZ_NO_SEIRI
-    , FY2_AZ.MJ_FRAMEKAT AS FY2_AZ_MJ_FRAMEKAT
-    , FY2_AZ.KB_SIHARAI  AS FY2_AZ_KB_SIHARAI
-    , FY2_AZ.DD_TEKKIKST AS FY2_AZ_DD_TEKKIKST
-    , FY2_AZ.DD_TEKKIKED AS FY2_AZ_DD_TEKKIKED
-    , FY2_AZ.DD_WARNINGS AS FY2_AZ_DD_WARNINGS
-    , FY2_AZ.DD_SAISINUP AS FY2_AZ_DD_SAISINUP
+    -- ■ TBFJ001G（TC05経由）全列
+    , FJ1_TC.CD_KAISYA    AS FJ1_TC_CD_KAISYA
+    , FJ1_TC.NO_SEIRI     AS FJ1_TC_NO_SEIRI
+    , FJ1_TC.MJ_FRAMEKAT  AS FJ1_TC_MJ_FRAMEKAT
+    , FJ1_TC.NO_FRAME     AS FJ1_TC_NO_FRAME
+    , FJ1_TC.NO_KANRI     AS FJ1_TC_NO_KANRI
+    , FJ1_TC.CD_FLWTENP   AS FJ1_TC_CD_FLWTENP
+    , FJ1_TC.CD_EIGYUSTA  AS FJ1_TC_CD_EIGYUSTA
+    , FJ1_TC.CD_VICSEIST  AS FJ1_TC_CD_VICSEIST
+    , FJ1_TC.KB_HOJYOUMU  AS FJ1_TC_KB_HOJYOUMU
+    , FJ1_TC.DD_TOURSINS  AS FJ1_TC_DD_TOURSINS
+    , FJ1_TC.KB_SINCYU    AS FJ1_TC_KB_SINCYU
+    , FJ1_TC.CD_YOUTO     AS FJ1_TC_CD_YOUTO
+    , FJ1_TC.KJ_ATUHANME  AS FJ1_TC_KJ_ATUHANME
+    , FJ1_TC.KB_KOSIN     AS FJ1_TC_KB_KOSIN
+    , FJ1_TC.KB_MASSYO    AS FJ1_TC_KB_MASSYO
+    , FJ1_TC.KB_JISSI     AS FJ1_TC_KB_JISSI
+    , FJ1_TC.CD_JISIHANT  AS FJ1_TC_CD_JISIHANT
+    , FJ1_TC.CD_JISITENP  AS FJ1_TC_CD_JISITENP
+    , FJ1_TC.DD_JISIDATE  AS FJ1_TC_DD_JISIDATE
+    , FJ1_TC.NO_RENRAKU   AS FJ1_TC_NO_RENRAKU
+    , FJ1_TC.MJ_JISIHANT  AS FJ1_TC_MJ_JISIHANT
+    , FJ1_TC.KB_DMHENKYA  AS FJ1_TC_KB_DMHENKYA
+    , FJ1_TC.CD_SVTENPO   AS FJ1_TC_CD_SVTENPO
+    , FJ1_TC.CD_STAFFTEN  AS FJ1_TC_CD_STAFFTEN
+    , FJ1_TC.CD_VICSSARV  AS FJ1_TC_CD_VICSSARV
+    , FJ1_TC.CD_VICSSTAF  AS FJ1_TC_CD_VICSSTAF
+    , FJ1_TC.MJ_FUKENKET  AS FJ1_TC_MJ_FUKENKET
+    , FJ1_TC.MJ_SIKUGKET  AS FJ1_TC_MJ_SIKUGKET
+    , FJ1_TC.MJ_TYUSONKT  AS FJ1_TC_MJ_TYUSONKT
+    , FJ1_TC.MJ_TYUSAZKT  AS FJ1_TC_MJ_TYUSAZKT
+    , FJ1_TC.MJ_KOAZAKET  AS FJ1_TC_MJ_KOAZAKET
+    , FJ1_TC.MJ_TEIMBNKT  AS FJ1_TC_MJ_TEIMBNKT
+    , FJ1_TC.NO_VICSJYU   AS FJ1_TC_NO_VICSJYU
+    , FJ1_TC.NO_VICSTOU   AS FJ1_TC_NO_VICSTOU
+    , FJ1_TC.CD_VICSJYU   AS FJ1_TC_CD_VICSJYU
+    , FJ1_TC.KJ_VICSNA1   AS FJ1_TC_KJ_VICSNA1
+    , FJ1_TC.KJ_VICSNA2   AS FJ1_TC_KJ_VICSNA2
+    , FJ1_TC.KJ_VICSJYU1  AS FJ1_TC_KJ_VICSJYU1
+    , FJ1_TC.KJ_VICSJYU2  AS FJ1_TC_KJ_VICSJYU2
+    , FJ1_TC.CD_SYADBJYS  AS FJ1_TC_CD_SYADBJYS
+    , FJ1_TC.NO_SYADBPST  AS FJ1_TC_NO_SYADBPST
+    , FJ1_TC.NO_SYADBTEL  AS FJ1_TC_NO_SYADBTEL
+    , FJ1_TC.KJ_SYADBJY1  AS FJ1_TC_KJ_SYADBJY1
+    , FJ1_TC.KJ_SYADBJY2  AS FJ1_TC_KJ_SYADBJY2
+    , FJ1_TC.KJ_SYADBJY3  AS FJ1_TC_KJ_SYADBJY3
+    , FJ1_TC.KJ_SYADBOK1  AS FJ1_TC_KJ_SYADBOK1
+    , FJ1_TC.KJ_SYADBOK2  AS FJ1_TC_KJ_SYADBOK2
+    , FJ1_TC.DD_SYAKOSIN  AS FJ1_TC_DD_SYAKOSIN
+    , FJ1_TC.KB_HONKJYOT  AS FJ1_TC_KB_HONKJYOT
+    , FJ1_TC.CD_SIHONJYU  AS FJ1_TC_CD_SIHONJYU
+    , FJ1_TC.NO_SIHONPST  AS FJ1_TC_NO_SIHONPST
+    , FJ1_TC.NU_SIHONHUK  AS FJ1_TC_NU_SIHONHUK
+    , FJ1_TC.NU_SIHONSKG  AS FJ1_TC_NU_SIHONSKG
+    , FJ1_TC.NU_SIHONTYS  AS FJ1_TC_NU_SIHONTYS
+    , FJ1_TC.NU_SIHONAZA  AS FJ1_TC_NU_SIHONAZA
+    , FJ1_TC.NU_SIHONKOA  AS FJ1_TC_NU_SIHONKOA
+    , FJ1_TC.NU_SIHONTYM  AS FJ1_TC_NU_SIHONTYM
+    , FJ1_TC.KJ_SIHONJY1  AS FJ1_TC_KJ_SIHONJY1
+    , FJ1_TC.KJ_SIHONJY2  AS FJ1_TC_KJ_SIHONJY2
+    , FJ1_TC.KJ_TANSTAFF  AS FJ1_TC_KJ_TANSTAFF
+    , FJ1_TC.KB_SAISIN    AS FJ1_TC_KB_SAISIN
+    , FJ1_TC.MJ_TORONOHF  AS FJ1_TC_MJ_TORONOHF
+    , FJ1_TC.MJ_MASSYKBF  AS FJ1_TC_MJ_MASSYKBF
+    , FJ1_TC.MJ_SYADBJYF  AS FJ1_TC_MJ_SYADBJYF
+    , FJ1_TC.MJ_SYADBOKF  AS FJ1_TC_MJ_SYADBOKF
+    , FJ1_TC.MJ_SYADBTEF  AS FJ1_TC_MJ_SYADBTEF
+    , FJ1_TC.MJ_RISMJSYF  AS FJ1_TC_MJ_RISMJSYF
+    , FJ1_TC.MJ_RISMSIMF  AS FJ1_TC_MJ_RISMSIMF
+    , FJ1_TC.MJ_HONKJYF   AS FJ1_TC_MJ_HONKJYF
+    , FJ1_TC.MJ_OKAYKOFL  AS FJ1_TC_MJ_OKAYKOFL
+    , FJ1_TC.MJ_TTPJIPRF  AS FJ1_TC_MJ_TTPJIPRF
+    , FJ1_TC.KB_DMPRINT   AS FJ1_TC_KB_DMPRINT
+    , FJ1_TC.KB_DMSOUFU   AS FJ1_TC_KB_DMSOUFU
+    , FJ1_TC.CD_DMSOUTEN  AS FJ1_TC_CD_DMSOUTEN
+    , FJ1_TC.KB_LPRYOUHI  AS FJ1_TC_KB_LPRYOUHI
+    , FJ1_TC.SU_TOTALANK  AS FJ1_TC_SU_TOTALANK
+    , FJ1_TC.NO_SSEIRI1   AS FJ1_TC_NO_SSEIRI1
+    , FJ1_TC.KB_SJISSI1   AS FJ1_TC_KB_SJISSI1
+    , FJ1_TC.NO_SSEIRI2   AS FJ1_TC_NO_SSEIRI2
+    , FJ1_TC.KB_SJISSI2   AS FJ1_TC_KB_SJISSI2
+    , FJ1_TC.NO_SSEIRI3   AS FJ1_TC_NO_SSEIRI3
+    , FJ1_TC.KB_SJISSI3   AS FJ1_TC_KB_SJISSI3
+    , FJ1_TC.NO_SSEIRI4   AS FJ1_TC_NO_SSEIRI4
+    , FJ1_TC.KB_SJISSI4   AS FJ1_TC_KB_SJISSI4
+    , FJ1_TC.NO_SSEIRI5   AS FJ1_TC_NO_SSEIRI5
+    , FJ1_TC.KB_SJISSI5   AS FJ1_TC_KB_SJISSI5
+    , FJ1_TC.NO_SSEIRI6   AS FJ1_TC_NO_SSEIRI6
+    , FJ1_TC.KB_SJISSI6   AS FJ1_TC_KB_SJISSI6
+    , FJ1_TC.NO_SSEIRI7   AS FJ1_TC_NO_SSEIRI7
+    , FJ1_TC.KB_SJISSI7   AS FJ1_TC_KB_SJISSI7
+    , FJ1_TC.NO_SSEIRI8   AS FJ1_TC_NO_SSEIRI8
+    , FJ1_TC.KB_SJISSI8   AS FJ1_TC_KB_SJISSI8
+    , FJ1_TC.NO_SSEIRI9   AS FJ1_TC_NO_SSEIRI9
+    , FJ1_TC.KB_SJISSI9   AS FJ1_TC_KB_SJISSI9
+    , FJ1_TC.NO_SSEIRI10  AS FJ1_TC_NO_SSEIRI10
+    , FJ1_TC.KB_SJISSI10  AS FJ1_TC_KB_SJISSI10
+    , FJ1_TC.DD_SYSKOSIN  AS FJ1_TC_DD_SYSKOSIN
 
-    -- ■ TBFJ001G（TC05経由）限定列
-    , FJ1_TC.NO_SEIRI    AS FJ1_TC_NO_SEIRI
-    , FJ1_TC.KB_MASSYO   AS FJ1_TC_KB_MASSYO
-    , FJ1_TC.KB_JISSI    AS FJ1_TC_KB_JISSI
-    , FJ1_TC.DD_SYSKOSIN AS FJ1_TC_DD_SYSKOSIN
+    -- ■ TBFJ002G（TC05経由）全列
+    , FJ2_TC.CD_KAISYA    AS FJ2_TC_CD_KAISYA
+    , FJ2_TC.NO_SEIRI     AS FJ2_TC_NO_SEIRI
+    , FJ2_TC.NO_TOGOSEI   AS FJ2_TC_NO_TOGOSEI
+    , FJ2_TC.KJ_RECALLME  AS FJ2_TC_KJ_RECALLME
+    , FJ2_TC.DD_RECALLST  AS FJ2_TC_DD_RECALLST
+    , FJ2_TC.KB_SASIDASI  AS FJ2_TC_KB_SASIDASI
+    , FJ2_TC.KB_FLWTENP   AS FJ2_TC_KB_FLWTENP
+    , FJ2_TC.NO_HONBUPST  AS FJ2_TC_NO_HONBUPST
+    , FJ2_TC.KJ_HONBUJYU  AS FJ2_TC_KJ_HONBUJYU
+    , FJ2_TC.KJ_KAISYA    AS FJ2_TC_KJ_KAISYA
+    , FJ2_TC.NO_HONBUTEL  AS FJ2_TC_NO_HONBUTEL
+    , FJ2_TC.NO_KARISEI   AS FJ2_TC_NO_KARISEI
+    , FJ2_TC.DD_RECALLDT  AS FJ2_TC_DD_RECALLDT
+    , FJ2_TC.KB_SISAUMU   AS FJ2_TC_KB_SISAUMU
+    , FJ2_TC.MJ_YUSENJYU  AS FJ2_TC_MJ_YUSENJYU
+    , FJ2_TC.KB_KOUKAI    AS FJ2_TC_KB_KOUKAI
+    , FJ2_TC.KB_MSGSYUTU  AS FJ2_TC_KB_MSGSYUTU
+    , FJ2_TC.KB_LISTOUT   AS FJ2_TC_KB_LISTOUT
+    , FJ2_TC.KB_REKUSASU  AS FJ2_TC_KB_REKUSASU
+    , FJ2_TC.DD_WARNINGS  AS FJ2_TC_DD_WARNINGS
+    , FJ2_TC.DD_MLSOYUKO  AS FJ2_TC_DD_MLSOYUKO
+    , FJ2_TC.DD_SYSKOSIN  AS FJ2_TC_DD_SYSKOSIN
 
-    -- ■ TBFJ002G（TC05経由）限定列
-    , FJ2_TC.DD_RECALLST AS FJ2_TC_DD_RECALLST
-    , FJ2_TC.NO_KARISEI  AS FJ2_TC_NO_KARISEI
-    , FJ2_TC.DD_RECALLDT AS FJ2_TC_DD_RECALLDT
-    , FJ2_TC.KB_REKUSASU AS FJ2_TC_KB_REKUSASU
-    , FJ2_TC.DD_SYSKOSIN AS FJ2_TC_DD_SYSKOSIN
-
-    -- ■ TBFY205M（TC05経由）限定列（KB_SIHARAIはPK列のため追加）
-    , FY2_TC.NO_SEIRI    AS FY2_TC_NO_SEIRI
-    , FY2_TC.MJ_FRAMEKAT AS FY2_TC_MJ_FRAMEKAT
-    , FY2_TC.KB_SIHARAI  AS FY2_TC_KB_SIHARAI
-    , FY2_TC.DD_TEKKIKST AS FY2_TC_DD_TEKKIKST
-    , FY2_TC.DD_TEKKIKED AS FY2_TC_DD_TEKKIKED
-    , FY2_TC.DD_WARNINGS AS FY2_TC_DD_WARNINGS
-    , FY2_TC.DD_SAISINUP AS FY2_TC_DD_SAISINUP
 
 FROM TBSA001G S
 
@@ -1517,34 +1698,26 @@ FROM TBSA001G S
     -- ━━ TBFJ001G：リコール案件（AZ17経由）━━
     LEFT JOIN TBFJ001G FJ1_AZ
         ON  FJ1_AZ.CD_KAISYA   = AZ17.CD_KAISYA
-        AND FJ1_AZ.MJ_FRAMEKAT = AZ17.MJ_FRAMEKAT
-        AND FJ1_AZ.NO_FRAME    = AZ17.NO_FRAME
+        AND FJ1_AZ.MJ_FRAMEKAT = SUBSTR(AZ17.MJ_FRAMEKAT,1,6)
+        AND FJ1_AZ.NO_FRAME    = SUBSTR(AZ17.NO_FRAME,3)
 
     -- ━━ TBFJ002G：リコール詳細（AZ17経由）━━
     LEFT JOIN TBFJ002G FJ2_AZ
         ON  FJ2_AZ.CD_KAISYA = FJ1_AZ.CD_KAISYA
         AND FJ2_AZ.NO_SEIRI  = FJ1_AZ.NO_SEIRI
 
-    -- ━━ TBFY205M：定期点検（AZ17経由）━━
-    LEFT JOIN TBFY205M FY2_AZ
-        ON  FY2_AZ.CD_KAISYA   = AZ17.CD_KAISYA
-        AND FY2_AZ.MJ_FRAMEKAT = AZ17.MJ_FRAMEKAT
 
     -- ━━ TBFJ001G：リコール案件（TC05経由）━━
     LEFT JOIN TBFJ001G FJ1_TC
         ON  FJ1_TC.CD_KAISYA   = TC05.CD_KAISYA
-        AND FJ1_TC.MJ_FRAMEKAT = TC05.MJ_FRAMEKAT
-        AND FJ1_TC.NO_FRAME    = TC05.NO_FRAME
+        AND FJ1_TC.MJ_FRAMEKAT = SUBSTR(TC05.MJ_FRAMEKAT,1,6)
+        AND FJ1_TC.NO_FRAME    = SUBSTR(TC05.NO_FRAME,3)
 
     -- ━━ TBFJ002G：リコール詳細（TC05経由）━━
     LEFT JOIN TBFJ002G FJ2_TC
         ON  FJ2_TC.CD_KAISYA = FJ1_TC.CD_KAISYA
         AND FJ2_TC.NO_SEIRI  = FJ1_TC.NO_SEIRI
 
-    -- ━━ TBFY205M：定期点検（TC05経由）━━
-    LEFT JOIN TBFY205M FY2_TC
-        ON  FY2_TC.CD_KAISYA   = TC05.CD_KAISYA
-        AND FY2_TC.MJ_FRAMEKAT = TC05.MJ_FRAMEKAT
 
 WHERE
     (S.CD_KAISYA, S.CD_TENPO) IN (<searchCondition>)
@@ -1891,7 +2064,9 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL";
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
 
             return template
                 .Replace("<searchCondition>", string.Join(", ", searchConditions))
@@ -2045,7 +2220,9 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL";
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
 
             return template
                 .Replace("<searchCondition>", string.Join(", ", searchConditions))
@@ -2198,7 +2375,9 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL";
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
 
             return template
                 .Replace("<searchCondition>", string.Join(", ", searchConditions))
@@ -2208,11 +2387,11 @@ WHERE
         }
 
         // =====================================================================
-        //  SQL⑥の実装（TBTLC41G：車両重要メモ）
+        //  SQL⑥の実装（TBTLC41G：ai21@登録ＮＯのみ客重要メモＤＢ）
         // =====================================================================
 
         /// <summary>
-        /// SQL⑥：車両重要メモテーブル（TBTLC41G）を腹持ちDBへMERGEする。
+        /// SQL⑥：ai21@登録ＮＯのみ客重要メモＤＢ（TBTLC41G）を腹持ちDBへMERGEする。
         /// TBTLC41G は INNER JOIN なので全行に有効な PK 値が存在する。
         /// </summary>
         private void ExecuteSql6(
@@ -2330,7 +2509,7 @@ FROM TBSA001G S
         AND SR.MJ_SAKUJYO  = '0'
         AND SR.NO_SAGYJUN  = NVL(S5.NO_SAGYJUN, '1')
 
-    -- ━━ TBTLC41G：車両重要メモ ━━
+    -- ━━ TBTLC41G：ai21@登録ＮＯのみ客重要メモＤＢ ━━
     JOIN TBTLC41G TLC
         ON  TLC.CD_KAISYA   = S.CD_KAISYA
         AND TLC.CD_NORIKUSI = S.CD_NORIKUSI
@@ -2355,7 +2534,9 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL";
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
 
             return template
                 .Replace("<searchCondition>", string.Join(", ", searchConditions))
@@ -2365,11 +2546,11 @@ WHERE
         }
 
         // =====================================================================
-        //  SQL⑦の実装（TBAZ086M：車両発注）
+        //  SQL⑦の実装（TBAZ086M：ＣＰＯ情報ＤＢ）
         // =====================================================================
 
         /// <summary>
-        /// SQL⑦：車両発注テーブル（TBAZ086M）を腹持ちDBへMERGEする。
+        /// SQL⑦：ＣＰＯ情報ＤＢ（TBAZ086M）を腹持ちDBへMERGEする。
         /// SQL①では TBAZ086M を LEFT JOIN していたが、本SQLでは INNER JOIN に変更し
         /// TBAZ086M が存在する行のみ取得する。
         /// PK に NO_CYUMON が含まれるため、1予約につき複数行返る場合がある。
@@ -2488,7 +2669,7 @@ FROM TBSA001G S
         AND SR.MJ_SAKUJYO  = '0'
         AND SR.NO_SAGYJUN  = NVL(S5.NO_SAGYJUN, '1')
 
-    -- ━━ TBAZ086M：車両発注 ━━
+    -- ━━ TBAZ086M：ＣＰＯ情報ＤＢ ━━
     JOIN TBAZ086M AZ86
         ON  AZ86.CD_KAISYA   = S.CD_KAISYA
         AND AZ86.CD_OKYAKU   = S.CD_OKYAKU
@@ -2514,13 +2695,257 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL";
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
 
             return template
                 .Replace("<searchCondition>", string.Join(", ", searchConditions))
                 .Replace(":DD_LastupdateFrom", "'" + ddLastupdateFrom + "'")
                 .Replace(":DD_LastupdateTo", "'" + ddLastupdateTo + "'")
                 .Replace(":DD_CurrentDate", "'" + ddCurrentDate + "'");
+        }
+
+        // =====================================================================
+        //  SQL⑧の実装（TBFY205M：リコール展開名称ＤＢ）
+        // =====================================================================
+
+        /// <summary>
+        /// SQL⑧：リコール展開名称ＤＢル（TBFY205M）を腹持ちDBへMERGEする。
+        /// SQL①では TBFY205M を（CD_KAISYA, MJ_FRAMEKAT）のみでJOINしていたため
+        /// 1:多 JOIN による行数爆発が発生していた。本SQLでは TBFJ001G 経由で
+        /// NO_SEIRI を特定してからJOINすることで行数爆発を解消する。
+        /// 接続パス:
+        ///   AZ17経由: TBSA001G → TBAZ017M → TBFJ001G → TBFY205M
+        ///   TC05経由: TBSA001G → TBTEC05G → TBFJ001G → TBFY205M
+        /// UNION で両ルートをまとめ DISTINCT で重複排除する。
+        /// </summary>
+        private void ExecuteSql8(
+            List<string> searchConditions,
+            string ddLastupdateFrom,
+            string ddLastupdateTo,
+            string ddCurrentDate)
+        {
+            string sql = BuildSql8(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
+            string json = GetFuriwakeData(sql);
+            var rows = ParseFuriwakeResult(json);
+
+            string hanbaitenCd = this.DbContext.HanbaitenCd;
+
+            foreach (var row in rows)
+            {
+                MergeWithHanbaitenCd("TBFY205M", row, hanbaitenCd);
+            }
+        }
+
+        /// <summary>
+        /// SQL⑧クエリを構築する。
+        /// TBFY205M を TBFJ001G 経由（AZ17 および TC05）で取得し DISTINCT で重複排除。
+        /// WHERE 条件は SQL① と同一。
+        /// MJ_FRAMEKAT: TBAZ017M/TBTEC05G は CHAR(11)、TBFJ001G は CHAR(6) のため SUBSTR(x, 1, 6)
+        /// NO_FRAME   : TBAZ017M/TBTEC05G は CHAR(9)、TBFJ001G は CHAR(7) のため SUBSTR(x, 3)
+        /// </summary>
+        private string BuildSql8(
+            List<string> searchConditions,
+            string ddLastupdateFrom,
+            string ddLastupdateTo,
+            string ddCurrentDate)
+        {
+            string searchCondition = string.Join(", ", searchConditions);
+            return $@"SELECT DISTINCT
+    FY2.CD_KAISYA     AS TBFY205M_CD_KAISYA
+    , FY2.NO_SEIRI    AS TBFY205M_NO_SEIRI
+    , FY2.KB_SIHARAI  AS TBFY205M_KB_SIHARAI
+    , FY2.MJ_FRAMEKAT AS TBFY205M_MJ_FRAMEKAT
+    , FY2.DD_TEKKIKST AS TBFY205M_DD_TEKKIKST
+    , FY2.DD_TEKKIKED AS TBFY205M_DD_TEKKIKED
+    , FY2.DD_WARNINGS AS TBFY205M_DD_WARNINGS
+    , FY2.DD_SAISINUP AS TBFY205M_DD_SAISINUP
+
+FROM TBSA001G S
+
+    -- ━━ TBSA005G：KB_KOUTEI='2'（DT_KOSIN計算用）━━
+    LEFT JOIN (
+        SELECT CD_KAISYA, CD_TENPO, NO_YOYAKUID, DT_KOSIN
+        FROM   TBSA005G
+        WHERE  KB_KOUTEI  = '2'
+        AND    MJ_SAKUJYO = '0'
+    ) S2
+        ON  S2.CD_KAISYA   = S.CD_KAISYA
+        AND S2.CD_TENPO    = S.CD_TENPO
+        AND S2.NO_YOYAKUID = S.NO_YOYAKUID
+
+    -- ━━ TBSA005G：KB_KOUTEI='3'（DT_KOSIN計算用）━━
+    LEFT JOIN (
+        SELECT CD_KAISYA, CD_TENPO, NO_YOYAKUID, DT_KOSIN
+        FROM   TBSA005G
+        WHERE  KB_KOUTEI  = '3'
+        AND    MJ_SAKUJYO = '0'
+    ) S3
+        ON  S3.CD_KAISYA   = S.CD_KAISYA
+        AND S3.CD_TENPO    = S.CD_TENPO
+        AND S3.NO_YOYAKUID = S.NO_YOYAKUID
+
+    -- ━━ TBSA005G：代表明細行（SR）━━
+    LEFT JOIN (
+        SELECT
+            G005.CD_KAISYA, G005.CD_TENPO, G005.NO_YOYAKUID
+            , MIN(G005.NO_SAGYJUN) NO_SAGYJUN
+        FROM   TBSA001G G001
+        LEFT JOIN TBSA005G G005
+            ON  G001.CD_KAISYA   = G005.CD_KAISYA
+            AND G001.CD_TENPO    = G005.CD_TENPO
+            AND G001.NO_YOYAKUID = G005.NO_YOYAKUID
+        WHERE  G001.KB_NOUSYA  = '0'
+        AND    G001.MJ_SAKUJYO = '0'
+        AND    G005.MJ_SAKUJYO = '0'
+        GROUP BY G005.CD_KAISYA, G005.CD_TENPO, G005.NO_YOYAKUID
+            , TO_CHAR(G005.DT_SIYOST, 'YYYYMMDD')
+    ) S5
+        ON  S5.CD_KAISYA   = S.CD_KAISYA
+        AND S5.CD_TENPO    = S.CD_TENPO
+        AND S5.NO_YOYAKUID = S.NO_YOYAKUID
+
+    LEFT JOIN TBSA005G SR
+        ON  SR.CD_KAISYA   = S.CD_KAISYA
+        AND SR.CD_TENPO    = S.CD_TENPO
+        AND SR.NO_YOYAKUID = S.NO_YOYAKUID
+        AND SR.MJ_SAKUJYO  = '0'
+        AND SR.NO_SAGYJUN  = NVL(S5.NO_SAGYJUN, '1')
+
+    -- ━━ AZ17経由: TBAZ017M → TBFJ001G → TBFY205M ━━
+    JOIN TBAZ017M AZ17
+        ON  AZ17.CD_KAISYA   = S.CD_KAISYA
+        AND AZ17.CD_OKYAKU   = S.CD_OKYAKU
+        AND AZ17.CD_NORIKUSI = S.CD_NORIKUSI
+        AND AZ17.KB_NOSYASYU = S.KB_NOSYASYU
+        AND AZ17.CD_NOGYOTAI = S.CD_NOGYOTAI
+        AND AZ17.NO_NOSEIRI  = S.NO_NOSEIRI
+    JOIN TBFJ001G FJ1
+        ON  FJ1.CD_KAISYA   = AZ17.CD_KAISYA
+        AND FJ1.MJ_FRAMEKAT = SUBSTR(AZ17.MJ_FRAMEKAT, 1, 6)
+        AND FJ1.NO_FRAME    = SUBSTR(AZ17.NO_FRAME, 3)
+    JOIN TBFY205M FY2
+        ON  FY2.CD_KAISYA   = FJ1.CD_KAISYA
+        AND FY2.NO_SEIRI    = FJ1.NO_SEIRI
+        AND FY2.MJ_FRAMEKAT = FJ1.MJ_FRAMEKAT
+
+WHERE
+    (S.CD_KAISYA, S.CD_TENPO) IN ({searchCondition})
+    AND GREATEST(
+        NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+    ) BETWEEN TO_DATE('{ddLastupdateFrom}', 'YYYY/MM/DD HH24:MI:SS')
+          AND TO_DATE('{ddLastupdateTo}',   'YYYY/MM/DD HH24:MI:SS')
+    AND (
+        S.DT_NYUUKOYT >= TO_DATE('{ddCurrentDate}00:00:00', 'YYYY/MM/DD HH24:MI:SS')
+        OR
+        S.DT_SYUKOYT  >= TO_DATE('{ddCurrentDate}00:00:00', 'YYYY/MM/DD HH24:MI:SS')
+    )
+    AND S.MJ_SAKUJYO = '0'
+    AND S.KB_NOUSYA  <> '9'
+    AND S.KB_CANCEL  = '0'
+    AND SR.CD_YOYKMSAI IS NOT NULL
+
+UNION
+
+SELECT DISTINCT
+    FY2.CD_KAISYA     AS TBFY205M_CD_KAISYA
+    , FY2.NO_SEIRI    AS TBFY205M_NO_SEIRI
+    , FY2.KB_SIHARAI  AS TBFY205M_KB_SIHARAI
+    , FY2.MJ_FRAMEKAT AS TBFY205M_MJ_FRAMEKAT
+    , FY2.DD_TEKKIKST AS TBFY205M_DD_TEKKIKST
+    , FY2.DD_TEKKIKED AS TBFY205M_DD_TEKKIKED
+    , FY2.DD_WARNINGS AS TBFY205M_DD_WARNINGS
+    , FY2.DD_SAISINUP AS TBFY205M_DD_SAISINUP
+
+FROM TBSA001G S
+
+    LEFT JOIN (
+        SELECT CD_KAISYA, CD_TENPO, NO_YOYAKUID, DT_KOSIN
+        FROM   TBSA005G
+        WHERE  KB_KOUTEI  = '2'
+        AND    MJ_SAKUJYO = '0'
+    ) S2
+        ON  S2.CD_KAISYA   = S.CD_KAISYA
+        AND S2.CD_TENPO    = S.CD_TENPO
+        AND S2.NO_YOYAKUID = S.NO_YOYAKUID
+
+    LEFT JOIN (
+        SELECT CD_KAISYA, CD_TENPO, NO_YOYAKUID, DT_KOSIN
+        FROM   TBSA005G
+        WHERE  KB_KOUTEI  = '3'
+        AND    MJ_SAKUJYO = '0'
+    ) S3
+        ON  S3.CD_KAISYA   = S.CD_KAISYA
+        AND S3.CD_TENPO    = S.CD_TENPO
+        AND S3.NO_YOYAKUID = S.NO_YOYAKUID
+
+    LEFT JOIN (
+        SELECT
+            G005.CD_KAISYA, G005.CD_TENPO, G005.NO_YOYAKUID
+            , MIN(G005.NO_SAGYJUN) NO_SAGYJUN
+        FROM   TBSA001G G001
+        LEFT JOIN TBSA005G G005
+            ON  G001.CD_KAISYA   = G005.CD_KAISYA
+            AND G001.CD_TENPO    = G005.CD_TENPO
+            AND G001.NO_YOYAKUID = G005.NO_YOYAKUID
+        WHERE  G001.KB_NOUSYA  = '0'
+        AND    G001.MJ_SAKUJYO = '0'
+        AND    G005.MJ_SAKUJYO = '0'
+        GROUP BY G005.CD_KAISYA, G005.CD_TENPO, G005.NO_YOYAKUID
+            , TO_CHAR(G005.DT_SIYOST, 'YYYYMMDD')
+    ) S5
+        ON  S5.CD_KAISYA   = S.CD_KAISYA
+        AND S5.CD_TENPO    = S.CD_TENPO
+        AND S5.NO_YOYAKUID = S.NO_YOYAKUID
+
+    LEFT JOIN TBSA005G SR
+        ON  SR.CD_KAISYA   = S.CD_KAISYA
+        AND SR.CD_TENPO    = S.CD_TENPO
+        AND SR.NO_YOYAKUID = S.NO_YOYAKUID
+        AND SR.MJ_SAKUJYO  = '0'
+        AND SR.NO_SAGYJUN  = NVL(S5.NO_SAGYJUN, '1')
+
+    -- ━━ TC05経由: TBTEC05G → TBFJ001G → TBFY205M ━━
+    JOIN TBTEC05G TC05
+        ON  TC05.CD_KAISYA   = S.CD_KAISYA
+        AND TC05.CD_OKYAKU   = S.CD_OKYAKU
+        AND TC05.CD_NORIKUSI = S.CD_NORIKUSI
+        AND TC05.KB_NOSYASYU = S.KB_NOSYASYU
+        AND TC05.CD_NOGYOTAI = S.CD_NOGYOTAI
+        AND TC05.NO_NOSEIRI  = S.NO_NOSEIRI
+    JOIN TBFJ001G FJ1
+        ON  FJ1.CD_KAISYA   = TC05.CD_KAISYA
+        AND FJ1.MJ_FRAMEKAT = SUBSTR(TC05.MJ_FRAMEKAT, 1, 6)
+        AND FJ1.NO_FRAME    = SUBSTR(TC05.NO_FRAME, 3)
+    JOIN TBFY205M FY2
+        ON  FY2.CD_KAISYA   = FJ1.CD_KAISYA
+        AND FY2.NO_SEIRI    = FJ1.NO_SEIRI
+        AND FY2.MJ_FRAMEKAT = FJ1.MJ_FRAMEKAT
+
+WHERE
+    (S.CD_KAISYA, S.CD_TENPO) IN ({searchCondition})
+    AND GREATEST(
+        NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+        , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00', 'YYYY/MM/DD HH24:MI:SS'))
+    ) BETWEEN TO_DATE('{ddLastupdateFrom}', 'YYYY/MM/DD HH24:MI:SS')
+          AND TO_DATE('{ddLastupdateTo}',   'YYYY/MM/DD HH24:MI:SS')
+    AND (
+        S.DT_NYUUKOYT >= TO_DATE('{ddCurrentDate}00:00:00', 'YYYY/MM/DD HH24:MI:SS')
+        OR
+        S.DT_SYUKOYT  >= TO_DATE('{ddCurrentDate}00:00:00', 'YYYY/MM/DD HH24:MI:SS')
+    )
+    AND S.MJ_SAKUJYO = '0'
+    AND S.KB_NOUSYA  <> '9'
+    AND S.KB_CANCEL  = '0'
+    AND SR.CD_YOYKMSAI IS NOT NULL
+ORDER BY
+    S.DT_KOSIN";
         }
 
         // =====================================================================
@@ -2547,7 +2972,7 @@ WHERE
 
         /// <summary>
         /// SMB予約に紐づく顧客情報の腹持ちDB更新（メインエントリポイント）。
-        /// SQL①〜⑦を順次実行し、対象データをおもてなし腹持ちテーブルへMERGEする。
+        /// SQL①〜⑧を順次実行し、対象データをおもてなし腹持ちテーブルへMERGEする。
         /// </summary>
         /// <param name="searchConditions">検索条件リスト（各要素: "('会社コード','店舗コード')" 形式）</param>
         /// <param name="ddLastupdateFrom">更新日時（From）: 'YYYY/MM/DD HH24:MI:SS' 形式</param>
@@ -2578,11 +3003,14 @@ WHERE
             // SQL⑤: TEC重要メモ（TBTEC00G）
             ExecuteSql5(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
-            // SQL⑥: 車両重要メモ（TBTLC41G）
+            // SQL⑥: ai21@登録ＮＯのみ客重要メモＤＢ（TBTLC41G）
             ExecuteSql6(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
-            // SQL⑦: 車両発注（TBAZ086M）
+            // SQL⑦: ＣＰＯ情報ＤＢ（TBAZ086M）
             ExecuteSql7(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
+
+            // SQL⑧: 定期点検（TBFY205M）
+            ExecuteSql8(searchConditions, ddLastupdateFrom, ddLastupdateTo, ddCurrentDate);
 
             Log.Info("SmbReservationImport 完了");
         }
