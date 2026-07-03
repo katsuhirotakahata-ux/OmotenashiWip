@@ -2515,9 +2515,10 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sql.AppendLine("    SELECT");
             sql.AppendLine("      LEAST(COUNT(1), 101) AS CNT ");
-            sql.AppendLine("    FROM");
-            sql.AppendLine("    TVWL010T T10 /* おもてなし_顧客基本 */");
-            if (!string.IsNullOrEmpty(rikusimKj) || !string.IsNullOrEmpty(noSyasyuKb) || !string.IsNullOrEmpty(noGyotaiCd) || !string.IsNullOrEmpty(noSeiriNo))
+            sql.AppendLine("    FROM ( ");
+            sql.AppendLine("    SELECT 1 ");
+            sql.AppendLine("    FROM TVWL010T T10 /* おもてなし_顧客基本 */");
+            if (!string.IsNullOrEmpty(rikusimKj) || !string.IsNullOrEmpty(noSyasyuKb) || !string.IsNullOrEmpty(noGyotaiCd) || !string.IsNullOrEmpty(noSeiriNo) || !string.IsNullOrEmpty(NoSaysyu))
             {
                 sql.AppendLine("    INNER JOIN   TVWL011T T11 /* おもてなし_車両基本 */");
                 sql.AppendLine("      ON  T10.CD_HANBAITEN = T11.CD_HANBAITEN ");
@@ -2563,11 +2564,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
-            if (!string.IsNullOrEmpty(KnOkyakuse))
+            if (!string.IsNullOrEmpty(KnOkyakuse) || !string.IsNullOrEmpty(KnOkyakume))
             {
                 KnOkyakuse = KnOkyakuse == null ? "" : KnOkyakuse.Trim();
-                sql.AppendLine("          AND T10.KN_OKYAKUSE LIKE :KN_OKYAKUSE ||'%' ");
-
+                KnOkyakume = KnOkyakume == null ? "" : KnOkyakume.Trim();
+                string KnOkyaku = KnOkyakuse + KnOkyakume;
+                sql.AppendLine("      AND   (T10.KN_OKYAKUSE||''||T10.KN_OKYAKUME LIKE :KN_OKYAKU ||'%')");
                 // 2026/01/27 SQL改善
                 //sql.AppendLine("         OR (T10_2.KN_OKYAKUSE||''||T10_2.KN_OKYAKUME LIKE :KN_OKYAKU ||'%' ))");
 
@@ -2576,13 +2578,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
 
                 // おもてなし-1123 sh.ka 2019/09/18 END
-                command.Add(":KN_OKYAKUSE", KnOkyakuse);
-            }
-            if (!string.IsNullOrEmpty(KnOkyakume))
-            {
-                KnOkyakume = KnOkyakume == null ? "" : KnOkyakume.Trim();
-                sql.AppendLine("          AND T10.KN_OKYAKUME LIKE :KN_OKYAKUME ||'%'  ");
-                command.Add(":KN_OKYAKUME", KnOkyakume);
+
+                command.Add(":KN_OKYAKU", KnOkyaku);
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -2608,7 +2605,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
             }
-            sql.AppendLine("FETCH FIRST 101 ROWS ONLY");
+            sql.AppendLine("FETCH FIRST 101 ROWS ONLY)");
             command.CommandText = sql.ToString();
             // パラメータ構築
             command.Add(":CD_HANBAITEN", this.HanbaitenCd);
