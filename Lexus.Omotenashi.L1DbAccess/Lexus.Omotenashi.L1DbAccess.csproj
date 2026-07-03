@@ -87,6 +87,8 @@
     <Compile Include="UpdLastestUpdateRepository.cs" />
     <Compile Include="Interface\ISC9L10101Repository.cs" />
     <Compile Include="SC9L10101Repository.cs" />
+    <Compile Include="Interface\ISmbReservationImportRepository.cs" />
+    <Compile Include="SmbReservationImportRepository.cs" />
     <Compile Include="UpdReservationRepository.cs" />
   </ItemGroup>
   <ItemGroup>
