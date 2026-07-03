@@ -987,9 +987,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
-                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
                 string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
-                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M" };
+                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M" };
 
                 // 取得対象テーブルの設定
                 List<string> results = new List<string>();
@@ -1178,9 +1178,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
-                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
                 string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
-                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ082M", "TBAZ086M" };
+                string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M" };
 
                 // 取得対象テーブルの設定
                 List<string> results = new List<string>();
@@ -2283,8 +2283,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return CreateSqlTBAZ018M(furiwakeResData, mjDtTarget);
                 case "TBAZ020M":
                     return CreateSqlTBAZ020M(furiwakeResData, mjDtTarget);
-                case "TBAZ082M":
-                    return CreateSqlTBAZ082M(furiwakeResData, mjDtTarget);
                 case "TBAZ086M":
                     return CreateSqlTBAZ086M(furiwakeResData, mjDtTarget);
                 case "TBFJ001G":
@@ -3608,210 +3606,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // INSERT
-            sb.AppendLine("WHEN NOT MATCHED THEN");
-            sb.AppendLine("    INSERT (");
-
-            for (int i = 0; i < cols.Length; i++)
-            {
-                sb.Append("        ")
-                  .Append(cols[i]);
-
-                if (i < cols.Length - 1)
-                    sb.Append(",");
-
-                sb.AppendLine();
-            }
-
-            sb.AppendLine("    )");
-            sb.AppendLine("    VALUES (");
-
-            for (int i = 0; i < cols.Length; i++)
-            {
-                sb.Append("        S.")
-                  .Append(cols[i]);
-
-                if (i < cols.Length - 1)
-                    sb.Append(",");
-
-                sb.AppendLine();
-            }
-
-            sb.AppendLine("    )");
-
-            return sb.ToString();
-        }
-
-        /// <summary>
-        /// SQL(MERGE)文動的生成(TBAZ082M)
-        /// </summary>
-        /// <param name="furiwakeResData">ふりわけくんAPIレスポンスデータ</param>
-        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
-        /// <returns></returns>
-        /// <exception cref="ArgumentException"></exception>
-        private string CreateSqlTBAZ082M(string furiwakeResData, string mjDtTarget)
-        {
-            // JSON → DataTable
-            DataTable dt = JsonConvert.DeserializeObject<DataTable>(furiwakeResData);
-            if (dt == null || dt.Rows.Count == 0)
-            {
-                throw new ArgumentException("JSONからDataTableが作成できないか、データが0件です。");
-            }
-
-            DataRow row = dt.Rows[0];
-
-            // キー（大文字化したカラム名）→ 値
-            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
-            foreach (DataColumn col in dt.Columns)
-            {
-                string colName = col.ColumnName.ToUpperInvariant();
-                if (row[col] == DBNull.Value)
-                    values[colName] = null;
-                else
-                    values[colName] = row[col].ToString();
-            }
-
-            // DATE 型カラム
-            var dateColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "DD_TOUROKU",
-            "DD_SYKNMANR",
-            "DD_NOXPMKIG",
-            "DT_KOSIN",
-            "TM_JIKKOU",
-            "TM_TORIKOMI"
-        };
-
-            // テーブル定義順（DDL順）
-            string[] cols =
-            {
-            "CD_HANBAITEN",
-            "CD_KAISYA",
-            "CD_OKYAKU",
-            "CD_NORIKUSI",
-            "KB_NOSYASYU",
-            "CD_NOGYOTAI",
-            "NO_NOSEIRI",
-            "MJ_SIYOSYA",
-            "KN_SIYOSYA",
-            "KJ_SIYOSYJU",
-            "MJ_IRAISYA",
-            "KJ_IRAISYJU",
-            "NO_SYADAIBA",
-            "KB_JIKAJIGY",
-            "MJ_SYODOTOG",
-            "SU_SYODOTOR",
-            "DD_TOUROKU",
-            "KB_NITEIRUM",
-            "MJ_TENKNPAT",
-            "DD_SYKNMANR",
-            "MJ_SYOYUSYA",
-            "KJ_SYOYUSJU",
-            "NO_SITERUIB",
-            "MJ_KANKATA",
-            "MJ_KIHONKAT",
-            "NO_GENDKATA",
-            "CD_SYAMEI",
-            "KJ_SYAMEI",
-            "MJ_JIDOSYBT",
-            "KB_KANYOTO",
-            "KJ_JIDOSYOT",
-            "MJ_SYNENRYO",
-            "KJ_NENRYSYU",
-            "MJ_SYAKEIJO",
-            "KJ_SYAKEIJY",
-            "NU_JOSYA1",
-            "NU_JOSYA2",
-            "NU_JOSYA3",
-            "NU_JOSYA4",
-            "SU_MAXSEK1",
-            "SU_MAXSEK2",
-            "SU_SYASJR1",
-            "SU_SYASJR2",
-            "SU_SYAJURYO",
-            "MJ_ZZJIKU",
-            "MJ_ZGJIKU",
-            "MJ_GZJIKU",
-            "MJ_GGJIKU",
-            "NU_ZENTYO",
-            "NU_ZENHABA",
-            "NU_ZENKO",
-            "MJ_SOHAIKI",
-            "KB_HAIKITNI",
-            "KB_NOXPMKIS",
-            "DD_NOXPMKIG",
-            "MJ_KAIZOFLG",
-            "KB_OPASININ",
-            "DT_KOSIN",
-            "TM_JIKKOU",
-            "TM_TORIKOMI"
-        };
-
-            var sb = new StringBuilder();
-
-            sb.AppendLine("MERGE INTO TBAZ082M T");
-            sb.AppendLine("USING (");
-            sb.AppendLine("    SELECT");
-
-            // USING (SELECT … FROM dual)
-            for (int i = 0; i < cols.Length; i++)
-            {
-                string col = cols[i];
-                string literal;
-
-                if (col.Equals("TM_TORIKOMI", StringComparison.OrdinalIgnoreCase))
-                {
-                    // TM_TORIKOMI は mjDtTarget を優先
-                    literal = BuildLiteral(col, values, dateColumns, mjDtTarget);
-                }
-                else
-                {
-                    literal = BuildLiteral(col, values, dateColumns, null);
-                }
-
-                sb.Append("        ")
-                  .Append(literal)
-                  .Append(" AS ")
-                  .Append(col);
-
-                if (i < cols.Length - 1)
-                    sb.Append(",");
-
-                sb.AppendLine();
-            }
-
-            sb.AppendLine("    FROM dual");
-            sb.AppendLine(") S");
-
-            // 主キー条件
-            sb.AppendLine("ON (");
-            sb.AppendLine("       T.CD_HANBAITEN = S.CD_HANBAITEN");
-            sb.AppendLine("   AND T.CD_KAISYA   = S.CD_KAISYA");
-            sb.AppendLine("   AND T.CD_OKYAKU   = S.CD_OKYAKU");
-            sb.AppendLine("   AND T.CD_NORIKUSI = S.CD_NORIKUSI");
-            sb.AppendLine("   AND T.KB_NOSYASYU = S.KB_NOSYASYU");
-            sb.AppendLine("   AND T.CD_NOGYOTAI = S.CD_NOGYOTAI");
-            sb.AppendLine("   AND T.NO_NOSEIRI  = S.NO_NOSEIRI");
-            sb.AppendLine(")");
-
-            sb.AppendLine("WHEN MATCHED THEN");
-            sb.AppendLine("    UPDATE SET");
-
-            // 主キー以外を UPDATE 対象（インデックス 7 以降）
-            for (int i = 7; i < cols.Length; i++)
-            {
-                sb.Append("        T.")
-                  .Append(cols[i])
-                  .Append(" = S.")
-                  .Append(cols[i]);
-
-                if (i < cols.Length - 1)
-                    sb.Append(",");
-
-                sb.AppendLine();
-            }
-
-            // INSERT 句
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("    INSERT (");
 
