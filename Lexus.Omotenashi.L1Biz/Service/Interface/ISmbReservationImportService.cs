@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="ddLastupdateFrom">更新日時（From）: 'YYYY/MM/DD HH24:MI:SS' 形式</param>
         /// <param name="ddLastupdateTo">更新日時（To）: 'YYYY/MM/DD HH24:MI:SS' 形式</param>
         /// <param name="ddCurrentDate">処理基準日: 'YYYY/MM/DD ' 形式（末尾スペース含む）</param>
-        bool ImportBySmbReservation(
+        void ImportBySmbReservation(
             List<string> searchConditions,
             string ddLastupdateFrom,
             string ddLastupdateTo,

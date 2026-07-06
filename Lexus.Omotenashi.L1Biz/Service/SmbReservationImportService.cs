@@ -2944,9 +2944,5 @@ ORDER BY
             Log.Info("SmbReservationImport 完了");
         }
 
-        bool ISmbReservationImportService.ImportBySmbReservation(List<string> searchConditions, string ddLastupdateFrom, string ddLastupdateTo, string ddCurrentDate)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
