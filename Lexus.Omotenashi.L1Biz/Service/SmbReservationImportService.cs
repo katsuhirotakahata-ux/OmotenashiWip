@@ -2943,9 +2943,7 @@ WHERE
     AND S.MJ_SAKUJYO = '0'
     AND S.KB_NOUSYA  <> '9'
     AND S.KB_CANCEL  = '0'
-    AND SR.CD_YOYKMSAI IS NOT NULL
-ORDER BY
-    S.DT_KOSIN";
+    AND SR.CD_YOYKMSAI IS NOT NULL";
         }
 
         // =====================================================================
