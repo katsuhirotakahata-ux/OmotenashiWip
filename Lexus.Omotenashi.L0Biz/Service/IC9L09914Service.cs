@@ -61,8 +61,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ValidateRequest(request);
 
                 Log.Info(string.Format("ふりわけくんデータ取得API：Start"));
+                Log.Trace(string.Format("ふりわけくんAPIで実行するSQL：" + request.Sql));
                 var cfg = LoadSettings();
-				var content = CreateRequestContent(request,cfg);
+                var content = CreateRequestContent(request,cfg);
                 var req = new HttpRequestMessage(HttpMethod.Post, cfg.ApiUrl) { Content = content };
                 req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
