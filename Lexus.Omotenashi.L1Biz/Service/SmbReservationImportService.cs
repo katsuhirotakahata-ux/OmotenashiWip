@@ -476,8 +476,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         cols["CD_HANBAITEN"] = hanbaitenCd;
                         cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                        cols["MJ_FRAMEKAT"] = GetVal(row, "TBAZ017M_MJ_FRAMEKAT");
-                        cols["NO_FRAME"] = GetVal(row, "TBAZ017M_NO_FRAME");
+                        string mjFrameKat = GetVal(row, "TBAZ017M_MJ_FRAMEKAT");
+                        cols["MJ_FRAMEKAT"] = !string.IsNullOrEmpty(mjFrameKat) && mjFrameKat.Length >= 6
+                            ? mjFrameKat.Substring(0, 6)
+                            : mjFrameKat;
+                        string noFrame = GetVal(row, "TBAZ017M_NO_FRAME");
+                        cols["NO_FRAME"] = !string.IsNullOrEmpty(noFrame) && noFrame.Length >= 3
+                            ? noFrame.Substring(2)
+                            : string.Empty;
                         MergeHaramochiTable("TBFJ001G", cols);
                     }
                 }
@@ -502,8 +508,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         cols["CD_HANBAITEN"] = hanbaitenCd;
                         cols["CD_KAISYA"] = GetVal(row, "TBSA001G_CD_KAISYA");
-                        cols["MJ_FRAMEKAT"] = GetVal(row, "TBTEC05G_MJ_FRAMEKAT");
-                        cols["NO_FRAME"] = GetVal(row, "TBTEC05G_NO_FRAME");
+                        string mjFrameKat = GetVal(row, "TBTEC05G_MJ_FRAMEKAT");
+                        cols["MJ_FRAMEKAT"] = !string.IsNullOrEmpty(mjFrameKat) && mjFrameKat.Length >= 6
+                            ? mjFrameKat.Substring(0, 6)
+                            : mjFrameKat;
+                        string noFrame = GetVal(row, "TBTEC05G_NO_FRAME");
+                        cols["NO_FRAME"] = !string.IsNullOrEmpty(noFrame) && noFrame.Length >= 3
+                            ? noFrame.Substring(2)
+                            : string.Empty;
                         MergeHaramochiTable("TBFJ001G", cols);
                     }
                 }
