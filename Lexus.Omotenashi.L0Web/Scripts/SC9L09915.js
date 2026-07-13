@@ -580,7 +580,9 @@ var Drum = {
     numBtn: null,
     init: function () {
         var self = this;
-        $(".item-row .drum-trigger").off("click focus").on("click focus", function () {
+        $(".item-row .drum-trigger").off("click focus").on("click", function (e) {
+            e.preventDefault();
+            this.blur();
             $("#drumrollOverlay").addClass("show"); self.openMenu(this); self.numBtn = $(this);
         });
         $('.summary-inner').off("click").on("click", function () { self.close(); });
