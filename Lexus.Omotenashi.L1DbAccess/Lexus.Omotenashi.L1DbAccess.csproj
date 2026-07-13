@@ -89,6 +89,8 @@
     <Compile Include="SC9L10101Repository.cs" />
     <Compile Include="Interface\ISmbReservationImportRepository.cs" />
     <Compile Include="SmbReservationImportRepository.cs" />
+    <Compile Include="Interface\IIcjReservationImportRepository.cs" />
+    <Compile Include="IcjReservationImportRepository.cs" />
     <Compile Include="UpdReservationRepository.cs" />
   </ItemGroup>
   <ItemGroup>

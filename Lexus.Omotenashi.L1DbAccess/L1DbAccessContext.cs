@@ -22,6 +22,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         private ISC9L10101Repository _SC9L10101Repository;
         private ISC9L10108Repository _SC9L10108Repository;
         private ISmbReservationImportRepository _SmbReservationImport;
+        private IIcjReservationImportRepository _IcjReservationImport;
         #endregion
 
         #region コンストラクタ
@@ -66,6 +67,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         public ISmbReservationImportRepository SmbReservationImport
         {
             get { return _SmbReservationImport ?? (_SmbReservationImport = DbProxy<ISmbReservationImportRepository>.Create(new SmbReservationImportRepository(this))); }
+        }
+        public IIcjReservationImportRepository IcjReservationImport
+        {
+            get { return _IcjReservationImport ?? (_IcjReservationImport = DbProxy<IIcjReservationImportRepository>.Create(new IcjReservationImportRepository(this))); }
         }
         #endregion
     }

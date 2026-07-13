@@ -221,11 +221,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             List<string> searchCondition = null;
             string strLastestDatefrom = string.Empty;
             string strLastestDateto = string.Empty;
-            DateTime dtBatchStartTiming = DateTime.MaxValue;
+            //今回バッチ起動日時として、SYSDATEを取得（SMB・現行ICJ・次期ICJ共通）
+            DateTime dtBatchStartTiming = this.DbContext.GetReservationBatch.GetSysDate();
             if (SMB_CODE.Equals(param.kbCaller))
             {
-                //今回バッチ起動日時として、SYSDATEを取得
-                dtBatchStartTiming = this.DbContext.GetReservationBatch.GetSysDate();
                 searchCondition = param.listKaisyaAndTenpo.Select(x => x.strSearchCondition).ToList();
                 // 最新更新日を取得
                 lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(searchCondition);
@@ -283,6 +282,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else if (ICJ_CODE.Equals(param.kbCaller))
             {
+                // 腹持ちDB更新：ふりわけくんAPIで ai側DBからデータ取得し MERGE する
+                // （GetReservationBatchFromICjで抽出される来店予定の範囲に限定して更新する）
+                LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(s => s.CdSrcsys == ICJ_CODE && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First();
+                this.ServiceContext.IcjReservationImport.ImportByIcjReservation(
+                    searchCondition, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto, param.strCurrentDate);
+
                 // 現行i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、現行i-CROP-jの更新日が最新更新日自以降（最新更新日至まで）で検索）
                 Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
 
@@ -434,42 +439,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
-            // SMBの場合: データの有無を問わず、レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新
-            if (SMB_CODE.Equals(param.kbCaller))
+            // SMB・現行ICJ・次期ICJいずれの場合も、データの有無を問わず、
+            // レプリカDB更新日時とバッチ起動時刻の古い方でDT_LASTUPDATE_FROMを更新する
             {
                 LastestUpdateDTO sysLatest = lstUpdateLatest
                     .Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo)
                     .First();
 
                 sysLatest.DtLastUpdatefrom = newLastUpdatefrom.ToString("yyyy/MM/dd HH:mm:ss");
-
-                // 最新更新日マスタを更新
-                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
-
-                // 最新更新日をコンソール、ログ出力
-                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
-                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
-            }
-            // 非SMBの場合: 処理対象データが存在する場合のみ更新（既存ロジック維持）
-            else if (Getlist.Any())
-            {
-                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First();
-                var sysMaxDt = Getlist.Max(a => DateTime.Parse(a.DTKOSIN)).ToString();
-                if (string.IsNullOrEmpty(sysMaxDt))
-                {
-                    sysMaxDt = DateTime.Now.ToString();
-                }
-                DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
-                DateTime? thisTime = ParseAsDateTime(sysMaxDt);
-
-                // 前回更新日時が今回更新日時と同じ場合
-                if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
-                {
-                    // 今回更新日時を1秒インクリメントする
-                    thisTime = thisTime.Value.AddSeconds(1);
-                    sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
-                }
-                sysLatest.DtLastUpdatefrom = sysMaxDt;
 
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);

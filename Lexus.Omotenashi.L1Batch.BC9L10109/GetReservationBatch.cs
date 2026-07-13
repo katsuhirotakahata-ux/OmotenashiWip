@@ -13,7 +13,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Net;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
-using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L1Batch.BC9L10109
 {
@@ -45,11 +44,6 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
         /// </summary>
         private const string COMMON_CD_KAISYA_TENPO = "*";
 
-        /// <summary>	
-        /// DB更新対象テーブル名	
-        /// </summary>	
-        private const string UPDATE_DB = "TBTEC04G,TBTEC08G,TBTEC13G,TBTEC05G,TBTEC12G,TBTEC10G,TBAZ000M,TBAZ001M,TBAZ015M,TBAZ016M,TBAZ006M,TBAZ017M,TBAZ018M,TBAZ020M";
-
         #endregion
 
         #region 公開関数
@@ -80,22 +74,15 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 // サービスコンテキスト生成
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-                // configから設定値を取得
-                string furiwakeKunPath = ConfigurationManager.AppSettings["FuriwakeKunPath"];
-
                 // 販売店コード存在チェック
                 var hanbaitenCd = l0ServiceContext.HanbaitenCheckerService.CheckHanbaitenCode(args);
 
                 // コンテキストに販売店コードを設定
                 l0ServiceContext.SetCdHanbaitenFunc(() => hanbaitenCd);
 
-                Log.Info(string.Format("ふりわけくんバッチ実行 Start filePath:{0}", furiwakeKunPath));
-                Process proc = new Process();
-                proc.StartInfo.FileName = furiwakeKunPath;
-                proc.StartInfo.Arguments = "--dlr=" + hanbaitenCd + " " + "--tbl=" + UPDATE_DB;
-                proc.Start();
-                proc.WaitForExit();
-                Log.Info(string.Format("ふりわけくんバッチ実行が終了しました。バッチ名：{0}、終了コード：{1}", furiwakeKunPath, proc.ExitCode.ToString()));
+                // ※ふりわけくん取込バッチの一括実行は廃止。腹持ちテーブルの更新は
+                //   GetReservationBatchRepository.GetJikiICJReservationBatch内で、
+                //   今回取得した予約に紐づく範囲に限定してふりわけくんAPI経由で行う。
 
                 var data = l0ServiceContext.GetRiyouHanbaitenMasterService.GetConfigValue("SFDCPASSWORD,CD_SFDCUSERID");
 

@@ -74,6 +74,8 @@
     <Compile Include="Service\SC9L10108Service.cs" />
     <Compile Include="Service\Interface\ISmbReservationImportService.cs" />
     <Compile Include="Service\SmbReservationImportService.cs" />
+    <Compile Include="Service\Interface\IIcjReservationImportService.cs" />
+    <Compile Include="Service\IcjReservationImportService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
