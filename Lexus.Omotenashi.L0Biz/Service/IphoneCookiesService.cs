@@ -64,6 +64,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return cookie;
         }
 
+
         /// <summary>
         /// クッキーの有効確認
         /// </summary>
@@ -71,6 +72,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public bool CheckWebViewCookie(HttpCookie cookies)
         {
+            // ダミーログインモード(開発用)のときはWebViewクッキーの検証をスキップする。
+            if (ConfigurationManager.AppSettings["LoginType"] == "dummy")
+            {
+                Log.Info("dummyログインモードのためWebViewクッキー検証をスキップします。");
+                return true;
+            }
+
             if (cookies == null || string.IsNullOrEmpty(cookies.Value))
             {
                 Log.Info("WebViewのクッキーが存在しません。セッション切れ。");
@@ -98,4 +106,5 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return true;
         }
     }
+
 }
