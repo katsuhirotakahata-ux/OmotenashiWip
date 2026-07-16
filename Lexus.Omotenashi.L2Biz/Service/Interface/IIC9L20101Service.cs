@@ -248,30 +248,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="yoyakuCd">予約ID</param>
         decimal? GetNoWash(string yoyakuCd, string kaisyaCode, string tenpoCode);
 
-        /// <summary>
-        /// 受信ナンバーから ai21／i-CROP-J 両側の顧客コード一覧を取得する（ふりわけくんAPI 経由）
-        /// 戻り値には客区分（"I"=ai客、"J"=J客）も含む
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="cdNorikusi">登録NO陸支コード</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>顧客コード／客区分のリスト（重複除去済）。0件のときは空リスト</returns>
-        List<OkyakuCdInfo> GetOkyakuCdListByVehicleKey(
-            string kaisyaCd,
-            string cdNorikusi,
-            string noSyasyuKb,
-            string noGyotaiCd,
-            string noSeiriNo);
-
-        /// <summary>	
-        /// 受信ナンバーの陸支名称から陸支コードを取得する（ふりわけくんAPI 経由）	
-        /// </summary>	
-        /// <param name="kaisyaCd">会社コード</param>	
-        /// <param name="kjRikusim">登録NO陸支名称</param>	
-        /// <returns>陸支コード（CD_RIKUSI）。該当なしの場合は空文字</returns>	
-        string GetCdNorikusiByRikusimKj(string kaisyaCd, string kjRikusim);
-
     }
 }

@@ -242,6 +242,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 来店予定リスト
         /// </summary>
         private List<TVWL101TDTO> reservationEntityList;
+        /// <summary>
+        /// 来店通知用 腹持ち更新コンテキスト
+        /// （取込DB更新（1回目）で設定し、取込DB更新（2回目）で使用。nullなら1回目未実行）
+        /// </summary>
+        private RaitenTutiHaramochiContext raitenTutiHaramochiCtx;
         #endregion
 
         #region メソッド
@@ -464,6 +469,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     else
                     {
                         #region 外出中でない************************************
+
+                        // ai21／i-CROP-J 取込DB更新（1回目：通知前）
+                        // SQL(1)～(6)で通知処理が参照する腹持ちテーブルを最新化する。
+                        // 取得した顧客リスト等は取込DB更新（2回目）へ引き回す
+                        RunRaitenTutiHaramochiPre(
+                            CdKaisya, NoRikush, NoSyasyu,
+                            keyNoGyotaiCd, keyNoSeiriNo);
 
                         //処理続き、来店通知データ保持
                         notifyEntity = new TVWL225TDTO()
@@ -873,11 +885,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             else
                             {
                                 // 予定が存在しない場合
-
-                                // ★ ai21／i-CROP-J 取込DB更新を private メソッドに委譲
-                                RefreshAi21JImportDB(
-                                    CdKaisya, NoRikush, NoSyasyu,
-                                    keyNoGyotaiCd, keyNoSeiriNo);
+                                // ※腹持ちDB更新は外出中チェック直後の取込DB更新（1回目）で実施済み
 
                                 Log.Info("車両情報顧客情報取得 開始");
 
@@ -1424,6 +1432,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             finally
             {
+                // ai21／i-CROP-J 取込DB更新（2回目：通知後）
+                // 1回目実行済みの場合のみ、残りテーブル（SQL(7)～(10)）を更新する。
+                // 通知APIの実行有無・成否によらず実行する（非通知対象・外出中で終了した場合は
+                // コンテキスト未設定のため自動的にスキップされる）
+                RunRaitenTutiHaramochiPost();
+
                 resXml = l2ServiceContext.IC9L20101Service.CreateResponseXml(resultCode, message, startDt);
 
                 using (StringWriter writer = new StringWriter())
@@ -1441,10 +1455,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
         #region
         /// <summary>
-        /// ai21／i-CROP-J の取込DB更新を実施する
+        /// ai21／i-CROP-J 取込DB更新（1回目：通知前）を実施する
         /// </summary>
         /// <remarks>
-        /// 既存の GetCarAndCostomerInfoForAi21j／ForICJ が参照する腹持ちDBを最新化する。  <br/>
+        /// SQL(1)～(6)により、通知処理が参照する腹持ちテーブルを最新化する。<br/>
+        /// 取得した顧客リスト・陸支コード・レプリカDB更新日時はコンテキストとして保持し、
+        /// 取込DB更新（2回目）で使用する。<br/>
         /// 例外発生時はログのみで処理続行（来店通知の機能継続を優先）。
         /// </remarks>
         /// <param name="cdKaisya">会社コード</param>
@@ -1452,79 +1468,80 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <param name="noSyasyu">登録NO車種区分（PadRight済3桁）</param>
         /// <param name="keyNoGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
         /// <param name="keyNoSeiriNo">登録NO整理番号（0埋め4桁）</param>
-        private void RefreshAi21JImportDB(
+        private void RunRaitenTutiHaramochiPre(
             string cdKaisya,
             string noRikush,
             string noSyasyu,
             string keyNoGyotaiCd,
             string keyNoSeiriNo)
         {
-            Log.Info("ai21／i-CROP-J 取込DB更新 開始");
+            Log.Info("ai21／i-CROP-J 取込DB更新（1回目） 開始");
             try
             {
-                // ① 陸支コード取得（ふりわけくんAPI 経由）
-                string cdNorikusi = l2ServiceContext.IC9L20101Service
-                    .GetCdNorikusiByRikusimKj(cdKaisya, noRikush);
-
-                if (string.IsNullOrEmpty(cdNorikusi))
-                {
-                    Log.Info("陸支コード取得不可のため取込DB更新スキップ");
-                    return;
-                }
-
-                // ② CD_OKYAKU＋客区分 一覧取得（ふりわけくんAPI / AI・J 統合）
-                List<OkyakuCdInfo> okyakuInfoList = l2ServiceContext.IC9L20101Service
-                    .GetOkyakuCdListByVehicleKey(
+                raitenTutiHaramochiCtx = l0ServiceContext.PurposeService
+                    .Ai21ImportDBUpdateForRaitenTutiPre(
                         cdKaisya,
-                        cdNorikusi,
+                        noRikush,
                         noSyasyu,
                         keyNoGyotaiCd,
                         keyNoSeiriNo);
 
-                if (okyakuInfoList == null || okyakuInfoList.Count == 0)
+                if (raitenTutiHaramochiCtx == null)
                 {
-                    Log.Info("CD_OKYAKU 0件のため取込DB更新スキップ");
-                    return;
+                    Log.Info("ai21／i-CROP-J 取込DB更新（1回目） 対象なしまたは失敗のためスキップ");
                 }
-
-                // ③ 顧客コード×客区分ごとに PurposeService.Ai21ImportDBUpdateByDcstmr をループ呼出
-                //    車両情報取得は PurposeService 内部で実施するため、ここでは渡すだけ
-                int successCount = 0;
-                int failCount = 0;
-                foreach (var info in okyakuInfoList)
+                else
                 {
-                    bool importResult = l0ServiceContext.PurposeService
-                        .Ai21ImportDBUpdateByDcstmr(
-                            cdKaisya,
-                            info.CdOkyaku,
-                            info.KbnKyaku,
-                            cdNorikusi,
-                            noSyasyu,
-                            keyNoGyotaiCd,
-                            keyNoSeiriNo);
-
-                    if (importResult)
-                    {
-                        successCount++;
-                    }
-                    else
-                    {
-                        failCount++;
-                        Log.Warn(string.Format(
-                            "Ai21ImportDBUpdateByDcstmr 失敗 cdOkyaku={0} kbnKyaku={1}",
-                            info.CdOkyaku, info.KbnKyaku));
-                    }
+                    Log.Info(string.Format(
+                        "ai21／i-CROP-J 取込DB更新（1回目） 完了 対象顧客={0}",
+                        raitenTutiHaramochiCtx.OkyakuList.Count));
                 }
-
-                Log.Info(string.Format(
-                    "ai21／i-CROP-J 取込DB更新 完了 対象={0} 成功={1} 失敗={2}",
-                    okyakuInfoList.Count, successCount, failCount));
             }
             catch (Exception refreshEx)
             {
                 // 取込DB更新失敗はログ出力のみ。来店通知の機能継続を優先し
                 // 後続の既存処理（GetCarAndCostomerInfoForAi21j 等）は継続する
-                Log.Error("ai21／i-CROP-J 取込DB更新失敗。古い腹持ちDBで後続処理を続行");
+                Log.Error("ai21／i-CROP-J 取込DB更新（1回目）失敗。古い腹持ちDBで後続処理を続行");
+                Log.Error(refreshEx.Message);
+                Log.Error(refreshEx.StackTrace);
+                raitenTutiHaramochiCtx = null;
+            }
+        }
+
+        /// <summary>
+        /// ai21／i-CROP-J 取込DB更新（2回目：通知後）を実施する
+        /// </summary>
+        /// <remarks>
+        /// 取込DB更新（1回目）で保持したコンテキストをもとに、残りの腹持ちテーブル
+        /// （SQL(7)～(10)）を最新化する。1回目未実行（コンテキストなし）の場合は何もしない。<br/>
+        /// 例外発生時はログのみで処理続行。
+        /// </remarks>
+        private void RunRaitenTutiHaramochiPost()
+        {
+            if (raitenTutiHaramochiCtx == null)
+            {
+                Log.Info("ai21／i-CROP-J 取込DB更新（2回目） ：1回目が失敗したためスキップ");
+                return;
+            }
+
+            Log.Info("ai21／i-CROP-J 取込DB更新（2回目） 開始");
+            try
+            {
+                bool importResult = l0ServiceContext.PurposeService
+                    .Ai21ImportDBUpdateForRaitenTutiPost(raitenTutiHaramochiCtx);
+
+                if (importResult)
+                {
+                    Log.Info("ai21／i-CROP-J 取込DB更新（2回目） 完了");
+                }
+                else
+                {
+                    Log.Warn("ai21／i-CROP-J 取込DB更新（2回目） 失敗");
+                }
+            }
+            catch (Exception refreshEx)
+            {
+                Log.Error("ai21／i-CROP-J 取込DB更新（2回目）失敗");
                 Log.Error(refreshEx.Message);
                 Log.Error(refreshEx.StackTrace);
             }
@@ -1546,6 +1563,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             // 「来店通知」APIを用いて情報登録と各種通知
             Log.Info("情報登録及び各種通知 開始");
+            // 腹持ちテーブルはIC9L20101側の事前処理（RunRaitenTutiHaramochiPre/Post）で既に更新済みのため、
+            // Notify内の重要メモ取得ではふりわけくんAPIによる再更新・API照会を行わずローカル腹持ちテーブルから直接取得する
             resultCode = l0ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
             {
                 Notification = notifyEntity,
@@ -1555,7 +1574,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 FgToho = CONST_FGTOHO_NO,
                 FgSraiten = kbn > 0 ? "1" : "0",
                 DtZraiten = kbn > 0 ? (DateTime?)notifyEntity.DtKenti : null
-            }, true);
+            }, true, true);
 
             if (resultCode != WebServiceUtil.Succeed)
             {

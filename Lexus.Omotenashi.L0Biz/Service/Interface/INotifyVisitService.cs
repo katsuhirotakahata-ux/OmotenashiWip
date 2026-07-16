@@ -19,8 +19,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
         /// <param name="isSendMail">メール送信フラグ</param>
+        /// <param name="skipZyuyoMemoHaramochiUpdate">
+        /// true指定時は重要メモ取得時の腹持ち更新(ふりわけくんAPI)をスキップし、ローカルの腹持ちテーブルから直接取得する。          <br />
+        /// 呼び出し元で既に腹持ち更新済みであることが前提（例：IC9L20101 ナンバー受信IF）。既定値はfalseで、従来動作から変更なし。
+        /// </param>
         /// <returns>終了コード</returns>
-        string Notify(NotifyVisitInfo info, bool isSendMail = false);
+        string Notify(NotifyVisitInfo info, bool isSendMail = false, bool skipZyuyoMemoHaramochiUpdate = false);
 
         // TODO
         // これ以降の処理はL2のナンバー受信と共通化したほうがいい
