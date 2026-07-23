@@ -896,7 +896,8 @@ SC9L09804.setActive = function (mode) {
       $(".SC9L09804-list-search-group").prop('disabled', false);
       break;
     case SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_AI21_ONLY:
-      // 基幹のみデータ有 → 既存社員。追加ボタンは非表示（登録ボタンで更新）
+      // 基幹のみデータ有 → 既存社員。追加ボタンを表示
+      $(".SC9L09804-list-add-btn").show();
       $(".SC9L09804-list-search-syainno").prop('disabled', true);
       $(".SC9L09804-list-search-syainname").prop('disabled', true);
       $(".SC9L09804-list-search-knsyainmei").prop('disabled', false);
