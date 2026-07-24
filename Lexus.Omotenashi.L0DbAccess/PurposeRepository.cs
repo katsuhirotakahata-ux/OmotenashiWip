@@ -3150,7 +3150,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("LEFT JOIN TBAZ000M AZ0                               /* 顧客基本ＤＢ ※I/J判定 */");
             sql.AppendLine("       ON AZ0.CD_KAISYA   = TC05.CD_KAISYA");
             sql.AppendLine("      AND AZ0.CD_OKYAKU   = TC05.CD_OKYAKU");
-            sql.AppendLine("      AND NVL(AZ0.KB_KYAMASYO, '0') <> '1'           /* 顧客抹消除外(NULL許容) */");
             sql.AppendLine("LEFT JOIN TBAZ001M AZ1                               /* 顧客付加ＤＢ */");
             sql.AppendLine("       ON AZ1.CD_KAISYA   = TC05.CD_KAISYA");
             sql.AppendLine("      AND AZ1.CD_OKYAKU   = TC05.CD_OKYAKU");
@@ -3165,7 +3164,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND AZ17.KB_NOSYASYU = TC05.KB_NOSYASYU");
             sql.AppendLine("      AND AZ17.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
             sql.AppendLine("      AND AZ17.NO_NOSEIRI  = TC05.NO_NOSEIRI");
-            sql.AppendLine("      AND NVL(AZ17.KB_SYAMASSY, '0') <> '1'          /* 車両抹消除外(NULL許容) */");
             sql.AppendLine("LEFT JOIN TBAZ018M AZ18               /* 車両付加ＤＢ */");
             sql.AppendLine("       ON AZ18.CD_KAISYA   = TC05.CD_KAISYA");
             sql.AppendLine("      AND AZ18.CD_OKYAKU   = TC05.CD_OKYAKU");
@@ -3184,16 +3182,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("LEFT JOIN TBTEC04G TC04                              /* 顧客管理ＤＢ */");
             sql.AppendLine("       ON TC04.CD_KAISYA  = TC05.CD_KAISYA");
             sql.AppendLine("      AND TC04.CD_OKYAKU  = TC05.CD_OKYAKU");
-            sql.AppendLine("      AND NVL(TC04.KB_KYAMASSY, '0') <> '1'          /* 顧客抹消除外(ブランク考慮でNVL) */");
-            sql.AppendLine("      AND NVL(TC04.MJ_NAYOMASY, '0') <> '1'                    /* 名寄せ抹消除外('1'=抹消。ブランク考慮でNVL) */");
             sql.AppendLine("LEFT JOIN TBTEC08G TC08                              /* J顧客付加ＤＢ */");
             sql.AppendLine("       ON TC08.CD_KAISYA  = TC05.CD_KAISYA");
             sql.AppendLine("      AND TC08.CD_OKYAKU  = TC05.CD_OKYAKU");
-            sql.AppendLine("      AND NVL(TC08.MJ_NAYOMASY, '0') <> '1'                    /* 名寄せ抹消除外('1'=抹消。ブランク考慮でNVL) */");
             sql.AppendLine("LEFT JOIN TBTEC13G TC13                              /* Ｊ顧客メモＤＢ */");
             sql.AppendLine("       ON TC13.CD_KAISYA  = TC05.CD_KAISYA");
             sql.AppendLine("      AND TC13.CD_OKYAKU  = TC05.CD_OKYAKU");
-            sql.AppendLine("      AND NVL(TC13.MJ_NAYOMASY, '0') <> '1'                    /* 名寄せ抹消除外('1'=抹消。ブランク考慮でNVL) */");
             sql.AppendLine("/* ── J系：顧客＋車両キー結合 ── */");
             sql.AppendLine("LEFT JOIN TBTEC12G TC12                              /* Ｊ車両メモＤＢ */");
             sql.AppendLine("       ON TC12.CD_KAISYA   = TC05.CD_KAISYA");
@@ -3202,7 +3196,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND TC12.KB_NOSYASYU = TC05.KB_NOSYASYU");
             sql.AppendLine("      AND TC12.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
             sql.AppendLine("      AND TC12.NO_NOSEIRI  = TC05.NO_NOSEIRI");
-            sql.AppendLine("      AND NVL(TC12.MJ_NAYOMASY, '0') <> '1'                    /* 名寄せ抹消除外('1'=抹消。ブランク考慮でNVL) */");
             sql.AppendLine($"WHERE TC05.CD_KAISYA   = '{esKai}'");
             sql.AppendLine("  AND TC05.CD_NORIKUSI = ( SELECT CD_RIKUSI          /* 陸支コード取得を内包 */");
             sql.AppendLine("                             FROM ( SELECT CD_RIKUSI");
@@ -3214,8 +3207,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"  AND TC05.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"  AND TC05.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"  AND TC05.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("  AND NVL(TC05.KB_SYAMASSY, '0') <> '1'                        /* 駆動表：車両抹消除外(ブランク考慮でNVL) */");
-            sql.AppendLine("  AND NVL(TC05.MJ_NAYOMASY, '0') <> '1'                        /* 駆動表：名寄せ抹消除外('1'=抹消。ブランク考慮でNVL) */");
             sql.AppendLine("ORDER BY TC05.DT_KOSIN");
 
             return sql.ToString();
@@ -3484,7 +3475,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                      AND AZ17.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                      AND AZ17.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                      AND AZ17.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                      AND NVL(AZ17.KB_SYAMASSY, '0') <> '1'");
             sql.AppendLine("                    UNION");
             sql.AppendLine("                   SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
             sql.AppendLine("                     FROM TBTEC05G TC05");
@@ -3494,8 +3484,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                      AND TC05.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                      AND TC05.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                      AND TC05.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                      AND NVL(TC05.KB_SYAMASSY, '0') <> '1'");
-            sql.AppendLine("                      AND NVL(TC05.MJ_NAYOMASY, '0') <> '1' )");
             sql.AppendLine(" ORDER BY DD_SYSKOSIN");
 
             return sql.ToString();
@@ -3580,7 +3568,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                        AND AZ17.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                        AND AZ17.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                        AND AZ17.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                        AND NVL(AZ17.KB_SYAMASSY, '0') <> '1'");
             sql.AppendLine("                      UNION");
             sql.AppendLine("                     SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
             sql.AppendLine("                       FROM TBTEC05G TC05");
@@ -3590,8 +3577,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                        AND TC05.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                        AND TC05.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                        AND TC05.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                        AND NVL(TC05.KB_SYAMASSY, '0') <> '1'");
-            sql.AppendLine("                        AND NVL(TC05.MJ_NAYOMASY, '0') <> '1' )");
             sql.AppendLine("    )");
             sql.AppendLine(" ORDER BY DD_SAISINUP");
 
@@ -3662,7 +3647,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                        AND AZ17.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                        AND AZ17.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                        AND AZ17.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                        AND NVL(AZ17.KB_SYAMASSY, '0') <> '1'");
             sql.AppendLine("                      UNION");
             sql.AppendLine("                     SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
             sql.AppendLine("                       FROM TBTEC05G TC05");
@@ -3672,8 +3656,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                        AND TC05.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                        AND TC05.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                        AND TC05.NO_NOSEIRI  = '{esSei}'");
-            sql.AppendLine("                        AND NVL(TC05.KB_SYAMASSY, '0') <> '1'");
-            sql.AppendLine("                        AND NVL(TC05.MJ_NAYOMASY, '0') <> '1' )");
             sql.AppendLine("    )");
             sql.AppendLine(" ORDER BY DD_SYSKOSIN");
 
