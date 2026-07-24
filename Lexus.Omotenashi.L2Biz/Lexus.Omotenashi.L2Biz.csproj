@@ -102,6 +102,7 @@
     <Compile Include="Models\SC9L20115ResevationData.cs" />
     <Compile Include="Service\BC9L20140Service.cs" />
     <Compile Include="Service\BC9L20154Service.cs" />
+    <Compile Include="Service\BC9L20160Service.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20130Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
@@ -114,6 +115,7 @@
     <Compile Include="Service\Interface\IIC9L20135Service.cs" />
     <Compile Include="Service\Interface\IBC9L20140Service.cs" />
     <Compile Include="Service\Interface\IBC9L20154Service.cs" />
+    <Compile Include="Service\Interface\IBC9L20160Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
     <Compile Include="Service\Interface\IIC9L20130Service.cs" />
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />

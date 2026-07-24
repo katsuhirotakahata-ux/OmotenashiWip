@@ -46,6 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BC9L20140Repository.cs" />
+    <Compile Include="BC9L20160Repository.cs" />
     <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs" />
     <Compile Include="DTO\TVW240VDTO.cs" />
@@ -78,6 +79,7 @@
     <Compile Include="IC9L20135Repository.cs" />
     <Compile Include="IC9L20134Repository.cs" />
     <Compile Include="Interface\IBC9L20140Repository.cs" />
+    <Compile Include="Interface\IBC9L20160Repository.cs" />
     <Compile Include="Interface\IIC9L20101Repository.cs" />
     <Compile Include="Interface\IIC9L20130Repository.cs" />
     <Compile Include="Interface\IIC9L20132Repository.cs" />
