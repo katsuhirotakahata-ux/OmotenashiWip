@@ -1400,7 +1400,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (!string.IsNullOrEmpty(subtitle))
             {
-                sb.AppendFormat("\"subtitle\":\"{0}\",", JsonValueEscape(subtitle));
+                if (notificationType == PushAPNsNotificationTypes.WelcomeInsert)
+                {
+                    // 名前を明細の先頭に配置する
+                    body = subtitle + "\n" + body;
+                }
+                else
+                {
+                    sb.AppendFormat("\"subtitle\":\"{0}\",", JsonValueEscape(subtitle));
+                }
             }
 
             sb.AppendFormat("\"body\":\"{0}\"", JsonValueEscape(body));
