@@ -677,7 +677,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public string GetCdNorikusiByRikusimKj(string kaisyaCd, string kjRikusim)
         {
             // ── 1. パラメータ整形（既存パターンに合わせ全角SPで4桁右埋め）─────
-            string keyRikusimKj = (kjRikusim + "　　　").Substring(0, 4);
+            string keyRikusimKj = (kjRikusim ?? string.Empty).PadRight(4, '　').Substring(0, 4);
 
             // ── 2. SQL 構築（プレースホルダ → リテラル直埋め）────────────────
             string esK = EscapeSqlLiteral(kaisyaCd);

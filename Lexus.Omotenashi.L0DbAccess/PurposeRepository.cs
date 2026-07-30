@@ -1250,7 +1250,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public string CreateSqlForGetCdNorikusiByRikusimKj(string cdKaisya, string rikusimKj)
         {
             // IC9L20101Service.GetCdNorikusiByRikusimKj と同様に全角SP右埋め4桁に整形
-            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            string keyRikusimKj = (rikusimKj ?? string.Empty).PadRight(4, '　').Substring(0, 4);
             StringBuilder sql = new StringBuilder();
             sql.Append("SELECT CD_RIKUSI ");
             sql.Append("  FROM TBV0213M ");

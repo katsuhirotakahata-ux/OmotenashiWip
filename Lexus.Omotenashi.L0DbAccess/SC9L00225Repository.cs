@@ -607,7 +607,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM ");
                 // 登録NO陸支名称(右全角スペース埋め)
-                string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+                string keyRikusimKj = (rikusimKj ?? string.Empty).PadRight(4, '　').Substring(0, 4);
                 command.Add(":KJ_RIKUSIM", keyRikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
@@ -921,7 +921,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM ");
                 // 登録NO陸支名称(右全角スペース埋め)
-                string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+                string keyRikusimKj = (rikusimKj ?? string.Empty).PadRight(4, '　').Substring(0, 4);
                 command.Add(":KJ_RIKUSIM", keyRikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
@@ -1967,7 +1967,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.Replace(":NO_TEL", $"'{NoTel.PadRight(20)}'");
             }
             // 登録NO陸支コードの絞込
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
                 sql.Replace(":CD_NORIKUSI", $"'{rikushiCd.PadRight(5)}'");
@@ -2128,7 +2128,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //sql.AppendLine("  AND T05.CD_NOGYOTAI = :CD_NOGYOTAI");
             //sql.AppendLine("  AND T05.NO_NOSEIRI = :NO_NOSEIRI");
             // 登録NO陸支コードの絞込
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
                 sql.Replace(":CD_NORIKUSI", $"'{rikushiCd.PadRight(5)}'");
@@ -2295,7 +2295,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.Replace(":NO_TEL", $"'{NoTel.PadRight(20)}'");
             }
             // 登録NO陸支コードの絞込
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
                 sql.Replace(":CD_NORIKUSI", $"'{rikushiCd.PadRight(5)}'");
@@ -2415,7 +2415,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //sql.AppendLine("  AND T05.CD_NOGYOTAI = :CD_NOGYOTAI");
             //sql.AppendLine("  AND T05.NO_NOSEIRI = :NO_NOSEIRI");
             // 登録NO陸支コードの絞込
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
                 sql.Replace(":CD_NORIKUSI", $"'{rikushiCd.PadRight(5)}'");
@@ -2535,7 +2535,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
 
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T11.CD_NORIKUSI = :CD_NORIKUSI ");
                 command.Add(":CD_NORIKUSI", rikushiCd.PadRight(5));
@@ -2782,7 +2782,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
 
-            if (!string.IsNullOrEmpty(rikusimKj))
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
             {
                 sql.AppendLine("       AND T11.CD_NORIKUSI = :CD_NORIKUSI ");
                 command.Add(":CD_NORIKUSI", rikushiCd.PadRight(5));

@@ -987,7 +987,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
-                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G", "TBTLC41G" };
                 string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
                 string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M" };
 
@@ -1178,7 +1178,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 bool isExistVehicleInfo = dtVehicleInfo.Rows.Count > 0 && dtVehicleInfo.Columns.Count > 0;
 
                 // 取得対象テーブル設定時のスキップ対象を設定
-                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G" };
+                string[] skipTgtTbl_VehicleInfo = { "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M", "TBFJ001G", "TBFJ002G", "TBFY205M", "TBTEC05G", "TBTLC41G" };
                 string[] skipTgtTbl_AiKyaku = { "TBTEC04G", "TBTEC05G", "TBTEC08G", "TBTEC10G", "TBTEC12G", "TBTEC13G", "TBTLC41G" };
                 string[] skipTgtTbl_JKyaku = { "TBAZ000M", "TBAZ001M", "TBAZ006M", "TBAZ015M", "TBAZ016M", "TBAZ017M", "TBAZ018M", "TBAZ020M", "TBAZ086M" };
 

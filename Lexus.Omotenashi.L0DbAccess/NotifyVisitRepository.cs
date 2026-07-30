@@ -2256,7 +2256,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             // 登録NO陸支名称(右全角スペース埋め)
-            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            string keyRikusimKj = (rikusimKj ?? string.Empty).PadRight(4, '　').Substring(0, 4);
             // 登録NO車種区分(右半角スペース埋め)
             string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
             // 登録NO業態コード(半角カナ変換)
@@ -2421,7 +2421,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             // 登録NO陸支名称(右全角スペース埋め)
-            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            string keyRikusimKj = (rikusimKj ?? string.Empty).PadRight(4, '　').Substring(0, 4);
             // 登録NO車種区分(右半角スペース埋め)
             string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
             // 登録NO業態コード(半角カナ変換)
