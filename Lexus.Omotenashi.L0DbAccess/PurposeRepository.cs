@@ -2591,5 +2591,1210 @@ namespace Lexus.Omotenashi.L0DbAccess
             return sql.ToString();
         }
 
+        #region 来店通知用 腹持ち更新SQL生成(SQL(1)～(10))
+
+        /// <summary>SQLリテラル用エスケープ（シングルクォート）</summary>
+        private static string EscapeSqlLiteral(string value)
+        {
+            return value == null ? string.Empty : value.Replace("'", "''");
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(1)：1:1系統合取得SQLを生成する。<br/>
+        /// TBTEC05G(車両管理ＤＢ)を駆動表とし、陸支コード変換(TBV0213M)・
+        /// 顧客一覧取得・I/J判定(TBAZ000MのNULL判定)・抹消除外を内包する。<br/>
+        /// 取得列は「テーブルID_列名」の別名。CD_HANBAITEN/TM_JIKKOUは制御列として付与し、
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="kjRikusim">登録NO陸支名称（生値。内部で全角SP右埋め4文字に編集）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分（半角SP右埋め3桁）</param>
+        /// <param name="noGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
+        /// <param name="noSeiriNo">登録NO整理番号（0埋め4桁）</param>
+        /// <param name="hanbaitenCd">販売店コード</param>
+        /// <returns>SQL(1)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql01(
+            string cdKaisya,
+            string kjRikusim,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            // 陸支名称は全角スペース右埋め4文字（既存GetCdNorikusiByRikusimKjの編集仕様を踏襲）
+            string keyRikusimKj = (kjRikusim + "　　　").Substring(0, 4);
+
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esRik = EscapeSqlLiteral(keyRikusimKj);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("    /* 制御用列 */");
+            sql.AppendLine("    CASE WHEN AZ0.CD_OKYAKU IS NOT NULL THEN 'I' ELSE 'J' END AS KBN_KYAKU");
+            sql.AppendLine("  , TC05.CD_OKYAKU   AS KEY_CD_OKYAKU");
+            sql.AppendLine("  , TC05.CD_NORIKUSI AS KEY_CD_NORIKUSI");
+            sql.AppendLine($"  , '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("    /* ---- TBTEC05G（車両管理ＤＢ(駆動表)） ---- */");
+            sql.AppendLine("  , TC05.CD_KAISYA AS TBTEC05G_CD_KAISYA");
+            sql.AppendLine("  , TC05.CD_OKYAKU AS TBTEC05G_CD_OKYAKU");
+            sql.AppendLine("  , TC05.CD_NORIKUSI AS TBTEC05G_CD_NORIKUSI");
+            sql.AppendLine("  , TC05.KB_NOSYASYU AS TBTEC05G_KB_NOSYASYU");
+            sql.AppendLine("  , TC05.CD_NOGYOTAI AS TBTEC05G_CD_NOGYOTAI");
+            sql.AppendLine("  , TC05.NO_NOSEIRI AS TBTEC05G_NO_NOSEIRI");
+            sql.AppendLine("  , TC05.KB_JITASYA AS TBTEC05G_KB_JITASYA");
+            sql.AppendLine("  , TC05.MJ_KATASIKI AS TBTEC05G_MJ_KATASIKI");
+            sql.AppendLine("  , TC05.MJ_ENGINKAT AS TBTEC05G_MJ_ENGINKAT");
+            sql.AppendLine("  , TC05.NO_SYADAI AS TBTEC05G_NO_SYADAI");
+            sql.AppendLine("  , TC05.MJ_FRAMEKAT AS TBTEC05G_MJ_FRAMEKAT");
+            sql.AppendLine("  , TC05.NO_FRAME AS TBTEC05G_NO_FRAME");
+            sql.AppendLine("  , TC05.MJ_DUOSEIKI AS TBTEC05G_MJ_DUOSEIKI");
+            sql.AppendLine("  , TC05.NO_DUOSYADA AS TBTEC05G_NO_DUOSYADA");
+            sql.AppendLine("  , TC05.DD_SEISANTU AS TBTEC05G_DD_SEISANTU");
+            sql.AppendLine("  , TC05.CD_COLOR AS TBTEC05G_CD_COLOR");
+            sql.AppendLine("  , TC05.CD_TRIM AS TBTEC05G_CD_TRIM");
+            sql.AppendLine("  , TC05.KB_MISSION AS TBTEC05G_KB_MISSION");
+            sql.AppendLine("  , TC05.KB_OEM AS TBTEC05G_KB_OEM");
+            sql.AppendLine("  , TC05.KB_KYAJYOSY AS TBTEC05G_KB_KYAJYOSY");
+            sql.AppendLine("  , TC05.CD_KYUOKYAK AS TBTEC05G_CD_KYUOKYAK");
+            sql.AppendLine("  , TC05.KB_SINCYU AS TBTEC05G_KB_SINCYU");
+            sql.AppendLine("  , TC05.CD_MAKER AS TBTEC05G_CD_MAKER");
+            sql.AppendLine("  , TC05.CD_21SYAMEI AS TBTEC05G_CD_21SYAMEI");
+            sql.AppendLine("  , TC05.MJ_SYAMEI AS TBTEC05G_MJ_SYAMEI");
+            sql.AppendLine("  , TC05.KB_GYOCYOK AS TBTEC05G_KB_GYOCYOK");
+            sql.AppendLine("  , TC05.DD_SYOTORO AS TBTEC05G_DD_SYOTORO");
+            sql.AppendLine("  , TC05.DD_SYAKENMN AS TBTEC05G_DD_SYAKENMN");
+            sql.AppendLine("  , TC05.DD_CHUKOTRK AS TBTEC05G_DD_CHUKOTRK");
+            sql.AppendLine("  , TC05.NU_CHUKOKM AS TBTEC05G_NU_CHUKOKM");
+            sql.AppendLine("  , TC05.DD_SAISINNK AS TBTEC05G_DD_SAISINNK");
+            sql.AppendLine("  , TC05.NU_SINYKOKM AS TBTEC05G_NU_SINYKOKM");
+            sql.AppendLine("  , TC05.KB_SAISINNK AS TBTEC05G_KB_SAISINNK");
+            sql.AppendLine("  , TC05.CD_SAISINNT AS TBTEC05G_CD_SAISINNT");
+            sql.AppendLine("  , TC05.CD_HOKGAISY AS TBTEC05G_CD_HOKGAISY");
+            sql.AppendLine("  , TC05.NO_SYOUKEN AS TBTEC05G_NO_SYOUKEN");
+            sql.AppendLine("  , TC05.NO_EDABAN AS TBTEC05G_NO_EDABAN");
+            sql.AppendLine("  , TC05.DD_HOKMANKI AS TBTEC05G_DD_HOKMANKI");
+            sql.AppendLine("  , TC05.KB_SYAKOTEI AS TBTEC05G_KB_SYAKOTEI");
+            sql.AppendLine("  , TC05.KB_SYASOBET AS TBTEC05G_KB_SYASOBET");
+            sql.AppendLine("  , TC05.KB_CARDHAKO AS TBTEC05G_KB_CARDHAKO");
+            sql.AppendLine("  , TC05.KB_SYAMASSY AS TBTEC05G_KB_SYAMASSY");
+            sql.AppendLine("  , TC05.KB_SYAMASYO AS TBTEC05G_KB_SYAMASYO");
+            sql.AppendLine("  , TC05.MJ_NAYOMASY AS TBTEC05G_MJ_NAYOMASY");
+            sql.AppendLine("  , TC05.KB_NYUKOKAT AS TBTEC05G_KB_NYUKOKAT");
+            sql.AppendLine("  , TC05.CD_KONYKTAI AS TBTEC05G_CD_KONYKTAI");
+            sql.AppendLine("  , TC05.CD_SIYOBASH AS TBTEC05G_CD_SIYOBASH");
+            sql.AppendLine("  , TC05.CD_CALLFUKA AS TBTEC05G_CD_CALLFUKA");
+            sql.AppendLine("  , TC05.DD_CALLFUKT AS TBTEC05G_DD_CALLFUKT");
+            sql.AppendLine("  , TC05.DD_SYAZYOSK AS TBTEC05G_DD_SYAZYOSK");
+            sql.AppendLine("  , TC05.DT_SAKUSEI AS TBTEC05G_DT_SAKUSEI");
+            sql.AppendLine("  , TC05.DT_KOSIN AS TBTEC05G_DT_KOSIN");
+            sql.AppendLine("  , TC05.CD_SKSISYA AS TBTEC05G_CD_SKSISYA");
+            sql.AppendLine("  , TC05.CD_KSNSYA AS TBTEC05G_CD_KSNSYA");
+            sql.AppendLine("  , TC05.CD_SKSIAPP AS TBTEC05G_CD_SKSIAPP");
+            sql.AppendLine("  , TC05.CD_KSNAPP AS TBTEC05G_CD_KSNAPP");
+            sql.AppendLine("    /* ---- TBTEC04G（顧客管理ＤＢ） ---- */");
+            sql.AppendLine("  , TC04.CD_KAISYA AS TBTEC04G_CD_KAISYA");
+            sql.AppendLine("  , TC04.CD_OKYAKU AS TBTEC04G_CD_OKYAKU");
+            sql.AppendLine("  , TC04.KB_JITASYA AS TBTEC04G_KB_JITASYA");
+            sql.AppendLine("  , TC04.KN_ASYUKUME AS TBTEC04G_KN_ASYUKUME");
+            sql.AppendLine("  , TC04.NO_KEYTEL2 AS TBTEC04G_NO_KEYTEL2");
+            sql.AppendLine("  , TC04.NO_KEYTEL1 AS TBTEC04G_NO_KEYTEL1");
+            sql.AppendLine("  , TC04.NO_KEYTEL4 AS TBTEC04G_NO_KEYTEL4");
+            sql.AppendLine("  , TC04.KN_OKYAKUSE AS TBTEC04G_KN_OKYAKUSE");
+            sql.AppendLine("  , TC04.KN_OKYAKUME AS TBTEC04G_KN_OKYAKUME");
+            sql.AppendLine("  , TC04.KJ_OKYAKUM1 AS TBTEC04G_KJ_OKYAKUM1");
+            sql.AppendLine("  , TC04.KJ_OKYAKUM2 AS TBTEC04G_KJ_OKYAKUM2");
+            sql.AppendLine("  , TC04.MJ_TANSYUKU AS TBTEC04G_MJ_TANSYUKU");
+            sql.AppendLine("  , TC04.CD_JTODOFUK AS TBTEC04G_CD_JTODOFUK");
+            sql.AppendLine("  , TC04.CD_JSIKUGUN AS TBTEC04G_CD_JSIKUGUN");
+            sql.AppendLine("  , TC04.CD_JTYOUSNA AS TBTEC04G_CD_JTYOUSNA");
+            sql.AppendLine("  , TC04.CD_JKOAZA AS TBTEC04G_CD_JKOAZA");
+            sql.AppendLine("  , TC04.CD_JEDABAN AS TBTEC04G_CD_JEDABAN");
+            sql.AppendLine("  , TC04.NO_POST AS TBTEC04G_NO_POST");
+            sql.AppendLine("  , TC04.KJ_JUSYOKJ1 AS TBTEC04G_KJ_JUSYOKJ1");
+            sql.AppendLine("  , TC04.KJ_JUSYOKJ2 AS TBTEC04G_KJ_JUSYOKJ2");
+            sql.AppendLine("  , TC04.KJ_JUSYOKJ3 AS TBTEC04G_KJ_JUSYOKJ3");
+            sql.AppendLine("  , TC04.NO_TEL AS TBTEC04G_NO_TEL");
+            sql.AppendLine("  , TC04.CD_NAYOSESA AS TBTEC04G_CD_NAYOSESA");
+            sql.AppendLine("  , TC04.KB_KOTEIKYA AS TBTEC04G_KB_KOTEIKYA");
+            sql.AppendLine("  , TC04.KB_KYASOBET AS TBTEC04G_KB_KYASOBET");
+            sql.AppendLine("  , TC04.MJ_EMAIL1 AS TBTEC04G_MJ_EMAIL1");
+            sql.AppendLine("  , TC04.MJ_EMAIL2 AS TBTEC04G_MJ_EMAIL2");
+            sql.AppendLine("  , TC04.MJ_GAZOOML AS TBTEC04G_MJ_GAZOOML");
+            sql.AppendLine("  , TC04.NO_GAZOO AS TBTEC04G_NO_GAZOO");
+            sql.AppendLine("  , TC04.KB_KYAJYOSY AS TBTEC04G_KB_KYAJYOSY");
+            sql.AppendLine("  , TC04.KB_KYAMASSY AS TBTEC04G_KB_KYAMASSY");
+            sql.AppendLine("  , TC04.KB_KYAMASYO AS TBTEC04G_KB_KYAMASYO");
+            sql.AppendLine("  , TC04.MJ_NAYOMASY AS TBTEC04G_MJ_NAYOMASY");
+            sql.AppendLine("  , TC04.DT_SAKUSEI AS TBTEC04G_DT_SAKUSEI");
+            sql.AppendLine("  , TC04.DT_KOSIN AS TBTEC04G_DT_KOSIN");
+            sql.AppendLine("  , TC04.CD_SKSISYA AS TBTEC04G_CD_SKSISYA");
+            sql.AppendLine("  , TC04.CD_KSNSYA AS TBTEC04G_CD_KSNSYA");
+            sql.AppendLine("  , TC04.CD_SKSIAPP AS TBTEC04G_CD_SKSIAPP");
+            sql.AppendLine("  , TC04.CD_KSNAPP AS TBTEC04G_CD_KSNAPP");
+            sql.AppendLine("    /* ---- TBTEC08G（J顧客付加ＤＢ） ---- */");
+            sql.AppendLine("  , TC08.CD_KAISYA AS TBTEC08G_CD_KAISYA");
+            sql.AppendLine("  , TC08.CD_OKYAKU AS TBTEC08G_CD_OKYAKU");
+            sql.AppendLine("  , TC08.KB_SEIBETU AS TBTEC08G_KB_SEIBETU");
+            sql.AppendLine("  , TC08.CD_GYOUSYU AS TBTEC08G_CD_GYOUSYU");
+            sql.AppendLine("  , TC08.CD_OGUTIGRP AS TBTEC08G_CD_OGUTIGRP");
+            sql.AppendLine("  , TC08.CD_OGUTIKAI AS TBTEC08G_CD_OGUTIKAI");
+            sql.AppendLine("  , TC08.CD_OGUTITEN AS TBTEC08G_CD_OGUTITEN");
+            sql.AppendLine("  , TC08.NO_KEITAI AS TBTEC08G_NO_KEITAI");
+            sql.AppendLine("  , TC08.NO_FAX AS TBTEC08G_NO_FAX");
+            sql.AppendLine("  , TC08.DD_SEINEN AS TBTEC08G_DD_SEINEN");
+            sql.AppendLine("  , TC08.DD_TANJYTUK AS TBTEC08G_DD_TANJYTUK");
+            sql.AppendLine("  , TC08.CD_SYOKUGYO AS TBTEC08G_CD_SYOKUGYO");
+            sql.AppendLine("  , TC08.NO_TEL2 AS TBTEC08G_NO_TEL2");
+            sql.AppendLine("  , TC08.CD_JTTENPO AS TBTEC08G_CD_JTTENPO");
+            sql.AppendLine("  , TC08.CD_JTSTAFF AS TBTEC08G_CD_JTSTAFF");
+            sql.AppendLine("  , TC08.KJ_KINMUMEI AS TBTEC08G_KJ_KINMUMEI");
+            sql.AppendLine("  , TC08.CD_KINOKYAK AS TBTEC08G_CD_KINOKYAK");
+            sql.AppendLine("  , TC08.NO_KINMUTEL AS TBTEC08G_NO_KINMUTEL");
+            sql.AppendLine("  , TC08.KJ_KINJUSY1 AS TBTEC08G_KJ_KINJUSY1");
+            sql.AppendLine("  , TC08.KJ_KINJUSY2 AS TBTEC08G_KJ_KINJUSY2");
+            sql.AppendLine("  , TC08.KJ_KINJUSY3 AS TBTEC08G_KJ_KINJUSY3");
+            sql.AppendLine("  , TC08.KN_KINMUMEI AS TBTEC08G_KN_KINMUMEI");
+            sql.AppendLine("  , TC08.NO_KINMUFAX AS TBTEC08G_NO_KINMUFAX");
+            sql.AppendLine("  , TC08.CD_KINGYOSY AS TBTEC08G_CD_KINGYOSY");
+            sql.AppendLine("  , TC08.CD_KINJUSY1 AS TBTEC08G_CD_KINJUSY1");
+            sql.AppendLine("  , TC08.CD_KINJUSY2 AS TBTEC08G_CD_KINJUSY2");
+            sql.AppendLine("  , TC08.CD_KINJUSY3 AS TBTEC08G_CD_KINJUSY3");
+            sql.AppendLine("  , TC08.CD_KINJUSY4 AS TBTEC08G_CD_KINJUSY4");
+            sql.AppendLine("  , TC08.CD_KINJUSY5 AS TBTEC08G_CD_KINJUSY5");
+            sql.AppendLine("  , TC08.NO_KINMUPOS AS TBTEC08G_NO_KINMUPOS");
+            sql.AppendLine("  , TC08.CD_KINTERIT AS TBTEC08G_CD_KINTERIT");
+            sql.AppendLine("  , TC08.CD_KYUOKYAK AS TBTEC08G_CD_KYUOKYAK");
+            sql.AppendLine("  , TC08.MJ_NAYOMASY AS TBTEC08G_MJ_NAYOMASY");
+            sql.AppendLine("  , TC08.KB_KYAHASEI AS TBTEC08G_KB_KYAHASEI");
+            sql.AppendLine("  , TC08.DT_SAKUSEI AS TBTEC08G_DT_SAKUSEI");
+            sql.AppendLine("  , TC08.DT_KOSIN AS TBTEC08G_DT_KOSIN");
+            sql.AppendLine("  , TC08.CD_SKSISYA AS TBTEC08G_CD_SKSISYA");
+            sql.AppendLine("  , TC08.CD_KSNSYA AS TBTEC08G_CD_KSNSYA");
+            sql.AppendLine("  , TC08.CD_SKSIAPP AS TBTEC08G_CD_SKSIAPP");
+            sql.AppendLine("  , TC08.CD_KSNAPP AS TBTEC08G_CD_KSNAPP");
+            sql.AppendLine("    /* ---- TBTEC13G（Ｊ顧客メモＤＢ） ---- */");
+            sql.AppendLine("  , TC13.CD_KAISYA AS TBTEC13G_CD_KAISYA");
+            sql.AppendLine("  , TC13.CD_OKYAKU AS TBTEC13G_CD_OKYAKU");
+            sql.AppendLine("  , TC13.CD_SIRIAIKY AS TBTEC13G_CD_SIRIAIKY");
+            sql.AppendLine("  , TC13.CD_KYAKANKE AS TBTEC13G_CD_KYAKANKE");
+            sql.AppendLine("  , TC13.CD_SIRIAISY AS TBTEC13G_CD_SIRIAISY");
+            sql.AppendLine("  , TC13.CD_SYAINKAN AS TBTEC13G_CD_SYAINKAN");
+            sql.AppendLine("  , TC13.MJ_KYAMEMO1 AS TBTEC13G_MJ_KYAMEMO1");
+            sql.AppendLine("  , TC13.MJ_KYAMEMO2 AS TBTEC13G_MJ_KYAMEMO2");
+            sql.AppendLine("  , TC13.CD_SYUMI1 AS TBTEC13G_CD_SYUMI1");
+            sql.AppendLine("  , TC13.CD_SYUMI2 AS TBTEC13G_CD_SYUMI2");
+            sql.AppendLine("  , TC13.KB_KYAYOBI1 AS TBTEC13G_KB_KYAYOBI1");
+            sql.AppendLine("  , TC13.KB_KYAYOBI2 AS TBTEC13G_KB_KYAYOBI2");
+            sql.AppendLine("  , TC13.KB_KYAYOBI3 AS TBTEC13G_KB_KYAYOBI3");
+            sql.AppendLine("  , TC13.KB_KYAYOBI4 AS TBTEC13G_KB_KYAYOBI4");
+            sql.AppendLine("  , TC13.KB_KYAYOBI5 AS TBTEC13G_KB_KYAYOBI5");
+            sql.AppendLine("  , TC13.KB_KYAYOBI6 AS TBTEC13G_KB_KYAYOBI6");
+            sql.AppendLine("  , TC13.KB_KYAYOBI7 AS TBTEC13G_KB_KYAYOBI7");
+            sql.AppendLine("  , TC13.KB_KYAYOBI8 AS TBTEC13G_KB_KYAYOBI8");
+            sql.AppendLine("  , TC13.KB_KYAYOBI9 AS TBTEC13G_KB_KYAYOBI9");
+            sql.AppendLine("  , TC13.KB_KYAYOB10 AS TBTEC13G_KB_KYAYOB10");
+            sql.AppendLine("  , TC13.DD_JAFMANRY AS TBTEC13G_DD_JAFMANRY");
+            sql.AppendLine("  , TC13.DD_MENKYOKO AS TBTEC13G_DD_MENKYOKO");
+            sql.AppendLine("  , TC13.DD_KEKKON AS TBTEC13G_DD_KEKKON");
+            sql.AppendLine("  , TC13.DD_KYAYOBI1 AS TBTEC13G_DD_KYAYOBI1");
+            sql.AppendLine("  , TC13.DD_KYAYOBI2 AS TBTEC13G_DD_KYAYOBI2");
+            sql.AppendLine("  , TC13.DD_KYAYOBI3 AS TBTEC13G_DD_KYAYOBI3");
+            sql.AppendLine("  , TC13.DD_KYAYOBI4 AS TBTEC13G_DD_KYAYOBI4");
+            sql.AppendLine("  , TC13.DD_KYAYOBI5 AS TBTEC13G_DD_KYAYOBI5");
+            sql.AppendLine("  , TC13.KB_KFREEST1 AS TBTEC13G_KB_KFREEST1");
+            sql.AppendLine("  , TC13.KB_KFREEST2 AS TBTEC13G_KB_KFREEST2");
+            sql.AppendLine("  , TC13.KB_KFREEST3 AS TBTEC13G_KB_KFREEST3");
+            sql.AppendLine("  , TC13.KB_KFREEST4 AS TBTEC13G_KB_KFREEST4");
+            sql.AppendLine("  , TC13.KB_KFREEST5 AS TBTEC13G_KB_KFREEST5");
+            sql.AppendLine("  , TC13.SU_SYKAISAK AS TBTEC13G_SU_SYKAISAK");
+            sql.AppendLine("  , TC13.MJ_KYAKMEMF AS TBTEC13G_MJ_KYAKMEMF");
+            sql.AppendLine("  , TC13.MJ_KYAKMEM2 AS TBTEC13G_MJ_KYAKMEM2");
+            sql.AppendLine("  , TC13.KB_TOKKI AS TBTEC13G_KB_TOKKI");
+            sql.AppendLine("  , TC13.CD_TOKKIRIY AS TBTEC13G_CD_TOKKIRIY");
+            sql.AppendLine("  , TC13.CD_KYUOKYAK AS TBTEC13G_CD_KYUOKYAK");
+            sql.AppendLine("  , TC13.MJ_NAYOMASY AS TBTEC13G_MJ_NAYOMASY");
+            sql.AppendLine("  , TC13.DT_SAKUSEI AS TBTEC13G_DT_SAKUSEI");
+            sql.AppendLine("  , TC13.DT_KOSIN AS TBTEC13G_DT_KOSIN");
+            sql.AppendLine("  , TC13.CD_SKSISYA AS TBTEC13G_CD_SKSISYA");
+            sql.AppendLine("  , TC13.CD_KSNSYA AS TBTEC13G_CD_KSNSYA");
+            sql.AppendLine("  , TC13.CD_SKSIAPP AS TBTEC13G_CD_SKSIAPP");
+            sql.AppendLine("  , TC13.CD_KSNAPP AS TBTEC13G_CD_KSNAPP");
+            sql.AppendLine("    /* ---- TBTEC12G（Ｊ車両メモＤＢ） ---- */");
+            sql.AppendLine("  , TC12.CD_KAISYA AS TBTEC12G_CD_KAISYA");
+            sql.AppendLine("  , TC12.CD_OKYAKU AS TBTEC12G_CD_OKYAKU");
+            sql.AppendLine("  , TC12.CD_NORIKUSI AS TBTEC12G_CD_NORIKUSI");
+            sql.AppendLine("  , TC12.KB_NOSYASYU AS TBTEC12G_KB_NOSYASYU");
+            sql.AppendLine("  , TC12.CD_NOGYOTAI AS TBTEC12G_CD_NOGYOTAI");
+            sql.AppendLine("  , TC12.NO_NOSEIRI AS TBTEC12G_NO_NOSEIRI");
+            sql.AppendLine("  , TC12.MJ_SYAMEMO1 AS TBTEC12G_MJ_SYAMEMO1");
+            sql.AppendLine("  , TC12.MJ_SYAMEMO2 AS TBTEC12G_MJ_SYAMEMO2");
+            sql.AppendLine("  , TC12.KB_SYAYOBI1 AS TBTEC12G_KB_SYAYOBI1");
+            sql.AppendLine("  , TC12.KB_SYAYOBI2 AS TBTEC12G_KB_SYAYOBI2");
+            sql.AppendLine("  , TC12.KB_SYAYOBI3 AS TBTEC12G_KB_SYAYOBI3");
+            sql.AppendLine("  , TC12.KB_SYAYOBI4 AS TBTEC12G_KB_SYAYOBI4");
+            sql.AppendLine("  , TC12.KB_SYAYOBI5 AS TBTEC12G_KB_SYAYOBI5");
+            sql.AppendLine("  , TC12.KB_SYAYOBI6 AS TBTEC12G_KB_SYAYOBI6");
+            sql.AppendLine("  , TC12.KB_SYAYOBI7 AS TBTEC12G_KB_SYAYOBI7");
+            sql.AppendLine("  , TC12.KB_SYAYOBI8 AS TBTEC12G_KB_SYAYOBI8");
+            sql.AppendLine("  , TC12.KB_SYAYOBI9 AS TBTEC12G_KB_SYAYOBI9");
+            sql.AppendLine("  , TC12.KB_SYAYOB10 AS TBTEC12G_KB_SYAYOB10");
+            sql.AppendLine("  , TC12.KB_SFREEST1 AS TBTEC12G_KB_SFREEST1");
+            sql.AppendLine("  , TC12.KB_SFREEST2 AS TBTEC12G_KB_SFREEST2");
+            sql.AppendLine("  , TC12.KB_SFREEST3 AS TBTEC12G_KB_SFREEST3");
+            sql.AppendLine("  , TC12.KB_SFREEST4 AS TBTEC12G_KB_SFREEST4");
+            sql.AppendLine("  , TC12.KB_SFREEST5 AS TBTEC12G_KB_SFREEST5");
+            sql.AppendLine("  , TC12.KB_SFREEST6 AS TBTEC12G_KB_SFREEST6");
+            sql.AppendLine("  , TC12.KB_SFREEST7 AS TBTEC12G_KB_SFREEST7");
+            sql.AppendLine("  , TC12.KB_SFREEST8 AS TBTEC12G_KB_SFREEST8");
+            sql.AppendLine("  , TC12.KB_SFREEST9 AS TBTEC12G_KB_SFREEST9");
+            sql.AppendLine("  , TC12.KB_SFREES10 AS TBTEC12G_KB_SFREES10");
+            sql.AppendLine("  , TC12.CD_KYUOKYAK AS TBTEC12G_CD_KYUOKYAK");
+            sql.AppendLine("  , TC12.MJ_NAYOMASY AS TBTEC12G_MJ_NAYOMASY");
+            sql.AppendLine("  , TC12.DT_SAKUSEI AS TBTEC12G_DT_SAKUSEI");
+            sql.AppendLine("  , TC12.DT_KOSIN AS TBTEC12G_DT_KOSIN");
+            sql.AppendLine("  , TC12.CD_SKSISYA AS TBTEC12G_CD_SKSISYA");
+            sql.AppendLine("  , TC12.CD_KSNSYA AS TBTEC12G_CD_KSNSYA");
+            sql.AppendLine("  , TC12.CD_SKSIAPP AS TBTEC12G_CD_SKSIAPP");
+            sql.AppendLine("  , TC12.CD_KSNAPP AS TBTEC12G_CD_KSNAPP");
+            sql.AppendLine("    /* ---- TBAZ017M（車両基本ＤＢ） ---- */");
+            sql.AppendLine("  , AZ17.CD_KAISYA AS TBAZ017M_CD_KAISYA");
+            sql.AppendLine("  , AZ17.CD_OKYAKU AS TBAZ017M_CD_OKYAKU");
+            sql.AppendLine("  , AZ17.CD_NORIKUSI AS TBAZ017M_CD_NORIKUSI");
+            sql.AppendLine("  , AZ17.KB_NOSYASYU AS TBAZ017M_KB_NOSYASYU");
+            sql.AppendLine("  , AZ17.CD_NOGYOTAI AS TBAZ017M_CD_NOGYOTAI");
+            sql.AppendLine("  , AZ17.NO_NOSEIRI AS TBAZ017M_NO_NOSEIRI");
+            sql.AppendLine("  , AZ17.KB_KEI AS TBAZ017M_KB_KEI");
+            sql.AppendLine("  , AZ17.KB_SYASYU AS TBAZ017M_KB_SYASYU");
+            sql.AppendLine("  , AZ17.CD_MAKER AS TBAZ017M_CD_MAKER");
+            sql.AppendLine("  , AZ17.MJ_HAIGASU AS TBAZ017M_MJ_HAIGASU");
+            sql.AppendLine("  , AZ17.MJ_KATASIKI AS TBAZ017M_MJ_KATASIKI");
+            sql.AppendLine("  , AZ17.MJ_DUOSEIKI AS TBAZ017M_MJ_DUOSEIKI");
+            sql.AppendLine("  , AZ17.MJ_ENGINKAT AS TBAZ017M_MJ_ENGINKAT");
+            sql.AppendLine("  , AZ17.NO_KATARUIB AS TBAZ017M_NO_KATARUIB");
+            sql.AppendLine("  , AZ17.CD_21SYAMEI AS TBAZ017M_CD_21SYAMEI");
+            sql.AppendLine("  , AZ17.MJ_SYAMEI AS TBAZ017M_MJ_SYAMEI");
+            sql.AppendLine("  , AZ17.CD_COLOR AS TBAZ017M_CD_COLOR");
+            sql.AppendLine("  , AZ17.CD_TRIM AS TBAZ017M_CD_TRIM");
+            sql.AppendLine("  , AZ17.KB_SINCYU AS TBAZ017M_KB_SINCYU");
+            sql.AppendLine("  , AZ17.KB_GYOCYOK AS TBAZ017M_KB_GYOCYOK");
+            sql.AppendLine("  , AZ17.KB_JYOUTORA AS TBAZ017M_KB_JYOUTORA");
+            sql.AppendLine("  , AZ17.KB_YOTO AS TBAZ017M_KB_YOTO");
+            sql.AppendLine("  , AZ17.KB_OEM AS TBAZ017M_KB_OEM");
+            sql.AppendLine("  , AZ17.KB_JURYO AS TBAZ017M_KB_JURYO");
+            sql.AppendLine("  , AZ17.DD_SEISANTU AS TBAZ017M_DD_SEISANTU");
+            sql.AppendLine("  , AZ17.DD_SYODOTOR AS TBAZ017M_DD_SYODOTOR");
+            sql.AppendLine("  , AZ17.DD_SYKNMANR AS TBAZ017M_DD_SYKNMANR");
+            sql.AppendLine("  , AZ17.DD_SYKNTUKI AS TBAZ017M_DD_SYKNTUKI");
+            sql.AppendLine("  , AZ17.NO_SYKNKIKA AS TBAZ017M_NO_SYKNKIKA");
+            sql.AppendLine("  , AZ17.MJ_FRAMEKAT AS TBAZ017M_MJ_FRAMEKAT");
+            sql.AppendLine("  , AZ17.NO_FRAME AS TBAZ017M_NO_FRAME");
+            sql.AppendLine("  , AZ17.NO_DUOSYADA AS TBAZ017M_NO_DUOSYADA");
+            sql.AppendLine("  , AZ17.KB_TOKUSO AS TBAZ017M_KB_TOKUSO");
+            sql.AppendLine("  , AZ17.KB_TEITEN AS TBAZ017M_KB_TEITEN");
+            sql.AppendLine("  , AZ17.KB_NENRYO AS TBAZ017M_KB_NENRYO");
+            sql.AppendLine("  , AZ17.KB_MISSION AS TBAZ017M_KB_MISSION");
+            sql.AppendLine("  , AZ17.NO_SYAKEY AS TBAZ017M_NO_SYAKEY");
+            sql.AppendLine("  , AZ17.KB_MNTKEIYA AS TBAZ017M_KB_MNTKEIYA");
+            sql.AppendLine("  , AZ17.NO_EDABAN AS TBAZ017M_NO_EDABAN");
+            sql.AppendLine("  , AZ17.NU_SOTEZERT AS TBAZ017M_NU_SOTEZERT");
+            sql.AppendLine("  , AZ17.DD_MNTKIJUN AS TBAZ017M_DD_MNTKIJUN");
+            sql.AppendLine("  , AZ17.KB_LEASEKT AS TBAZ017M_KB_LEASEKT");
+            sql.AppendLine("  , AZ17.KB_MNTLSKEI AS TBAZ017M_KB_MNTLSKEI");
+            sql.AppendLine("  , AZ17.KB_JISYASAK AS TBAZ017M_KB_JISYASAK");
+            sql.AppendLine("  , AZ17.KB_JISYAMOT AS TBAZ017M_KB_JISYAMOT");
+            sql.AppendLine("  , AZ17.NO_HOSYOKM AS TBAZ017M_NO_HOSYOKM");
+            sql.AppendLine("  , AZ17.CD_KANRIKAI AS TBAZ017M_CD_KANRIKAI");
+            sql.AppendLine("  , AZ17.DD_MASENCYO AS TBAZ017M_DD_MASENCYO");
+            sql.AppendLine("  , AZ17.KB_SYAMASSY AS TBAZ017M_KB_SYAMASSY");
+            sql.AppendLine("  , AZ17.KB_SYAMASYO AS TBAZ017M_KB_SYAMASYO");
+            sql.AppendLine("  , AZ17.KB_SYAMLIST AS TBAZ017M_KB_SYAMLIST");
+            sql.AppendLine("  , AZ17.CD_KYUOKYAK AS TBAZ017M_CD_KYUOKYAK");
+            sql.AppendLine("  , AZ17.DT_JOHOSAKU AS TBAZ017M_DT_JOHOSAKU");
+            sql.AppendLine("  , AZ17.CD_JOHOSAKU AS TBAZ017M_CD_JOHOSAKU");
+            sql.AppendLine("  , AZ17.CD_KOSINSYA AS TBAZ017M_CD_KOSINSYA");
+            sql.AppendLine("  , AZ17.DT_KOSIN AS TBAZ017M_DT_KOSIN");
+            sql.AppendLine("  , AZ17.CD_SYASYU AS TBAZ017M_CD_SYASYU");
+            sql.AppendLine("  , AZ17.CD_SIYO1 AS TBAZ017M_CD_SIYO1");
+            sql.AppendLine("  , AZ17.CD_SIYO2 AS TBAZ017M_CD_SIYO2");
+            sql.AppendLine("  , AZ17.CD_SIYO3 AS TBAZ017M_CD_SIYO3");
+            sql.AppendLine("  , AZ17.CD_SIYO4 AS TBAZ017M_CD_SIYO4");
+            sql.AppendLine("  , AZ17.CD_SIYO5 AS TBAZ017M_CD_SIYO5");
+            sql.AppendLine("  , AZ17.CD_SIYO6 AS TBAZ017M_CD_SIYO6");
+            sql.AppendLine("  , AZ17.CD_SIYO7 AS TBAZ017M_CD_SIYO7");
+            sql.AppendLine("  , AZ17.CD_SIYO8 AS TBAZ017M_CD_SIYO8");
+            sql.AppendLine("  , AZ17.CD_SIYO9 AS TBAZ017M_CD_SIYO9");
+            sql.AppendLine("  , AZ17.CD_SIYO10 AS TBAZ017M_CD_SIYO10");
+            sql.AppendLine("  , AZ17.NO_SYOSYKNK AS TBAZ017M_NO_SYOSYKNK");
+            sql.AppendLine("    /* ---- TBAZ018M（車両付加ＤＢ） ---- */");
+            sql.AppendLine("  , AZ18.CD_KAISYA AS TBAZ018M_CD_KAISYA");
+            sql.AppendLine("  , AZ18.CD_OKYAKU AS TBAZ018M_CD_OKYAKU");
+            sql.AppendLine("  , AZ18.CD_NORIKUSI AS TBAZ018M_CD_NORIKUSI");
+            sql.AppendLine("  , AZ18.KB_NOSYASYU AS TBAZ018M_KB_NOSYASYU");
+            sql.AppendLine("  , AZ18.CD_NOGYOTAI AS TBAZ018M_CD_NOGYOTAI");
+            sql.AppendLine("  , AZ18.NO_NOSEIRI AS TBAZ018M_NO_NOSEIRI");
+            sql.AppendLine("  , AZ18.KJ_MEIGIME1 AS TBAZ018M_KJ_MEIGIME1");
+            sql.AppendLine("  , AZ18.KJ_MEIGIME2 AS TBAZ018M_KJ_MEIGIME2");
+            sql.AppendLine("  , AZ18.CD_MEIGIJU1 AS TBAZ018M_CD_MEIGIJU1");
+            sql.AppendLine("  , AZ18.CD_MEIGIJU2 AS TBAZ018M_CD_MEIGIJU2");
+            sql.AppendLine("  , AZ18.CD_MEIGIJU3 AS TBAZ018M_CD_MEIGIJU3");
+            sql.AppendLine("  , AZ18.CD_MEIGIJU4 AS TBAZ018M_CD_MEIGIJU4");
+            sql.AppendLine("  , AZ18.NO_MEIGIPOS AS TBAZ018M_NO_MEIGIPOS");
+            sql.AppendLine("  , AZ18.KJ_MEIGIJU1 AS TBAZ018M_KJ_MEIGIJU1");
+            sql.AppendLine("  , AZ18.KJ_MEIGIJU2 AS TBAZ018M_KJ_MEIGIJU2");
+            sql.AppendLine("  , AZ18.KJ_MEIGIJU3 AS TBAZ018M_KJ_MEIGIJU3");
+            sql.AppendLine("  , AZ18.CD_SYOYUSYA AS TBAZ018M_CD_SYOYUSYA");
+            sql.AppendLine("  , AZ18.CD_KAINUSI AS TBAZ018M_CD_KAINUSI");
+            sql.AppendLine("  , AZ18.MJ_SIYOSYA AS TBAZ018M_MJ_SIYOSYA");
+            sql.AppendLine("  , AZ18.NO_CYUMON AS TBAZ018M_NO_CYUMON");
+            sql.AppendLine("  , AZ18.CD_HANKAISY AS TBAZ018M_CD_HANKAISY");
+            sql.AppendLine("  , AZ18.CD_HANTENPO AS TBAZ018M_CD_HANTENPO");
+            sql.AppendLine("  , AZ18.CD_HANSTAFF AS TBAZ018M_CD_HANSTAFF");
+            sql.AppendLine("  , AZ18.KB_CYUHOSYO AS TBAZ018M_KB_CYUHOSYO");
+            sql.AppendLine("  , AZ18.NO_CYUHOSYO AS TBAZ018M_NO_CYUHOSYO");
+            sql.AppendLine("  , AZ18.DD_CYUHOSYO AS TBAZ018M_DD_CYUHOSYO");
+            sql.AppendLine("  , AZ18.DD_CYUTOROK AS TBAZ018M_DD_CYUTOROK");
+            sql.AppendLine("  , AZ18.KB_TATENIRA AS TBAZ018M_KB_TATENIRA");
+            sql.AppendLine("  , AZ18.KB_SYADM AS TBAZ018M_KB_SYADM");
+            sql.AppendLine("  , AZ18.KB_SYALIST AS TBAZ018M_KB_SYALIST");
+            sql.AppendLine("  , AZ18.KB_SYATEL AS TBAZ018M_KB_SYATEL");
+            sql.AppendLine("  , AZ18.KB_SYAEMAIL AS TBAZ018M_KB_SYAEMAIL");
+            sql.AppendLine("  , AZ18.MJ_SYASRIYU AS TBAZ018M_MJ_SYASRIYU");
+            sql.AppendLine("  , AZ18.KB_KAPKANSA AS TBAZ018M_KB_KAPKANSA");
+            sql.AppendLine("  , AZ18.DD_KANSAIYO AS TBAZ018M_DD_KANSAIYO");
+            sql.AppendLine("  , AZ18.KB_SJOKYO AS TBAZ018M_KB_SJOKYO");
+            sql.AppendLine("  , AZ18.DD_KANSAI AS TBAZ018M_DD_KANSAI");
+            sql.AppendLine("  , AZ18.DD_SYASAISI AS TBAZ018M_DD_SYASAISI");
+            sql.AppendLine("  , AZ18.DT_KOSIN AS TBAZ018M_DT_KOSIN");
+            sql.AppendLine("  , AZ18.KJ_KAINUSI AS TBAZ018M_KJ_KAINUSI");
+            sql.AppendLine("  , AZ18.CD_MEIGIJU5 AS TBAZ018M_CD_MEIGIJU5");
+            sql.AppendLine("  , AZ18.DD_SAISINNK AS TBAZ018M_DD_SAISINNK");
+            sql.AppendLine("  , AZ18.NU_SAISINKM AS TBAZ018M_NU_SAISINKM");
+            sql.AppendLine("  , AZ18.CD_HOKGAISY AS TBAZ018M_CD_HOKGAISY");
+            sql.AppendLine("  , AZ18.NO_SYOUKEN AS TBAZ018M_NO_SYOUKEN");
+            sql.AppendLine("  , AZ18.NO_EDABAN AS TBAZ018M_NO_EDABAN");
+            sql.AppendLine("  , AZ18.DD_HOKMANKI AS TBAZ018M_DD_HOKMANKI");
+            sql.AppendLine("  , AZ18.KB_HUHO AS TBAZ018M_KB_HUHO");
+            sql.AppendLine("  , AZ18.NO_CYUHONO AS TBAZ018M_NO_CYUHONO");
+            sql.AppendLine("  , AZ18.DD_NOUSYA AS TBAZ018M_DD_NOUSYA");
+            sql.AppendLine("  , AZ18.CD_SYASAISI AS TBAZ018M_CD_SYASAISI");
+            sql.AppendLine("  , AZ18.KB_SYAKOTEI AS TBAZ018M_KB_SYAKOTEI");
+            sql.AppendLine("  , AZ18.NU_TIREZMFL AS TBAZ018M_NU_TIREZMFL");
+            sql.AppendLine("  , AZ18.NU_TIREZMFR AS TBAZ018M_NU_TIREZMFR");
+            sql.AppendLine("  , AZ18.NU_TIREZMRL AS TBAZ018M_NU_TIREZMRL");
+            sql.AppendLine("  , AZ18.NU_TIREZMRR AS TBAZ018M_NU_TIREZMRR");
+            sql.AppendLine("  , AZ18.NU_TIREZMSP AS TBAZ018M_NU_TIREZMSP");
+            sql.AppendLine("  , AZ18.NU_BRAKZAFL AS TBAZ018M_NU_BRAKZAFL");
+            sql.AppendLine("  , AZ18.NU_BRAKZAFR AS TBAZ018M_NU_BRAKZAFR");
+            sql.AppendLine("  , AZ18.NU_BRAKZARL AS TBAZ018M_NU_BRAKZARL");
+            sql.AppendLine("  , AZ18.NU_BRAKZARR AS TBAZ018M_NU_BRAKZARR");
+            sql.AppendLine("  , AZ18.CD_IKANMHAN AS TBAZ018M_CD_IKANMHAN");
+            sql.AppendLine("  , AZ18.CD_IKANSHAN AS TBAZ018M_CD_IKANSHAN");
+            sql.AppendLine("  , AZ18.CD_IKANSTEN AS TBAZ018M_CD_IKANSTEN");
+            sql.AppendLine("  , AZ18.DD_IKAN AS TBAZ018M_DD_IKAN");
+            sql.AppendLine("  , AZ18.CD_IKANSYRY AS TBAZ018M_CD_IKANSYRY");
+            sql.AppendLine("  , AZ18.KB_IKANMUTE AS TBAZ018M_KB_IKANMUTE");
+            sql.AppendLine("  , AZ18.KB_SYRYSKBT AS TBAZ018M_KB_SYRYSKBT");
+            sql.AppendLine("  , AZ18.DD_TIRENYU AS TBAZ018M_DD_TIRENYU");
+            sql.AppendLine("  , AZ18.NU_WINTIRFL AS TBAZ018M_NU_WINTIRFL");
+            sql.AppendLine("  , AZ18.NU_WINTIRFR AS TBAZ018M_NU_WINTIRFR");
+            sql.AppendLine("  , AZ18.NU_WINTIRRL AS TBAZ018M_NU_WINTIRRL");
+            sql.AppendLine("  , AZ18.NU_WINTIRRR AS TBAZ018M_NU_WINTIRRR");
+            sql.AppendLine("  , AZ18.DD_WINTIRNY AS TBAZ018M_DD_WINTIRNY");
+            sql.AppendLine("  , AZ18.DD_BRAKZANY AS TBAZ018M_DD_BRAKZANY");
+            sql.AppendLine("  , AZ18.KB_8NO AS TBAZ018M_KB_8NO");
+            sql.AppendLine("  , AZ18.KB_TBFUTAUM AS TBAZ018M_KB_TBFUTAUM");
+            sql.AppendLine("  , AZ18.DD_TVHVHOSY AS TBAZ018M_DD_TVHVHOSY");
+            sql.AppendLine("  , AZ18.CD_UMISYRID AS TBAZ018M_CD_UMISYRID");
+            sql.AppendLine("  , AZ18.CD_RTEN AS TBAZ018M_CD_RTEN");
+            sql.AppendLine("  , AZ18.KB_RTENSYAR AS TBAZ018M_KB_RTENSYAR");
+            sql.AppendLine("  , AZ18.CD_RSYRTOID AS TBAZ018M_CD_RSYRTOID");
+            sql.AppendLine("  , AZ18.MJ_FMSEND AS TBAZ018M_MJ_FMSEND");
+            sql.AppendLine("  , AZ18.CD_OLDFMS AS TBAZ018M_CD_OLDFMS");
+            sql.AppendLine("  , AZ18.KB_SINITKYK AS TBAZ018M_KB_SINITKYK");
+            sql.AppendLine("  , AZ18.KB_KINTO AS TBAZ018M_KB_KINTO");
+            sql.AppendLine("    /* ---- TBAZ020M（車両メモＤＢ） ---- */");
+            sql.AppendLine("  , AZ20.CD_KAISYA AS TBAZ020M_CD_KAISYA");
+            sql.AppendLine("  , AZ20.CD_OKYAKU AS TBAZ020M_CD_OKYAKU");
+            sql.AppendLine("  , AZ20.CD_NORIKUSI AS TBAZ020M_CD_NORIKUSI");
+            sql.AppendLine("  , AZ20.KB_NOSYASYU AS TBAZ020M_KB_NOSYASYU");
+            sql.AppendLine("  , AZ20.CD_NOGYOTAI AS TBAZ020M_CD_NOGYOTAI");
+            sql.AppendLine("  , AZ20.NO_NOSEIRI AS TBAZ020M_NO_NOSEIRI");
+            sql.AppendLine("  , AZ20.MJ_SYAMEMO1 AS TBAZ020M_MJ_SYAMEMO1");
+            sql.AppendLine("  , AZ20.MJ_SYAMEMO2 AS TBAZ020M_MJ_SYAMEMO2");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI1 AS TBAZ020M_KB_SYAYOBI1");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI2 AS TBAZ020M_KB_SYAYOBI2");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI3 AS TBAZ020M_KB_SYAYOBI3");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI4 AS TBAZ020M_KB_SYAYOBI4");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI5 AS TBAZ020M_KB_SYAYOBI5");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI6 AS TBAZ020M_KB_SYAYOBI6");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI7 AS TBAZ020M_KB_SYAYOBI7");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI8 AS TBAZ020M_KB_SYAYOBI8");
+            sql.AppendLine("  , AZ20.KB_SYAYOBI9 AS TBAZ020M_KB_SYAYOBI9");
+            sql.AppendLine("  , AZ20.KB_SYAYOB10 AS TBAZ020M_KB_SYAYOB10");
+            sql.AppendLine("  , AZ20.DT_KOSIN AS TBAZ020M_DT_KOSIN");
+            sql.AppendLine("  , AZ20.KB_FREEST1 AS TBAZ020M_KB_FREEST1");
+            sql.AppendLine("  , AZ20.KB_FREEST2 AS TBAZ020M_KB_FREEST2");
+            sql.AppendLine("  , AZ20.KB_FREEST3 AS TBAZ020M_KB_FREEST3");
+            sql.AppendLine("  , AZ20.KB_FREEST4 AS TBAZ020M_KB_FREEST4");
+            sql.AppendLine("  , AZ20.KB_FREEST5 AS TBAZ020M_KB_FREEST5");
+            sql.AppendLine("  , AZ20.KB_FREEST6 AS TBAZ020M_KB_FREEST6");
+            sql.AppendLine("  , AZ20.KB_FREEST7 AS TBAZ020M_KB_FREEST7");
+            sql.AppendLine("  , AZ20.KB_FREEST8 AS TBAZ020M_KB_FREEST8");
+            sql.AppendLine("  , AZ20.KB_FREEST9 AS TBAZ020M_KB_FREEST9");
+            sql.AppendLine("  , AZ20.KB_FREEST10 AS TBAZ020M_KB_FREEST10");
+            sql.AppendLine("    /* ---- TBAZ000M（顧客基本ＤＢ） ---- */");
+            sql.AppendLine("  , AZ0.CD_KAISYA AS TBAZ000M_CD_KAISYA");
+            sql.AppendLine("  , AZ0.CD_OKYAKU AS TBAZ000M_CD_OKYAKU");
+            sql.AppendLine("  , AZ0.CD_SETAI AS TBAZ000M_CD_SETAI");
+            sql.AppendLine("  , AZ0.KN_ASYUKUME AS TBAZ000M_KN_ASYUKUME");
+            sql.AppendLine("  , AZ0.NO_KEYTEL2 AS TBAZ000M_NO_KEYTEL2");
+            sql.AppendLine("  , AZ0.NO_KEYTEL1 AS TBAZ000M_NO_KEYTEL1");
+            sql.AppendLine("  , AZ0.KN_OKYAKUSE AS TBAZ000M_KN_OKYAKUSE");
+            sql.AppendLine("  , AZ0.KN_OKYAKUME AS TBAZ000M_KN_OKYAKUME");
+            sql.AppendLine("  , AZ0.KJ_OKYAKUM1 AS TBAZ000M_KJ_OKYAKUM1");
+            sql.AppendLine("  , AZ0.KJ_OKYAKUM2 AS TBAZ000M_KJ_OKYAKUM2");
+            sql.AppendLine("  , AZ0.MJ_TANSYUKU AS TBAZ000M_MJ_TANSYUKU");
+            sql.AppendLine("  , AZ0.CD_JTODOFUK AS TBAZ000M_CD_JTODOFUK");
+            sql.AppendLine("  , AZ0.CD_JSIKUGUN AS TBAZ000M_CD_JSIKUGUN");
+            sql.AppendLine("  , AZ0.CD_JTYOUSNA AS TBAZ000M_CD_JTYOUSNA");
+            sql.AppendLine("  , AZ0.CD_JKOAZA AS TBAZ000M_CD_JKOAZA");
+            sql.AppendLine("  , AZ0.CD_JEDABAN AS TBAZ000M_CD_JEDABAN");
+            sql.AppendLine("  , AZ0.NO_POST AS TBAZ000M_NO_POST");
+            sql.AppendLine("  , AZ0.KJ_JUSYOKJ1 AS TBAZ000M_KJ_JUSYOKJ1");
+            sql.AppendLine("  , AZ0.KJ_JUSYOKJ2 AS TBAZ000M_KJ_JUSYOKJ2");
+            sql.AppendLine("  , AZ0.KJ_JUSYOKJ3 AS TBAZ000M_KJ_JUSYOKJ3");
+            sql.AppendLine("  , AZ0.NO_TEL AS TBAZ000M_NO_TEL");
+            sql.AppendLine("  , AZ0.CD_NAYOSESA AS TBAZ000M_CD_NAYOSESA");
+            sql.AppendLine("  , AZ0.DD_MASENCYO AS TBAZ000M_DD_MASENCYO");
+            sql.AppendLine("  , AZ0.KB_KYAMASYO AS TBAZ000M_KB_KYAMASYO");
+            sql.AppendLine("  , AZ0.KB_KYAMRIYU AS TBAZ000M_KB_KYAMRIYU");
+            sql.AppendLine("  , AZ0.KB_KYASOBET AS TBAZ000M_KB_KYASOBET");
+            sql.AppendLine("  , AZ0.MJ_KYAKMEMF AS TBAZ000M_MJ_KYAKMEMF");
+            sql.AppendLine("  , AZ0.MJ_KYAKMEM2 AS TBAZ000M_MJ_KYAKMEM2");
+            sql.AppendLine("  , AZ0.KB_KYAMLIST AS TBAZ000M_KB_KYAMLIST");
+            sql.AppendLine("  , AZ0.DT_JOHOSAKU AS TBAZ000M_DT_JOHOSAKU");
+            sql.AppendLine("  , AZ0.CD_JOHOSAKU AS TBAZ000M_CD_JOHOSAKU");
+            sql.AppendLine("  , AZ0.CD_KOSINKAI AS TBAZ000M_CD_KOSINKAI");
+            sql.AppendLine("  , AZ0.CD_KOSINSYA AS TBAZ000M_CD_KOSINSYA");
+            sql.AppendLine("  , AZ0.DT_KOSIN AS TBAZ000M_DT_KOSIN");
+            sql.AppendLine("    /* ---- TBAZ001M（顧客付加ＤＢ） ---- */");
+            sql.AppendLine("  , AZ1.CD_KAISYA AS TBAZ001M_CD_KAISYA");
+            sql.AppendLine("  , AZ1.CD_OKYAKU AS TBAZ001M_CD_OKYAKU");
+            sql.AppendLine("  , AZ1.KB_SEIBETU AS TBAZ001M_KB_SEIBETU");
+            sql.AppendLine("  , AZ1.NO_HOYUDAIS AS TBAZ001M_NO_HOYUDAIS");
+            sql.AppendLine("  , AZ1.CD_GYOUSYU AS TBAZ001M_CD_GYOUSYU");
+            sql.AppendLine("  , AZ1.CD_OGUTIGRP AS TBAZ001M_CD_OGUTIGRP");
+            sql.AppendLine("  , AZ1.CD_OGUTIKAI AS TBAZ001M_CD_OGUTIKAI");
+            sql.AppendLine("  , AZ1.CD_OGUTITEN AS TBAZ001M_CD_OGUTITEN");
+            sql.AppendLine("  , AZ1.NO_KEITAI AS TBAZ001M_NO_KEITAI");
+            sql.AppendLine("  , AZ1.NO_FAX AS TBAZ001M_NO_FAX");
+            sql.AppendLine("  , AZ1.MJ_EMAIL AS TBAZ001M_MJ_EMAIL");
+            sql.AppendLine("  , AZ1.DD_SEINEN AS TBAZ001M_DD_SEINEN");
+            sql.AppendLine("  , AZ1.DD_TANJYTUK AS TBAZ001M_DD_TANJYTUK");
+            sql.AppendLine("  , AZ1.CD_SYOKUGYO AS TBAZ001M_CD_SYOKUGYO");
+            sql.AppendLine("  , AZ1.KI_YOSINWAK AS TBAZ001M_KI_YOSINWAK");
+            sql.AppendLine("  , AZ1.KB_KOTEIKYA AS TBAZ001M_KB_KOTEIKYA");
+            sql.AppendLine("  , AZ1.DD_KYASAISI AS TBAZ001M_DD_KYASAISI");
+            sql.AppendLine("  , AZ1.NO_TEL2 AS TBAZ001M_NO_TEL2");
+            sql.AppendLine("  , AZ1.DT_KOSIN AS TBAZ001M_DT_KOSIN");
+            sql.AppendLine("  , AZ1.NO_GAZOO AS TBAZ001M_NO_GAZOO");
+            sql.AppendLine("  , AZ1.CD_KYASAISI AS TBAZ001M_CD_KYASAISI");
+            sql.AppendLine("  , AZ1.MJ_TAHEMAIL AS TBAZ001M_MJ_TAHEMAIL");
+            sql.AppendLine("  , AZ1.KB_RKYAKU AS TBAZ001M_KB_RKYAKU");
+            sql.AppendLine("  , AZ1.CD_RTEN AS TBAZ001M_CD_RTEN");
+            sql.AppendLine("  , AZ1.CD_RTENKYAK AS TBAZ001M_CD_RTENKYAK");
+            sql.AppendLine("  , AZ1.KB_KYJISHAN AS TBAZ001M_KB_KYJISHAN");
+            sql.AppendLine("    /* ---- TBAZ015M（顧客メモＤＢ） ---- */");
+            sql.AppendLine("  , AZ15.CD_KAISYA AS TBAZ015M_CD_KAISYA");
+            sql.AppendLine("  , AZ15.CD_OKYAKU AS TBAZ015M_CD_OKYAKU");
+            sql.AppendLine("  , AZ15.CD_SIRIAIKY AS TBAZ015M_CD_SIRIAIKY");
+            sql.AppendLine("  , AZ15.CD_KYAKANKE AS TBAZ015M_CD_KYAKANKE");
+            sql.AppendLine("  , AZ15.CD_SIRIAISY AS TBAZ015M_CD_SIRIAISY");
+            sql.AppendLine("  , AZ15.CD_SYAINKAN AS TBAZ015M_CD_SYAINKAN");
+            sql.AppendLine("  , AZ15.MJ_KYAMEMO1 AS TBAZ015M_MJ_KYAMEMO1");
+            sql.AppendLine("  , AZ15.MJ_KYAMEMO2 AS TBAZ015M_MJ_KYAMEMO2");
+            sql.AppendLine("  , AZ15.CD_SYUMI1 AS TBAZ015M_CD_SYUMI1");
+            sql.AppendLine("  , AZ15.CD_SYUMI2 AS TBAZ015M_CD_SYUMI2");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI1 AS TBAZ015M_KB_KYAYOBI1");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI2 AS TBAZ015M_KB_KYAYOBI2");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI3 AS TBAZ015M_KB_KYAYOBI3");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI4 AS TBAZ015M_KB_KYAYOBI4");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI5 AS TBAZ015M_KB_KYAYOBI5");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI6 AS TBAZ015M_KB_KYAYOBI6");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI7 AS TBAZ015M_KB_KYAYOBI7");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI8 AS TBAZ015M_KB_KYAYOBI8");
+            sql.AppendLine("  , AZ15.KB_KYAYOBI9 AS TBAZ015M_KB_KYAYOBI9");
+            sql.AppendLine("  , AZ15.KB_KYAYOB10 AS TBAZ015M_KB_KYAYOB10");
+            sql.AppendLine("  , AZ15.DD_JAFMANRY AS TBAZ015M_DD_JAFMANRY");
+            sql.AppendLine("  , AZ15.DD_MENKYOKO AS TBAZ015M_DD_MENKYOKO");
+            sql.AppendLine("  , AZ15.DD_KEKKON AS TBAZ015M_DD_KEKKON");
+            sql.AppendLine("  , AZ15.DD_KYAYOBI1 AS TBAZ015M_DD_KYAYOBI1");
+            sql.AppendLine("  , AZ15.DD_KYAYOBI2 AS TBAZ015M_DD_KYAYOBI2");
+            sql.AppendLine("  , AZ15.DD_KYAYOBI3 AS TBAZ015M_DD_KYAYOBI3");
+            sql.AppendLine("  , AZ15.DD_KYAYOBI4 AS TBAZ015M_DD_KYAYOBI4");
+            sql.AppendLine("  , AZ15.DD_KYAYOBI5 AS TBAZ015M_DD_KYAYOBI5");
+            sql.AppendLine("  , AZ15.KB_FREEST1 AS TBAZ015M_KB_FREEST1");
+            sql.AppendLine("  , AZ15.KB_FREEST2 AS TBAZ015M_KB_FREEST2");
+            sql.AppendLine("  , AZ15.KB_FREEST3 AS TBAZ015M_KB_FREEST3");
+            sql.AppendLine("  , AZ15.KB_FREEST4 AS TBAZ015M_KB_FREEST4");
+            sql.AppendLine("  , AZ15.KB_FREEST5 AS TBAZ015M_KB_FREEST5");
+            sql.AppendLine("  , AZ15.SU_SYKAISAK AS TBAZ015M_SU_SYKAISAK");
+            sql.AppendLine("  , AZ15.DT_KOSIN AS TBAZ015M_DT_KOSIN");
+            sql.AppendLine("FROM TBTEC05G TC05                                   /* 駆動表：車両管理ＤＢ */");
+            sql.AppendLine("/* ── ai系：顧客キー結合 ── */");
+            sql.AppendLine("LEFT JOIN TBAZ000M AZ0                               /* 顧客基本ＤＢ ※I/J判定 */");
+            sql.AppendLine("       ON AZ0.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ0.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("LEFT JOIN TBAZ001M AZ1                               /* 顧客付加ＤＢ */");
+            sql.AppendLine("       ON AZ1.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ1.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("LEFT JOIN TBAZ015M AZ15                              /* 顧客メモＤＢ */");
+            sql.AppendLine("       ON AZ15.CD_KAISYA  = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ15.CD_OKYAKU  = TC05.CD_OKYAKU");
+            sql.AppendLine("/* ── ai系：顧客＋車両キー結合 ── */");
+            sql.AppendLine("LEFT JOIN TBAZ017M AZ17               /* 車両基本ＤＢ */");
+            sql.AppendLine("       ON AZ17.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ17.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("      AND AZ17.CD_NORIKUSI = TC05.CD_NORIKUSI");
+            sql.AppendLine("      AND AZ17.KB_NOSYASYU = TC05.KB_NOSYASYU");
+            sql.AppendLine("      AND AZ17.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
+            sql.AppendLine("      AND AZ17.NO_NOSEIRI  = TC05.NO_NOSEIRI");
+            sql.AppendLine("LEFT JOIN TBAZ018M AZ18               /* 車両付加ＤＢ */");
+            sql.AppendLine("       ON AZ18.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ18.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("      AND AZ18.CD_NORIKUSI = TC05.CD_NORIKUSI");
+            sql.AppendLine("      AND AZ18.KB_NOSYASYU = TC05.KB_NOSYASYU");
+            sql.AppendLine("      AND AZ18.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
+            sql.AppendLine("      AND AZ18.NO_NOSEIRI  = TC05.NO_NOSEIRI");
+            sql.AppendLine("LEFT JOIN TBAZ020M AZ20               /* 車両メモＤＢ */");
+            sql.AppendLine("       ON AZ20.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND AZ20.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("      AND AZ20.CD_NORIKUSI = TC05.CD_NORIKUSI");
+            sql.AppendLine("      AND AZ20.KB_NOSYASYU = TC05.KB_NOSYASYU");
+            sql.AppendLine("      AND AZ20.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
+            sql.AppendLine("      AND AZ20.NO_NOSEIRI  = TC05.NO_NOSEIRI");
+            sql.AppendLine("/* ── J系：顧客キー結合 ── */");
+            sql.AppendLine("LEFT JOIN TBTEC04G TC04                              /* 顧客管理ＤＢ */");
+            sql.AppendLine("       ON TC04.CD_KAISYA  = TC05.CD_KAISYA");
+            sql.AppendLine("      AND TC04.CD_OKYAKU  = TC05.CD_OKYAKU");
+            sql.AppendLine("LEFT JOIN TBTEC08G TC08                              /* J顧客付加ＤＢ */");
+            sql.AppendLine("       ON TC08.CD_KAISYA  = TC05.CD_KAISYA");
+            sql.AppendLine("      AND TC08.CD_OKYAKU  = TC05.CD_OKYAKU");
+            sql.AppendLine("LEFT JOIN TBTEC13G TC13                              /* Ｊ顧客メモＤＢ */");
+            sql.AppendLine("       ON TC13.CD_KAISYA  = TC05.CD_KAISYA");
+            sql.AppendLine("      AND TC13.CD_OKYAKU  = TC05.CD_OKYAKU");
+            sql.AppendLine("/* ── J系：顧客＋車両キー結合 ── */");
+            sql.AppendLine("LEFT JOIN TBTEC12G TC12                              /* Ｊ車両メモＤＢ */");
+            sql.AppendLine("       ON TC12.CD_KAISYA   = TC05.CD_KAISYA");
+            sql.AppendLine("      AND TC12.CD_OKYAKU   = TC05.CD_OKYAKU");
+            sql.AppendLine("      AND TC12.CD_NORIKUSI = TC05.CD_NORIKUSI");
+            sql.AppendLine("      AND TC12.KB_NOSYASYU = TC05.KB_NOSYASYU");
+            sql.AppendLine("      AND TC12.CD_NOGYOTAI = TC05.CD_NOGYOTAI");
+            sql.AppendLine("      AND TC12.NO_NOSEIRI  = TC05.NO_NOSEIRI");
+            sql.AppendLine($"WHERE TC05.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine("  AND TC05.CD_NORIKUSI = ( SELECT CD_RIKUSI          /* 陸支コード取得を内包 */");
+            sql.AppendLine("                             FROM ( SELECT CD_RIKUSI");
+            sql.AppendLine("                                      FROM TBV0213M");
+            sql.AppendLine($"                                     WHERE CD_KAISYA  = '{esKai}'");
+            sql.AppendLine($"                                       AND KJ_RIKUSIM = '{esRik}'");
+            sql.AppendLine("                                     ORDER BY DD_SAISINUP )   /* 複数ヒット時：昇順先頭 */");
+            sql.AppendLine("                            WHERE ROWNUM = 1 )");
+            sql.AppendLine($"  AND TC05.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"  AND TC05.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"  AND TC05.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("ORDER BY TC05.DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(2)：顧客担当ＤＢ（TBAZ006M）取得SQLを生成する。<br/>
+        /// ai客のみ実行。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(2)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql02(
+            string cdKaisya,
+            string cdOkyaku,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_OKYAKU");
+            sql.AppendLine("  , KB_TANTOBUN");
+            sql.AppendLine("  , CD_STAFFTEN");
+            sql.AppendLine("  , CD_STAFF");
+            sql.AppendLine("  , CD_SVTENPO");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBAZ006M");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_OKYAKU = '{esOky}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(3)：重要メモＤＢ（TBTEC00G）取得SQLを生成する。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(3)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql03(
+            string cdKaisya,
+            string cdOkyaku,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_OKYAKU");
+            sql.AppendLine("  , CD_ZYUYOMEM");
+            sql.AppendLine("  , MJ_ZYUYOMEM");
+            sql.AppendLine("  , DD_JYMTKYMD");
+            sql.AppendLine("  , TM_SAKUSEI");
+            sql.AppendLine("  , CD_WRITESTF");
+            sql.AppendLine("  , CD_KYUOKYAK");
+            sql.AppendLine("  , MJ_NAYOMASY");
+            sql.AppendLine("  , DT_SAKUSEI");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , CD_SKSISYA");
+            sql.AppendLine("  , CD_KSNSYA");
+            sql.AppendLine("  , CD_SKSIAPP");
+            sql.AppendLine("  , CD_KSNAPP");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBTEC00G");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_OKYAKU = '{esOky}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(4)：登録ＮＯのみ客重要メモＤＢ（TBTLC41G）取得SQLを生成する。<br/>
+        /// PKにCD_OKYAKUを含まないため車両キーのみで抽出（リクエスト単位1回）。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(4)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql04(
+            string cdKaisya,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esRik = EscapeSqlLiteral(cdNorikusi);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_NORIKUSI");
+            sql.AppendLine("  , KB_NOSYASYU");
+            sql.AppendLine("  , CD_NOGYOTAI");
+            sql.AppendLine("  , NO_NOSEIRI");
+            sql.AppendLine("  , CD_ZYUYOMEM");
+            sql.AppendLine("  , MJ_ZYUYOMEM");
+            sql.AppendLine("  , DD_JYMTKYMD");
+            sql.AppendLine("  , TM_SAKUSEI");
+            sql.AppendLine("  , CD_WRITESTF");
+            sql.AppendLine("  , DT_SAKUSEI");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , CD_SKSISYA");
+            sql.AppendLine("  , CD_KSNSYA");
+            sql.AppendLine("  , CD_SKSIAPP");
+            sql.AppendLine("  , CD_KSNAPP");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBTLC41G");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"   AND KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"   AND CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"   AND NO_NOSEIRI = '{esSei}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(5)：リコールメインＤＢ（TBFJ001G）取得SQLを生成する。<br/>
+        /// フレームはTBAZ017M/TBTEC05GからSQL内で解決（SUBSTR編集は既存実装準拠）。<br/>
+        /// 抹消車両のリコールは取得対象外（サブクエリ側で除外）。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(5)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql05(
+            string cdKaisya,
+            string cdOkyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esRik = EscapeSqlLiteral(cdNorikusi);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , NO_SEIRI");
+            sql.AppendLine("  , MJ_FRAMEKAT");
+            sql.AppendLine("  , NO_FRAME");
+            sql.AppendLine("  , NO_KANRI");
+            sql.AppendLine("  , CD_FLWTENP");
+            sql.AppendLine("  , CD_EIGYUSTA");
+            sql.AppendLine("  , CD_VICSEIST");
+            sql.AppendLine("  , KB_HOJYOUMU");
+            sql.AppendLine("  , DD_TOURSINS");
+            sql.AppendLine("  , KB_SINCYU");
+            sql.AppendLine("  , CD_YOUTO");
+            sql.AppendLine("  , KJ_ATUHANME");
+            sql.AppendLine("  , KB_KOSIN");
+            sql.AppendLine("  , KB_MASSYO");
+            sql.AppendLine("  , KB_JISSI");
+            sql.AppendLine("  , CD_JISIHANT");
+            sql.AppendLine("  , CD_JISITENP");
+            sql.AppendLine("  , DD_JISIDATE");
+            sql.AppendLine("  , NO_RENRAKU");
+            sql.AppendLine("  , MJ_JISIHANT");
+            sql.AppendLine("  , KB_DMHENKYA");
+            sql.AppendLine("  , CD_SVTENPO");
+            sql.AppendLine("  , CD_STAFFTEN");
+            sql.AppendLine("  , CD_VICSSARV");
+            sql.AppendLine("  , CD_VICSSTAF");
+            sql.AppendLine("  , MJ_FUKENKET");
+            sql.AppendLine("  , MJ_SIKUGKET");
+            sql.AppendLine("  , MJ_TYUSONKT");
+            sql.AppendLine("  , MJ_TYUSAZKT");
+            sql.AppendLine("  , MJ_KOAZAKET");
+            sql.AppendLine("  , MJ_TEIMBNKT");
+            sql.AppendLine("  , NO_VICSJYU");
+            sql.AppendLine("  , NO_VICSTOU");
+            sql.AppendLine("  , CD_VICSJYU");
+            sql.AppendLine("  , KJ_VICSNA1");
+            sql.AppendLine("  , KJ_VICSNA2");
+            sql.AppendLine("  , KJ_VICSJYU1");
+            sql.AppendLine("  , KJ_VICSJYU2");
+            sql.AppendLine("  , CD_SYADBJYS");
+            sql.AppendLine("  , NO_SYADBPST");
+            sql.AppendLine("  , NO_SYADBTEL");
+            sql.AppendLine("  , KJ_SYADBJY1");
+            sql.AppendLine("  , KJ_SYADBJY2");
+            sql.AppendLine("  , KJ_SYADBJY3");
+            sql.AppendLine("  , KJ_SYADBOK1");
+            sql.AppendLine("  , KJ_SYADBOK2");
+            sql.AppendLine("  , DD_SYAKOSIN");
+            sql.AppendLine("  , KB_HONKJYOT");
+            sql.AppendLine("  , CD_SIHONJYU");
+            sql.AppendLine("  , NO_SIHONPST");
+            sql.AppendLine("  , NU_SIHONHUK");
+            sql.AppendLine("  , NU_SIHONSKG");
+            sql.AppendLine("  , NU_SIHONTYS");
+            sql.AppendLine("  , NU_SIHONAZA");
+            sql.AppendLine("  , NU_SIHONKOA");
+            sql.AppendLine("  , NU_SIHONTYM");
+            sql.AppendLine("  , KJ_SIHONJY1");
+            sql.AppendLine("  , KJ_SIHONJY2");
+            sql.AppendLine("  , KJ_TANSTAFF");
+            sql.AppendLine("  , KB_SAISIN");
+            sql.AppendLine("  , MJ_TORONOHF");
+            sql.AppendLine("  , MJ_MASSYKBF");
+            sql.AppendLine("  , MJ_SYADBJYF");
+            sql.AppendLine("  , MJ_SYADBOKF");
+            sql.AppendLine("  , MJ_SYADBTEF");
+            sql.AppendLine("  , MJ_RISMJSYF");
+            sql.AppendLine("  , MJ_RISMSIMF");
+            sql.AppendLine("  , MJ_HONKJYF");
+            sql.AppendLine("  , MJ_OKAYKOFL");
+            sql.AppendLine("  , MJ_TTPJIPRF");
+            sql.AppendLine("  , KB_DMPRINT");
+            sql.AppendLine("  , KB_DMSOUFU");
+            sql.AppendLine("  , CD_DMSOUTEN");
+            sql.AppendLine("  , KB_LPRYOUHI");
+            sql.AppendLine("  , SU_TOTALANK");
+            sql.AppendLine("  , NO_SSEIRI1");
+            sql.AppendLine("  , KB_SJISSI1");
+            sql.AppendLine("  , NO_SSEIRI2");
+            sql.AppendLine("  , KB_SJISSI2");
+            sql.AppendLine("  , NO_SSEIRI3");
+            sql.AppendLine("  , KB_SJISSI3");
+            sql.AppendLine("  , NO_SSEIRI4");
+            sql.AppendLine("  , KB_SJISSI4");
+            sql.AppendLine("  , NO_SSEIRI5");
+            sql.AppendLine("  , KB_SJISSI5");
+            sql.AppendLine("  , NO_SSEIRI6");
+            sql.AppendLine("  , KB_SJISSI6");
+            sql.AppendLine("  , NO_SSEIRI7");
+            sql.AppendLine("  , KB_SJISSI7");
+            sql.AppendLine("  , NO_SSEIRI8");
+            sql.AppendLine("  , KB_SJISSI8");
+            sql.AppendLine("  , NO_SSEIRI9");
+            sql.AppendLine("  , KB_SJISSI9");
+            sql.AppendLine("  , NO_SSEIRI10");
+            sql.AppendLine("  , KB_SJISSI10");
+            sql.AppendLine("  , DD_SYSKOSIN");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBFJ001G");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine("   AND (MJ_FRAMEKAT, NO_FRAME) IN");
+            sql.AppendLine("                 ( SELECT SUBSTR(AZ17.MJ_FRAMEKAT, 1, 6), SUBSTR(AZ17.NO_FRAME, 3)");
+            sql.AppendLine("                     FROM TBAZ017M AZ17");
+            sql.AppendLine($"                    WHERE AZ17.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                      AND AZ17.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                      AND AZ17.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                      AND AZ17.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                      AND AZ17.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                      AND AZ17.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("                    UNION");
+            sql.AppendLine("                   SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
+            sql.AppendLine("                     FROM TBTEC05G TC05");
+            sql.AppendLine($"                    WHERE TC05.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                      AND TC05.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                      AND TC05.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                      AND TC05.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                      AND TC05.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                      AND TC05.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine(" ORDER BY DD_SYSKOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(6)：リコール展開名称ＤＢ（TBFY205M）取得SQLを生成する。<br/>
+        /// TBFJ001G経由で整理NO・フレームを解決（NO_SEIRIまで含めて結合）。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(6)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql06(
+            string cdKaisya,
+            string cdOkyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esRik = EscapeSqlLiteral(cdNorikusi);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , NO_SEIRI");
+            sql.AppendLine("  , KB_SIHARAI");
+            sql.AppendLine("  , MJ_FRAMEKAT");
+            sql.AppendLine("  , KJ_RECALLME");
+            sql.AppendLine("  , DD_TEKKIKST");
+            sql.AppendLine("  , DD_TEKKIKED");
+            sql.AppendLine("  , NU_HOSJIKIN");
+            sql.AppendLine("  , SU_TUKIKR1");
+            sql.AppendLine("  , SU_TUKIMD1");
+            sql.AppendLine("  , NU_SOKOKKR1");
+            sql.AppendLine("  , NU_SOKOKMD1");
+            sql.AppendLine("  , DD_TEKKIKS2");
+            sql.AppendLine("  , DD_TEKKIKE2");
+            sql.AppendLine("  , NU_HOSJIKIG");
+            sql.AppendLine("  , SU_TUKIKR2");
+            sql.AppendLine("  , SU_TUKIMD2");
+            sql.AppendLine("  , NU_SOKOKKR2");
+            sql.AppendLine("  , NU_SOKOKMD2");
+            sql.AppendLine("  , DD_TEKKIKS3");
+            sql.AppendLine("  , DD_TEKKIKE3");
+            sql.AppendLine("  , KI_GIJYUTU3");
+            sql.AppendLine("  , SU_TUKIKR3");
+            sql.AppendLine("  , SU_TUKIMD3");
+            sql.AppendLine("  , NU_SOKOKKR3");
+            sql.AppendLine("  , NU_SOKOKMD3");
+            sql.AppendLine("  , KB_KOUKAI");
+            sql.AppendLine("  , KJ_GENSYO");
+            sql.AppendLine("  , TM_MINSAGYO");
+            sql.AppendLine("  , TM_MAXSAGYO");
+            sql.AppendLine("  , NO_KARISEI");
+            sql.AppendLine("  , KJ_SAGYNAI1");
+            sql.AppendLine("  , KJ_SAGYNAI2");
+            sql.AppendLine("  , KJ_SAGYNAI3");
+            sql.AppendLine("  , DD_WARNINGS");
+            sql.AppendLine("  , DD_PRINTSTR");
+            sql.AppendLine("  , DD_SAISINUP");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBFY205M");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine("   AND (NO_SEIRI, MJ_FRAMEKAT) IN");
+            sql.AppendLine("    ( SELECT FJ1.NO_SEIRI, FJ1.MJ_FRAMEKAT");
+            sql.AppendLine("        FROM TBFJ001G FJ1");
+            sql.AppendLine($"       WHERE FJ1.CD_KAISYA = '{esKai}'");
+            sql.AppendLine("         AND (FJ1.MJ_FRAMEKAT, FJ1.NO_FRAME) IN");
+            sql.AppendLine("                   ( SELECT SUBSTR(AZ17.MJ_FRAMEKAT, 1, 6), SUBSTR(AZ17.NO_FRAME, 3)");
+            sql.AppendLine("                       FROM TBAZ017M AZ17");
+            sql.AppendLine($"                      WHERE AZ17.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                        AND AZ17.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                        AND AZ17.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                        AND AZ17.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                        AND AZ17.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                        AND AZ17.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("                      UNION");
+            sql.AppendLine("                     SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
+            sql.AppendLine("                       FROM TBTEC05G TC05");
+            sql.AppendLine($"                      WHERE TC05.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                        AND TC05.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                        AND TC05.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                        AND TC05.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                        AND TC05.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                        AND TC05.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("    )");
+            sql.AppendLine(" ORDER BY DD_SAISINUP");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(7)：リコール管理ＤＢ（TBFJ002G）取得SQLを生成する。<br/>
+        /// 腹持ち更新2回目（通知後）。TBFJ001G経由で整理NOを解決。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(7)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql07(
+            string cdKaisya,
+            string cdOkyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esRik = EscapeSqlLiteral(cdNorikusi);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , NO_SEIRI");
+            sql.AppendLine("  , NO_TOGOSEI");
+            sql.AppendLine("  , KJ_RECALLME");
+            sql.AppendLine("  , DD_RECALLST");
+            sql.AppendLine("  , KB_SASIDASI");
+            sql.AppendLine("  , KB_FLWTENP");
+            sql.AppendLine("  , NO_HONBUPST");
+            sql.AppendLine("  , KJ_HONBUJYU");
+            sql.AppendLine("  , KJ_KAISYA");
+            sql.AppendLine("  , NO_HONBUTEL");
+            sql.AppendLine("  , NO_KARISEI");
+            sql.AppendLine("  , DD_RECALLDT");
+            sql.AppendLine("  , KB_SISAUMU");
+            sql.AppendLine("  , MJ_YUSENJYU");
+            sql.AppendLine("  , KB_KOUKAI");
+            sql.AppendLine("  , KB_MSGSYUTU");
+            sql.AppendLine("  , KB_LISTOUT");
+            sql.AppendLine("  , KB_REKUSASU");
+            sql.AppendLine("  , DD_WARNINGS");
+            sql.AppendLine("  , DD_MLSOYUKO");
+            sql.AppendLine("  , DD_SYSKOSIN");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBFJ002G");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine("   AND NO_SEIRI IN");
+            sql.AppendLine("    ( SELECT FJ1.NO_SEIRI");
+            sql.AppendLine("        FROM TBFJ001G FJ1");
+            sql.AppendLine($"       WHERE FJ1.CD_KAISYA = '{esKai}'");
+            sql.AppendLine("         AND (FJ1.MJ_FRAMEKAT, FJ1.NO_FRAME) IN");
+            sql.AppendLine("                   ( SELECT SUBSTR(AZ17.MJ_FRAMEKAT, 1, 6), SUBSTR(AZ17.NO_FRAME, 3)");
+            sql.AppendLine("                       FROM TBAZ017M AZ17");
+            sql.AppendLine($"                      WHERE AZ17.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                        AND AZ17.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                        AND AZ17.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                        AND AZ17.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                        AND AZ17.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                        AND AZ17.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("                      UNION");
+            sql.AppendLine("                     SELECT SUBSTR(TC05.MJ_FRAMEKAT, 1, 6), SUBSTR(TC05.NO_FRAME, 3)");
+            sql.AppendLine("                       FROM TBTEC05G TC05");
+            sql.AppendLine($"                      WHERE TC05.CD_KAISYA   = '{esKai}'");
+            sql.AppendLine($"                        AND TC05.CD_OKYAKU   = '{esOky}'");
+            sql.AppendLine($"                        AND TC05.CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"                        AND TC05.KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"                        AND TC05.CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"                        AND TC05.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("    )");
+            sql.AppendLine(" ORDER BY DD_SYSKOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(8)：家族ＤＢ（TBAZ016M）取得SQLを生成する。<br/>
+        /// 腹持ち更新2回目（通知後）。ai客のみ実行。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(8)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql08(
+            string cdKaisya,
+            string cdOkyaku,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_OKYAKU");
+            sql.AppendLine("  , NO_TABLE");
+            sql.AppendLine("  , KJ_SEIMEI");
+            sql.AppendLine("  , DD_SEINEN");
+            sql.AppendLine("  , CD_ZOKUGARA");
+            sql.AppendLine("  , KB_MENKYOUM");
+            sql.AppendLine("  , KB_SYOKUUMU");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBAZ016M");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_OKYAKU = '{esOky}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(9)：ＣＰＯ情報ＤＢ（TBAZ086M）取得SQLを生成する。<br/>
+        /// 腹持ち更新2回目（通知後）。ai客のみ実行。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(9)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql09(
+            string cdKaisya,
+            string cdOkyaku,
+            string cdNorikusi,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esRik = EscapeSqlLiteral(cdNorikusi);
+            string esSya = EscapeSqlLiteral(noSyasyuKb);
+            string esGyo = EscapeSqlLiteral(noGyotaiCd);
+            string esSei = EscapeSqlLiteral(noSeiriNo);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_OKYAKU");
+            sql.AppendLine("  , CD_NORIKUSI");
+            sql.AppendLine("  , KB_NOSYASYU");
+            sql.AppendLine("  , CD_NOGYOTAI");
+            sql.AppendLine("  , NO_NOSEIRI");
+            sql.AppendLine("  , NO_CYUMON");
+            sql.AppendLine("  , DD_CPOKISAN");
+            sql.AppendLine("  , CD_URITENPO");
+            sql.AppendLine("  , CD_21SYAMEI");
+            sql.AppendLine("  , MJ_FRAMEKAT");
+            sql.AppendLine("  , NO_FRAME");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , DD_CPOMPCYU");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBAZ086M");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_OKYAKU = '{esOky}'");
+            sql.AppendLine($"   AND CD_NORIKUSI = '{esRik}'");
+            sql.AppendLine($"   AND KB_NOSYASYU = '{esSya}'");
+            sql.AppendLine($"   AND CD_NOGYOTAI = '{esGyo}'");
+            sql.AppendLine($"   AND NO_NOSEIRI = '{esSei}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(10)：Ｊ家族ＤＢ（TBTEC10G）取得SQLを生成する。<br/>
+        /// 腹持ち更新2回目（通知後）。<br/>
+        /// TM_TORIKOMIはMERGE生成(CreateSql)時にmjDtTargetから付与するため取得しない。
+        /// </summary>
+        /// <returns>SQL(10)テキスト</returns>
+        public string CreateSqlForRaitenTutiSql10(
+            string cdKaisya,
+            string cdOkyaku,
+            string hanbaitenCd)
+        {
+            string esKai = EscapeSqlLiteral(cdKaisya);
+            string esOky = EscapeSqlLiteral(cdOkyaku);
+            string esHan = EscapeSqlLiteral(hanbaitenCd);
+
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine($"    '{esHan}' AS CD_HANBAITEN");
+            sql.AppendLine("  , CD_KAISYA");
+            sql.AppendLine("  , CD_OKYAKU");
+            sql.AppendLine("  , NO_TABLE");
+            sql.AppendLine("  , KJ_SEIMEI");
+            sql.AppendLine("  , DD_SEINEN");
+            sql.AppendLine("  , CD_ZOKUGARA");
+            sql.AppendLine("  , KB_MENKYOUM");
+            sql.AppendLine("  , KB_SYOKUUMU");
+            sql.AppendLine("  , CD_KYUOKYAK");
+            sql.AppendLine("  , MJ_NAYOMASY");
+            sql.AppendLine("  , DT_SAKUSEI");
+            sql.AppendLine("  , DT_KOSIN");
+            sql.AppendLine("  , CD_SKSISYA");
+            sql.AppendLine("  , CD_KSNSYA");
+            sql.AppendLine("  , CD_SKSIAPP");
+            sql.AppendLine("  , CD_KSNAPP");
+            sql.AppendLine("  , SYSDATE AS TM_JIKKOU");
+            sql.AppendLine("  FROM TBTEC10G");
+            sql.AppendLine($" WHERE CD_KAISYA = '{esKai}'");
+            sql.AppendLine($"   AND CD_OKYAKU = '{esOky}'");
+            sql.AppendLine(" ORDER BY DT_KOSIN");
+
+            return sql.ToString();
+        }
+
+        #endregion
+
     }
 }

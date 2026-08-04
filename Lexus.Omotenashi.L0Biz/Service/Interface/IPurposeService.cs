@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Collections.Generic;
 
@@ -231,5 +232,31 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
             string noSyasyuKb,
             string noGyotaiCd,
             string noSeiriNo);
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新（1回目：通知前）。<br />
+        /// SQL(1)で1:1系11テーブルを統合取得（陸支コード変換・顧客一覧取得・I/J判定・抹消除外を内包）し、<br />
+        /// 続けてSQL(2)～(6)を実行して腹持ちテーブルへMERGEする。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="kjRikusim">登録NO陸支名称（生値）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分（半角SP右埋め3桁）</param>
+        /// <param name="noGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
+        /// <param name="noSeiriNo">登録NO整理番号（0埋め4桁）</param>
+        /// <returns>腹持ち更新コンテキスト（対象なし・失敗時はnull）</returns>
+        RaitenTutiHaramochiContext Ai21ImportDBUpdateForRaitenTutiPre(
+            string kaisyaCd,
+            string kjRikusim,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo);
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新（2回目：通知後）。<br />
+        /// 1回目のコンテキストをもとに残りテーブルSQL(7)～(10)を実行して腹持ちテーブルへMERGEする。
+        /// </summary>
+        /// <param name="ctx">1回目更新で取得したコンテキスト（nullの場合は何もせずtrue）</param>
+        /// <returns>true：更新成功（または対象なしスキップ）／false：更新失敗</returns>
+        bool Ai21ImportDBUpdateForRaitenTutiPost(RaitenTutiHaramochiContext ctx);
     }
 }

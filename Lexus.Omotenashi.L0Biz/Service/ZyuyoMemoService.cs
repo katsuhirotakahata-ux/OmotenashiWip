@@ -79,8 +79,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <param name="skipHaramochiUpdate">
+        /// true指定時は本メソッド内での腹持ち更新(ふりわけくんAPI)を行わず、
+        /// 重要メモ情報もふりわけくんAPI照会ではなくローカルの腹持ちテーブルから直接取得する。          <br />
+        /// 呼び出し元で既に腹持ち更新済みであることが前提（例：IC9L20101 ナンバー受信IF）。既定値はfalseで、従来動作から変更なし。
+        /// </param>
         /// <returns>顧客車両情報</returns>
-        public List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr)
+        public List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr, bool skipHaramochiUpdate = false)
         {
             var watch = Stopwatch.StartNew();
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
@@ -90,18 +95,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return ZyuyoMemoList;
             }
 
-            // 腹持ち更新処理
-            RunFuriwakePeriodic("TBTEC00G", cdKaisya, customerCar);
-            RunFuriwakePeriodic("TBTLC41G", cdKaisya, customerCar);
+            if (!skipHaramochiUpdate)
+            {
+                // 腹持ち更新処理
+                RunFuriwakePeriodic("TBTEC00G", cdKaisya, customerCar);
+                RunFuriwakePeriodic("TBTLC41G", cdKaisya, customerCar);
+            }
 
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr)){
-                ZyuyoMemoList = GetZyuyoMemoListById(cdKaisya, customerCar.CdDcstmr);
+                ZyuyoMemoList = skipHaramochiUpdate
+                    ? GetZyuyoMemoListByIdLocal(cdKaisya, customerCar.CdDcstmr)
+                    : GetZyuyoMemoListById(cdKaisya, customerCar.CdDcstmr);
             }
             else
             {
                 if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri!=null)
                 {
-                    ZyuyoMemoList = GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                    ZyuyoMemoList = skipHaramochiUpdate
+                        ? GetZyuyoMemoListByNoLocal(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri)
+                        : GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
                 }
             }
             return ZyuyoMemoList;
@@ -166,6 +178,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
             List<ZyuyoMemoDTO> dtoList = (List<ZyuyoMemoDTO>)Task.Run(() => GetFuriwakeData(this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri), LogFlgs.No)).Result;
+            List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
+            if (dtoList != null && dtoList.Count > 0)
+            {
+                foreach (ZyuyoMemoDTO dto in dtoList)
+                {
+                    ZyuyoMemoList.Add(new ZyuyoMemoModel(dto));
+                }
+            }
+            return ZyuyoMemoList;
+        }
+
+        /// <summary>
+        /// 基幹顧客IDで重要メモ情報をローカルの腹持ちテーブルから直接取得する（ふりわけくんAPIを呼ばない）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoListByIdLocal(string cdKaisya, string cdDcstmr)
+        {
+            List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListLocal(cdKaisya, cdDcstmr);
+            List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
+            if (dtoList != null && dtoList.Count > 0)
+            {
+                foreach (ZyuyoMemoDTO dto in dtoList)
+                {
+                    ZyuyoMemoList.Add(new ZyuyoMemoModel(dto));
+                }
+            }
+            return ZyuyoMemoList;
+        }
+
+        /// <summary>
+        /// 登録コードで重要メモ情報をローカルの腹持ちテーブルから直接取得する（ふりわけくんAPIを呼ばない）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>顧客車両情報</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoListByNoLocal(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        {
+            List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNoLocal(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri);
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
             if (dtoList != null && dtoList.Count > 0)
             {

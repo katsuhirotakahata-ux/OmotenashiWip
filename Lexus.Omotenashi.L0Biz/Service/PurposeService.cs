@@ -5638,5 +5638,413 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return s;
         }
+
+        #region 来店通知用 腹持ち更新（IC9L20101 SQL(1)～(10)）
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新（1回目：通知前）。<br/>
+        /// SQL(1)で1:1系11テーブルを統合取得（陸支コード変換・顧客一覧取得・I/J判定・抹消除外を内包）し、<br/>
+        /// 続けてSQL(2)～(6)（1:n系）を実行して腹持ちテーブルへMERGEする。<br/>
+        /// 取得した顧客リスト・陸支コード・レプリカDB更新日時はコンテキストとして返し、2回目更新で使用する。<br/>
+        /// 例外発生時はログ出力のみ行いnullを返す（来店通知の機能継続を優先）。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="kjRikusim">登録NO陸支名称（生値）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分（半角SP右埋め3桁）</param>
+        /// <param name="noGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
+        /// <param name="noSeiriNo">登録NO整理番号（0埋め4桁）</param>
+        /// <returns>腹持ち更新コンテキスト（対象なし・失敗時はnull）</returns>
+        public RaitenTutiHaramochiContext Ai21ImportDBUpdateForRaitenTutiPre(
+            string kaisyaCd,
+            string kjRikusim,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo)
+        {
+            try
+            {
+                // ログイン中の販売店コードが取得できない場合はエラー
+                if (string.IsNullOrEmpty(this.DbContext.HanbaitenCd) || this.DbContext.HanbaitenCd == "*****")
+                {
+                    throw new Exception("対象販売店コード取得エラー");
+                }
+                string hanbaitenCd = this.DbContext.HanbaitenCd;
+
+                // ai21レプリカDB更新日時取得
+                // 取得失敗時は例外とせずエラーログのみ出力し、既定値(1900/01/01)で後続処理を継続する
+                string mjDtTarget = null;
+                try
+                {
+                    string getMjDtTargetSql = this.DbContext.PurposeRepository.CreateSqlForGetMjDtTarget();
+                    var arrMjDtTarget = JArray.Parse((string)Task.Run(() => GetFuriwakeData(getMjDtTargetSql, RetDataTypes.String)).Result);
+                    if (arrMjDtTarget.Count > 0)
+                    {
+                        mjDtTarget = arrMjDtTarget[0]["mj_dttarget"]?.ToString()
+                            ?? arrMjDtTarget[0]["MJ_DTTARGET"]?.ToString();
+                    }
+                }
+                catch (Exception mjEx)
+                {
+                    Log.Error("来店通知腹持ち更新(1回目)：ai21レプリカDB更新日時取得でエラーが発生");
+                    Log.Error(mjEx.Message);
+                    Log.Error(mjEx.StackTrace);
+                }
+                if (string.IsNullOrWhiteSpace(mjDtTarget))
+                {
+                    Log.Error("来店通知腹持ち更新(1回目)：ai21レプリカDB更新日時が取得できないため既定値(1900/01/01)で処理を継続");
+                    mjDtTarget = "1900/01/01";
+                }
+
+                // SQL(1)：1:1系統合取得（陸支コード変換・顧客一覧・I/J判定を内包）
+                string sql01 = this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql01(
+                    kaisyaCd, kjRikusim, noSyasyuKb, noGyotaiCd, noSeiriNo, hanbaitenCd);
+                string resData01 = (string)Task.Run(() => GetFuriwakeData(sql01, RetDataTypes.String)).Result;
+                if (string.IsNullOrWhiteSpace(resData01) || resData01 == "[ ]")
+                {
+                    Log.Info("来店通知腹持ち更新(1回目)：SQL(1)該当なし（陸支変換不可・顧客なし・抹消済）のためスキップ");
+                    return null;
+                }
+                JArray rows = JArray.Parse(resData01);
+                if (rows.Count == 0)
+                {
+                    Log.Info("来店通知腹持ち更新(1回目)：SQL(1)該当なしのためスキップ");
+                    return null;
+                }
+
+                var ctx = new RaitenTutiHaramochiContext
+                {
+                    KaisyaCd = kaisyaCd,
+                    NoSyasyuKb = noSyasyuKb,
+                    NoGyotaiCd = noGyotaiCd,
+                    NoSeiriNo = noSeiriNo,
+                    MjDtTarget = mjDtTarget
+                };
+
+                // SQL(1)の分配対象（J客判定行はai系テーブルをスキップ＝客区分別更新マトリクス準拠）
+                string[] jSideTables = { "TBTEC05G", "TBTEC04G", "TBTEC08G", "TBTEC13G", "TBTEC12G" };
+                string[] aiSideTables = { "TBAZ000M", "TBAZ001M", "TBAZ015M", "TBAZ017M", "TBAZ018M", "TBAZ020M" };
+
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (JToken rowToken in rows)
+                {
+                    JObject row = rowToken as JObject;
+                    if (row == null)
+                    {
+                        continue;
+                    }
+
+                    string kbnKyaku = GetRaitenTutiJsonValue(row, "KBN_KYAKU");
+                    string cdOkyaku = GetRaitenTutiJsonValue(row, "KEY_CD_OKYAKU");
+                    string cdNorikusi = GetRaitenTutiJsonValue(row, "KEY_CD_NORIKUSI");
+                    if (string.IsNullOrWhiteSpace(kbnKyaku) || string.IsNullOrWhiteSpace(cdOkyaku))
+                    {
+                        continue;
+                    }
+
+                    // 陸支コード（SQL(1)で解決済み）をコンテキストへ保持
+                    if (string.IsNullOrEmpty(ctx.CdNorikusi))
+                    {
+                        ctx.CdNorikusi = cdNorikusi;
+                    }
+
+                    // 顧客リスト（重複除去）
+                    if (seen.Add(cdOkyaku.Trim() + "|" + kbnKyaku.Trim()))
+                    {
+                        ctx.OkyakuList.Add(new RaitenTutiOkyakuInfo
+                        {
+                            CdOkyaku = cdOkyaku.Trim(),
+                            KbnKyaku = kbnKyaku.Trim()
+                        });
+                    }
+
+                    // 1:1系テーブルへのMERGE分配
+                    foreach (string tableId in jSideTables)
+                    {
+                        MergeRaitenTutiPrefixRow(row, tableId, hanbaitenCd, mjDtTarget);
+                    }
+                    if ("I".Equals(kbnKyaku.Trim(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        foreach (string tableId in aiSideTables)
+                        {
+                            MergeRaitenTutiPrefixRow(row, tableId, hanbaitenCd, mjDtTarget);
+                        }
+                    }
+                }
+
+                if (ctx.OkyakuList.Count == 0)
+                {
+                    Log.Info("来店通知腹持ち更新(1回目)：対象顧客なしのためスキップ");
+                    return null;
+                }
+
+                // SQL(4)：登録ＮＯのみ客重要メモ（車両キーのみのためリクエスト単位1回）
+                RunRaitenTutiTableSql("TBTLC41G",
+                    this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql04(
+                        kaisyaCd, ctx.CdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo, hanbaitenCd),
+                    mjDtTarget);
+
+                // SQL(2)(3)(5)(6)：顧客×客区分ごと
+                foreach (RaitenTutiOkyakuInfo okyaku in ctx.OkyakuList)
+                {
+                    bool isAiKyaku = "I".Equals(okyaku.KbnKyaku, StringComparison.OrdinalIgnoreCase);
+
+                    // SQL(2)：顧客担当ＤＢ（ai客のみ）
+                    if (isAiKyaku)
+                    {
+                        RunRaitenTutiTableSql("TBAZ006M",
+                            this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql02(
+                                kaisyaCd, okyaku.CdOkyaku, hanbaitenCd),
+                            mjDtTarget);
+                    }
+
+                    // SQL(3)：重要メモＤＢ
+                    RunRaitenTutiTableSql("TBTEC00G",
+                        this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql03(
+                            kaisyaCd, okyaku.CdOkyaku, hanbaitenCd),
+                        mjDtTarget);
+
+                    // SQL(5)：リコールメインＤＢ
+                    RunRaitenTutiTableSql("TBFJ001G",
+                        this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql05(
+                            kaisyaCd, okyaku.CdOkyaku, ctx.CdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo, hanbaitenCd),
+                        mjDtTarget);
+
+                    // SQL(6)：リコール展開名称ＤＢ
+                    RunRaitenTutiTableSql("TBFY205M",
+                        this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql06(
+                            kaisyaCd, okyaku.CdOkyaku, ctx.CdNorikusi, noSyasyuKb, noGyotaiCd, noSeiriNo, hanbaitenCd),
+                        mjDtTarget);
+                }
+
+                Log.Info(string.Format("来店通知腹持ち更新(1回目)完了 対象顧客={0}", ctx.OkyakuList.Count));
+                return ctx;
+            }
+            catch (Exception ex)
+            {
+                // 腹持ち更新失敗はログ出力のみ（古い腹持ちのまま後続処理を継続させる）
+                Log.Error("来店通知腹持ち更新(1回目)失敗");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新（2回目：通知後）。<br/>
+        /// 1回目のコンテキストをもとに、残りテーブルSQL(7)～(10)を実行して腹持ちテーブルへMERGEする。<br/>
+        /// 例外発生時はログ出力のみ行いfalseを返す。
+        /// </summary>
+        /// <param name="ctx">1回目更新で取得したコンテキスト（nullの場合は何もせずtrue）</param>
+        /// <returns>true：更新成功（または対象なしスキップ）／false：更新失敗</returns>
+        public bool Ai21ImportDBUpdateForRaitenTutiPost(RaitenTutiHaramochiContext ctx)
+        {
+            if (ctx == null || ctx.OkyakuList == null || ctx.OkyakuList.Count == 0)
+            {
+                return true;
+            }
+
+            try
+            {
+                // ログイン中の販売店コードが取得できない場合はエラー
+                if (string.IsNullOrEmpty(this.DbContext.HanbaitenCd) || this.DbContext.HanbaitenCd == "*****")
+                {
+                    throw new Exception("対象販売店コード取得エラー");
+                }
+                string hanbaitenCd = this.DbContext.HanbaitenCd;
+
+                // SQL(7)～(10)：顧客×客区分ごと
+                foreach (RaitenTutiOkyakuInfo okyaku in ctx.OkyakuList)
+                {
+                    bool isAiKyaku = "I".Equals(okyaku.KbnKyaku, StringComparison.OrdinalIgnoreCase);
+
+                    // SQL(7)：リコール管理ＤＢ
+                    RunRaitenTutiTableSql("TBFJ002G",
+                        this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql07(
+                            ctx.KaisyaCd, okyaku.CdOkyaku, ctx.CdNorikusi, ctx.NoSyasyuKb, ctx.NoGyotaiCd, ctx.NoSeiriNo, hanbaitenCd),
+                        ctx.MjDtTarget);
+
+                    if (isAiKyaku)
+                    {
+                        // SQL(8)：家族ＤＢ（ai客のみ）
+                        RunRaitenTutiTableSql("TBAZ016M",
+                            this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql08(
+                                ctx.KaisyaCd, okyaku.CdOkyaku, hanbaitenCd),
+                            ctx.MjDtTarget);
+
+                        // SQL(9)：ＣＰＯ情報ＤＢ（ai客のみ）
+                        RunRaitenTutiTableSql("TBAZ086M",
+                            this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql09(
+                                ctx.KaisyaCd, okyaku.CdOkyaku, ctx.CdNorikusi, ctx.NoSyasyuKb, ctx.NoGyotaiCd, ctx.NoSeiriNo, hanbaitenCd),
+                            ctx.MjDtTarget);
+                    }
+
+                    // SQL(10)：Ｊ家族ＤＢ
+                    RunRaitenTutiTableSql("TBTEC10G",
+                        this.DbContext.PurposeRepository.CreateSqlForRaitenTutiSql10(
+                            ctx.KaisyaCd, okyaku.CdOkyaku, hanbaitenCd),
+                        ctx.MjDtTarget);
+                }
+
+                Log.Info(string.Format("来店通知腹持ち更新(2回目)完了 対象顧客={0}", ctx.OkyakuList.Count));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("来店通知腹持ち更新(2回目)失敗");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新：テーブル単位の抽出SQLをふりわけくんAPIで実行し、
+        /// レスポンス行ごとにMERGE SQLを生成して腹持ちテーブルへ取り込む。
+        /// </summary>
+        /// <param name="tableId">テーブルID</param>
+        /// <param name="selectSql">抽出SQL</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時（TM_TORIKOMIに使用）</param>
+        private void RunRaitenTutiTableSql(string tableId, string selectSql, string mjDtTarget)
+        {
+            // ふりわけくんAPIの実行
+            string furiwakeResData = (string)Task.Run(() => GetFuriwakeData(selectSql, RetDataTypes.String)).Result;
+
+            // ふりわけくんのレスポンスデータがない場合
+            if (string.IsNullOrWhiteSpace(furiwakeResData) || furiwakeResData == "[ ]")
+            {
+                return;
+            }
+
+            JArray rows = JArray.Parse(furiwakeResData);
+            foreach (JToken item in rows)
+            {
+                string jsonFormat = "[" + JsonConvert.SerializeObject(item) + "]";
+
+                // SQL(MERGE)文動的生成
+                string mergeSql = CreateSql(tableId, jsonFormat, mjDtTarget);
+                if (string.IsNullOrWhiteSpace(mergeSql))
+                {
+                    throw new Exception(string.Format("テーブルID:{0}がマージSQL対象にありません", tableId));
+                }
+
+                // 腹持ちDBデータ登録
+                this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+            }
+        }
+
+        /// <summary>
+        /// 来店通知用 腹持ち更新：SQL(1)のレスポンス1行から指定テーブルの列（テーブルID_列名）を
+        /// 切り出し、CD_HANBAITEN・TM_JIKKOUを付与して腹持ちテーブルへMERGEする。<br/>
+        /// LEFT JOIN未ヒット（CD_KAISYAがNULL）の場合は取込対象外としてスキップする。
+        /// </summary>
+        /// <param name="row">SQL(1)のレスポンス1行</param>
+        /// <param name="tableId">テーブルID（プレフィックス）</param>
+        /// <param name="hanbaitenCd">販売店コード</param>
+        /// <param name="mjDtTarget">ai21レプリカDB更新日時</param>
+        private void MergeRaitenTutiPrefixRow(JObject row, string tableId, string hanbaitenCd, string mjDtTarget)
+        {
+            string prefix = tableId + "_";
+            JObject obj = new JObject();
+            foreach (JProperty p in row.Properties())
+            {
+                if (p.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    obj[p.Name.Substring(prefix.Length).ToUpperInvariant()] = p.Value;
+                }
+            }
+
+            // LEFT JOIN未ヒット判定（全テーブル共通の必須キーCD_KAISYAで判定）
+            JToken keyToken;
+            if (!obj.TryGetValue("CD_KAISYA", StringComparison.OrdinalIgnoreCase, out keyToken))
+            {
+                return;
+            }
+            if (keyToken == null || keyToken.Type == JTokenType.Null || string.IsNullOrWhiteSpace(keyToken.ToString()))
+            {
+                return;
+            }
+
+            // 腹持ち付加項目（CD_HANBAITEN・TM_JIKKOU。TM_TORIKOMIはMERGE生成時にmjDtTargetから付与）
+            obj["CD_HANBAITEN"] = hanbaitenCd;
+            JToken jikkouToken;
+            if (row.TryGetValue("TM_JIKKOU", StringComparison.OrdinalIgnoreCase, out jikkouToken))
+            {
+                obj["TM_JIKKOU"] = jikkouToken;
+            }
+
+            string jsonFormat = "[" + obj.ToString(Newtonsoft.Json.Formatting.None) + "]";
+
+            // SQL(MERGE)文動的生成
+            string mergeSql = CreateSql(tableId, jsonFormat, mjDtTarget);
+            if (string.IsNullOrWhiteSpace(mergeSql))
+            {
+                throw new Exception(string.Format("テーブルID:{0}がマージSQL対象にありません", tableId));
+            }
+
+            // 腹持ちDBデータ登録
+            this.DbContext.PurposeRepository.mergeWorkTable(mergeSql);
+        }
+
+        /// <summary>
+        /// JSONオブジェクトから指定名（大文字小文字無視）の値を文字列で取得する。
+        /// </summary>
+        /// <param name="row">JSONオブジェクト</param>
+        /// <param name="name">プロパティ名</param>
+        /// <returns>値（存在しない・NULLの場合はnull）</returns>
+        private string GetRaitenTutiJsonValue(JObject row, string name)
+        {
+            JToken token;
+            if (row.TryGetValue(name, StringComparison.OrdinalIgnoreCase, out token))
+            {
+                if (token != null && token.Type != JTokenType.Null)
+                {
+                    return token.ToString();
+                }
+            }
+            return null;
+        }
+
+        #endregion
+    }
+
+    /// <summary>
+    /// 来店通知用 腹持ち更新コンテキスト。<br/>
+    /// 1回目更新（Ai21ImportDBUpdateForRaitenTutiPre）で設定し、
+    /// 2回目更新（Ai21ImportDBUpdateForRaitenTutiPost）へ引き回す。
+    /// </summary>
+    public class RaitenTutiHaramochiContext
+    {
+        /// <summary>会社コード</summary>
+        public string KaisyaCd { get; set; }
+
+        /// <summary>登録NO陸支コード（SQL(1)で解決済み）</summary>
+        public string CdNorikusi { get; set; }
+
+        /// <summary>登録NO車種区分（半角SP右埋め3桁）</summary>
+        public string NoSyasyuKb { get; set; }
+
+        /// <summary>登録NO業態コード（半角カナ変換済）</summary>
+        public string NoGyotaiCd { get; set; }
+
+        /// <summary>登録NO整理番号（0埋め4桁）</summary>
+        public string NoSeiriNo { get; set; }
+
+        /// <summary>ai21レプリカDB更新日時（MJ_DTTARGET）</summary>
+        public string MjDtTarget { get; set; }
+
+        /// <summary>対象顧客リスト（CD_OKYAKU＋客区分）</summary>
+        public List<RaitenTutiOkyakuInfo> OkyakuList { get; set; } = new List<RaitenTutiOkyakuInfo>();
+    }
+
+    /// <summary>
+    /// 来店通知用 腹持ち更新の対象顧客情報。
+    /// </summary>
+    public class RaitenTutiOkyakuInfo
+    {
+        /// <summary>基幹顧客コード（CD_OKYAKU）</summary>
+        public string CdOkyaku { get; set; }
+
+        /// <summary>客区分（"I"=ai客（ai+J）／"J"=Jのみ客）</summary>
+        public string KbnKyaku { get; set; }
     }
 }

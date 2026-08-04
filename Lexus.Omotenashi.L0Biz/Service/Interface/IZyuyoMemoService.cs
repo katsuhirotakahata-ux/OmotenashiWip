@@ -15,8 +15,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <param name="skipHaramochiUpdate">
+        /// true指定時は本メソッド内での腹持ち更新(ふりわけくんAPI)を行わず、
+        /// 重要メモ情報もふりわけくんAPI照会ではなくローカルの腹持ちテーブルから直接取得する。          <br />
+        /// 呼び出し元で既に腹持ち更新済みであることが前提（例：IC9L20101 ナンバー受信IF）。既定値はfalseで、従来動作から変更なし。
+        /// </param>
         /// <returns>顧客車両情報</returns>
-        List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr);
+        List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr, bool skipHaramochiUpdate = false);
 
 
         /// <summary>

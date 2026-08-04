@@ -74,7 +74,6 @@
     <Compile Include="Models\IC9L20133ResponseXmlData.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
     <Compile Include="Models\SC9L20115NyukoRaitenYoyaku.cs" />
-    <Compile Include="Models\OkyakuCdInfo.cs" />
     <Compile Include="Models\SC9L20125VisitInfoModel.cs" />
     <Compile Include="Models\SC9L20115AndonAreaData.cs" />
     <Compile Include="Models\SC9L20115AreaData.cs" />

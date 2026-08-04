@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="info">来店通知情報データクラス</param>
         /// <param name="isSendMail">メール送信フラグ</param>
         /// <returns>終了コード</returns>
-        public string Notify(NotifyVisitInfo info, bool isSendMail = false)
+        public string Notify(NotifyVisitInfo info, bool isSendMail = false, bool skipZyuyoMemoHaramochiUpdate = false)
         {
             var methodWatch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -413,7 +413,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //もしかしてフラグ
                     Parameter["FGMOSI"] = string.Empty;
 
-                    List<ZyuyoMemoModel> zyuyoMemoList = ServiceContext.ZyuyoMemoService.GetZyuyoMemoList(notifyEntity.CdKaisya, notifyEntity.CdCstmr);
+                    List<ZyuyoMemoModel> zyuyoMemoList = ServiceContext.ZyuyoMemoService.GetZyuyoMemoList(notifyEntity.CdKaisya, notifyEntity.CdCstmr, skipZyuyoMemoHaramochiUpdate);
                     Parameter["JUYOMEMO"] = ServiceContext.GeneralPurposeNotification.ToParameterValue(zyuyoMemoList);
                     Parameter["FGJMS"] = zyuyoMemoList.Count > 1 ? "1" : "0";                    
                     //車両画像

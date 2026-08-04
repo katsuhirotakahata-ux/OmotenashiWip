@@ -309,5 +309,55 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
             string noSyasyuKb,
             string noGyotaiCd,
             string noSeiriNo);
+
+        #region 来店通知用 腹持ち更新SQL生成(SQL(1)～(10))
+
+        /// <summary>
+        /// 来店通知用腹持ち更新 SQL(1)：1:1系統合取得SQLを生成する。
+        /// 陸支コード変換・顧客一覧取得・I/J判定・抹消除外を内包。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="kjRikusim">登録NO陸支名称（生値）</param>
+        /// <param name="noSyasyuKb">登録NO車種区分（半角SP右埋め3桁）</param>
+        /// <param name="noGyotaiCd">登録NO業態コード（半角カナ変換済）</param>
+        /// <param name="noSeiriNo">登録NO整理番号（0埋め4桁）</param>
+        /// <param name="hanbaitenCd">販売店コード</param>
+        /// <returns>SQL(1)テキスト</returns>
+        string CreateSqlForRaitenTutiSql01(
+            string cdKaisya,
+            string kjRikusim,
+            string noSyasyuKb,
+            string noGyotaiCd,
+            string noSeiriNo,
+            string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(2)：顧客担当ＤＢ（TBAZ006M）取得SQLを生成する（ai客のみ）。</summary>
+        string CreateSqlForRaitenTutiSql02(string cdKaisya, string cdOkyaku, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(3)：重要メモＤＢ（TBTEC00G）取得SQLを生成する。</summary>
+        string CreateSqlForRaitenTutiSql03(string cdKaisya, string cdOkyaku, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(4)：登録ＮＯのみ客重要メモＤＢ（TBTLC41G）取得SQLを生成する（車両キーのみ）。</summary>
+        string CreateSqlForRaitenTutiSql04(string cdKaisya, string cdNorikusi, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(5)：リコールメインＤＢ（TBFJ001G）取得SQLを生成する。</summary>
+        string CreateSqlForRaitenTutiSql05(string cdKaisya, string cdOkyaku, string cdNorikusi, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(6)：リコール展開名称ＤＢ（TBFY205M）取得SQLを生成する。</summary>
+        string CreateSqlForRaitenTutiSql06(string cdKaisya, string cdOkyaku, string cdNorikusi, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(7)：リコール管理ＤＢ（TBFJ002G）取得SQLを生成する（腹持ち更新2回目）。</summary>
+        string CreateSqlForRaitenTutiSql07(string cdKaisya, string cdOkyaku, string cdNorikusi, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(8)：家族ＤＢ（TBAZ016M）取得SQLを生成する（腹持ち更新2回目・ai客のみ）。</summary>
+        string CreateSqlForRaitenTutiSql08(string cdKaisya, string cdOkyaku, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(9)：ＣＰＯ情報ＤＢ（TBAZ086M）取得SQLを生成する（腹持ち更新2回目・ai客のみ）。</summary>
+        string CreateSqlForRaitenTutiSql09(string cdKaisya, string cdOkyaku, string cdNorikusi, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string hanbaitenCd);
+
+        /// <summary>来店通知用腹持ち更新 SQL(10)：Ｊ家族ＤＢ（TBTEC10G）取得SQLを生成する（腹持ち更新2回目）。</summary>
+        string CreateSqlForRaitenTutiSql10(string cdKaisya, string cdOkyaku, string hanbaitenCd);
+
+        #endregion
     }
 }

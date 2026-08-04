@@ -46,6 +46,28 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
         /// <returns>重要メモ情報取得SQL</returns>
         string GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
+
+        /// <summary>
+        /// 重要メモ情報を腹持ちテーブル(TBTEC00G)からローカルDB直接取得する。          <br />
+        /// ふりわけくんAPIを経由しないため、事前に腹持ち更新済みであることを前提とする。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>重要メモ情報</returns>
+        List<ZyuyoMemoDTO> GetZyuyoMemoListLocal(string cdKaisya, string cdDcstmr);
+
+        /// <summary>
+        /// 重要メモ情報を登録ＮＯのみ客重要メモテーブル(TBTLC41G)からローカルDB直接取得する。          <br />
+        /// ふりわけくんAPIを経由しないため、事前に腹持ち更新済みであることを前提とする。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>重要メモ情報</returns>
+        List<ZyuyoMemoDTO> GetZyuyoMemoListByNoLocal(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
+
         /// <summary>
         /// 最新の重要メモ情報を取得
         /// </summary>
