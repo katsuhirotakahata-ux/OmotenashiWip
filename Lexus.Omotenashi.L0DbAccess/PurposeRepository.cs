@@ -3658,6 +3658,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine($"                        AND TC05.KB_NOSYASYU = '{esSya}'");
             sql.AppendLine($"                        AND TC05.CD_NOGYOTAI = '{esGyo}'");
             sql.AppendLine($"                        AND TC05.NO_NOSEIRI  = '{esSei}'");
+            sql.AppendLine("                   )");
             sql.AppendLine("    )");
             sql.AppendLine(" ORDER BY DD_SYSKOSIN");
 
